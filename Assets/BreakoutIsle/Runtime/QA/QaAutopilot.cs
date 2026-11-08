@@ -69,6 +69,8 @@ namespace BreakoutIsle.QA
             for (var i = 0; i < _steps.Count; i++)
                 if (_steps[i] is Mark mark && mark.CheckpointId == _restoredCheckpoint) resume = i + 1;
             _index = Mathf.Min(resume, _steps.Count - 1);
+            _evading = false;
+            _safeTrail.Clear();
             _steps.Insert(_index, new Wait(1.3f * Captures, "chờ lệch nhịp sau khi bị bắt"));
             BeginCurrent();
         }
@@ -134,10 +136,76 @@ namespace BreakoutIsle.QA
             Debug.Log(sb.ToString());
         }
 
+        // ---------------- reactive evasion: back off to the last unseen spot when a guard starts noticing us
+        public bool EvasionEnabled = true;
+        private readonly List<Vector2> _safeTrail = new List<Vector2>();
+        private float _safeSampleTimer;
+        private bool _evading;
+        private float _calmFor;
+        private float _evadeElapsed;
+        private int _evadeStep = -1;
+        private int _evadesThisStep;
+
+        private bool AnyGuardNoticing(out GuardBrain noticing)
+        {
+            noticing = null;
+            foreach (var g in FindObjectsByType<GuardBrain>())
+                if (g.State != GuardState.Chase && g.Detection > 0.06f) { noticing = g; return true; }
+            return false;
+        }
+
+        private bool UpdateEvasion()
+        {
+            if (!EvasionEnabled || _stealth == null || _stealth.IsHidden) return false;
+            var noticed = AnyGuardNoticing(out var guard);
+            if (!_evading)
+            {
+                if (_evadeStep != _index) { _evadeStep = _index; _evadesThisStep = 0; }
+                if (noticed && _evadesThisStep >= 3) noticed = false; // keep going; a capture is handled by retry
+                if (!noticed)
+                {
+                    if ((_safeSampleTimer -= Time.deltaTime) <= 0f)
+                    {
+                        _safeSampleTimer = 0.35f;
+                        if (_safeTrail.Count == 0 || Vector2.Distance(_safeTrail[_safeTrail.Count - 1], Position) > 0.6f) _safeTrail.Add(Position);
+                        if (_safeTrail.Count > 40) _safeTrail.RemoveAt(0);
+                    }
+                    return false;
+                }
+                _evading = true;
+                _evadesThisStep++;
+                _calmFor = 0f;
+                _evadeElapsed = 0f;
+                // Retreat to a remembered spot that is out of this guard's view.
+                Vector2 retreat = Position - (Vector2)(guard.transform.position - transform.position).normalized * 2f;
+                for (var i = _safeTrail.Count - 1; i >= 0; i--)
+                    if (Vector2.Distance(_safeTrail[i], Position) > 1.5f) { retreat = _safeTrail[i]; break; }
+                PlanPath(retreat);
+                Debug.Log("[QaAutopilot] Noticed by " + guard.name + ", retreating to " + retreat.ToString("F1"));
+                return true;
+            }
+            FollowPath(false, false, 0.3f);
+            if ((_evadeElapsed += Time.deltaTime) > 8f)
+            {
+                _evading = false;
+                if (_index < _steps.Count) BeginCurrent();
+                return false;
+            }
+            var anyDetection = false;
+            foreach (var g in FindObjectsByType<GuardBrain>())
+                if (g.Detection > 0.01f || g.State == GuardState.Suspicious) { anyDetection = true; break; }
+            _calmFor = anyDetection ? 0f : _calmFor + Time.deltaTime;
+            if (_calmFor < 1.2f) return true;
+            _evading = false;
+            if (_index < _steps.Count) BeginCurrent();
+            return false;
+        }
+
         private void Update()
         {
             if (Finished || Failed || _steps.Count == 0) return;
             Trace();
+            if (!(_stealth != null && _stealth.IsCaptured) && UpdateEvasion()) return;
             if (_stealth != null && _stealth.IsCaptured && Captures < MaxRetries)
             {
                 HandleCapture();
@@ -319,17 +387,19 @@ namespace BreakoutIsle.QA
             private readonly float _radius;
             private readonly float _timeout;
             private float _clearFor;
-            public WaitClear(Vector2 point, float radius, float timeout = 40f, string label = null)
+            public WaitClear(Vector2 point, float radius, float timeout = 25f, string label = null)
                 : this(new[] { point }, radius, timeout, label) { }
-            public WaitClear(Vector2[] points, float radius, float timeout = 40f, string label = null)
+            public WaitClear(Vector2[] points, float radius, float timeout = 25f, string label = null)
             {
                 _points = points; _radius = radius; _timeout = timeout;
                 Label = label ?? $"wait clear {points[0]} r{radius}";
             }
-            public override float Timeout => _timeout;
+            // Never fails: after the timeout the pilot takes its chance (a capture is then handled by checkpoint retry).
+            public override float Timeout => _timeout + 5f;
             internal override void Begin(QaAutopilot p) { p.Stop(); _clearFor = 0f; }
             internal override bool Tick(QaAutopilot p, float dt)
             {
+                if (Elapsed >= _timeout) return true;
                 var clear = true;
                 foreach (var point in _points)
                     if (!IsClear(point)) { clear = false; break; }

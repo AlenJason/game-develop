@@ -90,7 +90,7 @@ namespace BreakoutIsle.Editor
             {
                 MakeCheckpoint("prison-02-start", safeSpawn.transform, player.transform.position),
                 MakeCheckpoint("after-power", null, new Vector2(5f, 17f)),
-                MakeCheckpoint("after-chest", null, new Vector2(33f, 17f))
+                MakeCheckpoint("after-chest", null, new Vector2(36.6f, 11.2f))
             };
             var coordinator = sessionObject.AddComponent<CheckpointSaveCoordinator>();
             Set(coordinator, "levelId", "prison-02");
@@ -185,7 +185,7 @@ namespace BreakoutIsle.Editor
             var obstacleMask = (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding"));
             var guards = new[]
             {
-                CreateGuard("Cafeteria Guard", new Vector2(15f, 11.5f), new[] { new Vector2(13f, 11.5f), new Vector2(17f, 11.5f) }, obstacleMask, guardController),
+                CreateGuard("Cafeteria Guard", new Vector2(16f, 11.5f), new[] { new Vector2(15f, 11.5f), new Vector2(19f, 11.5f) }, obstacleMask, guardController),
                 CreateGuard("Laundry Guard", new Vector2(25f, 5.5f), new[] { new Vector2(24f, 5.5f), new Vector2(34f, 5.5f), new Vector2(34f, 11.5f), new Vector2(24f, 11.5f) }, obstacleMask, guardController),
                 CreateGuard("Yard Watch", new Vector2(40f, 15f), new[] { new Vector2(39f, 15f), new Vector2(42f, 15f) }, obstacleMask, guardController)
             };

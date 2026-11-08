@@ -119,7 +119,7 @@ namespace BreakoutIsle.Editor
             kit.DarkZone(new Vector2(16f, 20f), new Vector2(8f, 8f), "Forest shadow");
             kit.DarkZone(new Vector2(23.5f, 17.5f), new Vector2(2.6f, 10f), "Compound west shadow");
 
-            kit.Guard("Shed Guard", new Vector2(8f, 21f), new[] { new Vector2(4f, 20.5f), new Vector2(12f, 20.5f) }, flashlight: true);
+            kit.Guard("Shed Guard", new Vector2(11f, 20f), new[] { new Vector2(11f, 17f), new Vector2(11f, 26f) }, flashlight: true);
             kit.Guard("Forest Patrol", new Vector2(26f, 4f), new[] { new Vector2(22f, 4f), new Vector2(38f, 4f) }, flashlight: true);
             kit.Guard("Compound Patrol", new Vector2(37f, 13.5f), new[] { new Vector2(37f, 13.5f), new Vector2(37f, 22f), new Vector2(34.5f, 22f), new Vector2(34.5f, 13.5f) });
             kit.Guard("Office Guard", new Vector2(31.5f, 17f), new[] { new Vector2(31.5f, 16.5f), new Vector2(31.5f, 20f) }, visionRange: 4.5f);
@@ -130,7 +130,7 @@ namespace BreakoutIsle.Editor
             kit.SupportPickup("Station Energy", "energy_drink", new Vector2(3.5f, 16f), "station-energy");
             kit.SupportPickup("Station Bottle", "glass_bottle", new Vector2(9f, 6f), "station-bottle");
 
-            kit.Checkpoint("after-fence", new Vector2(12f, 22f), "electric_fence_disabled");
+            kit.Checkpoint("after-fence", new Vector2(4f, 23f), "electric_fence_disabled");
             kit.Checkpoint("after-key", new Vector2(23.5f, 20f), "station_gate_key_found");
 
             var layout = LevelKit.Layout("TRẠM KIỂM LÂM · MÀN 06/10", new Rect(1f, 1f, 47f, 31f), new[]

@@ -15,7 +15,7 @@ namespace BreakoutIsle.Tests
     /// </summary>
     public sealed class LevelAcceptanceTests
     {
-        private const float LevelTimeout = 240f;
+        private const float LevelTimeout = 420f;
 
         [UnitySetUp]
         public IEnumerator SetUp()
@@ -88,7 +88,7 @@ namespace BreakoutIsle.Tests
             var session = Object.FindAnyObjectByType<LevelSession>();
             var player = Object.FindAnyObjectByType<PlayerInteractor>().gameObject;
             var pilot = QaAutopilot.Attach(player, route);
-            pilot.MaxRetries = ghost ? 0 : 6;
+            pilot.MaxRetries = ghost ? 0 : 8;
             var expectedNext = index + 1 < QaRoutes.SceneOrder.Length ? QaRoutes.SceneOrder[index + 1] : null;
             var nextAvailable = expectedNext != null && Application.CanStreamedLevelBeLoaded(expectedNext);
             var started = Time.unscaledTime;

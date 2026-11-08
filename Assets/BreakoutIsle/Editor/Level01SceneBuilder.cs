@@ -209,7 +209,7 @@ namespace BreakoutIsle.Editor
             var obstacleMask = (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding"));
             var guards = new[]
             {
-                CreateGuard("Guard Corridor", new Vector2(14f, 8.1f), new[] { new Vector2(11.5f, 8.1f), new Vector2(18f, 8.1f) }, obstacleMask, guardController),
+                CreateGuard("Guard Corridor", new Vector2(14f, 8.1f), new[] { new Vector2(13f, 8.1f), new Vector2(18f, 8.1f) }, obstacleMask, guardController),
                 CreateGuard("Guard Office", new Vector2(29f, 11f), new[] { new Vector2(25f, 11f), new Vector2(33f, 11f) }, obstacleMask, guardController)
             };
             var chaseRelay = sessionObject.AddComponent<GuardChaseSaveRelay>();

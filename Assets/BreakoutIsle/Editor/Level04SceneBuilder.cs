@@ -74,7 +74,7 @@ namespace BreakoutIsle.Editor
             // Thick bushes: full hiding places, plus darker undergrowth.
             Bush(kit, "bush-nw", new Vector2(13f, 18f));
             Bush(kit, "bush-s", new Vector2(26f, 7.8f));
-            Bush(kit, "bush-camp", new Vector2(25.5f, 17f));
+            Bush(kit, "bush-camp", new Vector2(25.5f, 19.6f));
             Bush(kit, "bush-e", new Vector2(35.5f, 6.5f));
             Bush(kit, "bush-river", new Vector2(30f, 23.5f));
             Bush(kit, "bush-dig", new Vector2(13.5f, 12.5f));
@@ -85,7 +85,7 @@ namespace BreakoutIsle.Editor
             // Map fragments.
             kit.QuestPickup("Map Fragment A", "map_fragment", new Vector2(6f, 21.5f), "map-fragment-a", "map_fragment_a", "map_piece_a_found", "Nhặt mảnh bản đồ A");
             kit.QuestPickup("Map Fragment B", "map_fragment", new Vector2(24f, 3.4f), "map-fragment-b", "map_fragment_b", "map_piece_b_found", "Nhặt mảnh bản đồ B");
-            kit.QuestPickup("Map Fragment C", "map_fragment", new Vector2(43f, 11f), "map-fragment-c", "map_fragment_c", "map_piece_c_found", "Nhặt mảnh bản đồ C");
+            kit.QuestPickup("Map Fragment C", "map_fragment", new Vector2(36.5f, 12.6f), "map-fragment-c", "map_fragment_c", "map_piece_c_found", "Nhặt mảnh bản đồ C");
             kit.AutoComplete("burial_site_revealed", "Đã ghép bản đồ! Hòm được chôn ở khoảng đất trống phía tây.");
 
             // Police camp with the shovel (shown once the map reveals where to dig).
@@ -109,16 +109,16 @@ namespace BreakoutIsle.Editor
             // Hazards and threats.
             var traps = new[] { new Vector2(10f, 4f), new Vector2(16f, 7f), new Vector2(19f, 15f), new Vector2(29f, 13f), new Vector2(34f, 11f), new Vector2(38f, 15f), new Vector2(27f, 22f), new Vector2(16f, 20f) };
             for (var i = 0; i < traps.Length; i++) kit.BearTrap("forest-trap-" + i, traps[i]);
-            kit.Guard("Clearing Patrol", new Vector2(18f, 17f), new[] { new Vector2(18f, 17f), new Vector2(18f, 11f), new Vector2(12f, 11f), new Vector2(12f, 17f) }, flashlight: true);
+            kit.Guard("Clearing Patrol", new Vector2(18f, 15f), new[] { new Vector2(18f, 15f), new Vector2(18f, 10f), new Vector2(12f, 10f), new Vector2(12f, 15f) }, flashlight: true);
             kit.Guard("Camp Patrol", new Vector2(28f, 15.5f), new[] { new Vector2(27f, 15.5f), new Vector2(35f, 15.5f), new Vector2(35f, 21f), new Vector2(27f, 21f) }, flashlight: true);
-            kit.Guard("East Patrol", new Vector2(40f, 6f), new[] { new Vector2(38f, 4.5f), new Vector2(45f, 4.5f), new Vector2(45f, 14f), new Vector2(38f, 14f) }, flashlight: true);
+            kit.Guard("East Patrol", new Vector2(42f, 8f), new[] { new Vector2(40.5f, 8f), new Vector2(45f, 8f), new Vector2(45f, 14f), new Vector2(40.5f, 14f) }, flashlight: true);
             kit.Guard("River Patrol", new Vector2(26f, 24f), new[] { new Vector2(21f, 24f), new Vector2(42f, 24f) }, flashlight: true);
             kit.SupportPickup("Forest Stone", "stone", new Vector2(5f, 7f), "forest-stone-1");
             kit.SupportPickup("Forest Stone 2", "stone", new Vector2(22f, 13f), "forest-stone-2");
             kit.SupportPickup("Forest Bottle", "glass_bottle", new Vector2(36f, 3.5f), "forest-bottle");
 
-            kit.Checkpoint("after-map", new Vector2(16.5f, 11f), "burial_site_revealed");
-            kit.Checkpoint("after-chest", new Vector2(16.5f, 11f), "bridge_key_found");
+            kit.Checkpoint("after-map", new Vector2(4f, 20f), "burial_site_revealed");
+            kit.Checkpoint("after-chest", new Vector2(22f, 12.5f), "bridge_key_found");
 
             var layout = LevelKit.Layout("BÌA RỪNG · MÀN 04/10", new Rect(1f, 1f, 47f, 31f), new[]
             {

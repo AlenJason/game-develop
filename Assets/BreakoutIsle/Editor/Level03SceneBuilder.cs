@@ -92,9 +92,9 @@ namespace BreakoutIsle.Editor
             kit.Guard("Shed Guard", new Vector2(46f, 8.6f), new[] { new Vector2(44.6f, 8.6f), new Vector2(47.8f, 8.6f) }, visionRange: 5f);
             kit.Guard("Fence Walker", new Vector2(20f, 16.5f), new[] { new Vector2(10f, 16.5f), new Vector2(41f, 16.5f) }, flashlight: true);
 
-            kit.Checkpoint("after-tower-a", new Vector2(43f, 10.5f), "tower_power_a_off");
+            kit.Checkpoint("after-tower-a", new Vector2(41f, 11f), "tower_power_a_off");
             kit.Checkpoint("after-tower-b", new Vector2(7f, 6.5f), "tower_power_b_off");
-            kit.Checkpoint("after-fence", new Vector2(30.5f, 16f), "fence_cut");
+            kit.Checkpoint("after-fence", new Vector2(28.2f, 13.3f), "fence_cut");
 
             var layout = LevelKit.Layout("NHÀ TÙ · MÀN 03/10", new Rect(1f, 1f, 49f, 19f), new[]
             {
