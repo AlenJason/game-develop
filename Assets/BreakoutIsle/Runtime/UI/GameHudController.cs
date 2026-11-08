@@ -377,8 +377,8 @@ namespace BreakoutIsle.UI
                         bodyText.color = texts[0].color;
                         var rect = (RectTransform)go.transform;
                         rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
-                        rect.sizeDelta = new Vector2(340f, 60f);
-                        rect.anchoredPosition = new Vector2(0f, 4f);
+                        rect.sizeDelta = new Vector2(350f, 44f);
+                        rect.anchoredPosition = new Vector2(0f, -56f); // below the menu button
                     }
                     if (bodyText != null) bodyText.text = body;
                 }
