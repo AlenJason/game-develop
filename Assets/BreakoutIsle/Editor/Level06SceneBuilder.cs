@@ -122,9 +122,8 @@ namespace BreakoutIsle.Editor
             kit.Guard("Shed Guard", new Vector2(11f, 20f), new[] { new Vector2(11f, 17f), new Vector2(11f, 26f) }, flashlight: true);
             kit.Guard("Forest Patrol", new Vector2(26f, 4f), new[] { new Vector2(22f, 4f), new Vector2(38f, 4f) }, flashlight: true);
             kit.Guard("Compound Patrol", new Vector2(37f, 13.5f), new[] { new Vector2(37f, 13.5f), new Vector2(37f, 22f), new Vector2(34.5f, 22f), new Vector2(34.5f, 13.5f) });
-            kit.Guard("Office Guard", new Vector2(31.5f, 17f), new[] { new Vector2(31.5f, 16.5f), new Vector2(31.5f, 20f) }, visionRange: 4.5f);
             kit.Guard("Truck Yard Guard", new Vector2(36f, 25f), new[] { new Vector2(36f, 25f), new Vector2(36f, 29.5f), new Vector2(33f, 29.5f) });
-            kit.Dog("Station Dog", new Vector2(30f, 13f), new[] { new Vector2(23f, 13f), new Vector2(33f, 13f) });
+            kit.Dog("Station Dog", new Vector2(36.6f, 15f), new[] { new Vector2(36.6f, 13f), new Vector2(36.6f, 21.5f) });
             kit.SupportPickup("Station Meat", "meat", new Vector2(18f, 4f), "station-meat");
             kit.SupportPickup("Station Firecracker", "firecracker", new Vector2(18f, 28f), "station-firecracker");
             kit.SupportPickup("Station Energy", "energy_drink", new Vector2(3.5f, 16f), "station-energy");

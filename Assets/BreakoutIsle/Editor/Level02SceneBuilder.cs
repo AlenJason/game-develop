@@ -90,7 +90,7 @@ namespace BreakoutIsle.Editor
             {
                 MakeCheckpoint("prison-02-start", safeSpawn.transform, player.transform.position),
                 MakeCheckpoint("after-power", null, new Vector2(5f, 17f)),
-                MakeCheckpoint("after-chest", null, new Vector2(36.6f, 11.2f))
+                MakeCheckpoint("after-chest", null, new Vector2(17.2f, 3.4f))
             };
             var coordinator = sessionObject.AddComponent<CheckpointSaveCoordinator>();
             Set(coordinator, "levelId", "prison-02");
@@ -135,7 +135,7 @@ namespace BreakoutIsle.Editor
             actionAnimator.BindGameplayEvents(interactor, session, stealth, supportItems);
 
             BreakoutUiBuilder.BuildLevelHud(player, session, coordinator,
-                BreakoutUiBuilder.CreateLevel02MapLayout(new Vector2(41f, 13.5f)));
+                BreakoutUiBuilder.CreateLevel02MapLayout(new Vector2(39.4f, 13.5f)));
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
@@ -149,9 +149,10 @@ namespace BreakoutIsle.Editor
             MakeProp("Cafeteria Table A", "desk", new Vector2(7f, 9.5f), true);
             MakeProp("Cafeteria Table B", "desk", new Vector2(11.5f, 9.5f), true);
             MakeProp("Cafeteria Table C", "desk", new Vector2(16f, 9.5f), true);
-            MakeProp("Cafeteria Storage", "locker_closed", new Vector2(4f, 11f), true);
+            var storageLocker = MakeProp("Cafeteria Storage Locker", "locker_closed", new Vector2(4f, 11f), true);
+            AddHidingSpot(storageLocker, "cafeteria-locker", new Vector2(5.2f, 10.6f));
 
-            var chestRoot = MakeProp("Power Revealed Chest", "chest_00", new Vector2(14f, 6.5f), false);
+            var chestRoot = MakeProp("Power Revealed Chest", "chest_00", new Vector2(10.5f, 5.5f), false);
             chestRoot.AddComponent<CircleCollider2D>().radius = 0.6f;
             var chest = chestRoot.AddComponent<AnimatedQuestChest>();
             Set(chest, "persistentId", "laundry-yard-key-chest");
@@ -174,7 +175,7 @@ namespace BreakoutIsle.Editor
             var gate = MakeGate("Yard Gate", new Vector2(37.7f, 13.5f), "yard_gate_opened", false, session);
             var exit = new GameObject("Exit Passage - Level 03 Yard");
             exit.layer = LayerMask.NameToLayer("Interactable");
-            exit.transform.position = new Vector2(41f, 13.5f);
+            exit.transform.position = new Vector2(39.4f, 13.5f);
             var exitCollider = exit.AddComponent<BoxCollider2D>();
             exitCollider.isTrigger = true;
             exitCollider.size = new Vector2(0.8f, 2.5f);
@@ -185,12 +186,12 @@ namespace BreakoutIsle.Editor
             var obstacleMask = (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding"));
             var guards = new[]
             {
-                CreateGuard("Cafeteria Guard", new Vector2(16f, 11.5f), new[] { new Vector2(15f, 11.5f), new Vector2(19f, 11.5f) }, obstacleMask, guardController),
+                CreateGuard("Cafeteria Guard", new Vector2(14f, 8f), new[] { new Vector2(14f, 4.2f), new Vector2(14f, 11.2f) }, obstacleMask, guardController),
                 CreateGuard("Laundry Guard", new Vector2(25f, 5.5f), new[] { new Vector2(24f, 5.5f), new Vector2(34f, 5.5f), new Vector2(34f, 11.5f), new Vector2(24f, 11.5f) }, obstacleMask, guardController),
-                CreateGuard("Yard Watch", new Vector2(40f, 15f), new[] { new Vector2(39f, 15f), new Vector2(42f, 15f) }, obstacleMask, guardController)
+                CreateGuard("Yard Watch", new Vector2(40f, 16.6f), new[] { new Vector2(39.4f, 16.6f), new Vector2(42f, 16.6f) }, obstacleMask, guardController)
             };
             var exitMarker = new GameObject("Yard Exit Marker");
-            exitMarker.transform.position = new Vector2(41f, 13.5f);
+            exitMarker.transform.position = new Vector2(39.4f, 13.5f);
             var marker = exitMarker.AddComponent<SpriteRenderer>();
             marker.sprite = SpriteAt(Root + "/Art/UI/Icons/boat_key.png");
             marker.sortingLayerName = "Actors";
@@ -226,7 +227,7 @@ namespace BreakoutIsle.Editor
             SetArray(powerSwitch, "linkedConsumers", new MonoBehaviour[] { breakerVisual, lightConsumer, Object.FindAnyObjectByType<ChestPowerReveal>() });
             Set(powerSwitch, "baselinePowered", true);
 
-            var cameraA = CreateSecurityCamera("Cafeteria Security Camera", new Vector2(20f, 9f), 90f, obstacleMask, player.GetComponent<PlayerStealthState>());
+            var cameraA = CreateSecurityCamera("Cafeteria Security Camera", new Vector2(12f, 12.4f), 180f, obstacleMask, player.GetComponent<PlayerStealthState>());
             var cameraB = CreateSecurityCamera("Laundry Security Camera", new Vector2(33.5f, 10.5f), 180f, obstacleMask, player.GetComponent<PlayerStealthState>());
             var cameraBreaker = MakeProp("Security Camera Cutoff", "breaker_00", new Vector2(32f, 3.5f), false);
             cameraBreaker.layer = LayerMask.NameToLayer("Interactable");

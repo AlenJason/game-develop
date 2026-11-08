@@ -28,15 +28,15 @@ namespace BreakoutIsle.Editor
 
             kit.Room(2, 2, 46, 25, (x, y) =>
             {
-                if (y == 4 && x < 30 || x == 16 && y >= 4 && y <= 22 || y == 15 && x >= 16 && x <= 34 || x == 34 && y >= 15) return path;
+                if (y == 4 && x < 30 || x == 16 && y >= 4 && y <= 25 || y == 15 && x >= 16 && x <= 34) return path;
                 var h = ((x * 73856093) ^ (y * 19349663)) >> 3 & 31;
                 return h < 1 ? grassDark : h < 4 ? leaf : grass;
             });
             for (var x = 2; x <= 46; x++) kit.Floor.SetTile(new Vector3Int(x, 25, 0), shore);
-            kit.WaterRect(2, 26, 32, 28, water);
-            kit.WaterRect(36, 26, 46, 28, water);
-            kit.Room(33, 26, 35, 28, (x, y) => moss);
-            kit.Room(28, 29, 40, 31, (x, y) => (((x * 7919) ^ (y * 104729)) & 15) < 2 ? leaf : grass);
+            kit.WaterRect(2, 26, 12, 28, water);
+            kit.WaterRect(16, 26, 46, 28, water);
+            kit.Room(13, 26, 15, 28, (x, y) => moss);
+            kit.Room(8, 29, 20, 31, (x, y) => (((x * 7919) ^ (y * 104729)) & 15) < 2 ? leaf : grass);
             kit.SurroundWithWalls(boundary, new Rect(0, 0, 48, 33));
 
             kit.Begin("Level04_Objectives", "CampaignLevel04", new[]
@@ -57,10 +57,10 @@ namespace BreakoutIsle.Editor
             for (var y = 5; y <= 23; y += 3) { kit.Prop("Edge Tree W", "Forest", "broadleaf_tree", new Vector2(1.6f, y), false); kit.Prop("Edge Tree E", "Forest", "broadleaf_tree", new Vector2(47.4f, y), false); }
             var clusters = new[]
             {
-                new Vector2(8f, 9f), new Vector2(10f, 10.5f), new Vector2(7f, 13f), new Vector2(11f, 20f), new Vector2(9f, 17f),
+                new Vector2(8f, 8.6f), new Vector2(6f, 10.5f), new Vector2(7f, 13.8f), new Vector2(11f, 20f), new Vector2(9f, 17f),
                 new Vector2(21f, 8f), new Vector2(23f, 10f), new Vector2(25f, 8.5f), new Vector2(21f, 20f), new Vector2(23.5f, 19f),
                 new Vector2(37f, 10f), new Vector2(39f, 8f), new Vector2(41f, 18f), new Vector2(43f, 20f), new Vector2(28f, 9f),
-                new Vector2(13f, 23f), new Vector2(18f, 24f), new Vector2(40f, 23f), new Vector2(44f, 24f), new Vector2(5f, 24f)
+                new Vector2(10f, 23.5f), new Vector2(19f, 22.5f), new Vector2(40f, 23f), new Vector2(44f, 24f), new Vector2(5f, 24f)
             };
             foreach (var c in clusters) Tree(kit, c);
             var dressing = new[] { "fern", "mushrooms", "woodland_flowers", "pebbles", "fallen_branch", "stump", "moss_rock" };
@@ -72,12 +72,12 @@ namespace BreakoutIsle.Editor
             }
 
             // Thick bushes: full hiding places, plus darker undergrowth.
-            Bush(kit, "bush-nw", new Vector2(13f, 18f));
+            Bush(kit, "bush-nw", new Vector2(11.5f, 18.5f));
             Bush(kit, "bush-s", new Vector2(26f, 7.8f));
             Bush(kit, "bush-camp", new Vector2(25.5f, 19.6f));
             Bush(kit, "bush-e", new Vector2(35.5f, 6.5f));
             Bush(kit, "bush-river", new Vector2(30f, 23.5f));
-            Bush(kit, "bush-dig", new Vector2(13.5f, 12.5f));
+            Bush(kit, "bush-dig", new Vector2(20.5f, 11f));
             kit.DarkZone(new Vector2(9f, 12f), new Vector2(6f, 8f), "Undergrowth west");
             kit.DarkZone(new Vector2(23f, 9f), new Vector2(6f, 4f), "Undergrowth south");
             kit.DarkZone(new Vector2(40f, 21.5f), new Vector2(8f, 4f), "Undergrowth river");
@@ -102,17 +102,17 @@ namespace BreakoutIsle.Editor
             kit.Reveal("buried_chest_dug", new[] { chest.gameObject });
 
             // Rope bridge gate and the far bank.
-            kit.Gate("Rope Bridge Gate", "Forest", "bridge_gate_", new Vector2(34.5f, 25f), "rope-bridge-gate", "bridge_exit_opened",
+            kit.Gate("Rope Bridge Gate", "Forest", "bridge_gate_", new Vector2(14.5f, 25f), "rope-bridge-gate", "bridge_exit_opened",
                 "Mở khóa cổng cầu treo", false, new Vector2(3f, 0.9f), new Vector2(0f, 0.45f));
-            kit.ExitTrigger(new Vector2(34.5f, 30.5f), new Vector2(6f, 1.2f));
+            kit.ExitTrigger(new Vector2(14.5f, 30.5f), new Vector2(6f, 1.2f));
 
             // Hazards and threats.
             var traps = new[] { new Vector2(10f, 4f), new Vector2(16f, 7f), new Vector2(19f, 15f), new Vector2(29f, 13f), new Vector2(34f, 11f), new Vector2(38f, 15f), new Vector2(27f, 22f), new Vector2(16f, 20f) };
             for (var i = 0; i < traps.Length; i++) kit.BearTrap("forest-trap-" + i, traps[i]);
-            kit.Guard("Clearing Patrol", new Vector2(18f, 15f), new[] { new Vector2(18f, 15f), new Vector2(18f, 10f), new Vector2(12f, 10f), new Vector2(12f, 15f) }, flashlight: true);
+            kit.Guard("Clearing Patrol", new Vector2(14f, 15f), new[] { new Vector2(14f, 15.5f), new Vector2(14f, 11f), new Vector2(9.5f, 11f), new Vector2(9.5f, 15.5f) }, flashlight: true);
             kit.Guard("Camp Patrol", new Vector2(28f, 15.5f), new[] { new Vector2(27f, 15.5f), new Vector2(35f, 15.5f), new Vector2(35f, 21f), new Vector2(27f, 21f) }, flashlight: true);
             kit.Guard("East Patrol", new Vector2(42f, 8f), new[] { new Vector2(40.5f, 8f), new Vector2(45f, 8f), new Vector2(45f, 14f), new Vector2(40.5f, 14f) }, flashlight: true);
-            kit.Guard("River Patrol", new Vector2(26f, 24f), new[] { new Vector2(21f, 24f), new Vector2(42f, 24f) }, flashlight: true);
+            kit.Guard("River Patrol", new Vector2(30f, 24f), new[] { new Vector2(23f, 24f), new Vector2(42f, 24f) }, flashlight: true);
             kit.SupportPickup("Forest Stone", "stone", new Vector2(5f, 7f), "forest-stone-1");
             kit.SupportPickup("Forest Stone 2", "stone", new Vector2(22f, 13f), "forest-stone-2");
             kit.SupportPickup("Forest Bottle", "glass_bottle", new Vector2(36f, 3.5f), "forest-bottle");
@@ -125,10 +125,10 @@ namespace BreakoutIsle.Editor
                 new LevelMapRegion("Forest", new Rect(2, 2, 45, 23), new Color(0.33f, 0.52f, 0.35f), "RỪNG"),
                 new LevelMapRegion("Camp", new Rect(26, 15, 10, 7), new Color(0.72f, 0.62f, 0.36f), "LỀU"),
                 new LevelMapRegion("River", new Rect(2, 26, 45, 3), new Color(0.24f, 0.42f, 0.58f), "SÔNG"),
-                new LevelMapRegion("Far bank", new Rect(28, 29, 13, 3), new Color(0.45f, 0.6f, 0.4f), "BỜ BẮC")
+                new LevelMapRegion("Far bank", new Rect(8, 29, 13, 3), new Color(0.45f, 0.6f, 0.4f), "BỜ BẮC")
             }, new[]
             {
-                new LevelMapMarker("Bridge marker", new Vector2(34.5f, 26f), new Color(1f, 0.48f, 0.27f), "CẦU", 10f)
+                new LevelMapMarker("Bridge marker", new Vector2(14.5f, 26f), new Color(1f, 0.48f, 0.27f), "CẦU", 10f)
             });
             kit.Finish(layout, "three map fragments, burial reveal, camp shovel, dig and chest, bear traps, flashlight patrols, rope bridge exit.");
         }

@@ -313,6 +313,21 @@ namespace BreakoutIsle.QA
         }
 
         internal void Stop() => _input.SetScriptedInput(Vector2.zero);
+        internal void Steer(Vector2 direction, bool sneak) => _input.SetScriptedInput(direction.normalized, false, sneak);
+        internal float RemainingPathLength(Vector2 target)
+        {
+            if (_pathIndex >= _path.Count) return Vector2.Distance(Position, target);
+            var length = Vector2.Distance(Position, _path[_pathIndex]);
+            for (var i = _pathIndex; i < _path.Count - 1; i++) length += Vector2.Distance(_path[i], _path[i + 1]);
+            return length;
+        }
+
+        internal Vector2 CurrentPathDirection()
+        {
+            if (_pathIndex >= _path.Count) return Vector2.zero;
+            var d = _path[_pathIndex] - Position;
+            return d.sqrMagnitude > 0.0001f ? d.normalized : Vector2.zero;
+        }
         internal void PressInteract() => _input.PressScriptedInteract();
         internal LevelSession Session => _session != null ? _session : _session = FindAnyObjectByType<LevelSession>();
         internal PlayerStealthState Stealth => _stealth;
@@ -334,12 +349,22 @@ namespace BreakoutIsle.QA
                 Label = label ?? $"go {target}";
             }
             public override float Timeout => 60f;
-            internal override void Begin(QaAutopilot p) { p.PlanPath(_target); _lastProgressPos = p.Position; _stuck = 0f; }
+            private float _bestDistance;
+            internal override void Begin(QaAutopilot p) { p.PlanPath(_target); _lastProgressPos = p.Position; _stuck = 0f; _bestDistance = float.MaxValue; }
             internal override bool Tick(QaAutopilot p, float dt)
             {
                 if (p.FollowPath(_sneak, _sprint, _arrive)) return true;
-                if ((p.Position - _lastProgressPos).sqrMagnitude > 0.01f) { _lastProgressPos = p.Position; _stuck = 0f; }
-                else if ((_stuck += dt) > 1.2f)
+                // Progress means getting closer to the goal (or along the path), not merely moving.
+                var remaining = p.RemainingPathLength(_target);
+                if (remaining < _bestDistance - 0.08f) { _bestDistance = remaining; _stuck = 0f; }
+                else if ((_stuck += dt) > 0.5f && _stuck < 1.1f)
+                {
+                    // Slide off a corner the grid path cuts too close (the body is taller than a nav cell).
+                    var dir = p.CurrentPathDirection();
+                    var side = Mathf.Sin(Elapsed * 3f) > 0f ? 70f : -70f;
+                    p.Steer(Quaternion.Euler(0f, 0f, side) * dir, _sneak);
+                }
+                else if (_stuck >= 1.1f)
                 {
                     // Blocked right next to the goal (e.g. against the prop being used): close enough.
                     if (Vector2.Distance(p.Position, _target) < 0.9f) { p.Stop(); return true; }
@@ -434,6 +459,24 @@ namespace BreakoutIsle.QA
                         if (light.enabled && light.IsPowered && Vector2.Distance(light.BeamPosition, _point) < _radius * 0.6f + light.Radius) { clear = false; break; }
                 return clear;
             }
+        }
+
+        /// <summary>Waits for an authored timing condition, e.g. a specific guard reaching the far side of its loop.</summary>
+        public sealed class WaitFor : Step
+        {
+            private readonly Func<bool> _condition;
+            private readonly float _timeout;
+            public WaitFor(Func<bool> condition, string label, float timeout = 30f) { _condition = condition; _timeout = timeout; Label = label; }
+            public override float Timeout => _timeout + 5f;
+            internal override void Begin(QaAutopilot p) => p.Stop();
+            internal override bool Tick(QaAutopilot p, float dt) => Elapsed >= _timeout || _condition();
+        }
+
+        public static GuardBrain FindGuard(string name)
+        {
+            foreach (var g in FindObjectsByType<GuardBrain>())
+                if (g.name == name) return g;
+            return null;
         }
 
         public sealed class WaitObjective : Step

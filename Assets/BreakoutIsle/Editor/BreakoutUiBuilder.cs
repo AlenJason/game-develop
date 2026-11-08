@@ -52,7 +52,7 @@ namespace BreakoutIsle.Editor
     [Serializable]
     public sealed class LevelMapLayout
     {
-        public string levelTitle = "NHÀ TÙ · CỤM 01";
+        public string levelTitle = "NHÀ TÙ · MÀN 01/10";
         public string miniMapTitle = "SƠ ĐỒ KHU VỰC";
         public string mapTitle = "SƠ ĐỒ NHÀ TÙ";
         public Rect worldBounds = new Rect(2f, 2f, 36f, 20f);
@@ -371,7 +371,7 @@ namespace BreakoutIsle.Editor
         {
             var layout = new LevelMapLayout
             {
-                levelTitle = "NHÀ TÙ · CỤM 01",
+                levelTitle = "NHÀ TÙ · MÀN 01/10",
                 miniMapTitle = "SƠ ĐỒ KHU VỰC",
                 mapTitle = "SƠ ĐỒ NHÀ TÙ",
                 worldBounds = new Rect(2f, 2f, 36f, 20f),

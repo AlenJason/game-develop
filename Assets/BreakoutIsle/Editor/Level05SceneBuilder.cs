@@ -95,10 +95,10 @@ namespace BreakoutIsle.Editor
             kit.DarkZone(new Vector2(36f, 13f), new Vector2(5f, 8f), "Swamp fog east");
 
             kit.Guard("Dam Guard", new Vector2(4f, 21.5f), new[] { new Vector2(3f, 21.5f), new Vector2(7f, 21.5f) }, flashlight: true);
-            kit.Guard("Tower Guard", new Vector2(36f, 18f), new[] { new Vector2(35f, 18f), new Vector2(41f, 18f), new Vector2(41f, 23f), new Vector2(35f, 23f) }, flashlight: true);
-            kit.Guard("Shore Guard", new Vector2(36f, 11f), new[] { new Vector2(35f, 11.5f), new Vector2(37f, 4f) }, flashlight: true, visionRange: 5.5f);
+            kit.Guard("Tower Guard", new Vector2(40.6f, 22f), new[] { new Vector2(40.6f, 19.6f), new Vector2(40.6f, 25.5f) }, flashlight: true);
+            kit.Guard("Shore Guard", new Vector2(36f, 6f), new[] { new Vector2(35.6f, 3.2f), new Vector2(35.6f, 8.8f) }, flashlight: true, visionRange: 5.5f);
             kit.Dog("Swamp Dog", new Vector2(26f, 23.5f), new[] { new Vector2(17f, 23.5f), new Vector2(29f, 23.5f) });
-            kit.Dog("Tower Dog", new Vector2(39f, 15.5f), new[] { new Vector2(36.5f, 15.5f), new Vector2(42f, 15.5f) });
+            kit.Dog("Tower Dog", new Vector2(40f, 13f), new[] { new Vector2(37.5f, 13f), new Vector2(42.5f, 13f) });
             kit.SupportPickup("Swamp Meat", "meat", new Vector2(6f, 6f), "swamp-meat-1");
             kit.SupportPickup("Swamp Meat 2", "meat", new Vector2(29.5f, 22.5f), "swamp-meat-2");
             kit.SupportPickup("Swamp Stone", "stone", new Vector2(14f, 22.5f), "swamp-stone");

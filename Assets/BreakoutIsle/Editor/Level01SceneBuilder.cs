@@ -124,7 +124,7 @@ namespace BreakoutIsle.Editor
             var anchors = new[]
             {
                 MakeCheckpoint("cell-start", safeSpawn.transform, player.transform.position),
-                MakeCheckpoint("after-vent", null, new Vector2(11f, 6f)),
+                MakeCheckpoint("after-vent", null, new Vector2(11f, 4f)),
                 MakeCheckpoint("after-keycard", null, new Vector2(25f, 16f))
             };
             var coordinator = sessionObject.AddComponent<CheckpointSaveCoordinator>();
@@ -174,9 +174,9 @@ namespace BreakoutIsle.Editor
 
             MakeProp("Cell Bed", "bed", new Vector2(5.5f, 7.1f), true);
             var pillow = MakeProp("Hidden Spoon Pillow", "pillow", new Vector2(6.1f, 7.9f), false);
-            AddPickup(pillow, "pillow-spoon", "spoon", "find-spoon", "Inspect pillow");
+            AddPickup(pillow, "pillow-spoon", "spoon", "find-spoon", "Kiểm tra gối");
             var vent = MakeProp("Floor Vent", "vent_00", new Vector2(7.0f, 8.0f), false);
-            AddAction(vent, "vent-access", "open-vent", "Pry open the vent");
+            AddAction(vent, "vent-access", "open-vent", "Cạy nắp lỗ thông gió");
             var ventGate = MakeGate("Vent Route Gate", new Vector2(8.5f, 8.0f), "open-vent", true);
             ventGate.gameObject.AddComponent<VentCrawlTrigger>();
             var crawlVolume = ventGate.gameObject.AddComponent<BoxCollider2D>();
@@ -191,7 +191,7 @@ namespace BreakoutIsle.Editor
             var keycard = MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true);
             var keyIcon = SpriteAt("Assets/BreakoutIsle/Art/UI/Icons/keycard.png");
             var key = MakeIconObject("Office Keycard", keyIcon, new Vector2(29.7f, 16.1f));
-            AddPickup(key, "office-keycard", "keycard", "find-keycard", "Take keycard");
+            AddPickup(key, "office-keycard", "keycard", "find-keycard", "Lấy thẻ từ");
             MakeProp("Office Locker", "locker_closed", new Vector2(32f, 16.2f), true);
             AddHidingSpot(GameObject.Find("Office Locker"), "office-locker", new Vector2(33f, 16.4f));
             MakeGate("Prison Exit Gate", new Vector2(37.0f, 13.5f), "escape", false);
@@ -364,7 +364,7 @@ namespace BreakoutIsle.Editor
             var serialized = new SerializedObject(gate);
             serialized.FindProperty("persistentId").stringValue = name == "Vent Route Gate" ? "vent-route-gate" : "prison-exit-gate";
             serialized.FindProperty("objectiveId").stringValue = objectiveId;
-            serialized.FindProperty("prompt").stringValue = name == "Vent Route Gate" ? "Crawl through vent" : "Use keycard at gate";
+            serialized.FindProperty("prompt").stringValue = name == "Vent Route Gate" ? "Bò qua ống thông gió" : "Quẹt thẻ từ mở cổng";
             serialized.FindProperty("spriteRenderer").objectReferenceValue = renderer;
             serialized.FindProperty("gateCollider").objectReferenceValue = collider;
             serialized.FindProperty("session").objectReferenceValue = Object.FindAnyObjectByType<LevelSession>();

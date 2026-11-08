@@ -11,7 +11,7 @@ namespace BreakoutIsle.Tests
         {
             var layout = BreakoutUiBuilder.CreateLevel01MapLayout();
 
-            Assert.That(layout.levelTitle, Is.EqualTo("NHÀ TÙ · CỤM 01"));
+            Assert.That(layout.levelTitle, Is.EqualTo("NHÀ TÙ · MÀN 01/10"));
             Assert.That(layout.worldBounds, Is.EqualTo(new Rect(2f, 2f, 36f, 20f)));
             Assert.That(layout.regions, Has.Length.EqualTo(6));
         }

@@ -211,7 +211,7 @@ namespace BreakoutIsle.Gameplay
                 return;
             }
 
-            if (stableId == "cell-locker" || stableId == "office-locker")
+            if (stableId == "cell-locker" || stableId == "office-locker" || IsHidingSpot(stableId))
             {
                 var entering = stealth != null && stealth.IsHidden;
                 if (entering && spriteRenderer != null) spriteRenderer.enabled = true;
@@ -221,6 +221,14 @@ namespace BreakoutIsle.Gameplay
             }
 
             PlayAction("interact");
+        }
+
+        private static bool IsHidingSpot(string stableId)
+        {
+            if (string.IsNullOrEmpty(stableId)) return false;
+            foreach (var spot in FindObjectsByType<HidingSpot>())
+                if (spot.StableId == stableId) return true;
+            return false;
         }
 
         private void OnProjectileLaunched(Vector2 direction) => PlayAction("throw", direction, blockGameplayInput: false);
