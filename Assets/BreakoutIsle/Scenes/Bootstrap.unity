@@ -248,6 +248,7 @@ MonoBehaviour:
   levelRoutes:
   - levelId: prison-01
     sceneName: Level01_Prison
+  firstCampaignLevel: {fileID: 11400000, guid: e5a2e651ed505879b8697039208d785b, type: 2}
 --- !u!114 &104923600
 MonoBehaviour:
   m_ObjectHideFlags: 0

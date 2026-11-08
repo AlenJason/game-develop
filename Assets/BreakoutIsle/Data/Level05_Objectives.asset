@@ -15,42 +15,42 @@ MonoBehaviour:
   levelId: forest-05
   steps:
   - id: dam_gate_lowered
-    description: "Lower the swamp water at the dam lever"
-    prerequisiteId: ""
+    description: "G\u1EA1t c\u1EA7n c\u1EEDa \u0111\u1EADp \u0111\u1EC3 h\u1EA1 m\u1EF1c n\u01B0\u1EDBc"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: watchtower_chest_key_found
-    description: "Find the watchtower chest key"
-    prerequisiteId: "dam_gate_lowered"
+    description: "T\xECm ch\xECa kh\xF3a h\xF2m \u1EDF ch\xF2i canh"
+    prerequisiteId: dam_gate_lowered
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "swamp_chest_key"
+    rewardQuestItemId: swamp_chest_key
   - id: skiff_key_found
-    description: "Open the chest and take the skiff key"
-    prerequisiteId: "watchtower_chest_key_found"
+    description: "M\u1EDF h\xF2m d\u01B0\u1EDBi l\xF2ng \u0111\u1EA7m l\u1EA5y ch\xECa kh\xF3a xu\u1ED3ng"
+    prerequisiteId: watchtower_chest_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "swamp_chest_key"
+    requiredQuestItemId: swamp_chest_key
     consumeRequiredItem: 1
-    rewardQuestItemId: "skiff_key"
+    rewardQuestItemId: skiff_key
   - id: skiff_exit_opened
-    description: "Unlock the skiff exit"
-    prerequisiteId: "skiff_key_found"
+    description: "L\xEAn xu\u1ED3ng tho\xE1t kh\u1ECFi \u0111\u1EA7m l\u1EA7y"
+    prerequisiteId: skiff_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "skiff_key"
+    requiredQuestItemId: skiff_key
     consumeRequiredItem: 1
-    rewardQuestItemId: ""
+    rewardQuestItemId: 

@@ -88,6 +88,21 @@ namespace BreakoutIsle.Gameplay
         public float Detection => _detection;
         public Vector2 LastKnownPosition => _lastKnownPosition;
         public Vector2 Forward => _forward;
+
+        /// <summary>Where a patrolling guard is about to face: toward its patrol target, or past it when it is about to turn.</summary>
+        public Vector2 PredictedHeading
+        {
+            get
+            {
+                if (State != GuardState.Patrol || patrolPoints == null || patrolPoints.Length < 2 || patrolPoints[_patrolIndex] == null)
+                    return _forward;
+                var position = (Vector2)transform.position;
+                var target = (Vector2)patrolPoints[_patrolIndex].position;
+                if (Vector2.Distance(position, target) > 1.4f) return (target - position).normalized;
+                var next = patrolPoints[(_patrolIndex + 1) % patrolPoints.Length];
+                return next != null ? ((Vector2)next.position - target).normalized : _forward;
+            }
+        }
         public float VisionRange => visionRange * (State == GuardState.Alert || _visionBonusTimer > 0f ? 1.2f : 1f);
         public event Action<GuardState> StateChanged;
 

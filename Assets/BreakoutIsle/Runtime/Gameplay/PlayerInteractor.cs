@@ -86,7 +86,8 @@ namespace BreakoutIsle.Gameplay
             foreach (var hit in Physics2D.RaycastAll(transform.position, offset / distance, distance, mask))
             {
                 // Trigger volumes (dark zones, hazards, sensors) are not physical occluders.
-                if (hit.collider == null || hit.collider.isTrigger || hit.collider == targetCollider ||
+                // Ignore hits at the ray origin: standing flush against a wall must not hide things in front of you.
+                if (hit.collider == null || hit.collider.isTrigger || hit.distance <= 0.02f || hit.collider == targetCollider ||
                     hit.collider.transform == targetTransform || hit.collider.transform.IsChildOf(targetTransform)) continue;
                 var isPlayerCollider = false;
                 foreach (var ownCollider in playerColliders)

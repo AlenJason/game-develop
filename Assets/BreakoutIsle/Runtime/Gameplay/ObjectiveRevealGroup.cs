@@ -10,6 +10,8 @@ namespace BreakoutIsle.Gameplay
     {
         [SerializeField] private LevelSession session;
         [SerializeField] private string objectiveId;
+        [Tooltip("Optional: the reveal ends (objects revert) once this later objective is complete.")]
+        [SerializeField] private string untilObjectiveId;
         [SerializeField] private GameObject[] showWhenComplete = System.Array.Empty<GameObject>();
         [SerializeField] private GameObject[] hideWhenComplete = System.Array.Empty<GameObject>();
 
@@ -45,10 +47,11 @@ namespace BreakoutIsle.Gameplay
 
         private void OnObjectiveChanged(string id)
         {
-            if (id == objectiveId) Refresh();
+            if (id == objectiveId || id == untilObjectiveId) Refresh();
         }
 
-        public bool IsComplete => session != null && session.Progress != null && session.Progress.IsCompleted(objectiveId);
+        public bool IsComplete => session != null && session.Progress != null && session.Progress.IsCompleted(objectiveId) &&
+                                  (string.IsNullOrEmpty(untilObjectiveId) || !session.Progress.IsCompleted(untilObjectiveId));
 
         public void Refresh()
         {

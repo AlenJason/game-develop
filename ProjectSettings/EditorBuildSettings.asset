@@ -17,5 +17,14 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/BreakoutIsle/Scenes/Level03_PrisonYard.unity
     guid: 0fbdc518d42794a8da0f914d9371b261
+  - enabled: 1
+    path: Assets/BreakoutIsle/Scenes/Level04_ForestEdge.unity
+    guid: 744fd2bde817c4d0686efb96b58fe3b0
+  - enabled: 1
+    path: Assets/BreakoutIsle/Scenes/Level05_Swamp.unity
+    guid: 9070ebd32e22b42829946ac7b2eff61e
+  - enabled: 1
+    path: Assets/BreakoutIsle/Scenes/Level06_RangerStation.unity
+    guid: 5c5cf7ed122364327b67bc7167881364
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

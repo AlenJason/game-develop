@@ -19,6 +19,8 @@ namespace BreakoutIsle.Gameplay
         public event Action<string> TransitionFailed;
         public event Action<string> LevelAdvanced;
         public event Action CampaignCompleted;
+        /// <summary>Raised when the player finishes the last level available in this build.</summary>
+        public event Action<string> ChapterCompleted;
 
         private void Awake()
         {
@@ -72,7 +74,12 @@ namespace BreakoutIsle.Gameplay
                 string.IsNullOrWhiteSpace(destination.initialCheckpointId))
                 return Fail("Next campaign level is missing its scene or authored checkpoint.");
             if (!Application.CanStreamedLevelBeLoaded(destination.sceneName))
-                return Fail("Next campaign scene is not included in the build: " + destination.sceneName);
+            {
+                // The next map is not part of this build yet: end the playable chapter instead of failing.
+                _transitionRequested = true;
+                ChapterCompleted?.Invoke(destination.levelId);
+                return true;
+            }
 
             var carryover = CaptureCarryover(destination.levelId);
             if (carryover.TryGetValidationError(out var error))

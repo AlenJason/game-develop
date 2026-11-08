@@ -18,6 +18,39 @@ namespace BreakoutIsle.Editor
         }
 
         public static void BuildLevel03() => Run(Level03SceneBuilder.Build);
+        public static void BuildLevel04() => Run(Level04SceneBuilder.Build);
+        public static void BuildLevel05() => Run(Level05SceneBuilder.Build);
+        public static void BuildLevel06() => Run(Level06SceneBuilder.Build);
+        public static void BuildMap2() => Run(() => { Level04SceneBuilder.Build(); Level05SceneBuilder.Build(); Level06SceneBuilder.Build(); ConfigureCampaign(); });
+        public static void ConfigureCampaignOnly() => Run(ConfigureCampaign);
+
+        /// <summary>Orders build scenes (Bootstrap first) and points the main menu at the campaign chain.</summary>
+        public static void ConfigureCampaign()
+        {
+            var order = new[]
+            {
+                "Bootstrap", "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
+                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation"
+            };
+            var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
+            foreach (var name in order)
+            {
+                var path = "Assets/BreakoutIsle/Scenes/" + name + ".unity";
+                if (System.IO.File.Exists(path)) scenes.Add(new EditorBuildSettingsScene(path, true));
+            }
+            EditorBuildSettings.scenes = scenes.ToArray();
+
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/BreakoutIsle/Scenes/Bootstrap.unity");
+            var menu = Object.FindAnyObjectByType<BreakoutIsle.UI.MainMenuController>(FindObjectsInactive.Include);
+            var first = AssetDatabase.LoadAssetAtPath<BreakoutIsle.Gameplay.CampaignLevelDefinition>("Assets/BreakoutIsle/Data/CampaignLevel01.asset");
+            if (menu != null && first != null)
+            {
+                LevelKit.Set(menu, "firstCampaignLevel", first);
+                UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(scene);
+                UnityEditor.SceneManagement.EditorSceneManager.SaveScene(scene);
+            }
+            else Debug.LogWarning("Bootstrap main menu or CampaignLevel01 not found.");
+        }
 
         private static void Run(System.Action action)
         {

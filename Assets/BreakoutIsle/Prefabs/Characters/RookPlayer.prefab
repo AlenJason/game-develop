@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 5257978568775831438}
   - component: {fileID: 1878765288061891091}
   - component: {fileID: 256159642150819448}
-  - component: {fileID: 7188526718024593571}
+  - component: {fileID: 1482965247391999666}
   m_Layer: 6
   m_Name: RookPlayer
   m_TagString: Untagged
@@ -279,7 +279,7 @@ MonoBehaviour:
     frameCount: 6
     fps: 10
     loop: 0
---- !u!114 &7188526718024593571
+--- !u!114 &1482965247391999666
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

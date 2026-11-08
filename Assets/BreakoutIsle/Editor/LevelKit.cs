@@ -607,7 +607,7 @@ namespace BreakoutIsle.Editor
             return hazard;
         }
 
-        public ObjectiveRevealGroup Reveal(string objectiveId, GameObject[] show, GameObject[] hide = null)
+        public ObjectiveRevealGroup Reveal(string objectiveId, GameObject[] show, GameObject[] hide = null, string untilObjectiveId = null)
         {
             var go = new GameObject("Reveal on " + objectiveId);
             var reveal = go.AddComponent<ObjectiveRevealGroup>();
@@ -615,6 +615,7 @@ namespace BreakoutIsle.Editor
             Set(reveal, "objectiveId", objectiveId);
             SetArray(reveal, "showWhenComplete", show ?? Array.Empty<GameObject>());
             SetArray(reveal, "hideWhenComplete", hide ?? Array.Empty<GameObject>());
+            if (!string.IsNullOrEmpty(untilObjectiveId)) Set(reveal, "untilObjectiveId", untilObjectiveId);
             return reveal;
         }
 

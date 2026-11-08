@@ -40,6 +40,46 @@ namespace BreakoutIsle.QA
         public int StepIndex => _index;
         public int StepCount => _steps.Count;
         public float SpeedOverride = 0f;
+        public int MaxRetries = 0;
+        public int Captures { get; private set; }
+        private float _captureTimer = -1f;
+        private string _restoredCheckpoint;
+        private CheckpointSaveCoordinator _coordinator;
+
+        private void HandleCapture()
+        {
+            if (_captureTimer < 0f)
+            {
+                _captureTimer = 2.2f; // let the caught animation and screen play out
+                _input.SetScriptedInput(Vector2.zero);
+                Debug.Log("[QaAutopilot] Captured during '" + CurrentLabel + "', retrying from checkpoint");
+                return;
+            }
+            if ((_captureTimer -= Time.unscaledDeltaTime) > 0f) return;
+            _captureTimer = -1f;
+            Captures++;
+            if (_coordinator == null) _coordinator = FindAnyObjectByType<CheckpointSaveCoordinator>();
+            _restoredCheckpoint = null;
+            if (_coordinator == null || !_coordinator.RetryFromCheckpoint())
+            {
+                Fail("Retry from checkpoint failed after capture in '" + CurrentLabel + "'");
+                return;
+            }
+            var resume = 0;
+            for (var i = 0; i < _steps.Count; i++)
+                if (_steps[i] is Mark mark && mark.CheckpointId == _restoredCheckpoint) resume = i + 1;
+            _index = Mathf.Min(resume, _steps.Count - 1);
+            _steps.Insert(_index, new Wait(1.3f * Captures, "chờ lệch nhịp sau khi bị bắt"));
+            BeginCurrent();
+        }
+
+        private void OnRestored(string checkpointId) => _restoredCheckpoint = checkpointId;
+
+        private void OnEnable()
+        {
+            if (_coordinator == null) _coordinator = FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (_coordinator != null) _coordinator.CheckpointRestored += OnRestored;
+        }
         public event Action<string> StepStarted;
 
         public static int PathMask => (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding")) |
@@ -75,12 +115,34 @@ namespace BreakoutIsle.QA
 
         private void OnDisable()
         {
+            if (_coordinator != null) _coordinator.CheckpointRestored -= OnRestored;
             if (_input != null) _input.ClearScriptedInput();
+        }
+
+        public static bool TraceEnabled = true;
+        private float _traceTimer;
+
+        private void Trace()
+        {
+            if (!TraceEnabled || (_traceTimer -= Time.deltaTime) > 0f) return;
+            _traceTimer = 0.5f;
+            var sb = new System.Text.StringBuilder("[QaTrace] t=").Append(Time.timeSinceLevelLoad.ToString("F1"))
+                .Append(" step=").Append(CurrentLabel).Append(" p=").Append(Position.ToString("F1"));
+            foreach (var g in FindObjectsByType<GuardBrain>())
+                sb.Append(" | ").Append(g.name).Append(' ').Append(((Vector2)g.transform.position).ToString("F1"))
+                  .Append(' ').Append(g.State).Append(" d=").Append(g.Detection.ToString("F2"));
+            Debug.Log(sb.ToString());
         }
 
         private void Update()
         {
             if (Finished || Failed || _steps.Count == 0) return;
+            Trace();
+            if (_stealth != null && _stealth.IsCaptured && Captures < MaxRetries)
+            {
+                HandleCapture();
+                return;
+            }
             if (_stealth != null && _stealth.IsCaptured)
             {
                 var who = new System.Text.StringBuilder();
@@ -272,7 +334,7 @@ namespace BreakoutIsle.QA
                 foreach (var point in _points)
                     if (!IsClear(point)) { clear = false; break; }
                 _clearFor = clear ? _clearFor + dt : 0f;
-                return _clearFor >= 0.25f;
+                return _clearFor >= 0.3f;
             }
 
             private bool IsClear(Vector2 _point)
@@ -285,13 +347,18 @@ namespace BreakoutIsle.QA
                         Vector2.Distance(guard.transform.position, _point) < _radius * 1.7f) { clear = false; break; }
                     var toPoint = _point - (Vector2)guard.transform.position;
                     var distance = toPoint.magnitude;
-                    var angle = Vector2.Angle(guard.Forward, toPoint);
+                    var angle = Vector2.Angle(guard.PredictedHeading, toPoint);
                     // Guards heading toward the point are threats from further out; close guards walking away are not.
                     if (distance < _radius * 1.7f && angle < 70f) { clear = false; break; }
                     if (distance >= _radius) continue;
                     var facingAway = distance > 4f && angle > 100f; // beyond walking-noise radius
                     if (!facingAway) { clear = false; break; }
                 }
+                if (clear)
+                    foreach (var cam in FindObjectsByType<SecurityCamera>())
+                        if (cam.isActiveAndEnabled && cam.IsPowered &&
+                            SecurityCamera.IsWithinView(cam.transform.position, cam.ForwardDirection, _point, cam.DetectionRange + 1f, cam.FieldOfViewDegrees + 50f))
+                        { clear = false; break; }
                 if (clear)
                     foreach (var light in FindObjectsByType<SweepingSpotlight>())
                         if (light.enabled && light.IsPowered && Vector2.Distance(light.BeamPosition, _point) < _radius * 0.6f + light.Radius) { clear = false; break; }
@@ -319,6 +386,14 @@ namespace BreakoutIsle.QA
                 p.Support?.TryScriptedThrow(_slot, _target);
                 return true;
             }
+        }
+
+        /// <summary>Marks the point in the route reached once a checkpoint is saved; retries resume after it.</summary>
+        public sealed class Mark : Step
+        {
+            public readonly string CheckpointId;
+            public Mark(string checkpointId) { CheckpointId = checkpointId; Label = "checkpoint " + checkpointId; }
+            internal override bool Tick(QaAutopilot p, float dt) => true;
         }
 
         public sealed class Do : Step

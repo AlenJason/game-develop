@@ -108,6 +108,12 @@ namespace BreakoutIsle.UI
 
         private void OnEnable()
         {
+            if (_transition == null) _transition = FindAnyObjectByType<CampaignTransitionService>();
+            if (_transition != null)
+            {
+                _transition.CampaignCompleted += OnCampaignCompleted;
+                _transition.ChapterCompleted += OnChapterCompleted;
+            }
             if (_retryAction == null && checkpointCoordinator != null)
                 _retryAction = checkpointCoordinator.RetryFromCheckpoint;
             if (input != null)
@@ -167,6 +173,11 @@ namespace BreakoutIsle.UI
 
         private void OnDisable()
         {
+            if (_transition != null)
+            {
+                _transition.CampaignCompleted -= OnCampaignCompleted;
+                _transition.ChapterCompleted -= OnChapterCompleted;
+            }
             if (input != null)
             {
                 input.PausePressed -= TogglePause;
@@ -338,8 +349,40 @@ namespace BreakoutIsle.UI
             ShowStatus("Mục tiêu đã hoàn tất. Hãy tiến tới lối thoát.");
         }
 
-        public void ShowCampaignVictory()
+        private CampaignTransitionService _transition;
+
+        private void OnCampaignCompleted() => ShowCampaignVictory();
+
+        private void OnChapterCompleted(string nextLevelId) =>
+            ShowCampaignVictory("HOÀN THÀNH MAP 1–2",
+                "Rook đã trốn lên xe tải về thành phố cảng.\nMap 3 – Thành phố cảng sẽ được cập nhật sau.");
+
+        public void ShowCampaignVictory(string title = null, string body = null)
         {
+            if (victoryPanel != null && (title != null || body != null))
+            {
+                var texts = victoryPanel.GetComponentsInChildren<Text>(true);
+                if (texts.Length > 0 && title != null) texts[0].text = title;
+                if (body != null)
+                {
+                    var bodyText = victoryPanel.transform.Find("Chapter Summary")?.GetComponent<Text>();
+                    if (bodyText == null && texts.Length > 0)
+                    {
+                        var go = new GameObject("Chapter Summary", typeof(RectTransform), typeof(Text));
+                        go.transform.SetParent(victoryPanel.transform, false);
+                        bodyText = go.GetComponent<Text>();
+                        bodyText.font = texts[0].font;
+                        bodyText.fontSize = Mathf.Max(10, texts[0].fontSize / 2);
+                        bodyText.alignment = TextAnchor.MiddleCenter;
+                        bodyText.color = texts[0].color;
+                        var rect = (RectTransform)go.transform;
+                        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+                        rect.sizeDelta = new Vector2(340f, 60f);
+                        rect.anchoredPosition = new Vector2(0f, 4f);
+                    }
+                    if (bodyText != null) bodyText.text = body;
+                }
+            }
             Time.timeScale = 0f;
             SetGameplayBlocked(true);
             SetActive(pausePanel, false);

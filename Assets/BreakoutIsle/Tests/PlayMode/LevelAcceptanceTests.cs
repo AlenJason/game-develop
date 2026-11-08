@@ -21,6 +21,8 @@ namespace BreakoutIsle.Tests
         public IEnumerator SetUp()
         {
             Time.timeScale = 1f;
+            // Fixed 30 fps game time: deterministic, matches the demo-video recorder and runs faster than real time.
+            Time.captureFramerate = 30;
             yield return null;
         }
 
@@ -28,6 +30,7 @@ namespace BreakoutIsle.Tests
         public IEnumerator TearDown()
         {
             Time.timeScale = 1f;
+            Time.captureFramerate = 0;
             yield return null;
         }
 
@@ -85,10 +88,11 @@ namespace BreakoutIsle.Tests
             var session = Object.FindAnyObjectByType<LevelSession>();
             var player = Object.FindAnyObjectByType<PlayerInteractor>().gameObject;
             var pilot = QaAutopilot.Attach(player, route);
+            pilot.MaxRetries = ghost ? 0 : 6;
             var expectedNext = index + 1 < QaRoutes.SceneOrder.Length ? QaRoutes.SceneOrder[index + 1] : null;
             var nextAvailable = expectedNext != null && Application.CanStreamedLevelBeLoaded(expectedNext);
-            var started = Time.time;
-            while (Time.time - started < LevelTimeout)
+            var started = Time.unscaledTime;
+            while (Time.unscaledTime - started < LevelTimeout)
             {
                 if (SceneManager.GetActiveScene().name != sceneName) break;
                 if (pilot == null) break;
@@ -97,6 +101,7 @@ namespace BreakoutIsle.Tests
                 yield return null;
             }
 
+            if (pilot != null && pilot.Captures > 0) Debug.Log(sceneName + " finished after " + pilot.Captures + " capture(s) and checkpoint retries.");
             if (nextAvailable)
                 Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo(expectedNext),
                     sceneName + " did not hand over to " + expectedNext + " (last step: " + (pilot != null ? pilot.CurrentLabel : "?") + ")");

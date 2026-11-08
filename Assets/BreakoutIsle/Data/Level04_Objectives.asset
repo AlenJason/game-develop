@@ -15,82 +15,85 @@ MonoBehaviour:
   levelId: forest-04
   steps:
   - id: map_piece_a_found
-    description: "Find map fragment A"
-    prerequisiteId: ""
+    description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 A"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "map_fragment_a"
+    rewardQuestItemId: map_fragment_a
   - id: map_piece_b_found
-    description: "Find map fragment B"
-    prerequisiteId: ""
+    description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 B"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "map_fragment_b"
+    rewardQuestItemId: map_fragment_b
   - id: map_piece_c_found
-    description: "Find map fragment C"
-    prerequisiteId: ""
+    description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 C"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "map_fragment_c"
+    rewardQuestItemId: map_fragment_c
   - id: burial_site_revealed
-    description: "Assemble the map and locate the buried chest"
-    prerequisiteId: ""
-    requiredCompletedObjectiveIds: [map_piece_a_found, map_piece_b_found, map_piece_c_found]
+    description: "Gh\xE9p b\u1EA3n \u0111\u1ED3 t\xECm v\u1ECB tr\xED h\xF2m ch\xF4n"
+    prerequisiteId: 
+    requiredCompletedObjectiveIds:
+    - map_piece_a_found
+    - map_piece_b_found
+    - map_piece_c_found
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: shovel_found
-    description: "Find the shovel at the ranger tent"
-    prerequisiteId: "burial_site_revealed"
+    description: "L\u1EA5y x\u1EBBng \u1EDF l\u1EC1u c\u1EA3nh s\xE1t"
+    prerequisiteId: burial_site_revealed
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "shovel"
+    rewardQuestItemId: shovel
   - id: buried_chest_dug
-    description: "Dig up the buried chest"
-    prerequisiteId: "shovel_found"
+    description: "\u0110\xE0o h\xF2m b\u1ECB ch\xF4n"
+    prerequisiteId: shovel_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "shovel"
+    requiredQuestItemId: shovel
     consumeRequiredItem: 1
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: bridge_key_found
-    description: "Open the chest and take the bridge key"
-    prerequisiteId: "buried_chest_dug"
+    description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa kh\xF3a c\u1EA7u treo"
+    prerequisiteId: buried_chest_dug
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "bridge_key"
+    rewardQuestItemId: bridge_key
   - id: bridge_exit_opened
-    description: "Unlock the bridge exit"
-    prerequisiteId: "bridge_key_found"
+    description: "M\u1EDF c\u1ED5ng c\u1EA7u treo"
+    prerequisiteId: bridge_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "bridge_key"
+    requiredQuestItemId: bridge_key
     consumeRequiredItem: 1
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
