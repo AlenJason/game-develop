@@ -443,6 +443,15 @@ namespace BreakoutIsle.UI
                 case "energy_drink": return "Nước tăng lực";
                 case "boat_key": return "Chìa khóa thuyền";
                 case "port_pass": return "Thẻ cảng";
+                case "laundry_chest_key": return "Chìa khóa hòm giặt";
+                case "yard_gate_key": return "Chìa khóa cổng sân tù";
+                case "map_fragment_a": return "Mảnh bản đồ A";
+                case "map_fragment_b": return "Mảnh bản đồ B";
+                case "map_fragment_c": return "Mảnh bản đồ C";
+                case "bridge_key": return "Chìa khóa cầu treo";
+                case "swamp_chest_key": return "Chìa khóa hòm đầm lầy";
+                case "skiff_key": return "Chìa khóa xuồng";
+                case "station_gate_key": return "Chìa khóa cổng trạm";
                 default: return item.Replace('_', ' ');
             }
         }

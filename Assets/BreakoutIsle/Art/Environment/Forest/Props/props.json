@@ -236,6 +236,246 @@
       ],
       "anchor": "center",
       "role": "hazard"
+    },
+    {
+      "id": "bridge_gate_00",
+      "file": "bridge_gate_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "bridge_gate_01",
+      "file": "bridge_gate_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "bridge_gate_02",
+      "file": "bridge_gate_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "bridge_gate_03",
+      "file": "bridge_gate_03.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "electric_fence_on",
+      "file": "electric_fence_on.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "electric_fence_off",
+      "file": "electric_fence_off.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "electric_fence_gap",
+      "file": "electric_fence_gap.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "spark",
+      "file": "spark.png",
+      "size": [
+        16,
+        16
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dig_mound",
+      "file": "dig_mound.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dig_marked",
+      "file": "dig_marked.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "skiff",
+      "file": "skiff.png",
+      "size": [
+        96,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dam_wall",
+      "file": "dam_wall.png",
+      "size": [
+        96,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "truck",
+      "file": "truck.png",
+      "size": [
+        128,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "tripwire",
+      "file": "tripwire.png",
+      "size": [
+        96,
+        16
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_sign",
+      "file": "ranger_sign.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
     }
   ],
   "animations": {

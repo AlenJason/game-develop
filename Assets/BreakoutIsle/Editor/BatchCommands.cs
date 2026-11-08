@@ -17,6 +17,8 @@ namespace BreakoutIsle.Editor
             });
         }
 
+        public static void BuildLevel03() => Run(Level03SceneBuilder.Build);
+
         private static void Run(System.Action action)
         {
             try

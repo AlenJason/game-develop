@@ -15,52 +15,54 @@ MonoBehaviour:
   levelId: prison-03
   steps:
   - id: wirecutters_found
-    description: "Find the wire cutters"
-    prerequisiteId: ""
+    description: "L\u1EA5y k\xECm c\u1EAFt \u1EDF x\u01B0\u1EDFng m\u1ED9c"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "wire_cutters"
+    rewardQuestItemId: wire_cutters
   - id: tower_power_a_off
-    description: "Disable the first tower light"
-    prerequisiteId: ""
+    description: "G\u1EA1t c\u1EA7n \u0111i\u1EC7n t\u1EAFt \u0111\xE8n pha th\xE1p canh A"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: tower_power_b_off
-    description: "Disable the second tower light"
-    prerequisiteId: ""
+    description: "G\u1EA1t c\u1EA7n \u0111i\u1EC7n t\u1EAFt \u0111\xE8n pha th\xE1p canh B"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: fence_cut
-    description: "Cut through the fence"
-    prerequisiteId: ""
-    requiredCompletedObjectiveIds: [tower_power_a_off, tower_power_b_off]
+    description: "C\u1EAFt h\xE0ng r\xE0o l\u01B0\u1EDBi"
+    prerequisiteId: 
+    requiredCompletedObjectiveIds:
+    - tower_power_a_off
+    - tower_power_b_off
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "wire_cutters"
+    requiredQuestItemId: wire_cutters
     consumeRequiredItem: 1
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: wall_climbed
-    description: "Climb out beyond the fence"
-    prerequisiteId: "fence_cut"
+    description: "Tr\xE8o t\u01B0\u1EDDng ra b\xECa r\u1EEBng"
+    prerequisiteId: fence_cut
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 

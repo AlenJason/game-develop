@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "props": [
+    {
+      "id": "fence_cut_00",
+      "file": "fence_cut_00.png",
+      "size": [
+        96,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_cut_01",
+      "file": "fence_cut_01.png",
+      "size": [
+        96,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_cut_02",
+      "file": "fence_cut_02.png",
+      "size": [
+        96,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_cut_03",
+      "file": "fence_cut_03.png",
+      "size": [
+        96,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_tile",
+      "file": "fence_tile.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "watchtower",
+      "file": "watchtower.png",
+      "size": [
+        96,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "spotlight_pool",
+      "file": "spotlight_pool.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "climb_crates",
+      "file": "climb_crates.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "workbench",
+      "file": "workbench.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    }
+  ]
+}

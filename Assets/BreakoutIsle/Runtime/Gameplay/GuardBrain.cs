@@ -21,6 +21,9 @@ namespace BreakoutIsle.Gameplay
             return Mathf.Lerp(0.5f, 1.5f, t);
         }
 
+        /// <summary>Design doc 3.3: in shadow a guard only notices the player from very close.</summary>
+        public const float DarkZoneSightRange = 1.5f;
+
         public static float DetectionRate(float distance, float visionRange, bool sneaking, bool inDarkZone)
         {
             var rate = 1f / SecondsToDetect(distance, visionRange);
@@ -49,6 +52,8 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private PlayerStealthState player;
         [SerializeField] private Transform[] patrolPoints;
         [SerializeField] private LayerMask lineOfSightObstacles;
+        [Tooltip("Extra layers that block walking but not sight, e.g. deep water.")]
+        [SerializeField] private LayerMask movementObstacles;
         [SerializeField] private float visionRange = 6f;
         [SerializeField] private float visionAngle = 90f;
         [SerializeField] private float patrolSpeed = 2.5f;
@@ -82,6 +87,7 @@ namespace BreakoutIsle.Gameplay
         public GuardState State { get; private set; } = GuardState.Patrol;
         public float Detection => _detection;
         public Vector2 LastKnownPosition => _lastKnownPosition;
+        public Vector2 Forward => _forward;
         public float VisionRange => visionRange * (State == GuardState.Alert || _visionBonusTimer > 0f ? 1.2f : 1f);
         public event Action<GuardState> StateChanged;
 
@@ -303,7 +309,7 @@ namespace BreakoutIsle.Gameplay
             _plannedGoal = destination;
             _pathRefreshTimer = 0.2f;
             _pathIndex = 0;
-            GuardPathfinding.FindPath(_body.position, destination, lineOfSightObstacles, _path);
+            GuardPathfinding.FindPath(_body.position, destination, lineOfSightObstacles | movementObstacles, _path);
             if (_path.Count == 0)
                 _hasMoveGoal = false;
         }
@@ -327,6 +333,9 @@ namespace BreakoutIsle.Gameplay
             var offset = (Vector2)player.transform.position - _body.position;
             distance = offset.magnitude;
             if (distance > VisionRange || distance <= 0.001f)
+                return false;
+            var shadow = player.GetComponent<PlayerStealthZone>();
+            if (shadow != null && shadow.IsInDarkZone && distance > GuardDetectionMath.DarkZoneSightRange)
                 return false;
             if (Vector2.Angle(_forward, offset) > visionAngle * 0.5f)
                 return false;
@@ -506,6 +515,20 @@ namespace BreakoutIsle.Gameplay
             _visionBonusTimer = 30f;
             if (State != GuardState.Chase && State != GuardState.Search)
                 Investigate(position);
+        }
+
+        /// <summary>Instant detection (e.g. a searchlight): guards within radius chase toward the position.</summary>
+        public static int ChaseFrom(Vector2 position, float radius)
+        {
+            var count = 0;
+            foreach (var guard in Active)
+            {
+                if (guard == null || Vector2.Distance(guard.transform.position, position) > radius) continue;
+                guard._visionBonusTimer = 30f;
+                guard.JoinChase(position);
+                count++;
+            }
+            return count;
         }
 
         public static void TriggerAlarm(Vector2 position, float radius)

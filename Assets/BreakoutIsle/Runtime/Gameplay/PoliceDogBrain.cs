@@ -16,6 +16,9 @@ namespace BreakoutIsle.Gameplay
         [SerializeField, Min(0.1f)] private float arrivalDistance = 0.22f;
         [SerializeField, Min(0f)] private float guardAlertRadius = 15f;
         [SerializeField, Min(0f)] private float barkNoiseRadius = 10f;
+        [Tooltip("Optional handler patrol walked while no scent or food is detected.")]
+        [SerializeField] private Transform[] patrolPoints = System.Array.Empty<Transform>();
+        [SerializeField, Min(0.1f)] private float patrolSpeed = 2.4f;
 
         private Rigidbody2D _body;
         private Vector2 _baselinePosition;
@@ -32,6 +35,8 @@ namespace BreakoutIsle.Gameplay
         private float _lastBarkAt = float.NegativeInfinity;
         private float _barkUntil;
         private float _sniffUntil;
+        private int _patrolIndex;
+        private float _currentSpeed;
 
         public float SmellRadius => smellRadius;
         public bool IsEating => _foodSource != null && _foodSource.IsEating(this, Time.time);
@@ -141,6 +146,14 @@ namespace BreakoutIsle.Gameplay
                 return;
             }
 
+            if (patrolPoints != null && patrolPoints.Length > 0 && patrolPoints[_patrolIndex % patrolPoints.Length] != null)
+            {
+                var point = (Vector2)patrolPoints[_patrolIndex % patrolPoints.Length].position;
+                if (Vector2.Distance(_body.position, point) < 0.36f) _patrolIndex = (_patrolIndex + 1) % patrolPoints.Length;
+                MoveToward(point, patrolSpeed);
+                SetMode(1f);
+                return;
+            }
             StopMoving();
             SetMode(0f);
         }
@@ -159,7 +172,7 @@ namespace BreakoutIsle.Gameplay
             }
             if (delta.sqrMagnitude <= 0.0001f) return;
             _facing = delta.normalized;
-            _body.MovePosition(_body.position + _facing * (moveSpeed * Time.fixedDeltaTime));
+            _body.MovePosition(_body.position + _facing * ((_currentSpeed > 0f ? _currentSpeed : moveSpeed) * Time.fixedDeltaTime));
             if (animator != null)
             {
                 animator.SetFloat("FacingX", _facing.x);
@@ -167,8 +180,9 @@ namespace BreakoutIsle.Gameplay
             }
         }
 
-        private void MoveToward(Vector2 destination)
+        private void MoveToward(Vector2 destination, float speed = -1f)
         {
+            _currentSpeed = speed > 0f ? speed : moveSpeed;
             if (_pathRefreshTimer > 0f && (destination - _plannedGoal).sqrMagnitude < 0.16f) return;
             _plannedGoal = destination;
             _pathRefreshTimer = 0.2f;
@@ -222,6 +236,8 @@ namespace BreakoutIsle.Gameplay
             _lastBarkAt = float.NegativeInfinity;
             _barkUntil = 0f;
             _sniffUntil = 0f;
+            _patrolIndex = 0;
+            _currentSpeed = 0f;
             if (animator != null)
             {
                 _facing = Vector2.down;

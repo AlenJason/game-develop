@@ -13,6 +13,8 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private string completedAnimatorState;
         [SerializeField] private LevelSession session;
         [SerializeField] private Collider2D interactionCollider;
+        [Tooltip("Optional Rook action played on success, e.g. climb.")]
+        [SerializeField] private string playerAction;
         private bool _completed;
 
         public string StableId => persistentId;
@@ -35,6 +37,8 @@ namespace BreakoutIsle.Gameplay
         {
             if (!player.Session.CompleteObjective(objectiveId)) return;
             SetCompleted(true, true);
+            if (!string.IsNullOrWhiteSpace(playerAction))
+                player.GetComponent<PlayerActionAnimator>()?.PlayAction(playerAction);
         }
 
         public WorldEntityRecord CaptureWorldState() => new WorldEntityRecord { stableId = persistentId, state = _completed ? "completed" : "available" };

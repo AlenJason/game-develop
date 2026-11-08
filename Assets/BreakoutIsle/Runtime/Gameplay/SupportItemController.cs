@@ -26,6 +26,36 @@ namespace BreakoutIsle.Gameplay
         private SupportItemProfile _aimProfile;
 
         public event Action<Vector2> ProjectileLaunched;
+        private bool _hasScriptedAim;
+        private Vector2 _scriptedAim;
+
+        /// <summary>QA autopilot: throw (or drink) the item in a slot toward a world position.</summary>
+        public bool TryScriptedThrow(int slot, Vector2 target)
+        {
+            if (session == null || !session.SetSelectedSupportSlot(slot)) return false;
+            var before = CountSupportItems();
+            _hasScriptedAim = true;
+            _scriptedAim = target;
+            try
+            {
+                BeginAim();
+                ReleaseAim();
+            }
+            finally
+            {
+                _hasScriptedAim = false;
+            }
+            return CountSupportItems() < before;
+        }
+
+        private int CountSupportItems()
+        {
+            var count = 0;
+            if (session != null && session.Inventory != null)
+                foreach (var item in session.Inventory.SupportItems)
+                    if (!string.IsNullOrWhiteSpace(item)) count++;
+            return count;
+        }
 
         private void Awake()
         {
@@ -157,10 +187,15 @@ namespace BreakoutIsle.Gameplay
         {
             start = transform.position;
             destination = start;
-            if (worldCamera == null || Mouse.current == null) return false;
-            var screenPosition = Mouse.current.position.ReadValue();
-            var worldPosition = worldCamera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y,
-                -worldCamera.transform.position.z));
+            Vector3 worldPosition;
+            if (_hasScriptedAim) worldPosition = _scriptedAim;
+            else
+            {
+                if (worldCamera == null || Mouse.current == null) return false;
+                var screenPosition = Mouse.current.position.ReadValue();
+                worldPosition = worldCamera.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y,
+                    -worldCamera.transform.position.z));
+            }
             var offset = (Vector2)worldPosition - start;
             var distance = offset.magnitude;
             if (distance <= 0.05f) return false;

@@ -33,6 +33,7 @@ namespace BreakoutIsle.Gameplay
         private bool _ownsGameplayBlock;
         private int _gameplayBlockRevision;
         private bool _subscribed;
+        private int _actionStartedFrame = -1;
 
         public bool IsPlayingAction { get; private set; }
         public string CurrentAction { get; private set; }
@@ -75,6 +76,7 @@ namespace BreakoutIsle.Gameplay
 
             CancelCurrentAction(true);
             BeginAction(action, stateHash, blockGameplayInput);
+            _actionStartedFrame = Time.frameCount;
             var duration = Mathf.Max(0.01f, definition.frameCount / (float)Mathf.Max(1, definition.fps));
             _completion = StartCoroutine(FinishAfter(action, duration, returnToLocomotion));
             return true;
@@ -198,6 +200,8 @@ namespace BreakoutIsle.Gameplay
 
         private void OnInteracted(string stableId)
         {
+            // An interactable may already have started a specific action (climb, dig) this frame.
+            if (IsPlayingAction && _actionStartedFrame == Time.frameCount) return;
             if (stableId == "vent-access")
             {
                 if (session != null && session.Progress != null && session.Progress.IsCompleted("open-vent"))

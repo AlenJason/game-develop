@@ -85,7 +85,8 @@ namespace BreakoutIsle.Gameplay
             var mask = obstacleMask.value == 0 ? Physics2D.AllLayers : obstacleMask.value;
             foreach (var hit in Physics2D.RaycastAll(transform.position, offset / distance, distance, mask))
             {
-                if (hit.collider == null || hit.collider == targetCollider ||
+                // Trigger volumes (dark zones, hazards, sensors) are not physical occluders.
+                if (hit.collider == null || hit.collider.isTrigger || hit.collider == targetCollider ||
                     hit.collider.transform == targetTransform || hit.collider.transform.IsChildOf(targetTransform)) continue;
                 var isPlayerCollider = false;
                 foreach (var ownCollider in playerColliders)

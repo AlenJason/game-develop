@@ -45,25 +45,8 @@ AnimationClip:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings:
-    - serializedVersion: 2
-      path: 0
-      attribute: 0
-      script: {fileID: 0}
-      typeID: 212
-      customType: 23
-      isPPtrCurve: 1
-      isIntCurve: 0
-      isSerializeReferenceCurve: 0
-      metaData: 0
-    pptrCurveMapping:
-    - {fileID: -8933478939108324572, guid: 4ca4daca545209046af0d401e7e5128c, type: 3}
-    - {fileID: -5449539614099589746, guid: 4ca4daca545209046af0d401e7e5128c, type: 3}
-    - {fileID: 5100938348575126935, guid: 4ca4daca545209046af0d401e7e5128c, type: 3}
-    - {fileID: 3001583898566792268, guid: 4ca4daca545209046af0d401e7e5128c, type: 3}
-    - {fileID: 1151178660828977942, guid: 4ca4daca545209046af0d401e7e5128c, type: 3}
-    - {fileID: -3326003933564206030, guid: 4ca4daca545209046af0d401e7e5128c, type: 3}
-    - {fileID: -3326003933564206030, guid: 4ca4daca545209046af0d401e7e5128c, type: 3}
+    genericBindings: []
+    pptrCurveMapping: []
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}

@@ -97,7 +97,7 @@ namespace BreakoutIsle.Gameplay
             _stateText.alignment = TextAlignment.Center;
             _stateText.characterSize = 0.045f;
             _stateText.fontSize = 48;
-            _stateText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            _stateText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             _stateText.GetComponent<MeshRenderer>().sortingLayerName = "Actors";
             _stateText.GetComponent<MeshRenderer>().sortingOrder = 54;
 

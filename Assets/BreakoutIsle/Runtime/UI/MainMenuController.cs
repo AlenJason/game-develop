@@ -27,6 +27,8 @@ namespace BreakoutIsle.UI
             new LevelSceneRoute { levelId = "prison-01", sceneName = "Level01_Prison" }
         };
 
+        [SerializeField] private CampaignLevelDefinition firstCampaignLevel;
+
         [Serializable]
         private struct LevelSceneRoute
         {
@@ -132,6 +134,15 @@ namespace BreakoutIsle.UI
                         sceneName = route.sceneName;
                         return true;
                     }
+            // Walk the authored campaign chain so saves from any installed level can be continued.
+            var visited = 0;
+            for (var level = firstCampaignLevel; level != null && visited < 32; level = level.nextLevel, visited++)
+                if (string.Equals(level.levelId, levelId, StringComparison.Ordinal) && !string.IsNullOrWhiteSpace(level.sceneName) &&
+                    Application.CanStreamedLevelBeLoaded(level.sceneName))
+                {
+                    sceneName = level.sceneName;
+                    return true;
+                }
             sceneName = null;
             return false;
         }
