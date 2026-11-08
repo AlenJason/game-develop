@@ -103,7 +103,15 @@ namespace BreakoutIsle.Gameplay
             _map.Disable();
         }
 
-        public void SetGameplayBlocked(bool blocked) => _gameplayBlocked = blocked;
+        public bool GameplayBlocked => _gameplayBlocked;
+        /// <summary>Increments on every block change so a temporary owner can tell whether another modal took over.</summary>
+        public int GameplayBlockRevision { get; private set; }
+
+        public void SetGameplayBlocked(bool blocked)
+        {
+            _gameplayBlocked = blocked;
+            GameplayBlockRevision++;
+        }
         public void ResetGameplayInputUntilNeutral()
         {
             _ignoreGameplayUntilNeutral = true;
