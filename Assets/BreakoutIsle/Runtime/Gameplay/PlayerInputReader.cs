@@ -24,10 +24,38 @@ namespace BreakoutIsle.Gameplay
         private bool _gameplayBlocked;
         private bool _ignoreGameplayUntilNeutral;
 
-        private bool GameplayInputBlocked => _gameplayBlocked || _ignoreGameplayUntilNeutral;
-        public Vector2 Move => GameplayInputBlocked || _move == null ? Vector2.zero : _move.ReadValue<Vector2>();
-        public bool SprintHeld => !GameplayInputBlocked && _sprint != null && _sprint.IsPressed();
-        public bool SneakHeld => !GameplayInputBlocked && _sneak != null && _sneak.IsPressed();
+        private bool _scripted;
+        private Vector2 _scriptedMove;
+        private bool _scriptedSprint;
+        private bool _scriptedSneak;
+
+        private bool GameplayInputBlocked => _gameplayBlocked || (_ignoreGameplayUntilNeutral && !_scripted);
+        public bool IsScripted => _scripted;
+        public Vector2 Move => GameplayInputBlocked ? Vector2.zero : _scripted ? _scriptedMove : _move == null ? Vector2.zero : _move.ReadValue<Vector2>();
+        public bool SprintHeld => !GameplayInputBlocked && (_scripted ? _scriptedSprint : _sprint != null && _sprint.IsPressed());
+        public bool SneakHeld => !GameplayInputBlocked && (_scripted ? _scriptedSneak : _sneak != null && _sneak.IsPressed());
+
+        /// <summary>QA autopilot and automated tests drive the player through this instead of devices.</summary>
+        public void SetScriptedInput(Vector2 move, bool sprint = false, bool sneak = false)
+        {
+            _scripted = true;
+            _scriptedMove = Vector2.ClampMagnitude(move, 1f);
+            _scriptedSprint = sprint;
+            _scriptedSneak = sneak;
+        }
+
+        public void ClearScriptedInput()
+        {
+            _scripted = false;
+            _scriptedMove = Vector2.zero;
+            _scriptedSprint = false;
+            _scriptedSneak = false;
+        }
+
+        public void PressScriptedInteract()
+        {
+            if (!GameplayInputBlocked) InteractPressed?.Invoke();
+        }
 
         public event Action InteractPressed;
         public event Action ThrowPressed;
