@@ -1,0 +1,19 @@
+﻿{
+  "name": "BreakoutIsle.EditModeTests",
+  "rootNamespace": "BreakoutIsle.Tests",
+  "references": [
+    "BreakoutIsle.Runtime",
+    "BreakoutIsle.Editor",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": ["Editor"],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false,
+  "optionalUnityReferences": ["TestAssemblies"]
+}

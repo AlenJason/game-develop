@@ -1,0 +1,586 @@
+{
+  "version": 1,
+  "props": [
+    {
+      "id": "bed",
+      "file": "bed.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "desk",
+      "file": "desk.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "locker_closed",
+      "file": "locker_closed.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "locker_open",
+      "file": "locker_open.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "gate_00",
+      "file": "gate_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "gate_01",
+      "file": "gate_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "gate_02",
+      "file": "gate_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "gate_03",
+      "file": "gate_03.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "vent_00",
+      "file": "vent_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "vent_01",
+      "file": "vent_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "vent_02",
+      "file": "vent_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "vent_03",
+      "file": "vent_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "chest_00",
+      "file": "chest_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "chest_01",
+      "file": "chest_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "chest_02",
+      "file": "chest_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "chest_03",
+      "file": "chest_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "laundry_cart_00",
+      "file": "laundry_cart_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "laundry_cart_01",
+      "file": "laundry_cart_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "laundry_cart_02",
+      "file": "laundry_cart_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "laundry_cart_03",
+      "file": "laundry_cart_03.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "camera_00",
+      "file": "camera_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.72,
+        0.16
+      ]
+    },
+    {
+      "id": "camera_01",
+      "file": "camera_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.72,
+        0.16
+      ]
+    },
+    {
+      "id": "camera_02",
+      "file": "camera_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.72,
+        0.16
+      ]
+    },
+    {
+      "id": "camera_03",
+      "file": "camera_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.72,
+        0.16
+      ]
+    },
+    {
+      "id": "breaker_00",
+      "file": "breaker_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "breaker_01",
+      "file": "breaker_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "breaker_02",
+      "file": "breaker_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "breaker_03",
+      "file": "breaker_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "pillow",
+      "file": "Dressing/pillow.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "blanket_roll",
+      "file": "Dressing/blanket_roll.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "mess_tray",
+      "file": "Dressing/mess_tray.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "tin_mug",
+      "file": "Dressing/tin_mug.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "bucket",
+      "file": "Dressing/bucket.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "soap",
+      "file": "Dressing/soap.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "laundry_bundle",
+      "file": "Dressing/laundry_bundle.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "paper_ball",
+      "file": "Dressing/paper_ball.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    },
+    {
+      "id": "rag",
+      "file": "Dressing/rag.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    }
+  ],
+  "animations": {
+    "gate": {
+      "frames": [
+        "gate_00",
+        "gate_01",
+        "gate_02",
+        "gate_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "vent": {
+      "frames": [
+        "vent_00",
+        "vent_01",
+        "vent_02",
+        "vent_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "chest": {
+      "frames": [
+        "chest_00",
+        "chest_01",
+        "chest_02",
+        "chest_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "laundry_cart": {
+      "frames": [
+        "laundry_cart_00",
+        "laundry_cart_01",
+        "laundry_cart_02",
+        "laundry_cart_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "breaker": {
+      "frames": [
+        "breaker_00",
+        "breaker_01",
+        "breaker_02",
+        "breaker_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "camera": {
+      "frames": [
+        "camera_00",
+        "camera_01",
+        "camera_02",
+        "camera_03"
+      ],
+      "fps": 8,
+      "loop": true,
+      "playback": "ping-pong"
+    }
+  }
+}
