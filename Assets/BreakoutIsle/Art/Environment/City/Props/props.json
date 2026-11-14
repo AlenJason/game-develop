@@ -60,6 +60,681 @@
       ],
       "anchor": "center",
       "role": "interactable"
+    },
+    {
+      "id": "clothesline_00",
+      "file": "clothesline_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "clothesline_01",
+      "file": "clothesline_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "pawn_counter",
+      "file": "pawn_counter.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "pawn_safe_00",
+      "file": "pawn_safe_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "pawn_safe_01",
+      "file": "pawn_safe_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "dumpster",
+      "file": "dumpster.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "crate_stack",
+      "file": "crate_stack.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "oil_drum_00",
+      "file": "oil_drum_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "oil_drum_01",
+      "file": "oil_drum_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "sewer_barrier_00",
+      "file": "sewer_barrier_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "sewer_barrier_01",
+      "file": "sewer_barrier_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "sewer_barrier_02",
+      "file": "sewer_barrier_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "sewer_barrier_03",
+      "file": "sewer_barrier_03.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "maintenance_chest_00",
+      "file": "maintenance_chest_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "maintenance_chest_01",
+      "file": "maintenance_chest_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "maintenance_chest_02",
+      "file": "maintenance_chest_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "maintenance_chest_03",
+      "file": "maintenance_chest_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "manhole_00",
+      "file": "manhole_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "manhole_01",
+      "file": "manhole_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "manhole_02",
+      "file": "manhole_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "manhole_03",
+      "file": "manhole_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_stall_00",
+      "file": "market_stall_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_stall_01",
+      "file": "market_stall_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "police_desk",
+      "file": "police_desk.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "street_lamp",
+      "file": "street_lamp.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_breaker_00",
+      "file": "market_breaker_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_breaker_01",
+      "file": "market_breaker_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_breaker_02",
+      "file": "market_breaker_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_breaker_03",
+      "file": "market_breaker_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "harbor_gate_00",
+      "file": "harbor_gate_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "harbor_gate_01",
+      "file": "harbor_gate_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "harbor_gate_02",
+      "file": "harbor_gate_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "harbor_gate_03",
+      "file": "harbor_gate_03.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "container_00",
+      "file": "container_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "container_01",
+      "file": "container_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "container_02",
+      "file": "container_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "crane_console_00",
+      "file": "crane_console_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "crane_console_01",
+      "file": "crane_console_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "crane_console_02",
+      "file": "crane_console_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "crane_console_03",
+      "file": "crane_console_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "courier_locker_00",
+      "file": "courier_locker_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "courier_locker_01",
+      "file": "courier_locker_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "bollard",
+      "file": "bollard.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "alarm_light_00",
+      "file": "alarm_light_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "alarm_light_01",
+      "file": "alarm_light_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
     }
   ],
   "animations": {
@@ -72,6 +747,74 @@
       ],
       "fps": 8,
       "loop": false
+    },
+    "sewer_barrier": {
+      "frames": [
+        "sewer_barrier_00",
+        "sewer_barrier_01",
+        "sewer_barrier_02",
+        "sewer_barrier_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "maintenance_chest": {
+      "frames": [
+        "maintenance_chest_00",
+        "maintenance_chest_01",
+        "maintenance_chest_02",
+        "maintenance_chest_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "manhole": {
+      "frames": [
+        "manhole_00",
+        "manhole_01",
+        "manhole_02",
+        "manhole_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "market_breaker": {
+      "frames": [
+        "market_breaker_00",
+        "market_breaker_01",
+        "market_breaker_02",
+        "market_breaker_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "harbor_gate": {
+      "frames": [
+        "harbor_gate_00",
+        "harbor_gate_01",
+        "harbor_gate_02",
+        "harbor_gate_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "crane_console": {
+      "frames": [
+        "crane_console_00",
+        "crane_console_01",
+        "crane_console_02",
+        "crane_console_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "alarm_light": {
+      "frames": [
+        "alarm_light_00",
+        "alarm_light_01"
+      ],
+      "fps": 8,
+      "loop": true
     }
   }
 }
