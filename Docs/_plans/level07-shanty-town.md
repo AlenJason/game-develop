@@ -55,7 +55,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
   - [x] Checkpoint 3: EditMode và PlayMode pass; chơi thử thấy người dân báo động đúng sau 2 s, mặc đồ thường đi bộ thì không bị báo, chủ tiệm rời quầy khi nghe ném đồ.
 
 - [ ] Phase 4: Sprite thật cho người dân và chủ tiệm
-  - [ ] Task 4.1: Sinh ≥ 3 ngoại hình người dân và 1 chủ tiệm, 8 hướng, idle/walk, qua 6 bước QC trong `art-style.md`. Files: `ArtSource/Characters/Civilian*/`, `Art/Characters/Civilian*/`
+  - [x] Task 4.1: Sinh ≥ 3 ngoại hình người dân và 1 chủ tiệm, 8 hướng, idle/walk, qua 6 bước QC trong `art-style.md`. Làm bằng code (đổi bảng màu từ sheet Guard, xoá phù hiệu, alpha nhị phân) vì không có công cụ sinh ảnh AI. Files: `Tools/recolor_civilians.py`, `Art/Characters/Civilian01..03/`, `Art/Characters/PawnOwner/`
   - [ ] Task 4.2: Animator override cho người dân và chủ tiệm; `LevelKit.Civilian` dùng sprite thật thay cho Guard đổi màu. Files: `Editor/` (builder animation), `Editor/LevelKit.cs`
   - [ ] Checkpoint 4: Toàn bộ test pass; ảnh so sánh cạnh Guard/Rook không lạc tông; spec cập nhật trạng thái G1–G3.
 
