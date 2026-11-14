@@ -41,7 +41,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
   - [x] Task 1.5: 4 cảnh sát (tuần tra R1, R2, vòng R3, gác R7 — lính C2/R0 trong spec chuyển sang R1 vì C2 là lối bắt buộc của đường cửa sau và R0 là điểm spawn). Điểm tuần tra chỉ nằm trên ô room, có test. Files: `Editor/Level07SceneBuilder.cs`
   - [x] Checkpoint 1: EditMode pass hết (74/74); scene build sạch; chạy tự động (ghost run, tắt lính) đi hết 5 objective và kết thúc chapter (Màn 8 chưa có scene).
 
-- [ ] Phase 2: QA route và chuyển màn
+- [x] Phase 2: QA route và chuyển màn
   - [x] Task 2.1: Thêm `city-07` vào `QaRoutes` (spawn `city-07-start`, tuyến cửa trước); `LevelAcceptanceTests` thêm `Ghost_Level07`, `Stealth_Level07`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
   - [x] Task 2.2: Tuyến cửa sau (vào: R2 → R6 → C7 → R5; ra: qua tiệm và quảng trường) là QA route thứ hai, test `Stealth_Level07_BackDoor`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
   - [x] Task 2.3: Test checkpoint `after-cipher`: restore giữ outfit thường, `cipher_note`, két đã mở, chìa đã dùng. Sang Màn 8 chỉ còn `cipher_note`. Files: `Tests/PlayMode/CampaignContinuityTests.cs`
