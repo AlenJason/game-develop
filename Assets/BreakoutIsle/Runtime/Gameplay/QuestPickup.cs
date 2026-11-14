@@ -9,6 +9,8 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private string itemId;
         [SerializeField] private string objectiveId;
         [SerializeField] private string prompt = "Pick up";
+        [Tooltip("Optional outfit worn when this pickup succeeds, e.g. \"civilian\" for the level 7 clothes.")]
+        [SerializeField] private string outfitId;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Collider2D pickupCollider;
         private bool _collected;
@@ -41,6 +43,7 @@ namespace BreakoutIsle.Gameplay
                 return;
             }
             SetCollected(true);
+            if (!string.IsNullOrWhiteSpace(outfitId)) player.Session.SetOutfit(outfitId);
         }
 
         public WorldEntityRecord CaptureWorldState() => new WorldEntityRecord { stableId = persistentId, state = _collected ? "collected" : "available" };

@@ -399,7 +399,8 @@ namespace BreakoutIsle.Editor
             return go;
         }
 
-        public QuestPickup QuestPickup(string name, string icon, Vector2 position, string stableId, string itemId, string objectiveId, string prompt)
+        public QuestPickup QuestPickup(string name, string icon, Vector2 position, string stableId, string itemId, string objectiveId, string prompt,
+            string outfitId = null)
         {
             var go = Icon(name, icon, position);
             var pickup = go.AddComponent<QuestPickup>();
@@ -407,6 +408,7 @@ namespace BreakoutIsle.Editor
             Set(pickup, "itemId", itemId);
             Set(pickup, "objectiveId", objectiveId);
             Set(pickup, "prompt", prompt);
+            if (!string.IsNullOrEmpty(outfitId)) Set(pickup, "outfitId", outfitId);
             return pickup;
         }
 

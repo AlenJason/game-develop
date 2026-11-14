@@ -417,6 +417,45 @@ namespace BreakoutIsle.Tests
             Assert.That(outfits, Is.EqualTo(new[] { "civilian", "prison", "civilian", "prison" }));
         }
 
+        [TestCase(true, "civilian")]
+        [TestCase(false, "prison")]
+        public void QuestPickupWithOutfitChangesOutfitOnlyWhenObjectiveCompletes(bool prerequisiteMet, string expectedOutfit)
+        {
+            var definition = CreateSet(Step("ready", true), new ObjectiveStepDefinition { id = "clothes", prerequisiteId = "ready" });
+            definition.levelId = "test-level";
+            var sessionObject = new GameObject("outfit-pickup-session");
+            sessionObject.SetActive(false);
+            _objects.Add(sessionObject);
+            var session = sessionObject.AddComponent<LevelSession>();
+            SetReference(session, "objectives", definition);
+            sessionObject.SetActive(true);
+            session.InitializeRuntimeState();
+            if (prerequisiteMet) Assert.That(session.CompleteObjective("ready"), Is.True);
+
+            var playerObject = new GameObject("outfit-pickup-player");
+            playerObject.SetActive(false);
+            _objects.Add(playerObject);
+            playerObject.AddComponent<PlayerInputReader>();
+            var player = playerObject.AddComponent<PlayerInteractor>();
+            SetReference(player, "session", session);
+            playerObject.SetActive(true);
+
+            var pickupObject = new GameObject("outfit-pickup");
+            pickupObject.SetActive(false);
+            _objects.Add(pickupObject);
+            var pickup = pickupObject.AddComponent<QuestPickup>();
+            SetString(pickup, "persistentId", "clothes-line");
+            SetString(pickup, "itemId", "civilian_clothes");
+            SetString(pickup, "objectiveId", "clothes");
+            SetString(pickup, "outfitId", "civilian");
+            pickupObject.SetActive(true);
+
+            pickup.Interact(player);
+
+            Assert.That(session.OutfitId, Is.EqualTo(expectedOutfit));
+            Assert.That(pickup.CaptureWorldState().state, Is.EqualTo(prerequisiteMet ? "collected" : "available"));
+        }
+
         [Test]
         public void MissingNextLevelDoesNotReportCampaignCompleteAndShowsFeedback()
         {
