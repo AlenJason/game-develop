@@ -353,9 +353,16 @@ namespace BreakoutIsle.UI
 
         private void OnCampaignCompleted() => ShowCampaignVictory();
 
-        private void OnChapterCompleted(string nextLevelId) =>
-            ShowCampaignVictory("HOÀN THÀNH MAP 1–2",
-                "Rook đã trốn lên xe tải về thành phố cảng.\nMap 3 – Thành phố cảng sẽ được cập nhật sau.");
+        private void OnChapterCompleted(string nextLevelId)
+        {
+            // The chapter ends at the last level installed in this build; describe where Rook stopped.
+            if (nextLevelId == "city-08")
+                ShowCampaignVictory("HOÀN THÀNH MÀN 7",
+                    "Rook đã chui xuống cống ngầm với tờ mật mã.\nMàn 8 – Cống ngầm sẽ được cập nhật sau.");
+            else
+                ShowCampaignVictory("HOÀN THÀNH MAP 1–2",
+                    "Rook đã trốn lên xe tải về thành phố cảng.\nMap 3 – Thành phố cảng sẽ được cập nhật sau.");
+        }
 
         public void ShowCampaignVictory(string title = null, string body = null)
         {
