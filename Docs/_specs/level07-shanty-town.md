@@ -123,10 +123,10 @@ quãng ngắn trong room của mình, **không** đi qua hành lang.
 | Objective + campaign data (`Level07_Objectives`, `CampaignLevel07`, scene name `Level07_ShantyTown`) | Có |
 | `LevelKit`: room, tường, prop, hiding, pickup, quest action, guard, dark zone, checkpoint, auto-advance, map layout | Có |
 | Animation Rook đồ thường (idle/walk/run/...) + `PlayerOutfitAnimator`, `LevelSession.SetOutfit` | Có |
-| **G1** Runtime người dân (vision 120°/5 m, báo động sau 2 s) | **Thiếu** — chưa có class nào |
-| **G2** Sprite người dân (≥ 3 ngoại hình, 8 hướng) và chủ tiệm | **Thiếu** trong `Art/Characters` |
-| **G3** Hành vi chủ tiệm (nghe tiếng → rời quầy → quay về) | **Thiếu** |
-| **G4** Nhặt quần áo → gọi `SetOutfit("civilian")` | **Thiếu** chỗ gọi; cần nối vào pickup |
+| **G1** Runtime người dân (vision 120°/5 m, báo động sau 2 s) | **Xong** — `CivilianWitness` + `WitnessMath` |
+| **G2** Sprite người dân (≥ 3 ngoại hình, 8 hướng) và chủ tiệm | **Xong** — `Art/Characters/Civilian01..03`, `PawnOwner` (đổi bảng màu từ Guard bằng `Tools/recolor_civilians.py`; so sánh: `art-style/level07_civilians_compare.png`) |
+| **G3** Hành vi chủ tiệm (nghe tiếng → rời quầy → quay về) | **Xong** — `PawnshopOwner`, nghe `NoiseSystem.ItemLanded` |
+| **G4** Nhặt quần áo → gọi `SetOutfit("civilian")` | **Xong** — `QuestPickup.outfitId` |
 | **G5** Ambience `city_ambience.mp3` trong `AudioCatalog` | Cần kiểm tra khi build |
 
 G1–G3 là việc lớn nhất; có thể làm màn 7 theo hai bước: (1) dựng map + đồ + guard, tạm bỏ người dân; (2) thêm người
