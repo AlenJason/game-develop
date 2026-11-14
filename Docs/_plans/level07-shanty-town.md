@@ -43,7 +43,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
 
 - [ ] Phase 2: QA route và chuyển màn
   - [x] Task 2.1: Thêm `city-07` vào `QaRoutes` (spawn `city-07-start`, tuyến cửa trước); `LevelAcceptanceTests` thêm `Ghost_Level07`, `Stealth_Level07`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
-  - [ ] Task 2.2: Tuyến cửa sau (R2 → R6 → C7 → R5) chạy dưới dạng QA route thứ hai, hoặc test PlayMode riêng. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
+  - [x] Task 2.2: Tuyến cửa sau (vào: R2 → R6 → C7 → R5; ra: qua tiệm và quảng trường) là QA route thứ hai, test `Stealth_Level07_BackDoor`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
   - [ ] Task 2.3: Test checkpoint `after-cipher`: restore giữ outfit thường, `cipher_note`, két đã mở, chìa đã dùng. Sang Màn 8 chỉ còn `cipher_note`. Files: `Tests/PlayMode/CampaignContinuityTests.cs`
   - [ ] Checkpoint 2: EditMode và PlayMode pass, cả `Stealth_Level07` lẫn tuyến cửa sau không softlock.
 

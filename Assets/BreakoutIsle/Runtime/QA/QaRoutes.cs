@@ -282,5 +282,47 @@ namespace BreakoutIsle.QA
             new Go(V(24.5f, 32.5f), sneak: true, label: "tới nắp cống"),
             new Interact("city_transition_opened", "mở nắp cống và chui xuống")
         };
+        /// <summary>Level 7 back-door route: laundry yard → trash alley → abandoned house → back alley into the store,
+        /// pawnshop through the inner door, then out the shop front → square → manhole.</summary>
+        public static List<Step> Level07BackDoor() => new List<Step>
+        {
+            new Go(V(6.9f, 9.3f), label: "tới hẻm lên sân phơi"),
+            new Go(V(6.9f, 15.6f), sneak: true),
+            new WaitClear(V(6.8f, 20.8f), 5f, label: "chờ lính sân phơi quay đi"),
+            new Go(V(6.8f, 20.8f), sneak: true, label: "tới dây phơi"),
+            new Interact("civilian_clothes_found", "lấy quần áo thường"),
+            new Go(V(6.9f, 15.6f), sneak: true, label: "quay về bãi xe"),
+            new Go(V(11.4f, 5.9f)),
+            new Go(V(17.4f, 5.9f), label: "qua hẻm sang hẻm rác"),
+            new WaitClear(new[] { V(19.5f, 5.9f), V(23f, 5.9f), V(27.5f, 5.9f) }, 6f, label: "chờ lính hẻm rác quay đi"),
+            new Go(V(27.6f, 5.9f), sneak: true, label: "lén qua hẻm rác"),
+            new Go(V(35.6f, 5.9f), label: "tới nhà hoang"),
+            new Go(V(45.4f, 5.9f), label: "băng qua nhà hoang"),
+            new Go(V(47.5f, 6f)),
+            new Go(V(47.5f, 30.6f), label: "đi hẻm sau tới kho"),
+            new Go(V(45.4f, 30.8f), label: "vào kho"),
+            new Go(V(42f, 28.6f)),
+            new Go(V(42f, 23f), label: "qua cửa trong vào tiệm"),
+            new Go(V(44f, 18f), label: "tới đống thùng hàng"),
+            new Interact("pawnshop_owner_distracted", "đánh lạc hướng chủ tiệm"),
+            new Go(V(44f, 21.4f)),
+            new Go(V(42.8f, 21.7f), label: "vòng ra sau quầy"),
+            new Interact("pawnshop_safe_key_found", "lấy chìa khóa két"),
+            new Go(V(42f, 23f)),
+            new Go(V(42f, 28.6f), label: "quay lại kho"),
+            new Go(V(42f, 32.1f), label: "tới két"),
+            new Interact("cipher_note_found", "mở két lấy tờ mật mã"),
+            new Mark("after-cipher"),
+            new Go(V(42f, 23f), label: "ra qua tiệm"),
+            new Go(V(39.4f, 20.1f)),
+            new Go(V(37.6f, 20.1f), label: "ra cửa tiệm"),
+            new WaitClear(new[] { V(31.4f, 20.2f), V(25f, 22.6f), V(24f, 23.6f) }, 6f, label: "chờ lính quảng trường"),
+            new Go(V(31.4f, 20.2f)),
+            new Go(V(24f, 23.6f), label: "tới lối lên cống"),
+            new Go(V(24f, 28.6f), sneak: true),
+            new WaitClear(V(24.5f, 32.5f), 5f, label: "chờ lính gác cống quay đi"),
+            new Go(V(24.5f, 32.5f), sneak: true, label: "tới nắp cống"),
+            new Interact("city_transition_opened", "mở nắp cống và chui xuống")
+        };
     }
 }

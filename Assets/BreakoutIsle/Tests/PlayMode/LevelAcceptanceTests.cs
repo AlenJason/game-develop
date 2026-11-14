@@ -70,13 +70,15 @@ namespace BreakoutIsle.Tests
         public IEnumerator Stealth_Level06() => RunLevel(5, ghost: false);
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level07() => RunLevel(6, ghost: false);
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Stealth_Level07_BackDoor() => RunLevel(6, ghost: false, QaRoutes.Level07BackDoor());
 
-        private static IEnumerator RunLevel(int index, bool ghost)
+        private static IEnumerator RunLevel(int index, bool ghost, System.Collections.Generic.List<QaAutopilot.Step> routeOverride = null)
         {
             var sceneName = QaRoutes.SceneOrder[index];
             if (!Application.CanStreamedLevelBeLoaded(sceneName))
                 Assert.Ignore(sceneName + " is not in the build yet.");
-            var route = QaRoutes.For(sceneName);
+            var route = routeOverride ?? QaRoutes.For(sceneName);
             if (route.Count == 0) Assert.Ignore(sceneName + " has no route yet.");
 
             SceneManager.LoadScene(sceneName);
