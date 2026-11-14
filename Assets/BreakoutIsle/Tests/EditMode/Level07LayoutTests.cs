@@ -134,6 +134,24 @@ namespace BreakoutIsle.Tests
             }
         }
 
+        [Test]
+        public void BuiltScene_PlacesOneCivilianInLaundryAndTwoInSquare()
+        {
+            const string path = "Assets/BreakoutIsle/Scenes/Level07_ShantyTown.unity";
+            if (!System.IO.File.Exists(path)) Assert.Ignore("Level 7 scene has not been built yet.");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try
+            {
+                var rooms = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.CivilianWitness>(true))
+                    .Select(c => Level07Layout.AreaAt(Vector2Int.FloorToInt(c.transform.position))).OrderBy(id => id).ToList();
+                Assert.That(rooms, Is.EqualTo(new[] { "R1", "R3", "R3" }));
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
         private static IEnumerable<(string, IEnumerable<Vector2Int>)> AllAreas()
         {
             foreach (var r in Level07Layout.Rooms) yield return (r.Id, r.Area.All());

@@ -35,6 +35,7 @@ namespace BreakoutIsle.Editor
             kit.Ambience("ambience.city");
             PlaceRoomContent(kit);
             PlaceGuards(kit);
+            PlaceCivilians(kit);
 
             kit.Finish(MapLayout(), "8 rooms + 9 corridors: clothes, pawnshop distraction, safe key, cipher safe, manhole exit.");
         }
@@ -183,6 +184,16 @@ namespace BreakoutIsle.Editor
         }
 
         /// <summary>Four police patrols; every waypoint sits on a walkable room cell.</summary>
+        private static void PlaceCivilians(LevelKit kit)
+        {
+            // Placeholder bystanders (Guard sprite, warm tint) until Phase 4 art. They stand still inside rooms only.
+            // R1: washer by the west wall, glancing west/north — away from the C1 → clothes line path.
+            kit.Civilian("Laundry Washer", new Vector2(3.2f, 19.5f), new[] { Vector2.left, Vector2.up }, new Color(1f, 0.78f, 0.55f));
+            // R3: two vendors in front of their stalls, watching the square.
+            kit.Civilian("Stall Vendor West", new Vector2(22f, 18.1f), new[] { Vector2.down, Vector2.left }, new Color(0.95f, 0.7f, 0.5f));
+            kit.Civilian("Stall Vendor East", new Vector2(27.6f, 18.1f), new[] { Vector2.down, Vector2.right }, new Color(0.85f, 0.75f, 0.45f));
+        }
+
         private static void PlaceGuards(LevelKit kit)
         {
             // R1: paces along the north wall, looking east/west — sneak to the clothes line below its gaze.

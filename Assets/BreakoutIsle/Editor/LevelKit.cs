@@ -308,6 +308,37 @@ namespace BreakoutIsle.Editor
             return brain;
         }
 
+        /// <summary>Bystander placeholder: Guard animator tinted to a civilian tone, plus a "!" while it is suspicious.</summary>
+        public CivilianWitness Civilian(string name, Vector2 position, Vector2[] lookDirections, Color tint)
+        {
+            var go = new GameObject(name);
+            go.transform.position = position;
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = FindSprite(Root + "/Art/Characters/Guard/idle/idle.png", "idle_S_00");
+            renderer.sortingLayerName = "Actors";
+            renderer.color = tint;
+            go.AddComponent<YSortRenderer>();
+            var animator = go.AddComponent<Animator>();
+            animator.runtimeAnimatorController = _guardController;
+            var capsule = go.AddComponent<CapsuleCollider2D>();
+            capsule.size = new Vector2(0.48f, 0.62f);
+            capsule.offset = new Vector2(0f, 0.32f);
+            var icon = new GameObject("Alert", typeof(SpriteRenderer));
+            icon.transform.SetParent(go.transform, false);
+            icon.transform.localPosition = new Vector3(0f, 1.25f, 0f);
+            var iconRenderer = icon.GetComponent<SpriteRenderer>();
+            iconRenderer.sprite = SpriteAt(Root + "/Art/UI/Icons/alert.png");
+            iconRenderer.sortingLayerName = "Actors";
+            iconRenderer.sortingOrder = 500;
+            icon.SetActive(false);
+            var witness = go.AddComponent<CivilianWitness>();
+            Set(witness, "lineOfSightObstacles", VisionMask);
+            Set(witness, "alertIcon", icon);
+            Set(witness, "animator", animator);
+            SetVectors(witness, "lookDirections", lookDirections);
+            return witness;
+        }
+
         public PoliceDogBrain Dog(string name, Vector2 position, Vector2[] route)
         {
             var go = new GameObject(name);
@@ -785,6 +816,15 @@ namespace BreakoutIsle.Editor
         public static void Set(Object target, string property, int value) { var so = new SerializedObject(target); Find(so, target, property).intValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
         public static void Set(Object target, string property, float value) { var so = new SerializedObject(target); Find(so, target, property).floatValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
         public static void Set(Object target, string property, bool value) { var so = new SerializedObject(target); Find(so, target, property).boolValue = value; so.ApplyModifiedPropertiesWithoutUndo(); }
+
+        public static void SetVectors(Object target, string property, Vector2[] values)
+        {
+            var so = new SerializedObject(target);
+            var arr = Find(so, target, property);
+            arr.arraySize = values.Length;
+            for (var i = 0; i < values.Length; i++) arr.GetArrayElementAtIndex(i).vector2Value = values[i];
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
         public static void SetArray<T>(Object target, string property, T[] values) where T : Object
         {
