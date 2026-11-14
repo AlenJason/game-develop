@@ -76,6 +76,34 @@ namespace BreakoutIsle.Tests
             Assert.That(seen.Count, Is.EqualTo(walkable.Count), "Some cells are unreachable from R0.");
         }
 
+        [Test]
+        public void BuiltScene_KeepsCorridorsFreeOfGameplayObjects()
+        {
+            const string path = "Assets/BreakoutIsle/Scenes/Level07_ShantyTown.unity";
+            if (!System.IO.File.Exists(path)) Assert.Ignore("Level 7 scene has not been built yet.");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try
+            {
+                var offenders = new List<string>();
+                foreach (var root in scene.GetRootGameObjects())
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                {
+                    var go = t.gameObject;
+                    var gameplay = go.GetComponent<Gameplay.IPlayerInteractable>() != null || go.GetComponent<Gameplay.HidingSpot>() != null ||
+                                   go.GetComponent<Gameplay.CheckpointAnchor>() != null || go.GetComponent<Gameplay.DarkZone>() != null ||
+                                   go.GetComponent<Gameplay.SupportItemPickup>() != null ||
+                                   (go.GetComponent<SpriteRenderer>() != null && go.GetComponent<Gameplay.GuardBrain>() == null &&
+                                    go.GetComponentInParent<Gameplay.PlayerInteractor>() == null && go.GetComponentInParent<Gameplay.GuardBrain>() == null);
+                    if (gameplay && Level07Layout.IsCorridorCell(t.position)) offenders.Add(go.name + " @ " + (Vector2)t.position);
+                }
+                Assert.That(offenders, Is.Empty, "Corridors must only be for walking.");
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
         private static IEnumerable<(string, IEnumerable<Vector2Int>)> AllAreas()
         {
             foreach (var r in Level07Layout.Rooms) yield return (r.Id, r.Area.All());

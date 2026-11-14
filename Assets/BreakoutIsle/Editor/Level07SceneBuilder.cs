@@ -33,6 +33,7 @@ namespace BreakoutIsle.Editor
                 "Mang tờ mật mã xuống nắp cống"
             }, new Vector2(4.5f, 4.5f), "city-07-start");
             kit.Ambience("ambience.city");
+            PlaceRoomContent(kit);
 
             kit.Finish(MapLayout(), "8 rooms + 9 corridors: clothes, pawnshop distraction, safe key, cipher safe, manhole exit.");
         }
@@ -102,6 +103,97 @@ namespace BreakoutIsle.Editor
                 h = unchecked((h ^ (h >> 13)) * 1274126177u) >> 27; // 0..31, no row/column banding
                 return h < 2 ? t2 : h < 6 ? t1 : t0;
             };
+        }
+
+        // ------------------------------------------------------------------ room content (spec "Nội dung từng room")
+        private static readonly Color LampColor = new Color(1f, 0.82f, 0.52f);
+
+        private static void PlaceRoomContent(LevelKit kit)
+        {
+            // R0 Truck yard — start, one dumpster to hide in.
+            Solid(kit, "Yard Crates", "crate_stack", new Vector2(3.2f, 8.2f));
+            Solid(kit, "Yard Drum", "oil_drum_00", new Vector2(10.4f, 2.9f), new Vector2(0.6f, 0.5f));
+            Lamp(kit, "Yard Lamp", new Vector2(7.6f, 8.6f));
+            Dumpster(kit, "city-07-dumpster-yard", new Vector2(9.6f, 7.6f), new Vector2(9.6f, 6.4f));
+
+            // R1 Laundry yard — civilian clothes on the line (objective 1, switches the outfit).
+            var lineFull = kit.Prop("Clothesline (full)", Theme, "clothesline_00", new Vector2(6.8f, 22.4f), false);
+            var lineEmpty = kit.Prop("Clothesline (taken)", Theme, "clothesline_01", new Vector2(6.8f, 22.4f), false);
+            lineEmpty.SetActive(false);
+            kit.QuestPickup("Civilian Clothes", "civilian_clothes", new Vector2(6.8f, 21.6f), "city-07-clothes", "civilian_clothes",
+                "civilian_clothes_found", "Lấy quần áo thường và mặc vào", "civilian");
+            kit.Reveal("civilian_clothes_found", new[] { lineEmpty }, new[] { lineFull });
+            kit.SupportPickup("Laundry Can", "tin_can", new Vector2(3.5f, 17.5f), "city-07-can-laundry");
+            kit.DarkZone(new Vector2(4f, 24.5f), new Vector2(4f, 3f), "Laundry yard shadow");
+
+            // R2 Trash alley — two dumpsters, throwables, shadow along the south wall.
+            Dumpster(kit, "city-07-dumpster-alley-a", new Vector2(20.2f, 6.6f), new Vector2(20.2f, 5.4f));
+            Dumpster(kit, "city-07-dumpster-alley-b", new Vector2(25.6f, 6.6f), new Vector2(25.6f, 5.4f));
+            Solid(kit, "Alley Drum", "oil_drum_01", new Vector2(18.8f, 2.9f), new Vector2(0.6f, 0.5f));
+            kit.SupportPickup("Alley Can", "tin_can", new Vector2(23f, 3.6f), "city-07-can-alley");
+            kit.SupportPickup("Alley Stone", "stone", new Vector2(26.6f, 3.4f), "city-07-stone-alley");
+            kit.DarkZone(new Vector2(23f, 3f), new Vector2(10f, 2f), "Trash alley shadow");
+
+            // R3 Square — market stalls, lit lamps, bollards; the main crossroads.
+            Solid(kit, "Market Stall A", "market_stall_00", new Vector2(22f, 19.4f), new Vector2(2.6f, 0.9f), new Vector2(0f, 0.45f));
+            Solid(kit, "Market Stall B", "market_stall_01", new Vector2(27.6f, 19.4f), new Vector2(2.6f, 0.9f), new Vector2(0f, 0.45f));
+            Lamp(kit, "Square Lamp NW", new Vector2(19f, 23.2f));
+            Lamp(kit, "Square Lamp SE", new Vector2(30.6f, 14.6f));
+            Solid(kit, "Bollard A", "bollard", new Vector2(25.2f, 15f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Solid(kit, "Bollard B", "bollard", new Vector2(27.2f, 15f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(29.6f, 22.8f), "city-07-bottle-square");
+
+            // R4 Pawnshop — counter, distraction (temporary crates until the shop owner NPC lands), safe key.
+            Solid(kit, "Pawn Counter", "pawn_counter", new Vector2(42f, 20.2f), new Vector2(2.6f, 0.7f), new Vector2(0f, 0.35f));
+            var crates = Solid(kit, "Shop Crates", "crate_stack", new Vector2(44.6f, 17.2f));
+            kit.QuestAction(crates, "city-07-shop-crates", "pawnshop_owner_distracted", "Xô đổ thùng hàng để đánh lạc hướng chủ tiệm",
+                "interact", 1.1f);
+            var key = kit.QuestPickup("Safe Key", "brass_key", new Vector2(42.2f, 21.7f), "city-07-safe-key", "pawnshop_safe_key",
+                "pawnshop_safe_key_found", "Lấy chìa khóa két");
+            key.gameObject.SetActive(false);
+            kit.Reveal("pawnshop_owner_distracted", new[] { key.gameObject }, null, "pawnshop_safe_key_found");
+            kit.PointLight("Shop Lamp", new Vector2(42f, 21.5f), 4.5f, 0.85f, LampColor);
+
+            // R5 Back store — the safe with the cipher note (objective 4) and the level's checkpoint.
+            var safe = kit.Chest("Pawnshop Safe", new Vector2(42f, 32.6f), "city-07-safe", "cipher_note_found", "Mở két lấy tờ mật mã");
+            var safeClosed = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "pawn_safe_00"));
+            safe.GetComponent<SpriteRenderer>().sprite = safeClosed;
+            LevelKit.SetArray(safe, "openFrames", new[] { safeClosed, LevelKit.SpriteAt(LevelKit.PropPath(Theme, "pawn_safe_01")) });
+            Solid(kit, "Store Crates A", "crate_stack", new Vector2(39f, 32.6f));
+            Solid(kit, "Store Crates B", "crate_stack", new Vector2(44.8f, 28.9f));
+            kit.PointLight("Store Bulb", new Vector2(42f, 31f), 3.5f, 0.7f, LampColor);
+            kit.Checkpoint("after-cipher", new Vector2(41.5f, 29.4f), "cipher_note_found");
+
+            // R6 Abandoned house — empty, dark, an energy drink for taking the long way round.
+            Solid(kit, "House Crates", "crate_stack", new Vector2(37.2f, 8.2f));
+            Solid(kit, "House Drum", "oil_drum_00", new Vector2(44.4f, 2.9f), new Vector2(0.6f, 0.5f));
+            kit.SupportPickup("House Energy", "energy_drink", new Vector2(40.5f, 4.5f), "city-07-energy-house");
+            kit.DarkZone(new Vector2(41f, 6f), new Vector2(10f, 8f), "Abandoned house darkness");
+
+            // R7 Sewer access — the manhole exit (objective 5) and a dumpster beside it.
+            var manholeClosed = kit.Dressing("Manhole (closed)", Theme, "manhole_00", new Vector2(24.5f, 31.6f), -8);
+            var manholeOpen = kit.Dressing("Manhole (open)", Theme, "manhole_03", new Vector2(24.5f, 31.6f), -8);
+            manholeOpen.SetActive(false);
+            kit.QuestAction(manholeClosed, "city-07-manhole", "city_transition_opened", "Mở nắp cống và chui xuống", "interact", 1.1f);
+            kit.Reveal("city_transition_opened", new[] { manholeOpen }, new[] { manholeClosed });
+            kit.AutoAdvance("city_transition_opened", 1.4f, "Rook chui xuống cống ngầm…");
+            Lamp(kit, "Sewer Lamp", new Vector2(20.8f, 33.2f));
+            Dumpster(kit, "city-07-dumpster-sewer", new Vector2(27.2f, 32.2f), new Vector2(27.2f, 31f));
+        }
+
+        private static GameObject Solid(LevelKit kit, string name, string sprite, Vector2 at, Vector2? size = null, Vector2? offset = null) =>
+            kit.Prop(name, Theme, sprite, at, true, size, offset);
+
+        private static void Lamp(LevelKit kit, string name, Vector2 at)
+        {
+            Solid(kit, name, "street_lamp", at, new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            kit.PointLight(name + " light", at + new Vector2(0f, 1.6f), 4f, 0.85f, LampColor);
+        }
+
+        private static void Dumpster(LevelKit kit, string id, Vector2 at, Vector2 exit)
+        {
+            var dumpster = Solid(kit, "Dumpster " + id, "dumpster", at, new Vector2(2.2f, 0.8f), new Vector2(0f, 0.4f));
+            kit.Hiding(dumpster, id, exit, "Trốn vào thùng rác");
         }
 
         // ------------------------------------------------------------------ map
