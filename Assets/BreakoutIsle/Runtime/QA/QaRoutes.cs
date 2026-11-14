@@ -35,6 +35,21 @@ namespace BreakoutIsle.QA
 
         private static Vector2 V(float x, float y) => new Vector2(x, y);
 
+        /// <summary>Throws whichever slot currently holds <paramref name="itemId"/> (slots shift with carried items).</summary>
+        private static Step ThrowItem(string itemId, Vector2 target, string label) => new Do(p =>
+        {
+            var items = p.Session.Inventory.SupportItems;
+            for (var i = 0; i < items.Count; i++)
+                if (items[i] == itemId) { p.Support.TryScriptedThrow(i, target); return; }
+            Debug.LogError("QA: no " + itemId + " to throw");
+        }, label);
+
+        private static bool OwnerAtNoise()
+        {
+            var owner = Object.FindAnyObjectByType<Gameplay.PawnshopOwner>();
+            return owner == null || owner.State == Gameplay.OwnerState.Waiting;
+        }
+
         public static List<Step> Level01() => new List<Step>
         {
             new Go(V(6.5f, 7.2f), label: "đi tới gối"),
@@ -253,6 +268,8 @@ namespace BreakoutIsle.QA
             new WaitClear(V(6.8f, 20.8f), 5f, label: "chờ lính sân phơi quay đi"),
             new Go(V(6.8f, 20.8f), sneak: true, label: "tới dây phơi"),
             new Interact("civilian_clothes_found", "lấy quần áo thường"),
+            new Go(V(3.6f, 17.9f), label: "tới lon thiếc"),
+            new Interact(label: "nhặt lon thiếc"),
             new WaitClear(V(11.4f, 20.9f), 5f, label: "chờ lính sân phơi rời lối ra"),
             new Go(V(11.4f, 20.9f), sneak: true),
             new Go(V(17.4f, 20.9f), label: "qua hẻm sang quảng trường"),
@@ -261,10 +278,11 @@ namespace BreakoutIsle.QA
             new Go(V(31.4f, 20.2f), label: "băng qua quảng trường"),
             new Go(V(37.6f, 20.1f), label: "tới cửa tiệm cầm đồ"),
             new Go(V(39.4f, 20.1f), label: "vào tiệm"),
-            new Go(V(44f, 18f), label: "tới đống thùng hàng"),
-            new Interact("pawnshop_owner_distracted", "đánh lạc hướng chủ tiệm"),
-            new Go(V(44f, 21.4f)),
-            new Go(V(42.8f, 21.7f), label: "vòng ra sau quầy"),
+            new Go(V(39.2f, 21.8f), label: "nép vào góc trong quầy"),
+            ThrowItem("tin_can", V(39.6f, 17.4f), "ném lon ra sàn tiệm"),
+            new WaitObjective("pawnshop_owner_distracted", "chủ tiệm rời quầy"),
+            new WaitFor(OwnerAtNoise, "chờ chủ tiệm tới chỗ lon", 10f),
+            new Go(V(41.8f, 21.8f), label: "vào sau quầy"),
             new Interact("pawnshop_safe_key_found", "lấy chìa khóa két"),
             new Go(V(42f, 23f)),
             new Go(V(42f, 27.6f), label: "qua cửa trong vào kho"),
@@ -291,6 +309,8 @@ namespace BreakoutIsle.QA
             new WaitClear(V(6.8f, 20.8f), 5f, label: "chờ lính sân phơi quay đi"),
             new Go(V(6.8f, 20.8f), sneak: true, label: "tới dây phơi"),
             new Interact("civilian_clothes_found", "lấy quần áo thường"),
+            new Go(V(3.6f, 17.9f), label: "tới lon thiếc"),
+            new Interact(label: "nhặt lon thiếc"),
             new Go(V(6.9f, 15.6f), sneak: true, label: "quay về bãi xe"),
             new Go(V(11.4f, 5.9f)),
             new Go(V(17.4f, 5.9f), label: "qua hẻm sang hẻm rác"),
@@ -303,10 +323,12 @@ namespace BreakoutIsle.QA
             new Go(V(45.4f, 30.8f), label: "vào kho"),
             new Go(V(42f, 28.6f)),
             new Go(V(42f, 23f), label: "qua cửa trong vào tiệm"),
-            new Go(V(44f, 18f), label: "tới đống thùng hàng"),
-            new Interact("pawnshop_owner_distracted", "đánh lạc hướng chủ tiệm"),
-            new Go(V(44f, 21.4f)),
-            new Go(V(42.8f, 21.7f), label: "vòng ra sau quầy"),
+            new Go(V(39.2f, 22.8f), label: "lách sau lưng chủ tiệm"),
+            new Go(V(39.2f, 21.8f)),
+            ThrowItem("tin_can", V(39.6f, 17.4f), "ném lon ra sàn tiệm"),
+            new WaitObjective("pawnshop_owner_distracted", "chủ tiệm rời quầy"),
+            new WaitFor(OwnerAtNoise, "chờ chủ tiệm tới chỗ lon", 10f),
+            new Go(V(41.8f, 21.8f), label: "vào sau quầy"),
             new Interact("pawnshop_safe_key_found", "lấy chìa khóa két"),
             new Go(V(42f, 23f)),
             new Go(V(42f, 28.6f), label: "quay lại kho"),
