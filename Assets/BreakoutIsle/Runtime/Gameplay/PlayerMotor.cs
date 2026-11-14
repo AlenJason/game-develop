@@ -25,6 +25,7 @@ namespace BreakoutIsle.Gameplay
 
         public float Stamina => _stamina.Current;
         public Vector2 FacingDirection => _facing;
+        public bool IsSprinting { get; private set; }
         public bool IsSneaking => _input != null && _input.SneakHeld;
         public Vector2 MoveInput => _input == null ? Vector2.zero : _input.Move;
 
@@ -54,6 +55,7 @@ namespace BreakoutIsle.Gameplay
                 ScentTrailSystem.RecordMovement(_body.position, Time.time);
             var staminaSprint = _stamina.Tick(_lastStepSprintRequested && actuallyMoving && !_lastStepFreeSprint, Time.fixedDeltaTime);
             var sprintedThisStep = actuallyMoving && _lastStepSprintRequested && (_lastStepFreeSprint || staminaSprint);
+            IsSprinting = sprintedThisStep;
             EmitFootstepNoise(actuallyMoving, _lastStepSneaking, sprintedThisStep, Time.fixedDeltaTime);
 
             var movement = MovementMath.NormalizeInput(_input == null ? Vector2.zero : _input.Move);
@@ -121,6 +123,7 @@ namespace BreakoutIsle.Gameplay
             _lastStepSprintRequested = false;
             _lastStepFreeSprint = false;
             _freeSprintTime = 0f;
+            IsSprinting = false;
             _facing = Vector2.down;
             if (_animator != null)
             {
