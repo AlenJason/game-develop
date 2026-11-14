@@ -187,8 +187,8 @@ namespace BreakoutIsle.Editor
         {
             // R1: paces along the north wall, looking east/west — sneak to the clothes line below its gaze.
             kit.Guard("Laundry Patrol", new Vector2(10.4f, 24.6f), new[] { new Vector2(10.4f, 24.6f), new Vector2(3.4f, 24.6f) });
-            // R2: sweeps the trash alley below the dumpsters.
-            kit.Guard("Alley Patrol", new Vector2(26.8f, 4.4f), new[] { new Vector2(26.8f, 4.4f), new Vector2(19.2f, 4.4f) });
+            // R2: paces the north band behind the dumpsters; corridor walls hide C2/C6 from it, but it watches C4.
+            kit.Guard("Alley Patrol", new Vector2(26.8f, 8.1f), new[] { new Vector2(26.8f, 8.1f), new Vector2(19.2f, 8.1f) });
             // R3: loops around the market stalls, past every square exit.
             kit.Guard("Square Patrol", new Vector2(19.8f, 16.5f), new[]
             {
