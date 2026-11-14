@@ -185,8 +185,8 @@ namespace BreakoutIsle.Editor
         /// <summary>Four police patrols; every waypoint sits on a walkable room cell.</summary>
         private static void PlaceGuards(LevelKit kit)
         {
-            // R1: walks the east side of the laundry yard — grab the clothes while it faces away.
-            kit.Guard("Laundry Patrol", new Vector2(10.4f, 24.4f), new[] { new Vector2(10.4f, 24.4f), new Vector2(10.4f, 17.2f) });
+            // R1: paces along the north wall, looking east/west — sneak to the clothes line below its gaze.
+            kit.Guard("Laundry Patrol", new Vector2(10.4f, 24.6f), new[] { new Vector2(10.4f, 24.6f), new Vector2(3.4f, 24.6f) });
             // R2: sweeps the trash alley below the dumpsters.
             kit.Guard("Alley Patrol", new Vector2(26.8f, 4.4f), new[] { new Vector2(26.8f, 4.4f), new Vector2(19.2f, 4.4f) });
             // R3: loops around the market stalls, past every square exit.
