@@ -45,7 +45,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
   - [x] Task 2.1: Thêm `city-07` vào `QaRoutes` (spawn `city-07-start`, tuyến cửa trước); `LevelAcceptanceTests` thêm `Ghost_Level07`, `Stealth_Level07`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
   - [x] Task 2.2: Tuyến cửa sau (vào: R2 → R6 → C7 → R5; ra: qua tiệm và quảng trường) là QA route thứ hai, test `Stealth_Level07_BackDoor`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
   - [x] Task 2.3: Test checkpoint `after-cipher`: restore giữ outfit thường, `cipher_note`, két đã mở, chìa đã dùng. Sang Màn 8 chỉ còn `cipher_note`. Files: `Tests/PlayMode/CampaignContinuityTests.cs`
-  - [ ] Checkpoint 2: EditMode và PlayMode pass, cả `Stealth_Level07` lẫn tuyến cửa sau không softlock.
+  - [x] Checkpoint 2: EditMode và PlayMode pass, cả `Stealth_Level07` lẫn tuyến cửa sau không softlock.
 
 - [ ] Phase 3: Người dân và chủ tiệm (hình tạm: Guard đổi màu)
   - [ ] Task 3.1: `PlayerMotor.IsSprinting` + `CivilianWitness`: vùng nhìn 120°/5 m chặn bởi `LevelKit.VisionMask`; đếm 2 s liên tục khi thấy đồ tù, chạy nhanh hoặc ném đồ, rồi gọi `GuardBrain.TriggerAlarm(pos, 15)`. Mặc đồ thường chỉ tắt nghi ngờ do trang phục. EditMode test cho logic đếm 2 s (tách thành hàm thuần như `GuardDetectionMath`). Files: `Runtime/Gameplay/CivilianWitness.cs`, `Runtime/Gameplay/PlayerMotor.cs`, `Tests/EditMode/CivilianWitnessTests.cs`
