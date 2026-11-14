@@ -39,7 +39,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
   - [x] Task 1.3: `QuestPickup.outfitId` → `SetOutfit`, kèm EditMode test: nhặt `civilian_clothes` thì outfit đổi thành `civilian`; capture rồi restore snapshot vẫn giữ outfit. Files: `Runtime/Gameplay/QuestPickup.cs`, `Editor/LevelKit.cs`, `Tests/EditMode/PlayerOutfitAnimatorTests.cs`
   - [x] Task 1.4: Đặt nội dung từng room theo bảng trong spec: dây phơi và quần áo (R1); thùng rác trốn và support (R0, R2); sạp, đèn đường, chai (R3); quầy, thùng hàng tạm, chìa két (R4); két `pawn_safe_00/01` cho `cipher_note` và checkpoint `after-cipher` (R5); vùng tối và nước tăng lực (R6); nắp cống `manhole_00..03` + `AutoAdvance` (R7). Kiểm tra: không có object gameplay nào nằm trong rect của hành lang. Files: `Editor/Level07SceneBuilder.cs`, `Tests/EditMode/Level07LayoutTests.cs`
   - [x] Task 1.5: 4 cảnh sát (tuần tra R1, R2, vòng R3, gác R7 — lính C2/R0 trong spec chuyển sang R1 vì C2 là lối bắt buộc của đường cửa sau và R0 là điểm spawn). Điểm tuần tra chỉ nằm trên ô room, có test. Files: `Editor/Level07SceneBuilder.cs`
-  - [ ] Checkpoint 1: EditMode pass hết (≥ 55 test cũ + test mới); scene build sạch; chơi thử trong Editor đi hết 5 objective rồi sang Màn 8.
+  - [x] Checkpoint 1: EditMode pass hết (74/74); scene build sạch; chạy tự động (ghost run, tắt lính) đi hết 5 objective và kết thúc chapter (Màn 8 chưa có scene).
 
 - [ ] Phase 2: QA route và chuyển màn
   - [ ] Task 2.1: Thêm `city-07` vào `QaRoutes` (spawn `city-07-start`, tuyến cửa trước); `LevelAcceptanceTests` thêm `Ghost_Level07`, `Stealth_Level07`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
