@@ -54,7 +54,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
   - [x] Task 3.4: Cập nhật QA route Màn 7: ném đồ đánh lạc hướng chủ tiệm, tránh tầm nhìn người dân. Cả hai tuyến nhặt lon thiếc ở R1 rồi ném ra sàn tiệm từ góc trong quầy. (Chủ tiệm nghe event mới `NoiseSystem.ItemLanded` thay cho `Emitted`, vì lon/đá dùng `EmitNearest` và tiếng bước chân cũng phát `Emitted`.) Files: `Runtime/QA/QaRoutes.cs`
   - [x] Checkpoint 3: EditMode và PlayMode pass; chơi thử thấy người dân báo động đúng sau 2 s, mặc đồ thường đi bộ thì không bị báo, chủ tiệm rời quầy khi nghe ném đồ.
 
-- [ ] Phase 4: Sprite thật cho người dân và chủ tiệm
+- [x] Phase 4: Sprite thật cho người dân và chủ tiệm
   - [x] Task 4.1: Sinh ≥ 3 ngoại hình người dân và 1 chủ tiệm, 8 hướng, idle/walk, qua 6 bước QC trong `art-style.md`. Làm bằng code (đổi bảng màu từ sheet Guard, xoá phù hiệu, alpha nhị phân) vì không có công cụ sinh ảnh AI. Files: `Tools/recolor_civilians.py`, `Art/Characters/Civilian01..03/`, `Art/Characters/PawnOwner/`
   - [x] Task 4.2: Animator override cho người dân và chủ tiệm; `LevelKit.Civilian` dùng sprite thật thay cho Guard đổi màu. (Dùng lại `DirectionalNpcAnimationBuilder` tạo controller idle/walk riêng mỗi ngoại hình, cùng tham số `GuardMode`, thay vì override.) Files: `Editor/GuardAnimationBuilder.cs`, `Editor/LevelKit.cs`, `Editor/Level07SceneBuilder.cs`, `Animations/Civilian*/`, `Animations/PawnOwner/`
   - [x] Checkpoint 4: Toàn bộ test pass; ảnh so sánh cạnh Guard/Rook không lạc tông; spec cập nhật trạng thái G1–G3.
