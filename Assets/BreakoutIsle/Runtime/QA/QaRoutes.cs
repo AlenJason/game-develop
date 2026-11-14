@@ -10,12 +10,12 @@ namespace BreakoutIsle.QA
         public static readonly string[] SceneOrder =
         {
             "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation"
+            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown"
         };
 
         public static readonly string[] InitialCheckpoints =
         {
-            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start"
+            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start"
         };
 
         public static List<Step> For(string sceneName)
@@ -28,6 +28,7 @@ namespace BreakoutIsle.QA
                 case "Level04_ForestEdge": return Level04();
                 case "Level05_Swamp": return Level05();
                 case "Level06_RangerStation": return Level06();
+                case "Level07_ShantyTown": return Level07();
                 default: return new List<Step>();
             }
         }
@@ -243,6 +244,43 @@ namespace BreakoutIsle.QA
             new Go(V(30.5f, 24.6f), label: "vào bãi xe"),
             new Go(V(30f, 25.4f)),
             new Interact("truck_escape_started", "trốn vào thùng xe tải")
+        };
+        /// <summary>Level 7 front-door route: laundry yard → square → pawnshop → back store safe → square → manhole.</summary>
+        public static List<Step> Level07() => new List<Step>
+        {
+            new Go(V(6.9f, 9.3f), label: "tới hẻm lên sân phơi"),
+            new Go(V(6.9f, 15.6f), sneak: true),
+            new WaitClear(V(6.8f, 20.8f), 5f, label: "chờ lính sân phơi quay đi"),
+            new Go(V(6.8f, 20.8f), sneak: true, label: "tới dây phơi"),
+            new Interact("civilian_clothes_found", "lấy quần áo thường"),
+            new WaitClear(V(11.4f, 20.9f), 5f, label: "chờ lính sân phơi rời lối ra"),
+            new Go(V(11.4f, 20.9f), sneak: true),
+            new Go(V(17.4f, 20.9f), label: "qua hẻm sang quảng trường"),
+            new WaitClear(new[] { V(19.5f, 20.9f), V(25f, 21.4f), V(31.4f, 20.2f) }, 6f, label: "chờ lính quảng trường"),
+            new Go(V(19.5f, 20.9f)),
+            new Go(V(31.4f, 20.2f), label: "băng qua quảng trường"),
+            new Go(V(37.6f, 20.1f), label: "tới cửa tiệm cầm đồ"),
+            new Go(V(39.4f, 20.1f), label: "vào tiệm"),
+            new Go(V(44f, 18f), label: "tới đống thùng hàng"),
+            new Interact("pawnshop_owner_distracted", "đánh lạc hướng chủ tiệm"),
+            new Go(V(44f, 21.4f)),
+            new Go(V(42.8f, 21.7f), label: "vòng ra sau quầy"),
+            new Interact("pawnshop_safe_key_found", "lấy chìa khóa két"),
+            new Go(V(42f, 23f)),
+            new Go(V(42f, 27.6f), label: "qua cửa trong vào kho"),
+            new Go(V(42f, 32.1f), label: "tới két"),
+            new Interact("cipher_note_found", "mở két lấy tờ mật mã"),
+            new Mark("after-cipher"),
+            new Go(V(42f, 23f), label: "quay lại tiệm"),
+            new Go(V(39.4f, 20.1f)),
+            new Go(V(37.6f, 20.1f), label: "ra cửa tiệm"),
+            new WaitClear(new[] { V(31.4f, 20.2f), V(25f, 22.6f), V(24f, 23.6f) }, 6f, label: "chờ lính quảng trường"),
+            new Go(V(31.4f, 20.2f)),
+            new Go(V(24f, 23.6f), label: "tới lối lên cống"),
+            new Go(V(24f, 28.6f), sneak: true),
+            new WaitClear(V(24.5f, 32.5f), 5f, label: "chờ lính gác cống quay đi"),
+            new Go(V(24.5f, 32.5f), sneak: true, label: "tới nắp cống"),
+            new Interact("city_transition_opened", "mở nắp cống và chui xuống")
         };
     }
 }
