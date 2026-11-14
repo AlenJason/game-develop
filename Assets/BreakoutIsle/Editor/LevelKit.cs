@@ -308,18 +308,17 @@ namespace BreakoutIsle.Editor
             return brain;
         }
 
-        /// <summary>Bystander placeholder: Guard animator tinted to a civilian tone, plus a "!" while it is suspicious.</summary>
-        public CivilianWitness Civilian(string name, Vector2 position, Vector2[] lookDirections, Color tint)
+        /// <summary>Bystander with its own idle/walk sprites (Art/Characters/&lt;look&gt;), plus a "!" while it is suspicious.</summary>
+        public CivilianWitness Civilian(string name, Vector2 position, string look, Vector2[] lookDirections)
         {
             var go = new GameObject(name);
             go.transform.position = position;
             var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = FindSprite(Root + "/Art/Characters/Guard/idle/idle.png", "idle_S_00");
+            renderer.sprite = FindSprite(Root + "/Art/Characters/" + look + "/idle/idle.png", "idle_S_00");
             renderer.sortingLayerName = "Actors";
-            renderer.color = tint;
             go.AddComponent<YSortRenderer>();
             var animator = go.AddComponent<Animator>();
-            animator.runtimeAnimatorController = _guardController;
+            animator.runtimeAnimatorController = CivilianAnimationBuilder.Get(look);
             var capsule = go.AddComponent<CapsuleCollider2D>();
             capsule.size = new Vector2(0.48f, 0.62f);
             capsule.offset = new Vector2(0f, 0.32f);

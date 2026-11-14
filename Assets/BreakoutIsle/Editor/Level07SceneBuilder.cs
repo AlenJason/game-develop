@@ -185,12 +185,12 @@ namespace BreakoutIsle.Editor
         /// <summary>Four police patrols; every waypoint sits on a walkable room cell.</summary>
         private static void PlaceCivilians(LevelKit kit)
         {
-            // Placeholder bystanders (Guard sprite, warm tint) until Phase 4 art. They stand still inside rooms only.
+            // Bystanders (palette-swapped Guard sheets, see Tools/recolor_civilians.py). They stand still inside rooms only.
             // R1: washer by the west wall, glancing west/north — away from the C1 → clothes line path.
-            kit.Civilian("Laundry Washer", new Vector2(3.2f, 19.5f), new[] { Vector2.left, Vector2.up }, new Color(1f, 0.78f, 0.55f));
+            kit.Civilian("Laundry Washer", new Vector2(3.2f, 19.5f), "Civilian01", new[] { Vector2.left, Vector2.up });
             // R3: two vendors in front of their stalls, watching the square.
-            kit.Civilian("Stall Vendor West", new Vector2(22f, 18.1f), new[] { Vector2.down, Vector2.left }, new Color(0.95f, 0.7f, 0.5f));
-            kit.Civilian("Stall Vendor East", new Vector2(27.6f, 18.1f), new[] { Vector2.down, Vector2.right }, new Color(0.85f, 0.75f, 0.45f));
+            kit.Civilian("Stall Vendor West", new Vector2(22f, 18.1f), "Civilian02", new[] { Vector2.down, Vector2.left });
+            kit.Civilian("Stall Vendor East", new Vector2(27.6f, 18.1f), "Civilian03", new[] { Vector2.down, Vector2.right });
         }
 
         private static void PlaceGuards(LevelKit kit)
@@ -212,7 +212,7 @@ namespace BreakoutIsle.Editor
         private static void PlaceOwner(LevelKit kit)
         {
             var post = new Vector2(41.2f, 21.5f);
-            var witness = kit.Civilian("Pawnshop Owner", post, new[] { Vector2.down }, new Color(0.75f, 0.9f, 0.65f));
+            var witness = kit.Civilian("Pawnshop Owner", post, "PawnOwner", new[] { Vector2.down });
             witness.gameObject.AddComponent<Rigidbody2D>().gravityScale = 0f;
             var owner = witness.gameObject.AddComponent<Gameplay.PawnshopOwner>();
             var so = new UnityEditor.SerializedObject(owner);

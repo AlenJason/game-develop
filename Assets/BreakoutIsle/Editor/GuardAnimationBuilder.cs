@@ -169,6 +169,19 @@ namespace BreakoutIsle.Editor
             new[] { "idle", "walk", "run", "search", "capture" });
     }
 
+    public static class CivilianAnimationBuilder
+    {
+        // Civilians / pawnshop owner reuse GuardMode (0 idle, 1 walk) so CivilianWitness/PawnshopOwner stay agnostic.
+        // Sheets come from Tools/recolor_civilians.py. Built once; delete the controller to rebuild.
+        public static AnimatorController Get(string look)
+        {
+            var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>($"Assets/BreakoutIsle/Animations/{look}/{look}.controller");
+            return existing != null ? existing : DirectionalNpcAnimationBuilder.Build(
+                "Assets/BreakoutIsle/Art/Characters/" + look, "Assets/BreakoutIsle/Animations/" + look, look, "GuardMode",
+                new[] { "idle", "walk" });
+        }
+    }
+
     public static class PoliceDogAnimationBuilder
     {
         // PoliceDogBrain drives DogMode: 0 idle, 1 walk, 2 run, 3 sniff, 4 bark, 5 eat.
