@@ -17,4 +17,5 @@ MonoBehaviour:
   initialCheckpointId: city-09-start
   nextLevel: {fileID: 11400000, guid: 07121014b3d85b558cfa9c12e3a71cd8, type: 2}
   isFinalLevel: 0
-  carryQuestItemIdsToNextLevel:   - port_pass
+  carryQuestItemIdsToNextLevel:
+  - port_pass

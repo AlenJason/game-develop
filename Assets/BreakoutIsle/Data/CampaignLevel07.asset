@@ -17,4 +17,5 @@ MonoBehaviour:
   initialCheckpointId: city-07-start
   nextLevel: {fileID: 11400000, guid: e981ae3b02f25e39b84ca829ba8553d9, type: 2}
   isFinalLevel: 0
-  carryQuestItemIdsToNextLevel:   - cipher_note
+  carryQuestItemIdsToNextLevel:
+  - cipher_note
