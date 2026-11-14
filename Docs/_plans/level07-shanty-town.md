@@ -47,7 +47,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
   - [x] Task 2.3: Test checkpoint `after-cipher`: restore giữ outfit thường, `cipher_note`, két đã mở, chìa đã dùng. Sang Màn 8 chỉ còn `cipher_note`. Files: `Tests/PlayMode/CampaignContinuityTests.cs`
   - [x] Checkpoint 2: EditMode và PlayMode pass, cả `Stealth_Level07` lẫn tuyến cửa sau không softlock.
 
-- [ ] Phase 3: Người dân và chủ tiệm (hình tạm: Guard đổi màu)
+- [x] Phase 3: Người dân và chủ tiệm (hình tạm: Guard đổi màu)
   - [x] Task 3.1: `PlayerMotor.IsSprinting` + `CivilianWitness`: vùng nhìn 120°/5 m chặn bởi `LevelKit.VisionMask`; đếm 2 s liên tục khi thấy đồ tù, chạy nhanh hoặc ném đồ, rồi gọi `GuardBrain.TriggerAlarm(pos, 15)`. Mặc đồ thường chỉ tắt nghi ngờ do trang phục. EditMode test cho logic đếm 2 s (tách thành hàm thuần như `GuardDetectionMath`). Files: `Runtime/Gameplay/CivilianWitness.cs`, `Runtime/Gameplay/PlayerMotor.cs`, `Tests/EditMode/CivilianWitnessTests.cs`
   - [x] Task 3.2: `LevelKit.Civilian(...)`: dùng animator Guard, `SpriteRenderer.color` tông dân thường, icon "!" khi đang đếm. Đặt 1 người ở R1 và 2 người ở R3; người dân không đi qua hành lang. Files: `Editor/LevelKit.cs`, `Editor/Level07SceneBuilder.cs`
   - [x] Task 3.3: `PawnshopOwner`: đứng sau quầy; nghe `NoiseSystem.Emitted` trong tiệm thì đi tới điểm đó, đứng ~6 s rồi quay về; lúc rời quầy thì `CompleteObjective("pawnshop_owner_distracted")`. Dùng chung logic hô hoán với `CivilianWitness`. Bỏ `QuestAction` "thùng hàng" tạm thời. Kèm EditMode test cho state đứng quầy → kiểm tra → quay về. Files: `Runtime/Gameplay/PawnshopOwner.cs`, `Editor/Level07SceneBuilder.cs`, `Tests/EditMode/PawnshopOwnerTests.cs`
