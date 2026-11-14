@@ -15,52 +15,52 @@ MonoBehaviour:
   levelId: city-07
   steps:
   - id: civilian_clothes_found
-    description: "Take civilian clothes from the washing line"
-    prerequisiteId: ""
+    description: "L\u1EA5y b\u1ED9 qu\u1EA7n \xE1o th\u01B0\u1EDDng tr\xEAn d\xE2y ph\u01A1i"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "civilian_clothes"
+    rewardQuestItemId: civilian_clothes
   - id: pawnshop_owner_distracted
-    description: "Distract the pawnshop owner"
-    prerequisiteId: "civilian_clothes_found"
+    description: "\u0110\xE1nh l\u1EA1c h\u01B0\u1EDBng ch\u1EE7 ti\u1EC7m c\u1EA7m \u0111\u1ED3"
+    prerequisiteId: civilian_clothes_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: pawnshop_safe_key_found
-    description: "Find the pawnshop safe key"
-    prerequisiteId: "pawnshop_owner_distracted"
+    description: "L\u1EA5y ch\xECa kh\xF3a k\xE9t sau qu\u1EA7y"
+    prerequisiteId: pawnshop_owner_distracted
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "pawnshop_safe_key"
+    rewardQuestItemId: pawnshop_safe_key
   - id: cipher_note_found
-    description: "Open the safe and take the cipher note"
-    prerequisiteId: "pawnshop_safe_key_found"
+    description: "M\u1EDF k\xE9t l\u1EA5y t\u1EDD ghi ch\xFA m\u1EADt m\xE3"
+    prerequisiteId: pawnshop_safe_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "pawnshop_safe_key"
+    requiredQuestItemId: pawnshop_safe_key
     consumeRequiredItem: 1
-    rewardQuestItemId: "cipher_note"
+    rewardQuestItemId: cipher_note
   - id: city_transition_opened
-    description: "Use the cipher note to find the sewer entrance"
-    prerequisiteId: "cipher_note_found"
+    description: "Mang t\u1EDD m\u1EADt m\xE3 xu\u1ED1ng n\u1EAFp c\u1ED1ng"
+    prerequisiteId: cipher_note_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "cipher_note"
+    requiredQuestItemId: cipher_note
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 

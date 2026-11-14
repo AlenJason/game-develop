@@ -21,6 +21,9 @@ namespace BreakoutIsle.Editor
         public static void BuildLevel04() => Run(Level04SceneBuilder.Build);
         public static void BuildLevel05() => Run(Level05SceneBuilder.Build);
         public static void BuildLevel06() => Run(Level06SceneBuilder.Build);
+        public static void BuildLevel07() => Run(() => { Level07SceneBuilder.Build(); ConfigureCampaign(); });
+        public static void CaptureLevel07() =>
+            SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Level07_ShantyTown.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "level07_overview.png"), 24);
         public static void BuildMap2() => Run(() => { Level04SceneBuilder.Build(); Level05SceneBuilder.Build(); Level06SceneBuilder.Build(); ConfigureCampaign(); });
         public static void ConfigureCampaignOnly() => Run(ConfigureCampaign);
 
@@ -30,7 +33,7 @@ namespace BreakoutIsle.Editor
             var order = new[]
             {
                 "Bootstrap", "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation"
+                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown"
             };
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
             foreach (var name in order)
