@@ -52,7 +52,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
   - [x] Task 3.2: `LevelKit.Civilian(...)`: dùng animator Guard, `SpriteRenderer.color` tông dân thường, icon "!" khi đang đếm. Đặt 1 người ở R1 và 2 người ở R3; người dân không đi qua hành lang. Files: `Editor/LevelKit.cs`, `Editor/Level07SceneBuilder.cs`
   - [x] Task 3.3: `PawnshopOwner`: đứng sau quầy; nghe `NoiseSystem.Emitted` trong tiệm thì đi tới điểm đó, đứng ~6 s rồi quay về; lúc rời quầy thì `CompleteObjective("pawnshop_owner_distracted")`. Dùng chung logic hô hoán với `CivilianWitness`. Bỏ `QuestAction` "thùng hàng" tạm thời. Kèm EditMode test cho state đứng quầy → kiểm tra → quay về. Files: `Runtime/Gameplay/PawnshopOwner.cs`, `Editor/Level07SceneBuilder.cs`, `Tests/EditMode/PawnshopOwnerTests.cs`
   - [x] Task 3.4: Cập nhật QA route Màn 7: ném đồ đánh lạc hướng chủ tiệm, tránh tầm nhìn người dân. Cả hai tuyến nhặt lon thiếc ở R1 rồi ném ra sàn tiệm từ góc trong quầy. (Chủ tiệm nghe event mới `NoiseSystem.ItemLanded` thay cho `Emitted`, vì lon/đá dùng `EmitNearest` và tiếng bước chân cũng phát `Emitted`.) Files: `Runtime/QA/QaRoutes.cs`
-  - [ ] Checkpoint 3: EditMode và PlayMode pass; chơi thử thấy người dân báo động đúng sau 2 s, mặc đồ thường đi bộ thì không bị báo, chủ tiệm rời quầy khi nghe ném đồ.
+  - [x] Checkpoint 3: EditMode và PlayMode pass; chơi thử thấy người dân báo động đúng sau 2 s, mặc đồ thường đi bộ thì không bị báo, chủ tiệm rời quầy khi nghe ném đồ.
 
 - [ ] Phase 4: Sprite thật cho người dân và chủ tiệm
   - [ ] Task 4.1: Sinh ≥ 3 ngoại hình người dân và 1 chủ tiệm, 8 hướng, idle/walk, qua 6 bước QC trong `art-style.md`. Files: `ArtSource/Characters/Civilian*/`, `Art/Characters/Civilian*/`
