@@ -33,7 +33,7 @@ chủ tiệm tạm dùng hình Guard đổi màu, sprite thật để Phase 4.
 
 ## Phase
 
-- [ ] Phase 1: Dựng map và đồ, đi hết màn được (chưa có người dân/chủ tiệm)
+- [x] Phase 1: Dựng map và đồ, đi hết màn được (chưa có người dân/chủ tiệm)
   - [x] Task 1.1: `Level07Layout` (8 room, 9 hành lang, đồ thị nối) + EditMode test `Level07LayoutTests`: mỗi hành lang chạm đúng 2 room đã nối; vùng không nối cách nhau ≥ 1 ô; flood fill từ R0 tới đủ 8 room. Files: `Editor/Level07Layout.cs`, `Tests/EditMode/Level07LayoutTests.cs`
   - [x] Task 1.2: `Level07SceneBuilder`, phần tile: sàn và tường theo theme từng room, boundary 50×36, map layout Tab/minimap 8 room với tên tiếng Việt; thêm `BatchCommands.BuildLevel07` và đưa `Level07_ShantyTown` vào `ConfigureCampaign`. Kiểm tra: build scene không lỗi, 0 missing sprite, ảnh `SceneOverviewCapture` khớp sơ đồ trong spec. Files: `Editor/Level07SceneBuilder.cs`, `Editor/BatchCommands.cs`
   - [x] Task 1.3: `QuestPickup.outfitId` → `SetOutfit`, kèm EditMode test: nhặt `civilian_clothes` thì outfit đổi thành `civilian`; capture rồi restore snapshot vẫn giữ outfit. Files: `Runtime/Gameplay/QuestPickup.cs`, `Editor/LevelKit.cs`, `Tests/EditMode/PlayerOutfitAnimatorTests.cs`
