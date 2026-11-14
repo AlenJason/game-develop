@@ -34,6 +34,7 @@ namespace BreakoutIsle.Editor
             }, new Vector2(4.5f, 4.5f), "city-07-start");
             kit.Ambience("ambience.city");
             PlaceRoomContent(kit);
+            PlaceGuards(kit);
 
             kit.Finish(MapLayout(), "8 rooms + 9 corridors: clothes, pawnshop distraction, safe key, cipher safe, manhole exit.");
         }
@@ -179,6 +180,23 @@ namespace BreakoutIsle.Editor
             kit.AutoAdvance("city_transition_opened", 1.4f, "Rook chui xuống cống ngầm…");
             Lamp(kit, "Sewer Lamp", new Vector2(20.8f, 33.2f));
             Dumpster(kit, "city-07-dumpster-sewer", new Vector2(27.2f, 32.2f), new Vector2(27.2f, 31f));
+        }
+
+        /// <summary>Four police patrols; every waypoint sits on a walkable room cell.</summary>
+        private static void PlaceGuards(LevelKit kit)
+        {
+            // R1: walks the east side of the laundry yard — grab the clothes while it faces away.
+            kit.Guard("Laundry Patrol", new Vector2(10.4f, 24.4f), new[] { new Vector2(10.4f, 24.4f), new Vector2(10.4f, 17.2f) });
+            // R2: sweeps the trash alley below the dumpsters.
+            kit.Guard("Alley Patrol", new Vector2(26.8f, 4.4f), new[] { new Vector2(26.8f, 4.4f), new Vector2(19.2f, 4.4f) });
+            // R3: loops around the market stalls, past every square exit.
+            kit.Guard("Square Patrol", new Vector2(19.8f, 16.5f), new[]
+            {
+                new Vector2(19.8f, 16.5f), new Vector2(30.2f, 16.5f), new Vector2(30.2f, 22.6f), new Vector2(20.2f, 22.6f)
+            });
+            // R7: slow beat in front of the manhole.
+            kit.Guard("Sewer Watch", new Vector2(21.4f, 30.2f), new[] { new Vector2(21.4f, 30.2f), new Vector2(26.2f, 30.2f) },
+                patrolSpeed: 1.8f);
         }
 
         private static GameObject Solid(LevelKit kit, string name, string sprite, Vector2 at, Vector2? size = null, Vector2? offset = null) =>

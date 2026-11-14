@@ -104,6 +104,36 @@ namespace BreakoutIsle.Tests
             }
         }
 
+        [Test]
+        public void BuiltScene_HasFourGuardsPatrollingWalkableRoomCells()
+        {
+            const string path = "Assets/BreakoutIsle/Scenes/Level07_ShantyTown.unity";
+            if (!System.IO.File.Exists(path)) Assert.Ignore("Level 7 scene has not been built yet.");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try
+            {
+                var walkable = Level07Layout.WalkableCells();
+                var guards = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.GuardBrain>(true)).ToList();
+                Assert.That(guards.Count, Is.EqualTo(4));
+                foreach (var guard in guards)
+                {
+                    var points = new UnityEditor.SerializedObject(guard).FindProperty("patrolPoints");
+                    Assert.That(points.arraySize, Is.GreaterThan(0), guard.name + " has no patrol route");
+                    for (var i = 0; i < points.arraySize; i++)
+                    {
+                        var p = ((Transform)points.GetArrayElementAtIndex(i).objectReferenceValue).position;
+                        var cell = new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
+                        Assert.That(walkable.Contains(cell) && !Level07Layout.IsCorridorCell(p), Is.True,
+                            $"{guard.name} waypoint {i} at {(Vector2)p} is not on a room cell");
+                    }
+                }
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
         private static IEnumerable<(string, IEnumerable<Vector2Int>)> AllAreas()
         {
             foreach (var r in Level07Layout.Rooms) yield return (r.Id, r.Area.All());
