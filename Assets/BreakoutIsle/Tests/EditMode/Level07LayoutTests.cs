@@ -143,6 +143,7 @@ namespace BreakoutIsle.Tests
             try
             {
                 var rooms = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.CivilianWitness>(true))
+                    .Where(c => c.GetComponent<Gameplay.PawnshopOwner>() == null)
                     .Select(c => Level07Layout.AreaAt(Vector2Int.FloorToInt(c.transform.position))).OrderBy(id => id).ToList();
                 Assert.That(rooms, Is.EqualTo(new[] { "R1", "R3", "R3" }));
             }

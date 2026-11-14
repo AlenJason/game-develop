@@ -96,6 +96,8 @@ namespace BreakoutIsle.Gameplay
                     NoiseSystem.Emit(_groundPosition, _profile.noiseRadius);
                     break;
             }
+            if (_profile.noisePolicy != SupportNoisePolicy.None)
+                NoiseSystem.Land(_groundPosition, _profile.noiseRadius);
             Destroy(gameObject);
         }
     }

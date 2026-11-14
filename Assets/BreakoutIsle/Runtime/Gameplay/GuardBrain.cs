@@ -42,6 +42,11 @@ namespace BreakoutIsle.Gameplay
         public static void Emit(Vector2 position, float radius) => Emitted?.Invoke(position, radius);
 
         public static bool EmitNearest(Vector2 position, float radius) => GuardBrain.InvestigateNearestNoise(position, radius);
+
+        /// <summary>A thrown support item hit the ground. Raised for non-guard listeners such as the pawnshop owner.</summary>
+        public static event Action<Vector2, float> ItemLanded;
+
+        public static void Land(Vector2 position, float radius) => ItemLanded?.Invoke(position, radius);
     }
 
     [RequireComponent(typeof(Rigidbody2D))]

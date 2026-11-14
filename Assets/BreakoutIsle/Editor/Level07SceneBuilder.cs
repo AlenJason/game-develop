@@ -145,11 +145,10 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Bollard B", "bollard", new Vector2(27.2f, 15f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(29.6f, 22.8f), "city-07-bottle-square");
 
-            // R4 Pawnshop — counter, distraction (temporary crates until the shop owner NPC lands), safe key.
+            // R4 Pawnshop — counter, the owner (a thrown item on the shop floor pulls them away), safe key.
             Solid(kit, "Pawn Counter", "pawn_counter", new Vector2(42f, 20.2f), new Vector2(2.6f, 0.7f), new Vector2(0f, 0.35f));
-            var crates = Solid(kit, "Shop Crates", "crate_stack", new Vector2(44.6f, 17.2f));
-            kit.QuestAction(crates, "city-07-shop-crates", "pawnshop_owner_distracted", "Xô đổ thùng hàng để đánh lạc hướng chủ tiệm",
-                "interact", 1.1f);
+            Solid(kit, "Shop Crates", "crate_stack", new Vector2(44.6f, 17.2f));
+            PlaceOwner(kit);
             var key = kit.QuestPickup("Safe Key", "brass_key", new Vector2(42.2f, 21.7f), "city-07-safe-key", "pawnshop_safe_key",
                 "pawnshop_safe_key_found", "Lấy chìa khóa két");
             key.gameObject.SetActive(false);
@@ -208,6 +207,23 @@ namespace BreakoutIsle.Editor
             // R7: slow beat in front of the manhole.
             kit.Guard("Sewer Watch", new Vector2(21.4f, 30.2f), new[] { new Vector2(21.4f, 30.2f), new Vector2(26.2f, 30.2f) },
                 patrolSpeed: 1.8f);
+        }
+
+        private static void PlaceOwner(LevelKit kit)
+        {
+            var post = new Vector2(41.2f, 21.5f);
+            var witness = kit.Civilian("Pawnshop Owner", post, new[] { Vector2.down }, new Color(0.75f, 0.9f, 0.65f));
+            witness.gameObject.AddComponent<Rigidbody2D>().gravityScale = 0f;
+            var owner = witness.gameObject.AddComponent<Gameplay.PawnshopOwner>();
+            var so = new UnityEditor.SerializedObject(owner);
+            so.FindProperty("post").vector2Value = post;
+            var aisle = so.FindProperty("aisle");
+            aisle.arraySize = 2;
+            aisle.GetArrayElementAtIndex(0).vector2Value = new Vector2(44.4f, 21.5f);
+            aisle.GetArrayElementAtIndex(1).vector2Value = new Vector2(44.4f, 19.2f);
+            so.FindProperty("hearingArea").rectValue = Rect.MinMaxRect(38.3f, 16.3f, 45.7f, 19.8f);
+            so.FindProperty("animator").objectReferenceValue = witness.GetComponent<Animator>();
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static GameObject Solid(LevelKit kit, string name, string sprite, Vector2 at, Vector2? size = null, Vector2? offset = null) =>
