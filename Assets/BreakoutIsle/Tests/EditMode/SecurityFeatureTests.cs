@@ -186,6 +186,27 @@ namespace BreakoutIsle.Tests
             Assert.That(camera.CanObserve(stealth), Is.False);
         }
 
+        [Test]
+        public void CameraIgnoresPlayerInShadowOrCrowd_UnlessVeryClose()
+        {
+            var playerObject = NewObject("camera-player");
+            playerObject.transform.position = new Vector2(0f, 4f);
+            var stealth = playerObject.AddComponent<PlayerStealthState>();
+            var zone = playerObject.AddComponent<PlayerStealthZone>();
+            var cameraObject = NewObject("security-camera", false);
+            var camera = cameraObject.AddComponent<SecurityCamera>();
+            SetField(camera, "player", stealth);
+            SetField(camera, "obstacleMask", (LayerMask)0);
+            cameraObject.SetActive(true);
+            camera.SetPowered(true);
+            Assert.That(camera.CanObserve(stealth), Is.True);
+
+            SetField(zone, "_darkZoneCount", 1);
+            Assert.That(camera.CanObserve(stealth), Is.False, "4 m away inside a crowd/shadow");
+            playerObject.transform.position = new Vector2(0f, 1.2f);
+            Assert.That(camera.CanObserve(stealth), Is.True, "Right under the camera the crowd does not help.");
+        }
+
         private LevelSession CreateSession(params ObjectiveStepDefinition[] steps)
         {
             var definition = ScriptableObject.CreateInstance<LevelObjectiveSet>();

@@ -58,6 +58,10 @@ namespace BreakoutIsle.Gameplay
             if (!IsPowered || candidate == null || candidate.IsHidden || candidate.IsCaptured) return false;
             var forward = ForwardDirection;
             var target = (Vector2)candidate.transform.position;
+            // Like guards: in shadow or inside a crowd the player is only noticed from very close.
+            var shadow = candidate.GetComponent<PlayerStealthZone>();
+            if (shadow != null && shadow.IsInDarkZone && Vector2.Distance(transform.position, target) > GuardDetectionMath.DarkZoneSightRange)
+                return false;
             return IsWithinView(transform.position, forward, target, detectionRange, fieldOfViewDegrees) &&
                    HasClearLineOfSight(transform.position, target, obstacleMask, transform, candidate.transform);
         }
