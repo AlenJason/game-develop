@@ -735,6 +735,22 @@
       ],
       "anchor": "feet",
       "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "boat",
+      "file": "boat.png",
+      "size": [
+        96,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
     }
   ],
   "animations": {
