@@ -148,6 +148,33 @@ namespace BreakoutIsle.Tests
             });
         }
 
+        [Test]
+        public void BuiltScene_HasSixPolice_PlusHiddenPierPatrol_OnRoomCells()
+        {
+            WithScene(scene =>
+            {
+                var walkable = Level10Layout.WalkableCells();
+                var guards = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.GuardBrain>(true)).ToList();
+                Assert.That(guards.Count(g => g.gameObject.activeSelf), Is.EqualTo(6));
+                var pier = guards.Single(g => !g.gameObject.activeSelf);
+                Assert.That(pier.name, Is.EqualTo("Pier Patrol"));
+                foreach (var guard in guards)
+                {
+                    var points = new UnityEditor.SerializedObject(guard).FindProperty("patrolPoints");
+                    Assert.That(points.arraySize, Is.GreaterThan(0), guard.name + " has no patrol route");
+                    for (var i = 0; i < points.arraySize; i++)
+                    {
+                        var p = ((Transform)points.GetArrayElementAtIndex(i).objectReferenceValue).position;
+                        var cell = new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
+                        Assert.That(walkable.Contains(cell) && !Level10Layout.IsCorridorCell(p), Is.True,
+                            $"{guard.name} waypoint {i} at {(Vector2)p} is not on a room cell");
+                        Assert.That(p.x * 2f, Is.EqualTo(Mathf.Round(p.x * 2f)).Within(1e-3f), $"{guard.name} waypoint {i} is off the 0.5 m grid");
+                        Assert.That(p.y * 2f, Is.EqualTo(Mathf.Round(p.y * 2f)).Within(1e-3f), $"{guard.name} waypoint {i} is off the 0.5 m grid");
+                    }
+                }
+            });
+        }
+
         private static void WithScene(System.Action<UnityEngine.SceneManagement.Scene> check)
         {
             if (!System.IO.File.Exists(ScenePath)) Assert.Ignore("Level 10 scene has not been built yet.");

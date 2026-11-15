@@ -15,52 +15,52 @@ MonoBehaviour:
   levelId: city-10
   steps:
   - id: harbor_access_opened
-    description: "Use the harbor pass to enter the port"
-    prerequisiteId: ""
+    description: "Qu\u1EB9t th\u1EBB m\u1EDF c\u1ED5ng c\u1EA3ng"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "port_pass"
+    requiredQuestItemId: port_pass
     consumeRequiredItem: 1
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: courier_package_found
-    description: "Find the crew's stored package"
-    prerequisiteId: "harbor_access_opened"
+    description: "M\u1EDF t\u1EE7 k\xFD g\u1EEDi c\u1EE7a \u0111\u1ED3ng b\u1ECDn, l\u1EA5y g\xF3i h\xE0ng"
+    prerequisiteId: harbor_access_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: "courier_package"
+    rewardQuestItemId: courier_package
   - id: container_route_opened
-    description: "Operate the crane to open the container route"
-    prerequisiteId: "courier_package_found"
+    description: "\u0110i\u1EC1u khi\u1EC3n c\u1EA7n c\u1EA9u nh\u1EA5c container ch\u1EB7n l\u1ED1i b\xE3i B"
+    prerequisiteId: courier_package_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "courier_package"
+    requiredQuestItemId: courier_package
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: boat_key_found
-    description: "Open the package and take the boat key"
-    prerequisiteId: "container_route_opened"
+    description: "M\u1EDF g\xF3i h\xE0ng trong container \u0111\u1ED3ng b\u1ECDn, l\u1EA5y ch\xECa ca n\xF4"
+    prerequisiteId: container_route_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "courier_package"
+    requiredQuestItemId: courier_package
     consumeRequiredItem: 1
-    rewardQuestItemId: "boat_key"
+    rewardQuestItemId: boat_key
   - id: boat_escape_started
-    description: "Unlock the boat and escape"
-    prerequisiteId: "boat_key_found"
+    description: "M\u1EDF kho\xE1 ca n\xF4 tr\u01B0\u1EDBc khi h\u1EBFt gi\u1EDD"
+    prerequisiteId: boat_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "boat_key"
+    requiredQuestItemId: boat_key
     consumeRequiredItem: 1
-    rewardQuestItemId: ""
+    rewardQuestItemId: 

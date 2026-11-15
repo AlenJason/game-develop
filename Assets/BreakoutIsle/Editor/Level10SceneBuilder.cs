@@ -35,6 +35,7 @@ namespace BreakoutIsle.Editor
             }, new Vector2(4.5f, 5.5f), "city-10-start");
             kit.Ambience("ambience.city");
             PlaceRoomContent(kit);
+            PlaceGuards(kit);
 
             kit.Finish(MapLayout(), "9 rooms + 9 corridors: gate, courier locker, crane, boat key, boat.");
         }
@@ -181,6 +182,26 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Shed Crates", "crate_stack", new Vector2(3f, 36.4f));
             Dumpster(kit, "city-10-dumpster-shed", new Vector2(8.4f, 36.2f), new Vector2(8.4f, 35f));
             kit.SupportPickup("Shed Energy", "energy_drink", new Vector2(4.5f, 32.5f), "city-10-energy-shed");
+        }
+
+        /// <summary>Six police on duty plus the pier patrol that only turns out when the finale alarm goes off. Waypoints sit
+        /// on room cells, on the 0.5 m pathfinding grid.</summary>
+        private static void PlaceGuards(LevelKit kit)
+        {
+            // R1: the gate post guard turns at his desk.
+            kit.Guard("Gate Post Guard", new Vector2(20f, 6f), new[] { new Vector2(20f, 6f), new Vector2(20f, 6.5f) }, patrolSpeed: 0.5f);
+            // R2: two flashlight patrols — the west column and the north band — and a sentry by the lane to yard B.
+            kit.Guard("Yard West Patrol", new Vector2(16.5f, 15f), new[] { new Vector2(16.5f, 15f), new Vector2(16.5f, 25f) }, flashlight: true);
+            kit.Guard("Yard North Patrol", new Vector2(20f, 25f), new[] { new Vector2(20f, 25f), new Vector2(31f, 25f) }, flashlight: true);
+            kit.Guard("Yard Sentry", new Vector2(31f, 19.5f), new[] { new Vector2(31f, 19.5f), new Vector2(31f, 20f) }, patrolSpeed: 0.5f);
+            // R4: walks the west side of the crane cabin by the mouth of C5.
+            kit.Guard("Crane Patrol", new Vector2(30.5f, 3f), new[] { new Vector2(30.5f, 3f), new Vector2(30.5f, 8f) }, patrolSpeed: 1.6f);
+            // R6: posted at the warehouse door to the pier.
+            kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 33.5f), new[] { new Vector2(29.5f, 33.5f), new Vector2(29.5f, 34f) }, patrolSpeed: 0.5f);
+            // R7: the pier patrol appears with the alarm (objective 4).
+            var pier = kit.Guard("Pier Patrol", new Vector2(38f, 33f), new[] { new Vector2(38f, 33f), new Vector2(51f, 33f) }, flashlight: true);
+            pier.gameObject.SetActive(false);
+            kit.Reveal("boat_key_found", new[] { pier.gameObject });
         }
 
         private static GameObject Container(LevelKit kit, string name, string sprite, Vector2 at) =>
