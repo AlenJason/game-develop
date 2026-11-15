@@ -187,15 +187,19 @@ namespace BreakoutIsle.Editor
                 flashlight: true, patrolSpeed: 1.6f);
         }
 
-        /// <summary>A valve: QuestAction on the closed sprite; the open sprite shows while its objective is complete.</summary>
+        /// <summary>A valve: QuestAction plus feedback that animates valve_00..03, snaps back on a wrong order and clanks.</summary>
         private static GameObject Valve(LevelKit kit, string name, string stableId, string objectiveId, string symbol, Vector2 at)
         {
             var valve = Solid(kit, name, "valve_00", at, new Vector2(0.7f, 0.5f), new Vector2(0f, -0.1f));
-            // Nudged down a hair so Y-sorting draws it over the closed valve.
-            var open = kit.Prop(name + " (open)", Theme, "valve_03", at + new Vector2(0f, -0.02f), false);
-            open.SetActive(false);
             kit.QuestAction(valve, stableId, objectiveId, "Gạt van " + symbol, "interact", 1f);
-            kit.Reveal(objectiveId, new[] { open });
+            var feedback = valve.AddComponent<SequenceResetFeedback>();
+            LevelKit.Set(feedback, "session", kit.Session);
+            LevelKit.Set(feedback, "objectiveId", objectiveId);
+            LevelKit.Set(feedback, "symbol", symbol);
+            LevelKit.Set(feedback, "spriteRenderer", valve.GetComponent<SpriteRenderer>());
+            var frames = new Sprite[4];
+            for (var i = 0; i < 4; i++) frames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "valve_" + i.ToString("00")));
+            LevelKit.SetArray(feedback, "openFrames", frames);
             return valve;
         }
 

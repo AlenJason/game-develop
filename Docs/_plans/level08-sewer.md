@@ -39,7 +39,7 @@ cảnh sát (4 cầm đèn pin) · mô tả objective dịch sang tiếng Việt
 
 - [ ] Phase 2: Gạt sai van
   - [x] Task 2.1: Event `SequenceReset` trong `ObjectiveProgress`/`LevelSession` + EditMode test: gạt sai → nhóm reset, event phát đúng một lần với `sewer-valves`. Files: `Runtime/Gameplay/ObjectiveProgress.cs`, `Runtime/Gameplay/LevelSession.cs`, `Tests/EditMode/QuestSaveProgressTests.cs`
-  - [ ] Task 2.2: `SequenceResetFeedback` trên van: sprite về `valve_00`, cho gạt lại, tiếng động 10 m, thông báo "Sai thứ tự! Các van đã khoá lại."; builder gắn vào 3 van. Files: `Runtime/Gameplay/SequenceResetFeedback.cs`, `Editor/Level08SceneBuilder.cs`
+  - [x] Task 2.2: `SequenceResetFeedback` trên van: sprite về `valve_00`, cho gạt lại, tiếng động 10 m, thông báo "Sai thứ tự! Các van đã khoá lại."; builder gắn vào 3 van. Files: `Runtime/Gameplay/SequenceResetFeedback.cs`, `Editor/Level08SceneBuilder.cs`
   - [ ] Checkpoint 2: EditMode pass; PlayMode test gạt sai một lần rồi gạt lại đúng vẫn mở được cửa chắn.
 
 - [ ] Phase 3: QA route và chuyển màn
