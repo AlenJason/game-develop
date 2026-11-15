@@ -32,5 +32,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/BreakoutIsle/Scenes/Level08_Sewer.unity
     guid: 07ea4fb58f3374319ba304c00362ed4d
+  - enabled: 1
+    path: Assets/BreakoutIsle/Scenes/Level09_NightMarket.unity
+    guid: 5e0525ebcda194247bb17acbb916d19d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

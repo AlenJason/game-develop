@@ -27,7 +27,7 @@ Như `level08-sewer.md` (build bằng `BatchCommands.BuildLevel09`).
 
 - [ ] Phase 1: Dựng map, đồ, kẻ thù tĩnh; đi hết màn được
   - [x] Task 1.1: `Level09Layout` + `Level09LayoutTests` (9 room / 11 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, flood fill từ R0). Files: `Editor/Level09Layout.cs`, `Tests/EditMode/Level09LayoutTests.cs`
-  - [ ] Task 1.2: Builder phần tile + map layout 9 room + `BatchCommands.BuildLevel09`/`CaptureLevel09` + `ConfigureCampaign`. Files: `Editor/Level09SceneBuilder.cs`, `Editor/BatchCommands.cs`
+  - [x] Task 1.2: Builder phần tile + map layout 9 room + `BatchCommands.BuildLevel09`/`CaptureLevel09` + `ConfigureCampaign`. Files: `Editor/Level09SceneBuilder.cs`, `Editor/BatchCommands.cs`
   - [ ] Task 1.3: `LevelKit.Camera` (refactor `Level02SceneBuilder` dùng chung, Màn 2 build lại không đổi hành vi) + 5 camera nối cầu dao `market_breaker` (objective 1). Test: gạt cầu dao → cả 5 camera tắt, giữ tắt sau restore. Files: `Editor/LevelKit.cs`, `Editor/Level02SceneBuilder.cs`, `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/SecurityFeatureTests.cs`
   - [ ] Task 1.4: Nội dung room theo spec: sạp, `police_desk`, `port_pass` + checkpoint `after-pass` (R6), `harbor_gate` + `AutoAdvance` (R7), 3 `dumpster`, vùng tối, 6 support. Test hành lang trống. Files: `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [ ] Task 1.5: 6 cảnh sát + 1 chó (R3 ↔ R4) + 5 người dân đứng yên; điểm tuần tra chỉ trên ô room. Dịch mô tả `Level09_Objectives`; text kết thúc chapter cho `city-10`. Files: `Editor/Level09SceneBuilder.cs`, `Data/Level09_Objectives.asset`, `Runtime/UI/GameHudController.cs`
