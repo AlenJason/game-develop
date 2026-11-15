@@ -12,6 +12,9 @@ namespace BreakoutIsle.Gameplay
         public IReadOnlyList<string> CompletedIds => _completed;
         public event Action<ObjectiveStepDefinition> Completed;
         public event Action<string> ObjectiveReset;
+        /// <summary>A step was attempted out of order: (sequence group, attempted objective). Raised once per attempt,
+        /// after the group's completed steps have been reset.</summary>
+        public event Action<string, string> SequenceReset;
 
         public ObjectiveProgress(LevelObjectiveSet definition, QuestInventory inventory)
         {
@@ -45,6 +48,7 @@ namespace BreakoutIsle.Gameplay
             if (!string.IsNullOrEmpty(step.sequenceGroupId) && !ReferenceEquals(step, NextSequenceStep(step.sequenceGroupId)))
             {
                 ResetSequence(step.sequenceGroupId);
+                SequenceReset?.Invoke(step.sequenceGroupId, step.id);
                 return false;
             }
             if (!HasPrerequisites(step) ||

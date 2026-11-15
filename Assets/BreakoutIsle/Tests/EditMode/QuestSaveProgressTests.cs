@@ -76,6 +76,36 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void Level08WrongValve_ResetsGroup_AndRaisesSequenceResetOnce()
+        {
+            var go = new GameObject("Session");
+            _objects.Add(go);
+            var session = go.AddComponent<LevelSession>();
+            SetReference(session, "objectives", AssetDatabase.LoadAssetAtPath<LevelObjectiveSet>("Assets/BreakoutIsle/Data/Level08_Objectives.asset"));
+            session.InitializeRuntimeState();
+            session.Inventory.AddQuestItem("cipher_note");
+            var resets = new List<(string, string)>();
+            var resetIds = new List<string>();
+            var messages = new List<string>();
+            session.SequenceReset += (group, id) => resets.Add((group, id));
+            session.ObjectiveReset += resetIds.Add;
+            session.MessageShown += messages.Add;
+
+            Assert.That(session.CompleteObjective("valve_a_opened"), Is.True);
+            Assert.That(resets, Is.Empty);
+            Assert.That(session.CompleteObjective("valve_c_opened"), Is.False);
+            Assert.That(resets, Is.EqualTo(new[] { ("sewer-valves", "valve_c_opened") }));
+            Assert.That(resetIds, Is.EqualTo(new[] { "valve_a_opened" }));
+            Assert.That(session.Progress.CompletedIds, Is.Empty);
+            Assert.That(messages, Does.Not.Contain("Requirements are not met."), "The reset feedback must not be overwritten.");
+
+            Assert.That(session.CompleteObjective("valve_a_opened"), Is.True);
+            Assert.That(session.CompleteObjective("valve_b_opened"), Is.True);
+            Assert.That(session.CompleteObjective("valve_c_opened"), Is.True);
+            Assert.That(resets.Count, Is.EqualTo(1));
+        }
+
+        [Test]
         public void ObjectiveCannotConsumeItemUntilAllRequirementsPass()
         {
             var definition = CreateSet(

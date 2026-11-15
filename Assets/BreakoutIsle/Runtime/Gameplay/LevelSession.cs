@@ -23,6 +23,9 @@ namespace BreakoutIsle.Gameplay
         public event Action<string> ObjectiveCompleted;
         public event Action QuestCompleted;
         public event Action<string> ObjectiveReset;
+        /// <summary>(sequence group, attempted objective) — a valve or similar was used out of order.</summary>
+        public event Action<string, string> SequenceReset;
+        private bool _sequenceJustReset;
 
         private void Awake() => InitializeRuntimeState();
 
@@ -42,6 +45,11 @@ namespace BreakoutIsle.Gameplay
                 if (Progress.Current == null) QuestCompleted?.Invoke();
             };
             Progress.ObjectiveReset += id => ObjectiveReset?.Invoke(id);
+            Progress.SequenceReset += (group, id) =>
+            {
+                _sequenceJustReset = true;
+                SequenceReset?.Invoke(group, id);
+            };
         }
 
         public void ResetForNewGame()
@@ -57,9 +65,11 @@ namespace BreakoutIsle.Gameplay
 
         public bool CompleteObjective(string objectiveId)
         {
+            _sequenceJustReset = false;
             if (Progress != null && Progress.TryComplete(objectiveId))
                 return true;
-            ShowMessage("Requirements are not met.");
+            // A broken sequence has its own feedback (SequenceResetFeedback); do not overwrite it.
+            if (!_sequenceJustReset) ShowMessage("Requirements are not met.");
             return false;
         }
 
