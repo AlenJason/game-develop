@@ -15,62 +15,65 @@ MonoBehaviour:
   levelId: city-08
   steps:
   - id: valve_a_opened
-    description: "Turn the first valve"
-    prerequisiteId: ""
+    description: "G\u1EA1t van \u25CF (th\u1EE9 nh\u1EA5t) \u1EDF k\xEAnh \u0111\xF4ng"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: "sewer-valves"
+    sequenceGroupId: sewer-valves
     sequenceIndex: 0
-    requiredQuestItemId: "cipher_note"
+    requiredQuestItemId: cipher_note
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: valve_b_opened
-    description: "Turn the second valve"
-    prerequisiteId: ""
+    description: "G\u1EA1t van \u25B2 (th\u1EE9 hai) \u1EDF k\xEAnh t\xE2y"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: "sewer-valves"
+    sequenceGroupId: sewer-valves
     sequenceIndex: 1
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: valve_c_opened
-    description: "Turn the third valve"
-    prerequisiteId: ""
+    description: "G\u1EA1t van \u25A0 (th\u1EE9 ba) \u1EDF ph\xF2ng b\u01A1m"
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: "sewer-valves"
+    sequenceGroupId: sewer-valves
     sequenceIndex: 2
-    requiredQuestItemId: ""
+    requiredQuestItemId: 
     consumeRequiredItem: 0
-    rewardQuestItemId: ""
+    rewardQuestItemId: 
   - id: maintenance_chest_key_found
-    description: "Find the maintenance chest key"
-    prerequisiteId: ""
-    requiredCompletedObjectiveIds: [valve_a_opened, valve_b_opened, valve_c_opened]
+    description: "L\u1EA5y ch\xECa kh\xF3a h\xF2m \u1EDF ph\xF2ng b\u1EA3o tr\xEC"
+    prerequisiteId: 
+    requiredCompletedObjectiveIds:
+    - valve_a_opened
+    - valve_b_opened
+    - valve_c_opened
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "cipher_note"
+    requiredQuestItemId: cipher_note
     consumeRequiredItem: 0
-    rewardQuestItemId: "sewer_chest_key"
+    rewardQuestItemId: sewer_chest_key
   - id: market_exit_key_found
-    description: "Open the chest and take the market exit key"
-    prerequisiteId: "maintenance_chest_key_found"
+    description: "M\u1EDF h\xF2m sau c\u1EEDa ch\u1EAFn l\u1EA5y ch\xECa n\u1EAFp c\u1ED1ng"
+    prerequisiteId: maintenance_chest_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "sewer_chest_key"
+    requiredQuestItemId: sewer_chest_key
     consumeRequiredItem: 1
-    rewardQuestItemId: "market_exit_key"
+    rewardQuestItemId: market_exit_key
   - id: sewer_exit_opened
-    description: "Unlock the sewer exit"
-    prerequisiteId: "market_exit_key_found"
+    description: "M\u1EDF n\u1EAFp c\u1ED1ng l\xEAn ch\u1EE3"
+    prerequisiteId: market_exit_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
-    sequenceGroupId: ""
+    sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: "market_exit_key"
+    requiredQuestItemId: market_exit_key
     consumeRequiredItem: 1
-    rewardQuestItemId: ""
+    rewardQuestItemId: 

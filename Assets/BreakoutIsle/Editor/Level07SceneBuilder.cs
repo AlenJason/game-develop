@@ -94,7 +94,7 @@ namespace BreakoutIsle.Editor
         }
 
         /// <summary>Mostly the base tile, with sparse deterministic variants so floors do not look tiled.</summary>
-        private static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB)
+        internal static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB)
         {
             var t0 = LevelKit.Tile(Theme, baseTile);
             var t1 = LevelKit.Tile(Theme, variantA);
@@ -108,7 +108,7 @@ namespace BreakoutIsle.Editor
         }
 
         // ------------------------------------------------------------------ room content (spec "Nội dung từng room")
-        private static readonly Color LampColor = new Color(1f, 0.82f, 0.52f);
+        internal static readonly Color LampColor = new Color(1f, 0.82f, 0.52f);
 
         private static void PlaceRoomContent(LevelKit kit)
         {
@@ -226,16 +226,16 @@ namespace BreakoutIsle.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static GameObject Solid(LevelKit kit, string name, string sprite, Vector2 at, Vector2? size = null, Vector2? offset = null) =>
+        internal static GameObject Solid(LevelKit kit, string name, string sprite, Vector2 at, Vector2? size = null, Vector2? offset = null) =>
             kit.Prop(name, Theme, sprite, at, true, size, offset);
 
-        private static void Lamp(LevelKit kit, string name, Vector2 at)
+        internal static void Lamp(LevelKit kit, string name, Vector2 at)
         {
             Solid(kit, name, "street_lamp", at, new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.PointLight(name + " light", at + new Vector2(0f, 1.6f), 4f, 0.85f, LampColor);
         }
 
-        private static void Dumpster(LevelKit kit, string id, Vector2 at, Vector2 exit)
+        internal static void Dumpster(LevelKit kit, string id, Vector2 at, Vector2 exit)
         {
             var dumpster = Solid(kit, "Dumpster " + id, "dumpster", at, new Vector2(2.2f, 0.8f), new Vector2(0f, 0.4f));
             kit.Hiding(dumpster, id, exit, "Trốn vào thùng rác");

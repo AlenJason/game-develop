@@ -22,8 +22,33 @@ namespace BreakoutIsle.Editor
         public static void BuildLevel05() => Run(Level05SceneBuilder.Build);
         public static void BuildLevel06() => Run(Level06SceneBuilder.Build);
         public static void BuildLevel07() => Run(() => { Level07SceneBuilder.Build(); ConfigureCampaign(); });
+        /// <summary>Interactive: open Level 7 and enter Play mode (menu, or -executeMethod without -batchmode).</summary>
+        [MenuItem("Breakout Isle/Play Level 07")]
+        public static void PlayLevel07()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/BreakoutIsle/Scenes/Level07_ShantyTown.unity");
+            EditorApplication.update += EnterPlayWhenIdle;
+        }
+
+        // Entering Play while a startup compile is pending reloads scripts mid-play; wait until the editor is idle.
+        private static void EnterPlayWhenIdle()
+        {
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+            EditorApplication.update -= EnterPlayWhenIdle;
+            EditorApplication.isPlaying = true;
+        }
+
         public static void CaptureLevel07() =>
             SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Level07_ShantyTown.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "level07_overview.png"), 24);
+        public static void BuildLevel08() => Run(() => { Level08SceneBuilder.Build(); ConfigureCampaign(); });
+        [MenuItem("Breakout Isle/Play Level 08")]
+        public static void PlayLevel08()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/BreakoutIsle/Scenes/Level08_Sewer.unity");
+            EditorApplication.update += EnterPlayWhenIdle;
+        }
+        public static void CaptureLevel08() =>
+            SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Level08_Sewer.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "level08_overview.png"), 24);
         public static void BuildMap2() => Run(() => { Level04SceneBuilder.Build(); Level05SceneBuilder.Build(); Level06SceneBuilder.Build(); ConfigureCampaign(); });
         public static void ConfigureCampaignOnly() => Run(ConfigureCampaign);
 
@@ -33,7 +58,7 @@ namespace BreakoutIsle.Editor
             var order = new[]
             {
                 "Bootstrap", "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown"
+                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer"
             };
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
             foreach (var name in order)
