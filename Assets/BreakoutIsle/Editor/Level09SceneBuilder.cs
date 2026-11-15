@@ -213,7 +213,7 @@ namespace BreakoutIsle.Editor
             kit.Dog("Alley Dog", new Vector2(19.5f, 5f), new[] { new Vector2(19.5f, 5f), new Vector2(39f, 5f) });
         }
 
-        /// <summary>Five standing bystanders (crowds come in Phase 2): stall vendors and a shopper in R1, two in R2.</summary>
+        /// <summary>Five standing bystanders and two crowds: stall vendors and a shopper in R1, two in R2.</summary>
         private static void PlaceCivilians(LevelKit kit)
         {
             kit.Civilian("Vendor South Row", new Vector2(10.5f, 15.6f), "Civilian02", new[] { Vector2.up, Vector2.left });
@@ -221,6 +221,12 @@ namespace BreakoutIsle.Editor
             kit.Civilian("Stall Shopper", new Vector2(8f, 19.5f), "Civilian03", new[] { Vector2.left, Vector2.right });
             kit.Civilian("Square Onlooker West", new Vector2(20.5f, 21.8f), "Civilian04", new[] { Vector2.down, Vector2.right });
             kit.Civilian("Square Onlooker East", new Vector2(32.5f, 21.8f), "Civilian05", new[] { Vector2.down, Vector2.left });
+            // Crowd A stands between the stall rows; crowd B strolls a loop round the centre of the square.
+            kit.Crowd("Crowd A", new Vector2(7.5f, 20f), new[] { "Civilian01", "Civilian04", "Civilian05", "Civilian02" });
+            kit.Crowd("Crowd B", new Vector2(24.5f, 19f), new[] { "Civilian03", "Civilian05", "Civilian01", "Civilian04" }, new[]
+            {
+                new Vector2(24.5f, 19f), new Vector2(28.5f, 19f), new Vector2(28.5f, 22f), new Vector2(24.5f, 22f)
+            });
         }
 
         private static void Stall(LevelKit kit, string name, string sprite, Vector2 at) =>

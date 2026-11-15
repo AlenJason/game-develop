@@ -338,6 +338,31 @@ namespace BreakoutIsle.Editor
             return witness;
         }
 
+        /// <summary>Bystander cluster: a moving trigger shadow with witnesses around it; nothing in it blocks movement.</summary>
+        public CrowdCluster Crowd(string name, Vector2 center, string[] looks, Vector2[] route = null, float radius = 2f, float walkSpeed = 0.6f)
+        {
+            var go = new GameObject(name);
+            go.transform.position = center;
+            go.AddComponent<Rigidbody2D>().bodyType = RigidbodyType2D.Kinematic;
+            go.AddComponent<DarkZone>();
+            var zone = go.AddComponent<CircleCollider2D>();
+            zone.isTrigger = true;
+            zone.radius = radius;
+            var crowd = go.AddComponent<CrowdCluster>();
+            Set(crowd, "radius", radius);
+            Set(crowd, "walkSpeed", walkSpeed);
+            SetVectors(crowd, "route", route ?? System.Array.Empty<Vector2>());
+            for (var i = 0; i < looks.Length; i++)
+            {
+                var angle = i * Mathf.PI * 2f / looks.Length;
+                var offset = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * radius * 0.55f;
+                var member = Civilian(name + " " + (i + 1), center + offset, looks[i], new[] { -offset.normalized, Vector2.down });
+                member.GetComponent<CapsuleCollider2D>().isTrigger = true;
+                member.transform.SetParent(go.transform, true);
+            }
+            return crowd;
+        }
+
         public PoliceDogBrain Dog(string name, Vector2 position, Vector2[] route)
         {
             var go = new GameObject(name);
