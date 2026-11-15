@@ -235,6 +235,36 @@ namespace BreakoutIsle.UI
             }
             if (alertText != null && motor != null)
                 alertText.text = stealth != null && stealth.IsHidden ? "ĐANG ẨN" : motor.IsSneaking ? "ĐI NHẸ" : string.Empty;
+            UpdateFinaleClock();
+        }
+
+        private Text _finaleClock;
+        public Text FinaleClockText => _finaleClock;
+
+        public static string FormatClock(float seconds)
+        {
+            var whole = Mathf.CeilToInt(Mathf.Max(0f, seconds));
+            return (whole / 60) + ":" + (whole % 60).ToString("00");
+        }
+
+        /// <summary>Level 10 finale: a big countdown at the top centre while the clock runs.</summary>
+        private void UpdateFinaleClock()
+        {
+            var finale = FinaleCountdown.Active;
+            var running = finale != null && finale.Clock.Running;
+            if (running && _finaleClock == null && alertText != null)
+            {
+                _finaleClock = Instantiate(alertText, alertText.canvas.transform);
+                _finaleClock.name = "Finale Clock";
+                var rect = _finaleClock.rectTransform;
+                rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 1f);
+                rect.anchoredPosition = new Vector2(0f, -12f);
+                rect.sizeDelta = new Vector2(320f, 72f);
+                _finaleClock.alignment = TextAnchor.UpperCenter;
+                _finaleClock.fontSize = Mathf.Max(32, alertText.fontSize * 2);
+                _finaleClock.color = new Color(1f, 0.42f, 0.32f);
+            }
+            if (_finaleClock != null) _finaleClock.text = running ? FormatClock(finale.Clock.Remaining) : string.Empty;
         }
 
         public void TogglePause()

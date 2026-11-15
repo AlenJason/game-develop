@@ -37,7 +37,7 @@ Như `level08-sewer.md` (build bằng `BatchCommands.BuildLevel10`).
 - [ ] Phase 2: Finale 60 giây
   - [x] Task 2.1: `FinaleCountdown` + `FinaleMath` + EditMode test (bắt đầu đúng 60 s, hết giờ phát sự kiện một lần, reset về 60 s khi retry, dừng khi objective 5). Files: `Runtime/Gameplay/FinaleCountdown.cs`, `Runtime/Gameplay/ForestGameplayResetter.cs`, `Tests/EditMode/FinaleCountdownTests.cs`
   - [x] Task 2.2: Báo động toàn khu (giữ Nghi ngờ suốt finale), bật cảnh sát cầu tàu, `alarm_light` nhấp nháy, `music.chase`; builder gắn vào scene. Files: `Runtime/Gameplay/FinaleCountdown.cs`, `Editor/Level10SceneBuilder.cs`
-  - [ ] Task 2.3: Đồng hồ trên HUD. Files: `Runtime/UI/GameHudController.cs`
+  - [x] Task 2.3: Đồng hồ trên HUD. Files: `Runtime/UI/GameHudController.cs`
   - [ ] Checkpoint 2: EditMode + PlayMode pass; PlayMode: đứng yên sau objective 4 → hết giờ → bị bắt → retry ở `after-boat-key` với 60 s và còn `boat_key`.
 
 - [ ] Phase 3: QA route và phá đảo

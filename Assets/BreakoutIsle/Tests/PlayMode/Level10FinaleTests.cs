@@ -53,6 +53,9 @@ namespace BreakoutIsle.Tests
             var seen = new HashSet<string>();
             for (var t = 0f; t < 1.2f; t += Time.deltaTime) { seen.Add(lamp.sprite.name); yield return null; }
             Assert.That(seen.Count, Is.EqualTo(2), "Alarm lamps flash during the finale.");
+            var hud = Object.FindAnyObjectByType<UI.GameHudController>();
+            Assert.That(hud.FinaleClockText, Is.Not.Null, "The HUD shows the finale clock.");
+            Assert.That(hud.FinaleClockText.text, Does.Match(@"^0:5\d$"));
         }
 
         [UnityTest, Timeout(180000)]

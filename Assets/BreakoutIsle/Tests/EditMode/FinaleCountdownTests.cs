@@ -6,6 +6,14 @@ namespace BreakoutIsle.Tests
     public sealed class FinaleCountdownTests
     {
         [Test]
+        public void HudClock_ShowsMinutesAndSeconds_RoundingUp()
+        {
+            Assert.That(UI.GameHudController.FormatClock(60f), Is.EqualTo("1:00"));
+            Assert.That(UI.GameHudController.FormatClock(42.3f), Is.EqualTo("0:43"));
+            Assert.That(UI.GameHudController.FormatClock(0f), Is.EqualTo("0:00"));
+        }
+
+        [Test]
         public void Start_GivesExactlySixtySeconds()
         {
             var clock = new FinaleClock();
