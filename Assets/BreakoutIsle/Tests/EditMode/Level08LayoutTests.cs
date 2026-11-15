@@ -92,6 +92,61 @@ namespace BreakoutIsle.Tests
             Assert.That(seen.Any(c => Level08Layout.AreaAt(c) == "R5"), Is.True);
         }
 
+        private const string ScenePath = "Assets/BreakoutIsle/Scenes/Level08_Sewer.unity";
+
+        [Test]
+        public void BuiltScene_KeepsCorridorsFreeOfGameplayObjects()
+        {
+            WithScene(scene =>
+            {
+                var offenders = new List<string>();
+                foreach (var root in scene.GetRootGameObjects())
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                {
+                    var go = t.gameObject;
+                    var gameplay = go.GetComponent<Gameplay.IPlayerInteractable>() != null || go.GetComponent<Gameplay.HidingSpot>() != null ||
+                                   go.GetComponent<Gameplay.CheckpointAnchor>() != null || go.GetComponent<Gameplay.DarkZone>() != null ||
+                                   go.GetComponent<Gameplay.SupportItemPickup>() != null ||
+                                   (go.GetComponent<SpriteRenderer>() != null && go.GetComponent<Gameplay.GuardBrain>() == null &&
+                                    go.GetComponentInParent<Gameplay.PlayerInteractor>() == null && go.GetComponentInParent<Gameplay.GuardBrain>() == null);
+                    if (gameplay && Level08Layout.IsCorridorCell(t.position)) offenders.Add(go.name + " @ " + (Vector2)t.position);
+                }
+                Assert.That(offenders, Is.Empty, "Corridors must only be for walking.");
+            });
+        }
+
+        [Test]
+        public void BuiltScene_PlacesValvesBarrierChestAndExitInTheirRooms()
+        {
+            WithScene(scene =>
+            {
+                string RoomOf(string name)
+                {
+                    var go = scene.GetRootGameObjects().FirstOrDefault(g => g.name == name);
+                    Assert.That(go, Is.Not.Null, name + " is missing");
+                    return Level08Layout.AreaAt(Vector2Int.FloorToInt(go.transform.position));
+                }
+                Assert.That(RoomOf("Valve Circle"), Is.EqualTo("R4"));
+                Assert.That(RoomOf("Valve Triangle"), Is.EqualTo("R1"));
+                Assert.That(RoomOf("Valve Square"), Is.EqualTo("R2"));
+                Assert.That(RoomOf("Maintenance Chest Key"), Is.EqualTo("R5"));
+                Assert.That(RoomOf("Sewer Barrier"), Is.EqualTo("R6"));
+                Assert.That(RoomOf("Maintenance Chest"), Is.EqualTo("R6"));
+                Assert.That(RoomOf("Market Manhole (closed)"), Is.EqualTo("R7"));
+                var hiding = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true))
+                    .Select(h => Level08Layout.AreaAt(Vector2Int.FloorToInt(h.transform.position))).OrderBy(id => id);
+                Assert.That(hiding, Is.EqualTo(new[] { "R2", "R5" }));
+            });
+        }
+
+        private static void WithScene(System.Action<UnityEngine.SceneManagement.Scene> check)
+        {
+            if (!System.IO.File.Exists(ScenePath)) Assert.Ignore("Level 8 scene has not been built yet.");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try { check(scene); }
+            finally { UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true); }
+        }
+
         private static HashSet<Vector2Int> Flood(HashSet<Vector2Int> walkable)
         {
             var start = new Vector2Int(Level08Layout.Rooms[0].Area.Left, Level08Layout.Rooms[0].Area.Bottom);

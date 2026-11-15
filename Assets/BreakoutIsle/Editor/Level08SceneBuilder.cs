@@ -35,6 +35,7 @@ namespace BreakoutIsle.Editor
                 "Mở nắp cống lên chợ"
             }, new Vector2(5.5f, 4.5f), "city-08-start");
             kit.Ambience("ambience.city");
+            PlaceRoomContent(kit);
 
             kit.Finish(MapLayout(), "8 rooms + 9 corridors split by water channels: three valves, barrier, chest, manhole exit.");
         }
@@ -92,6 +93,83 @@ namespace BreakoutIsle.Editor
             }
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
+        }
+
+        // ------------------------------------------------------------------ room content (spec "Nội dung từng room")
+        private static readonly Color SewerLight = new Color(0.62f, 0.86f, 0.8f);
+
+        private static void PlaceRoomContent(LevelKit kit)
+        {
+            // R0 Entrance — Rook climbs down from Level 7's open manhole; a drum for cover, shadow in the east corner.
+            kit.Dressing("Manhole above (open)", Theme, "manhole_03", new Vector2(5.5f, 5.1f), -8);
+            Solid(kit, "Entrance Drum", "oil_drum_00", new Vector2(9.4f, 7.4f), new Vector2(0.6f, 0.5f));
+            kit.PointLight("Entrance shaft light", new Vector2(5.5f, 5.6f), 3.5f, 0.8f, SewerLight);
+            kit.DarkZone(new Vector2(9.5f, 3.5f), new Vector2(3f, 3f), "Entrance shadow");
+
+            // R1 West channel — valve ▲ on the west bank, crates on the east bank, shadow along the west bank.
+            Valve(kit, "Valve Triangle", "city-08-valve-triangle", "valve_b_opened", "▲", new Vector2(4.5f, 21.5f));
+            Solid(kit, "West Bank Crates", "crate_stack", new Vector2(10.5f, 23.2f));
+            kit.SupportPickup("West Stone", "stone", new Vector2(3.5f, 15.5f), "city-08-stone-west");
+            kit.DarkZone(new Vector2(4f, 20f), new Vector2(4f, 10f), "West bank shadow");
+
+            // R2 Pump room — valve ■, drums and crates, a dumpster to hide in (south-west corner).
+            Valve(kit, "Valve Square", "city-08-valve-square", "valve_c_opened", "■", new Vector2(25.5f, 7.5f));
+            Solid(kit, "Pump Drum A", "oil_drum_00", new Vector2(19f, 7.4f), new Vector2(0.6f, 0.5f));
+            Solid(kit, "Pump Drum B", "oil_drum_01", new Vector2(20.2f, 7.4f), new Vector2(0.6f, 0.5f));
+            Solid(kit, "Pump Crates", "crate_stack", new Vector2(26.8f, 2.9f));
+            Dumpster(kit, "city-08-dumpster-pump", new Vector2(19.8f, 2.4f), new Vector2(19.8f, 4.3f));
+            kit.SupportPickup("Pump Can", "tin_can", new Vector2(23f, 3.5f), "city-08-can-pump");
+            kit.PointLight("Pump room bulb", new Vector2(23f, 6f), 4.5f, 0.8f, LampColor);
+
+            // R3 Junction — hub with two grate bridges; shadow over the north half.
+            Solid(kit, "Junction Drum", "oil_drum_01", new Vector2(29.6f, 22.4f), new Vector2(0.6f, 0.5f));
+            kit.DarkZone(new Vector2(24.5f, 22f), new Vector2(13f, 4f), "Junction north shadow");
+
+            // R4 East channel — valve ● on the west bank (the channel blocks the east half).
+            Valve(kit, "Valve Circle", "city-08-valve-circle", "valve_a_opened", "●", new Vector2(39.5f, 20.5f));
+            kit.SupportPickup("East Bottle", "glass_bottle", new Vector2(41.5f, 15.5f), "city-08-bottle-east");
+
+            // R5 Maintenance room — the chest key on the shelf (needs all three valves), a dumpster.
+            Solid(kit, "Maintenance Shelf", "crate_stack", new Vector2(45.6f, 6.6f));
+            kit.QuestPickup("Maintenance Chest Key", "brass_key", new Vector2(44.4f, 6.5f), "city-08-chest-key", "sewer_chest_key",
+                "maintenance_chest_key_found", "Lấy chìa khóa hòm bảo trì");
+            Dumpster(kit, "city-08-dumpster-maintenance", new Vector2(39f, 2.4f), new Vector2(39f, 4.3f));
+            kit.SupportPickup("Maintenance Energy", "energy_drink", new Vector2(41.5f, 7.2f), "city-08-energy-maintenance");
+            kit.PointLight("Maintenance bulb", new Vector2(42f, 6f), 4.5f, 0.75f, LampColor);
+
+            // R6 Barrier vault — the barrier opens with the third valve; the chest holds the market exit key (checkpoint).
+            var b = Level08Layout.Barrier;
+            kit.Gate("Sewer Barrier", Theme, "sewer_barrier_", new Vector2((b.Left + b.Right + 1) * 0.5f, b.Bottom), "city-08-barrier",
+                "valve_c_opened", "Cửa chắn cống", true, new Vector2(b.Right - b.Left + 1, 0.9f), new Vector2(0f, 0.45f));
+            var chest = kit.Chest("Maintenance Chest", new Vector2(24.5f, 32.2f), "city-08-chest", "market_exit_key_found", "Mở hòm bảo trì");
+            var frames = new Sprite[4];
+            for (var i = 0; i < 4; i++) frames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "maintenance_chest_" + i.ToString("00")));
+            chest.GetComponent<SpriteRenderer>().sprite = frames[0];
+            LevelKit.SetArray(chest, "openFrames", frames);
+            kit.Checkpoint("after-chest", new Vector2(24.5f, 30f), "market_exit_key_found");
+
+            // R7 Market exit — the manhole up to the night market (objective 6).
+            var manholeClosed = kit.Dressing("Market Manhole (closed)", Theme, "manhole_00", new Vector2(43.5f, 31.2f), -8);
+            var manholeOpen = kit.Dressing("Market Manhole (open)", Theme, "manhole_03", new Vector2(43.5f, 31.2f), -8);
+            manholeOpen.SetActive(false);
+            kit.QuestAction(manholeClosed, "city-08-manhole", "sewer_exit_opened", "Mở nắp cống lên chợ", "interact", 1.1f);
+            kit.Reveal("sewer_exit_opened", new[] { manholeOpen }, new[] { manholeClosed });
+            kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook trèo lên chợ đêm…");
+            Solid(kit, "Exit Alarm Light", "alarm_light_00", new Vector2(38f, 32.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            kit.PointLight("Exit alarm glow", new Vector2(38f, 33.2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
+            kit.PointLight("Exit shaft light", new Vector2(43.5f, 32f), 3.5f, 0.8f, SewerLight);
+        }
+
+        /// <summary>A valve: QuestAction on the closed sprite; the open sprite shows while its objective is complete.</summary>
+        private static GameObject Valve(LevelKit kit, string name, string stableId, string objectiveId, string symbol, Vector2 at)
+        {
+            var valve = Solid(kit, name, "valve_00", at, new Vector2(0.7f, 0.5f), new Vector2(0f, -0.1f));
+            // Nudged down a hair so Y-sorting draws it over the closed valve.
+            var open = kit.Prop(name + " (open)", Theme, "valve_03", at + new Vector2(0f, -0.02f), false);
+            open.SetActive(false);
+            kit.QuestAction(valve, stableId, objectiveId, "Gạt van " + symbol, "interact", 1f);
+            kit.Reveal(objectiveId, new[] { open });
+            return valve;
         }
 
         // ------------------------------------------------------------------ map
