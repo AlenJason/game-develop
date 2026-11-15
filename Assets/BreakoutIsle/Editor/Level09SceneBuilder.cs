@@ -32,6 +32,7 @@ namespace BreakoutIsle.Editor
                 "Dùng thẻ mở cổng ra bến cảng"
             }, new Vector2(5.5f, 4.5f), "city-09-start");
             kit.Ambience("ambience.city");
+            PlaceCamerasAndBreaker(kit);
 
             kit.Finish(MapLayout(), "9 rooms + 11 corridors: breaker, records room pass, harbor gate.");
         }
@@ -103,6 +104,22 @@ namespace BreakoutIsle.Editor
             }
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
+        }
+
+        // ------------------------------------------------------------------ cameras (objective 1)
+        private static void PlaceCamerasAndBreaker(LevelKit kit)
+        {
+            // zRotation: 0 looks north, 90 west, 180 south, 270 east.
+            var cameras = new MonoBehaviour[]
+            {
+                kit.SecurityCameraAt("Camera Stalls North", new Vector2(4.5f, 25.6f), 180f),
+                kit.SecurityCameraAt("Camera Stalls East", new Vector2(13.4f, 24.6f), 135f),
+                kit.SecurityCameraAt("Camera Square North-West", new Vector2(19.6f, 25.6f), 225f),
+                kit.SecurityCameraAt("Camera Square South-East", new Vector2(33.4f, 14.4f), 45f),
+                kit.SecurityCameraAt("Camera Station Door", new Vector2(38.6f, 23.6f), 180f),
+            };
+            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(25.5f, 7.4f),
+                "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
         }
 
         // ------------------------------------------------------------------ map

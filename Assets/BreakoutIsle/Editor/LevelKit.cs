@@ -547,6 +547,35 @@ namespace BreakoutIsle.Editor
             return power;
         }
 
+        /// <summary>Wall-mounted security camera (Prison camera sprite) that sweeps and reports the player to guards.
+        /// zRotation 0 looks north, 180 south. Static so hand-written builders (Level 2) share it.</summary>
+        public static SecurityCamera SecurityCameraAt(string name, Vector2 position, float zRotation, LayerMask obstacleMask,
+            PlayerStealthState player, float range = 6f, float fieldOfView = 60f)
+        {
+            var go = new GameObject(name);
+            go.transform.position = position;
+            go.layer = LayerMask.NameToLayer("Ignore Raycast");
+            go.transform.rotation = Quaternion.Euler(0f, 0f, zRotation);
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = SpriteAt(PropPath("Prison", "camera_00"));
+            renderer.sortingLayerName = "Actors";
+            go.AddComponent<YSortRenderer>();
+            var camera = go.AddComponent<SecurityCamera>();
+            Set(camera, "player", player);
+            Set(camera, "obstacleMask", obstacleMask);
+            Set(camera, "fieldOfViewDegrees", fieldOfView);
+            Set(camera, "detectionRange", range);
+            Set(camera, "guardReportRadius", 15f);
+            var cone = new GameObject("Clipped view cone", typeof(MeshFilter), typeof(MeshRenderer), typeof(SecurityCameraCone));
+            cone.transform.SetParent(go.transform, false);
+            cone.transform.localPosition = Vector3.zero;
+            cone.GetComponent<SecurityCameraCone>().Configure(camera, obstacleMask);
+            return camera;
+        }
+
+        public SecurityCamera SecurityCameraAt(string name, Vector2 position, float zRotation) =>
+            SecurityCameraAt(name, position, zRotation, VisionMask, Player.GetComponent<PlayerStealthState>());
+
         public HidingSpot Hiding(GameObject go, string stableId, Vector2 exitPosition, string prompt = "Ẩn nấp")
         {
             go.layer = LayerMask.NameToLayer("Hiding");

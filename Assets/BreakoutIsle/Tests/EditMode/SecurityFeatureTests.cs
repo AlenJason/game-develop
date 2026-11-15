@@ -79,6 +79,36 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void Level09Breaker_CutsAllFiveCameras_AndRestoredStateKeepsThemOff()
+        {
+            const string path = "Assets/BreakoutIsle/Scenes/Level09_NightMarket.unity";
+            if (!System.IO.File.Exists(path)) Assert.Ignore("Level 9 scene has not been built yet.");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(path, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try
+            {
+                var cameras = new List<SecurityCamera>();
+                PowerSwitchInteractable breaker = null;
+                foreach (var root in scene.GetRootGameObjects())
+                {
+                    cameras.AddRange(root.GetComponentsInChildren<SecurityCamera>(true));
+                    breaker = breaker != null ? breaker : root.GetComponentInChildren<PowerSwitchInteractable>(true);
+                }
+                Assert.That(cameras.Count, Is.EqualTo(5));
+                Assert.That(breaker, Is.Not.Null);
+                InvokePrivate(breaker, "Awake");
+                Assert.That(cameras.TrueForAll(c => c.IsPowered), Is.True, "Cameras start powered.");
+
+                WorldStateRegistry.Restore(new IPersistedWorldState[] { breaker },
+                    new[] { new WorldEntityRecord { stableId = "city-09-breaker", state = "off" } });
+                Assert.That(cameras.TrueForAll(c => !c.IsPowered), Is.True, "A restored cut breaker keeps every camera off.");
+            }
+            finally
+            {
+                UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true);
+            }
+        }
+
+        [Test]
         public void ChestConsumesLaundryKeyRewardsYardKeyAndRestoresItsOpenVisualState()
         {
             var session = CreateSession(new ObjectiveStepDefinition

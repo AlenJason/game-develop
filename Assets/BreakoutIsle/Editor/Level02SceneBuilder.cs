@@ -245,23 +245,8 @@ namespace BreakoutIsle.Editor
         }
 
         private static SecurityCamera CreateSecurityCamera(string name, Vector2 position, float zRotation,
-            LayerMask obstacleMask, PlayerStealthState player)
-        {
-            var go = MakeProp(name, "camera_00", position, false);
-            go.layer = LayerMask.NameToLayer("Ignore Raycast");
-            go.transform.rotation = Quaternion.Euler(0f, 0f, zRotation);
-            var camera = go.AddComponent<SecurityCamera>();
-            Set(camera, "player", player);
-            Set(camera, "obstacleMask", obstacleMask);
-            Set(camera, "fieldOfViewDegrees", 60f);
-            Set(camera, "detectionRange", 6f);
-            Set(camera, "guardReportRadius", 15f);
-            var cone = new GameObject("Clipped view cone", typeof(MeshFilter), typeof(MeshRenderer), typeof(SecurityCameraCone));
-            cone.transform.SetParent(go.transform, false);
-            cone.transform.localPosition = Vector3.zero;
-            cone.GetComponent<SecurityCameraCone>().Configure(camera, obstacleMask);
-            return camera;
-        }
+            LayerMask obstacleMask, PlayerStealthState player) =>
+            LevelKit.SecurityCameraAt(name, position, zRotation, obstacleMask, player);
 
         private static LevelObjectiveSet PrepareObjectives()
         {
