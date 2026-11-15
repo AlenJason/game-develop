@@ -20,6 +20,8 @@ namespace BreakoutIsle.Gameplay
             MeatDistractionSource.ResetAllTransientSources();
             PoliceDogBrain.ResetAllTransientState();
             PawnshopOwner.ResetAllTransientState();
+            foreach (var crowd in Object.FindObjectsByType<CrowdCluster>(FindObjectsSortMode.None))
+                if (crowd != null) crowd.ResetToHome();
             foreach (var modifiers in Object.FindObjectsByType<PlayerMovementModifiers>(FindObjectsSortMode.None))
                 if (modifiers != null) modifiers.ResetTransientState();
         }
