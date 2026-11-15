@@ -139,6 +139,30 @@ namespace BreakoutIsle.Tests
             });
         }
 
+        [Test]
+        public void BuiltScene_HasFivePolice_FourWithFlashlights_PatrollingDryRoomCells()
+        {
+            WithScene(scene =>
+            {
+                var walkable = Level08Layout.WalkableCells();
+                var guards = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.GuardBrain>(true)).ToList();
+                Assert.That(guards.Count, Is.EqualTo(5));
+                Assert.That(guards.Count(g => g.GetComponentInChildren<Gameplay.GuardFlashlight>(true) != null), Is.EqualTo(4));
+                foreach (var guard in guards)
+                {
+                    var points = new UnityEditor.SerializedObject(guard).FindProperty("patrolPoints");
+                    Assert.That(points.arraySize, Is.GreaterThan(0), guard.name + " has no patrol route");
+                    for (var i = 0; i < points.arraySize; i++)
+                    {
+                        var p = ((Transform)points.GetArrayElementAtIndex(i).objectReferenceValue).position;
+                        var cell = new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
+                        Assert.That(walkable.Contains(cell) && !Level08Layout.IsCorridorCell(p), Is.True,
+                            $"{guard.name} waypoint {i} at {(Vector2)p} is not on a dry room cell");
+                    }
+                }
+            });
+        }
+
         private static void WithScene(System.Action<UnityEngine.SceneManagement.Scene> check)
         {
             if (!System.IO.File.Exists(ScenePath)) Assert.Ignore("Level 8 scene has not been built yet.");

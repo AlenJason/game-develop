@@ -36,6 +36,7 @@ namespace BreakoutIsle.Editor
             }, new Vector2(5.5f, 4.5f), "city-08-start");
             kit.Ambience("ambience.city");
             PlaceRoomContent(kit);
+            PlaceGuards(kit);
 
             kit.Finish(MapLayout(), "8 rooms + 9 corridors split by water channels: three valves, barrier, chest, manhole exit.");
         }
@@ -158,6 +159,29 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Exit Alarm Light", "alarm_light_00", new Vector2(38f, 32.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.PointLight("Exit alarm glow", new Vector2(38f, 33.2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
             kit.PointLight("Exit shaft light", new Vector2(43.5f, 32f), 3.5f, 0.8f, SewerLight);
+        }
+
+        /// <summary>Five police, four with flashlights; every waypoint sits on a dry room cell.</summary>
+        private static void PlaceGuards(LevelKit kit)
+        {
+            // R1: east bank, crosses the grate bridge to look over the west bank (valve ▲).
+            kit.Guard("West Channel Patrol", new Vector2(10.4f, 23.4f), new[]
+            {
+                new Vector2(10.4f, 23.4f), new Vector2(10.4f, 18.6f), new Vector2(3.4f, 18.6f), new Vector2(10.4f, 18.6f)
+            }, flashlight: true);
+            // R2: paces between the valve side of the pump room and the C9 pipe mouth.
+            kit.Guard("Pump Room Patrol", new Vector2(19.6f, 5.6f), new[] { new Vector2(19.6f, 5.6f), new Vector2(27.2f, 5.4f) });
+            // R3: south half, out over the west bridge and back.
+            kit.Guard("Junction Patrol", new Vector2(29.4f, 15.4f), new[]
+            {
+                new Vector2(29.4f, 15.4f), new Vector2(19.6f, 15.4f), new Vector2(20.9f, 16.8f), new Vector2(20.9f, 21.2f), new Vector2(20.9f, 16.8f)
+            }, flashlight: true);
+            // R5: short beat in front of the shelf with the chest key.
+            kit.Guard("Maintenance Watch", new Vector2(40.2f, 5.6f), new[] { new Vector2(40.2f, 5.6f), new Vector2(43.6f, 5.6f) },
+                flashlight: true, patrolSpeed: 1.6f);
+            // R7: slow beat in front of the market manhole.
+            kit.Guard("Market Exit Watch", new Vector2(39.6f, 30.4f), new[] { new Vector2(39.6f, 30.4f), new Vector2(42.4f, 29.4f) },
+                flashlight: true, patrolSpeed: 1.6f);
         }
 
         /// <summary>A valve: QuestAction on the closed sprite; the open sprite shows while its objective is complete.</summary>
