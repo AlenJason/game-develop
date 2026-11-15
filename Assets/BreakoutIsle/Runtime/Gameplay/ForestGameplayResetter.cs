@@ -22,6 +22,8 @@ namespace BreakoutIsle.Gameplay
             PawnshopOwner.ResetAllTransientState();
             foreach (var crowd in Object.FindObjectsByType<CrowdCluster>(FindObjectsSortMode.None))
                 if (crowd != null) crowd.ResetToHome();
+            foreach (var finale in Object.FindObjectsByType<FinaleCountdown>(FindObjectsSortMode.None))
+                if (finale != null) finale.ResetForRetry();
             foreach (var modifiers in Object.FindObjectsByType<PlayerMovementModifiers>(FindObjectsSortMode.None))
                 if (modifiers != null) modifiers.ResetTransientState();
         }
