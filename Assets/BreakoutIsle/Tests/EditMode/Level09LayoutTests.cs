@@ -90,6 +90,26 @@ namespace BreakoutIsle.Tests
             });
         }
 
+        [Test]
+        public void BuiltScene_PlacesBreakerPassAndGateInTheirRooms()
+        {
+            WithScene(scene =>
+            {
+                string RoomOf(string name)
+                {
+                    var go = scene.GetRootGameObjects().FirstOrDefault(g => g.name == name);
+                    Assert.That(go, Is.Not.Null, name + " is missing");
+                    return Level09Layout.AreaAt(Vector2Int.FloorToInt(go.transform.position));
+                }
+                Assert.That(RoomOf("Market Breaker"), Is.EqualTo("R3"));
+                Assert.That(RoomOf("Harbor Pass"), Is.EqualTo("R6"));
+                Assert.That(RoomOf("Harbor Gate"), Is.EqualTo("R7"));
+                var hiding = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true))
+                    .Select(h => Level09Layout.AreaAt(Vector2Int.FloorToInt(h.transform.position))).OrderBy(id => id);
+                Assert.That(hiding, Is.EqualTo(new[] { "R0", "R3", "R4" }));
+            });
+        }
+
         private static void WithScene(System.Action<UnityEngine.SceneManagement.Scene> check)
         {
             if (!System.IO.File.Exists(ScenePath)) Assert.Ignore("Level 9 scene has not been built yet.");

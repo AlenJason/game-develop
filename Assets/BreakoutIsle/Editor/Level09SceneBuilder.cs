@@ -33,6 +33,7 @@ namespace BreakoutIsle.Editor
             }, new Vector2(5.5f, 4.5f), "city-09-start");
             kit.Ambience("ambience.city");
             PlaceCamerasAndBreaker(kit);
+            PlaceRoomContent(kit);
 
             kit.Finish(MapLayout(), "9 rooms + 11 corridors: breaker, records room pass, harbor gate.");
         }
@@ -121,6 +122,79 @@ namespace BreakoutIsle.Editor
             kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(25.5f, 7.4f),
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
         }
+
+        // ------------------------------------------------------------------ room content (spec "Nội dung từng room")
+        private static void PlaceRoomContent(LevelKit kit)
+        {
+            // R0 Sewer exit — Rook climbs out of the open manhole; a dumpster to hide in.
+            kit.Dressing("Manhole below (open)", Theme, "manhole_03", new Vector2(5.5f, 5.1f), -8);
+            Lamp(kit, "Exit Lamp", new Vector2(2.8f, 7.6f));
+            Dumpster(kit, "city-09-dumpster-exit", new Vector2(7.6f, 7.0f), new Vector2(7.6f, 6.0f));
+
+            // R1 West stalls — two rows of stalls (crowd A stands between them), throwables.
+            Stall(kit, "Stall Row South West", "market_stall_00", new Vector2(4.5f, 16.6f));
+            Stall(kit, "Stall Row South East", "market_stall_01", new Vector2(10.5f, 16.6f));
+            Stall(kit, "Stall Row North West", "market_stall_01", new Vector2(4.5f, 22.6f));
+            Stall(kit, "Stall Row North East", "market_stall_00", new Vector2(10.5f, 22.6f));
+            kit.SupportPickup("Stalls Firecracker", "firecracker", new Vector2(12.5f, 19.5f), "city-09-firecracker-stalls");
+            kit.SupportPickup("Stalls Can", "tin_can", new Vector2(2.8f, 19.5f), "city-09-can-stalls");
+
+            // R2 Central square — four lamps, bollards, two stalls; crowd B circles the centre.
+            Lamp(kit, "Square Lamp NW", new Vector2(19.8f, 24.6f));
+            Lamp(kit, "Square Lamp NE", new Vector2(33.2f, 24.6f));
+            Lamp(kit, "Square Lamp SW", new Vector2(19.8f, 14.4f));
+            Lamp(kit, "Square Lamp SE", new Vector2(31.6f, 14.4f));
+            Stall(kit, "Square Stall West", "market_stall_00", new Vector2(22f, 22.6f));
+            Stall(kit, "Square Stall East", "market_stall_01", new Vector2(31f, 22.6f));
+            Bollard(kit, "Square Bollard A", new Vector2(25f, 15.4f));
+            Bollard(kit, "Square Bollard B", new Vector2(28f, 15.4f));
+            kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(32.6f, 16f), "city-09-bottle-square");
+
+            // R3 Power alley — breaker (placed with the cameras), a dumpster, shadow along the north wall, meat for the dog.
+            Dumpster(kit, "city-09-dumpster-alley", new Vector2(18.2f, 7.0f), new Vector2(18.2f, 6.0f));
+            kit.DarkZone(new Vector2(21.5f, 7.5f), new Vector2(11f, 2f), "Power alley north shadow");
+            kit.SupportPickup("Alley Meat", "meat", new Vector2(17.2f, 2.8f), "city-09-meat-alley");
+
+            // R4 Station yard — crates and drums by the back door, a dumpster.
+            Solid(kit, "Yard Crates", "crate_stack", new Vector2(34f, 8.4f));
+            Solid(kit, "Yard Drum", "oil_drum_00", new Vector2(35.2f, 8.4f), new Vector2(0.6f, 0.5f));
+            Dumpster(kit, "city-09-dumpster-yard", new Vector2(37.6f, 2.4f), new Vector2(37.6f, 4.2f));
+            kit.SupportPickup("Yard Stone", "stone", new Vector2(41.6f, 3f), "city-09-stone-yard");
+
+            // R5 Police station — desks and a filing stack; no hiding.
+            Solid(kit, "Station Desk A", "police_desk", new Vector2(41.5f, 22.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Solid(kit, "Station Desk B", "police_desk", new Vector2(44.5f, 17.6f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Solid(kit, "Station Files", "crate_stack", new Vector2(45.8f, 24.4f));
+            kit.PointLight("Station lights", new Vector2(42f, 21f), 6f, 0.8f, new Color(0.85f, 0.9f, 1f));
+
+            // R6 Records room — the harbor pass on the desk (objective 2) and the level's checkpoint.
+            Solid(kit, "Records Desk", "police_desk", new Vector2(51.5f, 22.8f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            kit.QuestPickup("Harbor Pass", "port_pass", new Vector2(51.5f, 21.6f), "city-09-port-pass", "port_pass", "port_pass_found",
+                "Lấy thẻ ra vào bến cảng");
+            kit.Checkpoint("after-pass", new Vector2(50.5f, 19.5f), "port_pass_found");
+            kit.PointLight("Records lamp", new Vector2(51.5f, 22f), 3.5f, 0.7f, LampColor);
+
+            // R7 Harbor gate — badge out with the pass (objective 3, not consumed) and leave for the harbor.
+            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2(43.5f, 36f), "city-09-harbor-gate", "harbor_gate_opened",
+                "Quẹt thẻ mở cổng cảng", false, new Vector2(3f, 0.9f), new Vector2(0f, 0.45f));
+            kit.AutoAdvance("harbor_gate_opened", 1.4f, "Rook ra tới bến cảng…");
+            Solid(kit, "Gate Alarm West", "alarm_light_00", new Vector2(40.4f, 36.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Solid(kit, "Gate Alarm East", "alarm_light_01", new Vector2(46.6f, 36.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Lamp(kit, "Gate Lamp", new Vector2(38.8f, 31.6f));
+
+            // R8 Car park — the safe way round to the gate: bollards, a drum, a large shadow, an energy drink.
+            Bollard(kit, "Car Park Bollard A", new Vector2(22f, 33.4f));
+            Bollard(kit, "Car Park Bollard B", new Vector2(27f, 33.4f));
+            Solid(kit, "Car Park Drum", "oil_drum_01", new Vector2(29.6f, 36.6f), new Vector2(0.6f, 0.5f));
+            kit.DarkZone(new Vector2(25f, 34f), new Vector2(12f, 7f), "Car park darkness");
+            kit.SupportPickup("Car Park Energy", "energy_drink", new Vector2(20.5f, 36.2f), "city-09-energy-carpark");
+        }
+
+        private static void Stall(LevelKit kit, string name, string sprite, Vector2 at) =>
+            Solid(kit, name, sprite, at, new Vector2(2.6f, 0.9f), new Vector2(0f, 0.45f));
+
+        private static void Bollard(LevelKit kit, string name, Vector2 at) =>
+            Solid(kit, name, "bollard", at, new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
 
         // ------------------------------------------------------------------ map
         private static LevelMapLayout MapLayout()
