@@ -10,12 +10,12 @@ namespace BreakoutIsle.QA
         public static readonly string[] SceneOrder =
         {
             "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket"
+            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor"
         };
 
         public static readonly string[] InitialCheckpoints =
         {
-            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start", "city-08-start", "city-09-start"
+            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start", "city-08-start", "city-09-start", "city-10-start"
         };
 
         public static List<Step> For(string sceneName)
@@ -31,6 +31,7 @@ namespace BreakoutIsle.QA
                 case "Level07_ShantyTown": return Level07();
                 case "Level08_Sewer": return Level08();
                 case "Level09_NightMarket": return Level09();
+                case "Level10_Harbor": return Level10();
                 default: return new List<Step>();
             }
         }
@@ -508,6 +509,47 @@ namespace BreakoutIsle.QA
             new Go(V(40f, 34.6f)),
             new Go(V(43.5f, 35.3f), label: "tới cổng"),
             new Interact("harbor_gate_opened", "quẹt thẻ mở cổng")
+        };
+        /// <summary>Level 10: swipe the pass at the gate, the courier locker, the crane, the accomplice's container, then the
+        /// finale run through yard A and the warehouse to the boat.</summary>
+        public static List<Step> Level10() => new List<Step>
+        {
+            CarriedItem("port_pass"),
+            new Go(V(12f, 4.9f), label: "theo đường vào cảng"),
+            new Go(V(17.5f, 4.9f)),
+            new Go(V(23f, 7f), label: "tới cổng"),
+            new Interact("harbor_access_opened", "quẹt thẻ mở cổng"),
+            new Go(V(22.9f, 13.5f), label: "qua cổng vào bãi A"),
+            new Go(V(21f, 18.5f)),
+            new Go(V(16.2f, 19.6f), label: "tới lối sang văn phòng ký gửi"),
+            new Go(V(10.5f, 19.6f)),
+            new Go(V(4f, 21.9f), label: "tới tủ ký gửi"),
+            new Interact("courier_package_found", "mở tủ lấy gói hàng"),
+            new Go(V(10.5f, 19.6f), label: "quay ra bãi A"),
+            new Go(V(16.2f, 19.6f)),
+            new Go(V(20.5f, 18.6f)),
+            new Go(V(25f, 18.6f)),
+            new Go(V(30.5f, 15f), label: "tới lối xuống cần cẩu"),
+            new Go(V(30.5f, 9f)),
+            new Go(V(33f, 5.6f)),
+            new Go(V(34f, 5.6f), label: "tới bàn điều khiển cần cẩu"),
+            new Interact("container_route_opened", "nhấc container chặn lối"),
+            new Go(V(30.5f, 9f), label: "quay lên bãi A"),
+            new Go(V(30.5f, 15f)),
+            new Go(V(32.5f, 19.6f)),
+            new Go(V(40f, 19.6f), label: "vào bãi B"),
+            new Go(V(49.5f, 21.3f), label: "tới container đồng bọn"),
+            new Interact("boat_key_found", "mở gói hàng lấy chìa ca nô"),
+            new Mark("after-boat-key"),
+            new Go(V(40f, 19.6f), label: "chạy ra bãi A", sprint: true),
+            new Go(V(33f, 19.6f), sprint: true),
+            new Go(V(25f, 21.5f), sprint: true),
+            new Go(V(22.9f, 24.5f), sprint: true),
+            new Go(V(22.9f, 30.5f), label: "lên nhà kho", sprint: true),
+            new Go(V(22.9f, 33.6f), sprint: true),
+            new Go(V(35.5f, 33.6f), label: "băng qua nhà kho ra cầu tàu", sprint: true),
+            new Go(V(50f, 35.3f), label: "tới ca nô", sprint: true),
+            new Interact("boat_escape_started", "mở khoá ca nô")
         };
     }
 }

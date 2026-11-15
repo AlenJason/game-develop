@@ -59,6 +59,8 @@ namespace BreakoutIsle.Tests
         public IEnumerator Ghost_Level08() => RunLevel(7, ghost: true);
         [UnityTest, Timeout(600000)]
         public IEnumerator Ghost_Level09() => RunLevel(8, ghost: true);
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Ghost_Level10() => RunLevel(9, ghost: true);
 
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level01() => RunLevel(0, ghost: false);
