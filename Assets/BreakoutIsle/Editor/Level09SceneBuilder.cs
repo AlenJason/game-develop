@@ -121,7 +121,7 @@ namespace BreakoutIsle.Editor
                 kit.SecurityCameraAt("Camera Square South-East", new Vector2(33.4f, 14.4f), 45f),
                 kit.SecurityCameraAt("Camera Station Door", new Vector2(38.6f, 23.6f), 180f),
             };
-            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(25.5f, 7.4f),
+            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(19.5f, 7.4f),
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
         }
 
@@ -153,7 +153,7 @@ namespace BreakoutIsle.Editor
             kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(32.6f, 16f), "city-09-bottle-square");
 
             // R3 Power alley — breaker (placed with the cameras), a dumpster, shadow along the north wall, meat for the dog.
-            Dumpster(kit, "city-09-dumpster-alley", new Vector2(18.2f, 7.0f), new Vector2(18.2f, 6.0f));
+            Dumpster(kit, "city-09-dumpster-alley", new Vector2(25.2f, 7.0f), new Vector2(25.2f, 6.0f));
             kit.DarkZone(new Vector2(21.5f, 7.5f), new Vector2(11f, 2f), "Power alley north shadow");
             kit.SupportPickup("Alley Meat", "meat", new Vector2(17.2f, 2.8f), "city-09-meat-alley");
 
@@ -207,10 +207,10 @@ namespace BreakoutIsle.Editor
             // R5: the desk officer turns between the desk and the wall; the patrol walks the south band past the back door.
             kit.Guard("Desk Officer", new Vector2(41.5f, 24f), new[] { new Vector2(41.5f, 24f), new Vector2(41.5f, 24.5f) }, patrolSpeed: 0.5f);
             kit.Guard("Station Patrol", new Vector2(39.5f, 17f), new[] { new Vector2(39.5f, 17f), new Vector2(45.5f, 17f) });
-            // R7: paces the west wall of the gate yard.
-            kit.Guard("Gate Watch", new Vector2(39.5f, 32f), new[] { new Vector2(39.5f, 32f), new Vector2(39.5f, 36f) }, patrolSpeed: 1.6f);
-            // R3 ↔ R4: the dog sniffs along the power alley and the yard through C5.
-            kit.Dog("Alley Dog", new Vector2(19.5f, 5f), new[] { new Vector2(19.5f, 5f), new Vector2(39f, 5f) });
+            // R7: paces the yard in front of the gate.
+            kit.Guard("Gate Watch", new Vector2(40f, 32f), new[] { new Vector2(40f, 32f), new Vector2(48f, 32f) }, patrolSpeed: 1.2f);
+            // R3 ↔ R4: the dog sniffs the east end of the power alley and the yard through C5, clear of the breaker.
+            kit.Dog("Alley Dog", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(39f, 5f) });
         }
 
         /// <summary>Five standing bystanders and two crowds: stall vendors and a shopper in R1, two in R2.</summary>
@@ -251,7 +251,7 @@ namespace BreakoutIsle.Editor
             return LevelKit.Layout("CHỢ ĐÊM · MÀN 09/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
                 {
-                    new LevelMapMarker("Breaker marker", new Vector2(25.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
+                    new LevelMapMarker("Breaker marker", new Vector2(19.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
                     new LevelMapMarker("Pass marker", new Vector2(51.5f, 22.5f), new Color(1f, 0.7f, 0.3f), "THẺ", 8f),
                     new LevelMapMarker("Gate marker", new Vector2(43.5f, 36.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
                 });

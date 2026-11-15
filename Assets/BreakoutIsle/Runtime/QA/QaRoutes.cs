@@ -10,12 +10,12 @@ namespace BreakoutIsle.QA
         public static readonly string[] SceneOrder =
         {
             "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer"
+            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket"
         };
 
         public static readonly string[] InitialCheckpoints =
         {
-            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start", "city-08-start"
+            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start", "city-08-start", "city-09-start"
         };
 
         public static List<Step> For(string sceneName)
@@ -30,6 +30,7 @@ namespace BreakoutIsle.QA
                 case "Level06_RangerStation": return Level06();
                 case "Level07_ShantyTown": return Level07();
                 case "Level08_Sewer": return Level08();
+                case "Level09_NightMarket": return Level09();
                 default: return new List<Step>();
             }
         }
@@ -50,6 +51,11 @@ namespace BreakoutIsle.QA
         {
             if (!p.Session.Inventory.HasQuestItem(itemId)) p.Session.Inventory.AddQuestItem(itemId);
         }, "mang theo " + itemId + " từ màn trước");
+
+        private static Step CarriedOutfit(string outfitId) => new Do(p =>
+        {
+            if (p.Session.OutfitId != outfitId) p.Session.SetOutfit(outfitId);
+        }, "mặc " + outfitId + " từ màn trước");
 
         private static bool OwnerAtNoise()
         {
@@ -450,5 +456,58 @@ namespace BreakoutIsle.QA
                    p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY;
         }
 
+        private static bool Near(string guard, Vector2 point, float radius)
+        {
+            var g = FindGuard(guard);
+            return g == null || Vector2.Distance(g.transform.position, point) <= radius;
+        }
+
+        /// <summary>Level 9 front door: breaker in the power alley (clear of the dog), a firecracker from the stalls pulls the
+        /// square patrol and crowd B to the far corner, in through the station's front door to the records room, then the
+        /// long way out past the car park to the harbor gate.</summary>
+        public static List<Step> Level09() => new List<Step>
+        {
+            CarriedOutfit("civilian"),
+            new Go(V(10.5f, 4.9f), label: "ra hẻm sang hẻm điện"),
+            new Go(V(16.2f, 4.9f)),
+            new Go(V(19.5f, 6.6f), label: "tới cầu dao"),
+            new Interact("market_cameras_disabled", "ngắt cầu dao camera"),
+            new Go(V(16.2f, 4.9f), label: "quay về lối lên"),
+            new Go(V(5.5f, 4.9f)),
+            new Go(V(5.5f, 13.6f), label: "lên hẻm sang dãy sạp"),
+            new WaitFor(() => Heading("Stalls Watch", 0f, 1f), "chờ lính dãy sạp quay lên", 20f),
+            new Go(V(6.6f, 15.4f), sneak: true),
+            new Go(V(7f, 18.8f), sneak: true, label: "vào lối giữa hai dãy sạp"),
+            new Go(V(12.5f, 19f), label: "tới pháo"),
+            new Interact(label: "nhặt pháo"),
+            new Go(V(16.5f, 19.5f), label: "vào hẻm sang quảng trường"),
+            new WaitFor(() => Heading("Square Patrol", 0f, 1f, minX: 29.5f, maxY: 19f), "chờ lính quảng trường lên mép đông", 30f),
+            new Go(V(19.6f, 16.2f), label: "xuống góc tây nam quảng trường"),
+            ThrowItem("firecracker", V(20.5f, 22f), "ném pháo về góc tây bắc, kéo lính và đám đông"),
+            new Go(V(32.8f, 16.2f)),
+            new Go(V(33.6f, 19.7f), label: "tới cửa trước đồn"),
+            new Go(V(38.4f, 19.9f), label: "vào cửa trước đồn"),
+            new Go(V(46.6f, 20.9f), label: "băng qua đồn"),
+            new Go(V(49.6f, 20.9f), label: "vào phòng hồ sơ"),
+            new Go(V(51.5f, 20.8f), label: "tới bàn hồ sơ"),
+            new Interact("port_pass_found", "lấy thẻ cảng"),
+            new Mark("after-pass"),
+            new Go(V(46.6f, 20.9f), label: "ra lại đồn"),
+            new Go(V(38.4f, 19.9f), label: "ra cửa trước"),
+            new Go(V(37f, 19.9f), label: "nấp trong hẻm cửa trước"),
+            new WaitFor(() => Heading("Square Patrol", 0f, -1f, maxX: 23.5f, minY: 18.5f), "chờ lính quảng trường đi xuống mép tây", 40f),
+            new Go(V(34.2f, 19.9f)),
+            new Go(V(33.2f, 21.5f), label: "men mép đông quảng trường"),
+            new Go(V(33.1f, 24.1f)),
+            new Go(V(25.5f, 24.4f), label: "băng dải bắc quảng trường"),
+            new Go(V(25.5f, 26.5f), label: "tới lối lên bãi xe"),
+            new Go(V(25.5f, 31.5f), label: "lên bãi đỗ xe"),
+            new Go(V(31f, 33.5f), label: "băng qua bãi xe tối"),
+            new Go(V(33.5f, 33.5f), label: "vào hẻm sang cổng cảng"),
+            new WaitFor(() => Heading("Gate Watch", 1f, 0f, minX: 40.5f, maxX: 42.5f), "chờ lính gác cổng đi về phía đông", 40f),
+            new Go(V(40f, 34.6f)),
+            new Go(V(43.5f, 35.3f), label: "tới cổng"),
+            new Interact("harbor_gate_opened", "quẹt thẻ mở cổng")
+        };
     }
 }
