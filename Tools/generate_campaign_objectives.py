@@ -64,6 +64,9 @@ LEVELS = [
         step("station_gate_opened", "Unlock the station gate", prerequisite="station_gate_key_found", item="station_gate_key", consume=True),
         step("truck_escape_started", "Hide in the cargo truck", prerequisite="station_gate_opened"),
     ]),
+    ("Switch0607_Objectives", "switch-06-07", [
+        step("city_edge_reached", "Follow the stone road to the edge of the city"),
+    ]),
     ("Level07_Objectives", "city-07", [
         step("civilian_clothes_found", "Take civilian clothes from the washing line", reward="civilian_clothes"),
         step("pawnshop_owner_distracted", "Distract the pawnshop owner", prerequisite="civilian_clothes_found"),
@@ -93,17 +96,19 @@ LEVELS = [
     ]),
 ]
 
+# (asset, levelId, scene, checkpoint, quest items carried to the next entry) — campaign order.
 CAMPAIGN_LEVELS = [
-    ("prison-01", "Level01_Prison", "cell-start", ()),
-    ("prison-02", "Level02_DiningLaundry", "prison-02-start", ()),
-    ("prison-03", "Level03_PrisonYard", "prison-03-start", ()),
-    ("forest-04", "Level04_ForestEdge", "forest-04-start", ()),
-    ("forest-05", "Level05_Swamp", "forest-05-start", ()),
-    ("forest-06", "Level06_RangerStation", "forest-06-start", ()),
-    ("city-07", "Level07_ShantyTown", "city-07-start", ("cipher_note",)),
-    ("city-08", "Level08_Sewer", "city-08-start", ()),
-    ("city-09", "Level09_NightMarket", "city-09-start", ("port_pass",)),
-    ("city-10", "Level10_Harbor", "city-10-start", ()),
+    ("CampaignLevel01", "prison-01", "Level01_Prison", "cell-start", ()),
+    ("CampaignLevel02", "prison-02", "Level02_DiningLaundry", "prison-02-start", ()),
+    ("CampaignLevel03", "prison-03", "Level03_PrisonYard", "prison-03-start", ()),
+    ("CampaignLevel04", "forest-04", "Level04_ForestEdge", "forest-04-start", ()),
+    ("CampaignLevel05", "forest-05", "Level05_Swamp", "forest-05-start", ()),
+    ("CampaignLevel06", "forest-06", "Level06_RangerStation", "forest-06-start", ()),
+    ("CampaignSwitch0607", "switch-06-07", "Switch0607_ForestToCity", "switch-06-07-start", ()),
+    ("CampaignLevel07", "city-07", "Level07_ShantyTown", "city-07-start", ("cipher_note",)),
+    ("CampaignLevel08", "city-08", "Level08_Sewer", "city-08-start", ()),
+    ("CampaignLevel09", "city-09", "Level09_NightMarket", "city-09-start", ("port_pass",)),
+    ("CampaignLevel10", "city-10", "Level10_Harbor", "city-10-start", ()),
 ]
 
 
@@ -135,26 +140,26 @@ def render_asset(name, level_id, steps):
     return "\n".join(lines) + "\n"
 
 
-def campaign_asset_guid(index):
-    return uuid5(GUID_NAMESPACE, f"Assets/BreakoutIsle/Data/CampaignLevel{index:02d}.asset").hex
+def campaign_asset_guid(asset):
+    return uuid5(GUID_NAMESPACE, f"Assets/BreakoutIsle/Data/{asset}.asset").hex
 
 
 def render_campaign_asset(index, level):
-    level_id, scene_name, checkpoint_id, carried_items = level
+    asset, level_id, scene_name, checkpoint_id, carried_items = level
     next_reference = "{fileID: 0}" if index == len(CAMPAIGN_LEVELS) else (
-        f"{{fileID: 11400000, guid: {campaign_asset_guid(index + 1)}, type: 2}}"
+        f"{{fileID: 11400000, guid: {campaign_asset_guid(CAMPAIGN_LEVELS[index][0])}, type: 2}}"
     )
-    items = "[]" if not carried_items else "\n".join(f"  - {item}" for item in carried_items)
+    items = " []" if not carried_items else "".join(f"\n  - {item}" for item in carried_items)
     lines = [
         "%YAML 1.1", "%TAG !u! tag:unity3d.com,2011:", "--- !u!114 &11400000", "MonoBehaviour:",
         "  m_ObjectHideFlags: 0", "  m_CorrespondingSourceObject: {fileID: 0}", "  m_PrefabInstance: {fileID: 0}",
         "  m_PrefabAsset: {fileID: 0}", "  m_GameObject: {fileID: 0}", "  m_Enabled: 1", "  m_EditorHideFlags: 0",
         f"  m_Script: {{fileID: 11500000, guid: {CAMPAIGN_SCRIPT_GUID}, type: 3}}",
-        f"  m_Name: CampaignLevel{index:02d}",
+        f"  m_Name: {asset}",
         "  m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.CampaignLevelDefinition",
         f"  levelId: {level_id}", f"  sceneName: {scene_name}", f"  initialCheckpointId: {checkpoint_id}",
         f"  nextLevel: {next_reference}", f"  isFinalLevel: {1 if index == len(CAMPAIGN_LEVELS) else 0}",
-        "  carryQuestItemIdsToNextLevel: " + items,
+        "  carryQuestItemIdsToNextLevel:" + items,
     ]
     return "\n".join(lines) + "\n"
 
@@ -172,9 +177,9 @@ def main():
             encoding="utf-8", newline="\n",
         )
     for index, level in enumerate(CAMPAIGN_LEVELS, 1):
-        asset_path = DATA / f"CampaignLevel{index:02d}.asset"
+        asset_path = DATA / f"{level[0]}.asset"
         asset_path.write_text(render_campaign_asset(index, level), encoding="utf-8", newline="\n")
-        asset_guid = campaign_asset_guid(index)
+        asset_guid = campaign_asset_guid(level[0])
         meta_path = Path(str(asset_path) + ".meta")
         meta_path.write_text(
             f"fileFormatVersion: 2\nguid: {asset_guid}\nNativeFormatImporter:\n  externalObjects: {{}}\n"

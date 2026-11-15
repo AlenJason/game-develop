@@ -183,6 +183,95 @@ def recolor(img, target, strength=0.75):
     return out
 
 
+def is_green(c, t=10):
+    return c[1] - c[0] >= t
+
+
+def grass_reach(grass_side, side):
+    """Ma trận (x, y) → khoảng cách tới mép cỏ của grass_<side> (Forest): <0 = trong cỏ, ≥0 = trên đá.
+    Profile = số pixel cỏ liền nhau tính từ phía cỏ → bỏ đốm lẻ, lặp đúng chu kỳ của tile gốc nên vẫn liền mạch."""
+    g = grass_side.load()
+    pos = {"top": lambda a, d: (a, d), "bottom": lambda a, d: (a, 31 - d),
+           "left": lambda a, d: (d, a), "right": lambda a, d: (31 - d, a)}[side]
+    reach = {}
+    for a in range(32):
+        n = 0
+        while n < 24 and is_green(g[pos(a, n)]):
+            n += 1
+        for d in range(32):
+            reach[pos(a, d)] = d - n
+    return reach
+
+
+def grass_over(stone, sides, inner=False):
+    """Mép cỏ ↔ đường đá: giữ nguyên răng cưa cỏ của grass_<side>, thay đất bằng đá.
+    Một cạnh = mép thẳng; hai cạnh = góc ngoài (cỏ ở cả hai phía); inner=True = góc trong (cỏ chỉ ở ô góc,
+    nơi hai mép giao nhau). Cỏ cao hơn đá: mép trên/trái đổ bóng 2 px xuống đá (sáng trên-trái), dưới/phải 1 px."""
+    forest = ENV / "Forest/Tiles"
+    grass = {sd: load(f"grass_{sd}", forest) for sd in sides}
+    reach = {sd: grass_reach(grass[sd], sd) for sd in sides}
+    s, out = stone.load(), Image.new("RGB", (32, 32))
+    o = out.load()
+    for y in range(32):
+        for x in range(32):
+            r = {sd: reach[sd][x, y] for sd in sides}
+            inside = [sd for sd in sides if r[sd] < 0]
+            if (len(inside) == len(sides)) if inner else inside:
+                o[x, y] = grass[inside[0]].getpixel((x, y))
+                continue
+            near = lambda sd: 0 <= r[sd] < (2 if sd in ("top", "left") else 1)
+            if inner:  # bóng chỉ dọc theo khối cỏ góc
+                dark = any(near(a) and r[b] < 0 for a in sides for b in sides if a != b)
+            else:
+                dark = any(near(sd) for sd in sides)
+            o[x, y] = shade(s[x, y], 0.55, 4) if dark else s[x, y]
+    return out
+
+
+def strip_moss(stone):
+    """Bỏ rêu vàng-xanh khỏi moss_paving → đá sạch, rêu thành mạch tối (đoạn đường gần phố)."""
+    out = stone.copy()
+    o = out.load()
+    for y in range(32):
+        for x in range(32):
+            c = o[x, y]
+            if c[1] > c[2] + 2 and is_green(c, 6):
+                o[x, y] = shade((52, 64, 74), lum(c) / 70, 2)
+    return out
+
+
+def scatter_leaves(stone, litter):
+    """Rải lá khô: lấy đúng cụm lá vàng của leaf_earth (cùng toạ độ → vẫn liền mạch)."""
+    out = stone.copy()
+    o, l = out.load(), litter.load()
+    for y in range(32):
+        for x in range(32):
+            c = l[x, y]
+            if c[1] - c[2] >= 14:
+                o[x, y] = c
+    return out
+
+
+def build_forest_path(t):
+    """Đường đá rừng → phố: moss_paving (+ lá) → path_moss_clean → cobblestone, đặt sát nhau ở ranh giới ô
+    (không cần tile nối giữa ô, mép cỏ path_moss_edge_* / path_cobble_edge_* cũng ghép thẳng)."""
+    forest = ENV / "Forest/Tiles"
+    moss = load("moss_paving", forest)
+    tiles = {"path_moss_clean": strip_moss(moss),
+             "path_moss_leaves": scatter_leaves(moss, load("leaf_earth", forest))}
+    for sd in SIDES:
+        tiles[f"path_moss_edge_{sd}"] = grass_over(moss, [sd])
+        tiles[f"path_cobble_edge_{sd}"] = grass_over(t["cobblestone"], [sd])
+    for c, (v, h) in CORNERS.items():  # đường rẽ / ngã ba
+        tiles[f"path_moss_corner_{c}"] = grass_over(moss, [v, h])
+        tiles[f"path_moss_inner_{c}"] = grass_over(moss, [v, h], inner=True)
+        tiles[f"path_cobble_inner_{c}"] = grass_over(t["cobblestone"], [v, h], inner=True)  # đường rừng nhập quảng trường
+    return tiles
+
+
+CORNERS = {"tl": ("top", "left"), "tr": ("top", "right"), "bl": ("bottom", "left"), "br": ("bottom", "right")}
+
+
 def build():
     t = {n: load(n) for n in ("asphalt", "cobblestone", "concrete", "wood_planks", "harbor_water",
                               "sewer_floor", "sewer_water")}
@@ -219,6 +308,7 @@ def build():
         t["concrete"], 17, 15, 9, 7,
         lambda c, x, y, r: mix(c, oil, 0.55 if r > 0.7 else 0.72) if (x * 7 + y * 3) % 13 else mix(c, (60, 70, 92), 0.6),
         9)
+    tiles.update(build_forest_path(t))
     return tiles
 
 
@@ -231,6 +321,13 @@ GROUPS = [
                                     "asphalt_drain", "asphalt_puddle", "asphalt_cracked", "cobblestone_puddle"]),
     ("Màn 7 – Khu ổ chuột", ["dirt_alley", "alley_edge_top", "alley_edge_bottom", "alley_edge_left",
                             "alley_edge_right", "concrete_cracked", "concrete_oil_stain"]),
+    ("Switch Scene Map 2 → 3: đường đá xuyên rừng", [
+        "path_moss_leaves", "path_moss_clean",
+        "path_moss_edge_top", "path_moss_edge_bottom", "path_moss_edge_left", "path_moss_edge_right",
+        "path_moss_corner_tl", "path_moss_corner_tr", "path_moss_corner_bl", "path_moss_corner_br",
+        "path_moss_inner_tl", "path_moss_inner_tr", "path_moss_inner_bl", "path_moss_inner_br",
+        "path_cobble_edge_top", "path_cobble_edge_bottom", "path_cobble_edge_left", "path_cobble_edge_right",
+        "path_cobble_inner_tl", "path_cobble_inner_tr", "path_cobble_inner_bl", "path_cobble_inner_br"]),
 ]
 
 if __name__ == "__main__":

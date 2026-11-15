@@ -54,13 +54,15 @@ namespace BreakoutIsle.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator Ghost_Level06() => RunLevel(5, ghost: true);
         [UnityTest, Timeout(600000)]
-        public IEnumerator Ghost_Level07() => RunLevel(6, ghost: true);
+        public IEnumerator Ghost_Switch0607() => RunLevel(6, ghost: true);
         [UnityTest, Timeout(600000)]
-        public IEnumerator Ghost_Level08() => RunLevel(7, ghost: true);
+        public IEnumerator Ghost_Level07() => RunLevel(7, ghost: true);
         [UnityTest, Timeout(600000)]
-        public IEnumerator Ghost_Level09() => RunLevel(8, ghost: true);
+        public IEnumerator Ghost_Level08() => RunLevel(8, ghost: true);
         [UnityTest, Timeout(600000)]
-        public IEnumerator Ghost_Level10() => RunLevel(9, ghost: true);
+        public IEnumerator Ghost_Level09() => RunLevel(9, ghost: true);
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Ghost_Level10() => RunLevel(10, ghost: true);
 
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level01() => RunLevel(0, ghost: false);
@@ -75,13 +77,13 @@ namespace BreakoutIsle.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level06() => RunLevel(5, ghost: false);
         [UnityTest, Timeout(600000)]
-        public IEnumerator Stealth_Level07() => RunLevel(6, ghost: false);
+        public IEnumerator Stealth_Level07() => RunLevel(7, ghost: false);
         [UnityTest, Timeout(600000)]
-        public IEnumerator Stealth_Level08() => RunLevel(7, ghost: false, QaRoutes.Level08(wrongValve: false));
+        public IEnumerator Stealth_Level08() => RunLevel(8, ghost: false, QaRoutes.Level08(wrongValve: false));
         [UnityTest, Timeout(600000)]
-        public IEnumerator Stealth_Level09() => RunLevel(8, ghost: false);
+        public IEnumerator Stealth_Level09() => RunLevel(9, ghost: false);
         [UnityTest, Timeout(600000)]
-        public IEnumerator Stealth_Level07_BackDoor() => RunLevel(6, ghost: false, QaRoutes.Level07BackDoor());
+        public IEnumerator Stealth_Level07_BackDoor() => RunLevel(7, ghost: false, QaRoutes.Level07BackDoor());
 
         private static IEnumerator RunLevel(int index, bool ghost, System.Collections.Generic.List<QaAutopilot.Step> routeOverride = null)
         {

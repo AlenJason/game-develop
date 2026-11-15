@@ -476,6 +476,102 @@
       "anchor": "feet",
       "role": "authored_extra",
       "occlusionPolicy": "normal"
+    },
+    {
+      "id": "path_sign_up",
+      "file": "path_sign_up.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "path_sign_left",
+      "file": "path_sign_left.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "path_sign_right",
+      "file": "path_sign_right.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "switch0607_road",
+      "file": "switch0607_road.png",
+      "size": [
+        768,
+        1056
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "anchor": "bottom_left",
+      "role": "ground_decal",
+      "occlusionPolicy": "none"
+    },
+    {
+      "id": "switch0607_cliff",
+      "file": "switch0607_cliff.png",
+      "size": [
+        1088,
+        112
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "anchor": "bottom_left",
+      "role": "blocker",
+      "occlusionPolicy": "none"
+    },
+    {
+      "id": "switch0607_bridge",
+      "file": "switch0607_bridge.png",
+      "size": [
+        80,
+        100
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.0,
+        0.0
+      ],
+      "anchor": "bottom_left",
+      "role": "ground_decal",
+      "occlusionPolicy": "none"
     }
   ],
   "animations": {

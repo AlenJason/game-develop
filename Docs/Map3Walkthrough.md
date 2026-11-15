@@ -4,6 +4,17 @@ Tổng hợp từ `GameDesignOriginal.txt` (mục 5–7) và `CampaignObjectives
 
 ## Màn 7 – Khu ổ chuột
 
+**Mở màn – Con đường đá xuyên rừng:**
+
+Sau khi hoàn thành Màn 6 (rừng), game chuyển sang một scene chuyển cảnh riêng (Switch Scene `Switch0607_ForestToCity`) trước khi vào Màn 7. Nhân vật đi bộ theo một **con đường lát đá** xuyên qua cánh rừng, hai bên đường là những hàng cây. Cứ đi theo con đường ấy sẽ tới **rìa thành phố**, một quảng trường lát đá cuội có nhà bao quanh. Đoạn này không có cảnh sát hay người dân.
+
+1. Đi thẳng theo biển mũi tên đầu tiên.
+2. Tới **ngã ba**, rẽ phải theo biển. Nhánh bên trái là ngõ cụt, bị cành cây đổ chặn.
+3. Đường cua trái, rồi lại cua trái, rồi cua phải. Mỗi khúc cua đều có biển gỗ cắm bên đường chỉ hướng.
+4. Cuối rừng là một **dòng sông** chắn ngang. Đi qua **cầu gỗ** ngắn để sang bờ bên kia.
+5. Bên kia sông là **vách đá cao** ngăn rừng với thành phố. Lối duy nhất là một **đường hầm đã sập một nửa**: đá vụn lấp nửa phải lối vào, một cột gỗ và một xà gỗ đỡ phần vòm bị sụp. Lách qua khe hẹp bên trái cột để chui qua hầm.
+6. Ra khỏi hầm là tới quảng trường. Đi thẳng vào con hẻm giữa hai dãy nhà rồi bấm tương tác **"Đi vào khu ổ chuột"** để bắt đầu Màn 7.
+
 **Cách qua màn:**
 
 1. Lấy **bộ quần áo thường** trên dây phơi rồi mặc vào. Trang phục này được giữ sang các màn sau.

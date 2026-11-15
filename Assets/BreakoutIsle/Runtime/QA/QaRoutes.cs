@@ -10,12 +10,12 @@ namespace BreakoutIsle.QA
         public static readonly string[] SceneOrder =
         {
             "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor"
+            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Switch0607_ForestToCity", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor"
         };
 
         public static readonly string[] InitialCheckpoints =
         {
-            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start", "city-08-start", "city-09-start", "city-10-start"
+            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "switch-06-07-start", "city-07-start", "city-08-start", "city-09-start", "city-10-start"
         };
 
         public static List<Step> For(string sceneName)
@@ -28,6 +28,7 @@ namespace BreakoutIsle.QA
                 case "Level04_ForestEdge": return Level04();
                 case "Level05_Swamp": return Level05();
                 case "Level06_RangerStation": return Level06();
+                case "Switch0607_ForestToCity": return Switch0607();
                 case "Level07_ShantyTown": return Level07();
                 case "Level08_Sewer": return Level08();
                 case "Level09_NightMarket": return Level09();
@@ -242,6 +243,20 @@ namespace BreakoutIsle.QA
                 g.Forward.y < -0.5f && g.transform.position.y < 7.5f && g.transform.position.y > 5f; }, "canh lính bờ hồ đi về phía nam", 40f),
             new Go(V(40.4f, 11.6f), label: "tới xuồng"),
             new Interact("skiff_exit_opened", "mở khóa xuồng, chèo đi")
+        };
+
+        /// <summary>Switch Scene Map 2 → 3: follow the stone road (right at the T-junction, then left, left, right).</summary>
+        public static List<Step> Switch0607() => new List<Step>
+        {
+            new Go(V(8f, 12f), label: "đi thẳng tới ngã ba"),
+            new Go(V(21f, 12f), label: "rẽ phải theo biển"),
+            new Go(V(21f, 24f), label: "rẽ trái lên phía bắc"),
+            new Go(V(12.7f, 24f), label: "rẽ trái sang phía tây"),
+            new Go(V(12.7f, 28.4f), label: "qua cầu gỗ"),
+            new Go(V(12.7f, 33f), label: "chui qua hầm sập vào quảng trường"),
+            new Go(V(16f, 36f)),
+            new Go(V(16f, 41f), label: "tới đầu hẻm"),
+            new Interact("city_edge_reached", "đi vào khu ổ chuột"),
         };
 
         public static List<Step> Level06() => new List<Step>

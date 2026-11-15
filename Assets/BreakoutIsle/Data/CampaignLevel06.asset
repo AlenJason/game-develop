@@ -15,6 +15,6 @@ MonoBehaviour:
   levelId: forest-06
   sceneName: Level06_RangerStation
   initialCheckpointId: forest-06-start
-  nextLevel: {fileID: 11400000, guid: 8429f4f64d8351efa58100985d599619, type: 2}
+  nextLevel: {fileID: 11400000, guid: 7885a9560683569392c6c5d0a1083c2a, type: 2}
   isFinalLevel: 0
   carryQuestItemIdsToNextLevel: []

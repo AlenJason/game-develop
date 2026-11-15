@@ -406,6 +406,7 @@ namespace BreakoutIsle.Editor
             renderer.sprite = SpriteAt(PropPath(theme, sprite));
             if (renderer.sprite == null) throw new InvalidOperationException("Missing prop sprite " + theme + "/" + sprite);
             renderer.sortingLayerName = "Actors";
+            renderer.sortingOrder = YSortRenderer.SortingOrderForY(position.y, 100); // right before the first LateUpdate too
             go.AddComponent<YSortRenderer>();
             if (solid)
             {

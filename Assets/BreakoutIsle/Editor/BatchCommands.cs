@@ -21,6 +21,9 @@ namespace BreakoutIsle.Editor
         public static void BuildLevel04() => Run(Level04SceneBuilder.Build);
         public static void BuildLevel05() => Run(Level05SceneBuilder.Build);
         public static void BuildLevel06() => Run(Level06SceneBuilder.Build);
+        public static void BuildSwitch0607() => Run(() => { Switch0607SceneBuilder.Build(); ConfigureCampaign(); });
+        public static void CaptureSwitch0607() =>
+            SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Switch0607_ForestToCity.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "switch0607_overview.png"), 24);
         public static void BuildLevel07() => Run(() => { Level07SceneBuilder.Build(); ConfigureCampaign(); });
         /// <summary>Interactive: open Level 7 and enter Play mode (menu, or -executeMethod without -batchmode).</summary>
         [MenuItem("Breakout Isle/Play Level 07")]
@@ -76,7 +79,7 @@ namespace BreakoutIsle.Editor
             var order = new[]
             {
                 "Bootstrap", "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor"
+                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Switch0607_ForestToCity", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor"
             };
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
             foreach (var name in order)

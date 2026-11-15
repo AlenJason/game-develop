@@ -366,6 +366,32 @@ def station_desk_and_sign():
     save(img, ROOT / "Forest/Props/ranger_sign.png")
 
 
+def path_signs():
+    """Biển gỗ chỉ đường (Switch Scene rừng → phố): cùng cột/ván với ranger_sign, mũi tên kem sáng để đọc được
+    trong đêm. Hướng là hướng trên màn hình (top-down): up = đi thẳng lên, left/right = rẽ."""
+    cream, burnt = (229, 204, 156, 255), (84, 60, 40, 255)
+    shaft_head = {
+        "right": ([(17, 21), (35, 25)], [(35, 16), (45, 23), (35, 30)]),
+        "left": ([(29, 21), (47, 25)], [(29, 16), (19, 23), (29, 30)]),
+        "up": ([(29, 23), (35, 30)], [(32, 15), (24, 23), (40, 23)]),
+    }
+    for name, (shaft, head) in shaft_head.items():
+        img = Image.new("RGBA", (64, 64), CLEAR)
+        d = ImageDraw.Draw(img)
+        bevel_rect(img, (30, 12, 34, 58), (100, 74, 48), seed=51)
+        bevel_rect(img, (10, 14, 54, 32), (150, 118, 72), seed=52)
+        d.rectangle(shaft, fill=cream)
+        d.polygon(head, fill=cream)
+        # bóng khắc dưới-phải để mũi tên nổi khỏi ván (sáng trên-trái)
+        px = img.load()
+        for y in range(31, 14, -1):
+            for x in range(53, 10, -1):
+                if px[x, y] != cream and px[x - 1, y - 1] == cream:
+                    px[x, y] = burnt
+        img = outline(img)
+        save(img, ROOT / f"Forest/Props/path_sign_{name}.png")
+
+
 if __name__ == "__main__":
     wooden_bridge_gate()
     electric_fence()
@@ -382,6 +408,7 @@ if __name__ == "__main__":
     truck()
     tripwire()
     station_desk_and_sign()
+    path_signs()
 
 
 # ---------------------------------------------------------------- import manifests
@@ -400,6 +427,7 @@ MANIFEST = {
         "electric_fence_on.png": None, "electric_fence_off.png": None, "electric_fence_gap.png": None,
         "spark.png": [0.5, 0.5], "dig_mound.png": [0.5, 0.5], "dig_marked.png": [0.5, 0.5], "skiff.png": [0.5, 0.5],
         "dam_wall.png": None, "truck.png": None, "tripwire.png": [0.5, 0.5], "ranger_sign.png": None,
+        "path_sign_up.png": None, "path_sign_left.png": None, "path_sign_right.png": None,
     },
 }
 

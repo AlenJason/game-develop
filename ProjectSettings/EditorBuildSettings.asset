@@ -27,6 +27,9 @@ EditorBuildSettings:
     path: Assets/BreakoutIsle/Scenes/Level06_RangerStation.unity
     guid: 5c5cf7ed122364327b67bc7167881364
   - enabled: 1
+    path: Assets/BreakoutIsle/Scenes/Switch0607_ForestToCity.unity
+    guid: f1d741f7ea99e42bba8b4518bff28a7b
+  - enabled: 1
     path: Assets/BreakoutIsle/Scenes/Level07_ShantyTown.unity
     guid: 598be981aa339447d9bff759f5aede83
   - enabled: 1

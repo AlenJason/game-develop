@@ -37,7 +37,9 @@ def sections():
     yield "h", "PROPS ĐỒ VẬT (ô 96 px, thu nhỏ nếu canvas lớn hơn)", None
     yield "s", "MAP 1 – NHÀ TÙ (Prison/Props)", pngs("Prison/Props")
     yield "s", "MAP 1 – SÂN TÙ (Yard/Props)", pngs("Yard/Props", skip={"fence_tile"})
-    yield "s", "MAP 2 – RỪNG (Forest/Props)", pngs("Forest/Props")
+    signs = {p.stem for p in pngs("Forest/Props") if p.stem.startswith(("path_sign_", "switch0607_"))}
+    yield "s", "MAP 2 – RỪNG (Forest/Props)", pngs("Forest/Props", skip=signs)
+    yield "n", "MỚI · Switch Scene Map 2 → 3: biển chỉ đường, đường đá, vách hầm sập, cầu gỗ", pngs("Forest/Props", only=signs)
     new_props = [(t, [pid for pid, _, _ in items]) for t, items in city_props()]
     ids = {pid for _, g in new_props for pid in g}
     yield "s", "MAP 3 – THÀNH PHỐ CẢNG (City/Props) – có sẵn", [p for p in pngs("City/Props") if p.stem not in ids]
