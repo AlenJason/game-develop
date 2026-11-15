@@ -55,6 +55,8 @@ namespace BreakoutIsle.Tests
         public IEnumerator Ghost_Level06() => RunLevel(5, ghost: true);
         [UnityTest, Timeout(600000)]
         public IEnumerator Ghost_Level07() => RunLevel(6, ghost: true);
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Ghost_Level08() => RunLevel(7, ghost: true);
 
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level01() => RunLevel(0, ghost: false);
@@ -70,6 +72,8 @@ namespace BreakoutIsle.Tests
         public IEnumerator Stealth_Level06() => RunLevel(5, ghost: false);
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level07() => RunLevel(6, ghost: false);
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Stealth_Level08() => RunLevel(7, ghost: false, QaRoutes.Level08(wrongValve: false));
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level07_BackDoor() => RunLevel(6, ghost: false, QaRoutes.Level07BackDoor());
 

@@ -114,13 +114,13 @@ namespace BreakoutIsle.Editor
             Valve(kit, "Valve Triangle", "city-08-valve-triangle", "valve_b_opened", "▲", new Vector2(4.5f, 21.5f));
             Solid(kit, "West Bank Crates", "crate_stack", new Vector2(10.5f, 23.2f));
             kit.SupportPickup("West Stone", "stone", new Vector2(3.5f, 15.5f), "city-08-stone-west");
-            kit.DarkZone(new Vector2(4f, 20f), new Vector2(4f, 10f), "West bank shadow");
+            kit.DarkZone(new Vector2(4.5f, 20f), new Vector2(5f, 10f), "West bank and bridge shadow");
 
             // R2 Pump room — valve ■, drums and crates, a dumpster to hide in (south-west corner).
             Valve(kit, "Valve Square", "city-08-valve-square", "valve_c_opened", "■", new Vector2(25.5f, 7.5f));
             Solid(kit, "Pump Drum A", "oil_drum_00", new Vector2(19f, 7.4f), new Vector2(0.6f, 0.5f));
             Solid(kit, "Pump Drum B", "oil_drum_01", new Vector2(20.2f, 7.4f), new Vector2(0.6f, 0.5f));
-            Solid(kit, "Pump Crates", "crate_stack", new Vector2(26.8f, 2.9f));
+            Solid(kit, "Pump Crates", "crate_stack", new Vector2(21.6f, 7.4f));
             Dumpster(kit, "city-08-dumpster-pump", new Vector2(19.8f, 2.4f), new Vector2(19.8f, 4.3f));
             kit.SupportPickup("Pump Can", "tin_can", new Vector2(23f, 3.5f), "city-08-can-pump");
             kit.PointLight("Pump room bulb", new Vector2(23f, 6f), 4.5f, 0.8f, LampColor);
@@ -139,7 +139,8 @@ namespace BreakoutIsle.Editor
                 "maintenance_chest_key_found", "Lấy chìa khóa hòm bảo trì");
             Dumpster(kit, "city-08-dumpster-maintenance", new Vector2(39f, 2.4f), new Vector2(39f, 4.3f));
             kit.SupportPickup("Maintenance Energy", "energy_drink", new Vector2(41.5f, 7.2f), "city-08-energy-maintenance");
-            kit.PointLight("Maintenance bulb", new Vector2(42f, 6f), 4.5f, 0.75f, LampColor);
+            kit.DarkZone(new Vector2(45f, 5f), new Vector2(3f, 6f), "Maintenance shelf shadow");
+            kit.PointLight("Maintenance bulb", new Vector2(40.5f, 5f), 4.5f, 0.75f, LampColor);
 
             // R6 Barrier vault — the barrier opens with the third valve; the chest holds the market exit key (checkpoint).
             var b = Level08Layout.Barrier;
@@ -153,38 +154,40 @@ namespace BreakoutIsle.Editor
             kit.Checkpoint("after-chest", new Vector2(24.5f, 30f), "market_exit_key_found");
 
             // R7 Market exit — the manhole up to the night market (objective 6).
-            var manholeClosed = kit.Dressing("Market Manhole (closed)", Theme, "manhole_00", new Vector2(43.5f, 31.2f), -8);
-            var manholeOpen = kit.Dressing("Market Manhole (open)", Theme, "manhole_03", new Vector2(43.5f, 31.2f), -8);
+            var manholeClosed = kit.Dressing("Market Manhole (closed)", Theme, "manhole_00", new Vector2(43.5f, 31.8f), -8);
+            var manholeOpen = kit.Dressing("Market Manhole (open)", Theme, "manhole_03", new Vector2(43.5f, 31.8f), -8);
             manholeOpen.SetActive(false);
             kit.QuestAction(manholeClosed, "city-08-manhole", "sewer_exit_opened", "Mở nắp cống lên chợ", "interact", 1.1f);
             kit.Reveal("sewer_exit_opened", new[] { manholeOpen }, new[] { manholeClosed });
             kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook trèo lên chợ đêm…");
+            kit.DarkZone(new Vector2(41f, 32.2f), new Vector2(9f, 3.2f), "Market exit north shadow");
             Solid(kit, "Exit Alarm Light", "alarm_light_00", new Vector2(38f, 32.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.PointLight("Exit alarm glow", new Vector2(38f, 33.2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
             kit.PointLight("Exit shaft light", new Vector2(43.5f, 32f), 3.5f, 0.8f, SewerLight);
         }
 
-        /// <summary>Five police, four with flashlights; every waypoint sits on a dry room cell.</summary>
+        /// <summary>Five police, four with flashlights; every waypoint sits on a dry room cell. Sight is 5 m in the dark
+        /// sewer (6 m elsewhere).</summary>
         private static void PlaceGuards(LevelKit kit)
         {
-            // R1: east bank, crosses the grate bridge to look over the west bank (valve ▲).
-            kit.Guard("West Channel Patrol", new Vector2(10.4f, 23.4f), new[]
-            {
-                new Vector2(10.4f, 23.4f), new Vector2(10.4f, 18.6f), new Vector2(3.4f, 18.6f), new Vector2(10.4f, 18.6f)
-            }, flashlight: true);
-            // R2: paces between the valve side of the pump room and the C9 pipe mouth.
-            kit.Guard("Pump Room Patrol", new Vector2(19.6f, 5.6f), new[] { new Vector2(19.6f, 5.6f), new Vector2(27.2f, 5.4f) });
+            const float sight = 5f;
+            // R1: paces the east bank just south of the grate bridge; the west bank (valve ▲) and the bridge lie in shadow.
+            kit.Guard("West Channel Patrol", new Vector2(8.5f, 16.5f), new[] { new Vector2(8.5f, 16.5f), new Vector2(11f, 16.5f) },
+                flashlight: true, visionRange: sight);
+            // R2: paces the south band between the C3 mouth side and the C9 pipe mouth.
+            kit.Guard("Pump Room Patrol", new Vector2(21.5f, 3f), new[] { new Vector2(21.5f, 3f), new Vector2(27f, 3.5f) },
+                visionRange: sight);
             // R3: south half, out over the west bridge and back.
-            kit.Guard("Junction Patrol", new Vector2(29.4f, 15.4f), new[]
+            kit.Guard("Junction Patrol", new Vector2(29.5f, 15.5f), new[]
             {
-                new Vector2(29.4f, 15.4f), new Vector2(19.6f, 15.4f), new Vector2(20.9f, 16.8f), new Vector2(20.9f, 21.2f), new Vector2(20.9f, 16.8f)
-            }, flashlight: true);
-            // R5: short beat in front of the shelf with the chest key.
-            kit.Guard("Maintenance Watch", new Vector2(40.2f, 5.6f), new[] { new Vector2(40.2f, 5.6f), new Vector2(43.6f, 5.6f) },
-                flashlight: true, patrolSpeed: 1.6f);
-            // R7: slow beat in front of the market manhole.
-            kit.Guard("Market Exit Watch", new Vector2(39.6f, 30.4f), new[] { new Vector2(39.6f, 30.4f), new Vector2(42.4f, 29.4f) },
-                flashlight: true, patrolSpeed: 1.6f);
+                new Vector2(29.5f, 15.5f), new Vector2(19.5f, 15.5f), new Vector2(21f, 17f), new Vector2(21f, 21f), new Vector2(21f, 17f)
+            }, flashlight: true, visionRange: sight);
+            // R5: slow beat along the north wall, past the C6 mouth.
+            kit.Guard("Maintenance Watch", new Vector2(40f, 7.5f), new[] { new Vector2(40f, 7.5f), new Vector2(43f, 7.5f) },
+                flashlight: true, visionRange: sight, patrolSpeed: 1.6f);
+            // R7: slow beat along the south wall; the manhole sits in the shadow by the north wall.
+            kit.Guard("Market Exit Watch", new Vector2(39f, 29f), new[] { new Vector2(39f, 29f), new Vector2(44f, 29f) },
+                flashlight: true, visionRange: sight, patrolSpeed: 1.6f);
         }
 
         /// <summary>A valve: QuestAction plus feedback that animates valve_00..03, snaps back on a wrong order and clanks.</summary>

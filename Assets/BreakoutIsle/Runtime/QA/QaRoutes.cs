@@ -10,12 +10,12 @@ namespace BreakoutIsle.QA
         public static readonly string[] SceneOrder =
         {
             "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown"
+            "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer"
         };
 
         public static readonly string[] InitialCheckpoints =
         {
-            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start"
+            "cell-start", "prison-02-start", "prison-03-start", "forest-04-start", "forest-05-start", "forest-06-start", "city-07-start", "city-08-start"
         };
 
         public static List<Step> For(string sceneName)
@@ -29,6 +29,7 @@ namespace BreakoutIsle.QA
                 case "Level05_Swamp": return Level05();
                 case "Level06_RangerStation": return Level06();
                 case "Level07_ShantyTown": return Level07();
+                case "Level08_Sewer": return Level08();
                 default: return new List<Step>();
             }
         }
@@ -43,6 +44,12 @@ namespace BreakoutIsle.QA
                 if (items[i] == itemId) { p.Support.TryScriptedThrow(i, target); return; }
             Debug.LogError("QA: no " + itemId + " to throw");
         }, label);
+
+        /// <summary>A level started on its own (not reached through the campaign) lacks the items carried from the previous one.</summary>
+        private static Step CarriedItem(string itemId) => new Do(p =>
+        {
+            if (!p.Session.Inventory.HasQuestItem(itemId)) p.Session.Inventory.AddQuestItem(itemId);
+        }, "mang theo " + itemId + " từ màn trước");
 
         private static bool OwnerAtNoise()
         {
@@ -346,5 +353,102 @@ namespace BreakoutIsle.QA
             new Go(V(24.5f, 32.5f), sneak: true, label: "tới nắp cống"),
             new Interact("city_transition_opened", "mở nắp cống và chui xuống")
         };
+
+        /// <summary>Level 8: ● → ▲ → ■, chest key, chest, manhole. With <paramref name="wrongValve"/> it first turns ■ out of
+        /// order to exercise the reset (the clank draws the pump-room guard, so stealth runs skip it).</summary>
+        public static List<Step> Level08() => Level08(wrongValve: true);
+
+        public static List<Step> Level08(bool wrongValve)
+        {
+            var route = new List<Step>
+            {
+                CarriedItem("cipher_note"),
+                new Go(V(11.6f, 4.6f), label: "ra ống sang phòng bơm"),
+                new Go(V(17.4f, 4.6f)),
+                new WaitFor(() => Heading("Pump Room Patrol", 1f, 0f, minX: 22f, maxX: 24.5f), "chờ lính phòng bơm đi về phía đông"),
+            };
+            if (wrongValve)
+                route.AddRange(new Step[]
+                {
+                    new Go(V(25.5f, 6.6f), label: "tới van ■"),
+                    new Interact(label: "thử gạt van ■ sai thứ tự"),
+                    new Wait(0.6f, "nghe tiếng van khoá lại"),
+                });
+            route.AddRange(new Step[]
+            {
+                new Go(V(22.9f, 8.8f), label: "tới ống lên ngã ba"),
+                new WaitFor(() => Heading("Junction Patrol", -1f, 0f, maxX: 22f, maxY: 16f), "chờ lính ngã ba vừa đi qua miệng ống", 40f),
+                new Go(V(22.9f, 13.6f)),
+                new Go(V(30.6f, 16.9f), label: "băng qua nửa nam ngã ba"),
+                new Go(V(36.6f, 16.9f), label: "qua ống sang kênh đông"),
+                new Go(V(39.5f, 19.6f), label: "tới van ●"),
+                new Interact("valve_a_opened", "gạt van ●"),
+                new Go(V(35.4f, 16.9f), label: "quay lại ống ngã ba"),
+                new WaitFor(() => Heading("Junction Patrol", -1f, 0f, maxX: 25f, maxY: 16f), "chờ lính ngã ba đi về phía tây", 40f),
+                new Go(V(27.9f, 17f), label: "tới cầu đông"),
+                new Go(V(27.9f, 20.6f), label: "qua cầu lên nửa bắc"),
+                new Go(V(25.5f, 23.3f), label: "men bóng tối sát tường bắc"),
+                new Go(V(19f, 23.3f)),
+                new Go(V(18f, 21.9f)),
+                new Go(V(12.5f, 21.9f), label: "qua ống sang kênh tây"),
+                new WaitFor(() => Heading("West Channel Patrol", 1f, 0f), "chờ lính kênh tây quay về phía đông", 40f),
+                new Go(V(9f, 21.9f)),
+                new Go(V(7.6f, 19.6f), sneak: true),
+                new Go(V(6.4f, 18.9f), sneak: true, label: "qua cầu lưới vào bóng tối"),
+                new Go(V(4.5f, 20.6f), sneak: true, label: "tới van ▲"),
+                new Interact("valve_b_opened", "gạt van ▲"),
+                new Go(V(5.4f, 14.6f), sneak: true, label: "xuống bờ tây"),
+                new Go(V(5.5f, 9f), label: "về lối vào"),
+                new Go(V(11.6f, 4.6f)),
+                new Go(V(17.4f, 4.6f), label: "sang phòng bơm"),
+                new WaitFor(() => Heading("Pump Room Patrol", 1f, 0f, minX: 22f, maxX: 24.5f), "chờ lính phòng bơm đi về phía đông"),
+                new Go(V(22.9f, 8.8f), label: "nép góc bắc phòng bơm"),
+                new WaitFor(() => Heading("Pump Room Patrol", 1f, 0f, minX: 24f), "chờ lính phòng bơm đi qua dưới van"),
+                new Go(V(25.5f, 6.6f), label: "tới van ■"),
+                new Interact("valve_c_opened", "gạt van ■"),
+                new WaitFor(() => Heading("Pump Room Patrol", -1f, 0f, maxX: 24f), "chờ lính phòng bơm rời miệng ống phụ"),
+                new Go(V(27.6f, 4.6f), label: "vào ống phụ"),
+                new Go(V(36.6f, 4.4f), label: "sang phòng bảo trì"),
+                new Go(V(38f, 4f)),
+                new Go(V(44.4f, 4f), sneak: true, label: "men tường nam phòng bảo trì"),
+                new Go(V(44.4f, 5.7f), sneak: true, label: "tới kệ chìa khóa trong bóng tối"),
+                new Interact("maintenance_chest_key_found", "lấy chìa khóa hòm"),
+                new Go(V(44.3f, 4f), sneak: true, label: "lùi về tường nam"),
+                new Go(V(40f, 4f), sneak: true, label: "men tường nam về ống phụ"),
+                new Go(V(37.6f, 4f)),
+                new Go(V(30f, 4.5f), label: "quay lại ống phụ"),
+                new WaitFor(() => Heading("Pump Room Patrol", -1f, 0f, minX: 24.5f, maxX: 26f), "chờ lính phòng bơm đi về phía tây"),
+                new Go(V(27.4f, 7.6f), label: "lên góc bắc phòng bơm"),
+                new Go(V(22.9f, 8.6f), label: "băng qua phòng bơm tới ống ngã ba"),
+                new WaitFor(() => Heading("Junction Patrol", -1f, 0f, maxX: 22f, maxY: 16f), "chờ lính ngã ba vừa đi qua miệng ống", 40f),
+                new Go(V(22.9f, 13.6f)),
+                new Go(V(27.9f, 17f), label: "tới cầu đông"),
+                new Go(V(27.9f, 20.6f), label: "qua cầu lên nửa bắc"),
+                new Go(V(24.9f, 23.3f)),
+                new Go(V(24.9f, 29.2f), label: "qua cửa chắn đã mở"),
+                new Go(V(24.5f, 31.4f), label: "tới hòm"),
+                new Interact("market_exit_key_found", "mở hòm lấy chìa nắp cống"),
+                new Mark("after-chest"),
+                new Go(V(28.4f, 30.9f)),
+                new Go(V(36.6f, 30.9f), label: "qua ống sang lối lên chợ"),
+                new Go(V(38f, 31.8f), sneak: true, label: "vào bóng tối sát tường bắc"),
+                new Go(V(43.5f, 31.1f), sneak: true, label: "tới nắp cống"),
+                new Interact("sewer_exit_opened", "mở nắp cống lên chợ")
+            });
+            return route;
+        }
+
+        /// <summary>True when the named guard patrols (not chasing) along the given heading inside the optional bounds;
+        /// missing (ghost mode) counts as true.</summary>
+        private static bool Heading(string guard, float dx, float dy, float minX = float.MinValue, float maxX = float.MaxValue,
+            float minY = float.MinValue, float maxY = float.MaxValue)
+        {
+            var g = FindGuard(guard);
+            if (g == null) return true;
+            var p = (Vector2)g.transform.position;
+            return g.State == Gameplay.GuardState.Patrol && Vector2.Dot(g.Forward, new Vector2(dx, dy)) > 0.7f &&
+                   p.x >= minX && p.x <= maxX && p.y >= minY && p.y <= maxY;
+        }
+
     }
 }
