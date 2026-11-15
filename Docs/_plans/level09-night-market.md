@@ -34,7 +34,7 @@ Như `level08-sewer.md` (build bằng `BatchCommands.BuildLevel09`).
   - [x] Checkpoint 1: EditMode pass; build sạch; ghost run đi hết 3 objective.
 
 - [ ] Phase 2: Đám đông và pháo
-  - [ ] Task 2.1: Thêm ≥ 2 ngoại hình người dân (`Civilian04`, `Civilian05`) bằng `recolor_civilians.py`, qua QC như Màn 7. Files: `Tools/recolor_civilians.py`, `Art/Characters/Civilian04..05/`
+  - [x] Task 2.1: Thêm ≥ 2 ngoại hình người dân (`Civilian04`, `Civilian05`) bằng `recolor_civilians.py`, qua QC như Màn 7. Files: `Tools/recolor_civilians.py`, `Art/Characters/Civilian04..05/`
   - [ ] Task 2.2: `CrowdCluster` + `CrowdMath` (vùng che, đi vòng, pháo kéo về ~8 s rồi trả) + EditMode test. Files: `Runtime/Gameplay/CrowdCluster.cs`, `Tests/EditMode/CrowdClusterTests.cs`
   - [ ] Task 2.3: Camera bỏ qua người chơi trong vùng tối/đám đông (như guard) + test. Files: `Runtime/Gameplay/SecurityCamera.cs`, `Tests/EditMode/SecurityFeatureTests.cs`
   - [ ] Task 2.4: `LevelKit.Crowd(...)`; đặt cụm A (R1, đứng yên) và cụm B (R2, đi vòng). Test: không có collider chặn đường. Files: `Editor/LevelKit.cs`, `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/Level09LayoutTests.cs`
