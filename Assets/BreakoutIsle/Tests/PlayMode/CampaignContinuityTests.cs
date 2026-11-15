@@ -11,7 +11,7 @@ using UnityEngine.TestTools;
 namespace BreakoutIsle.Tests
 {
     /// <summary>
-    /// Acceptance: a single new game plays continuously from Level 1 to the last built level (currently Level 7)
+    /// Acceptance: a single new game plays continuously from Level 1 to the last built level (currently Level 8)
     /// through the real campaign transitions (save carry-over between scenes), ending on the chapter-complete screen.
     /// Threats are switched off so the run validates the campaign wiring rather than autopilot stealth skill.
     /// </summary>
@@ -117,5 +117,94 @@ namespace BreakoutIsle.Tests
             Assert.That(carryover.outfitId, Is.EqualTo("civilian"));
             Time.captureFramerate = 0;
         }
-    }
+    
+        /// <summary>Level 7 → 8 through the real transition: Level 8 starts with the cipher note and the civilian outfit,
+        /// and Level 8 carries no quest items on to Level 9.</summary>
+        [UnityTest, Timeout(900000)]
+        public IEnumerator Level07To08_CarriesCipherAndOutfit_AndLevel08CarriesNothing()
+        {
+            if (!Application.CanStreamedLevelBeLoaded("Level08_Sewer")) Assert.Ignore("Level 8 is not in the build yet.");
+            Time.captureFramerate = 30;
+            SceneManager.LoadScene("Level07_ShantyTown");
+            yield return null;
+            yield return null;
+            var coordinator = Object.FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (!coordinator.StartNewGame("city-07-start"))
+                Assert.That(coordinator.ConfirmRestartAndStartNewGame("city-07-start"), Is.True);
+            yield return null;
+            QaGhostMode.Apply();
+            var pilot = QaAutopilot.Attach(Object.FindAnyObjectByType<PlayerInteractor>().gameObject, QaRoutes.Level07());
+            var started = Time.unscaledTime;
+            while (SceneManager.GetActiveScene().name != "Level08_Sewer" && Time.unscaledTime - started < 300f)
+            {
+                if (pilot != null && pilot.Failed) Assert.Fail("Level 7 route failed: " + pilot.FailureReason);
+                yield return null;
+            }
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Level08_Sewer"));
+            yield return null;
+            yield return null;
+
+            var session = Object.FindAnyObjectByType<LevelSession>();
+            Assert.That(session.Inventory.HasQuestItem("cipher_note"), Is.True, "Level 8 needs the cipher note from Level 7.");
+            Assert.That(session.OutfitId, Is.EqualTo("civilian"));
+
+            session.Inventory.AddQuestItem("market_exit_key");
+            var transition = Object.FindAnyObjectByType<CampaignTransitionService>();
+            var carryover = (CampaignCarryoverData)typeof(CampaignTransitionService)
+                .GetMethod("CaptureCarryover", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(transition, new object[] { "city-09" });
+            Assert.That(carryover.questItemIds, Is.Empty, "Level 8 carries no quest items into Level 9.");
+            Time.captureFramerate = 0;
+        }
+
+        /// <summary>Level 8: the after-chest checkpoint restores the market exit key, the open chest, the raised barrier and
+        /// all three valves.</summary>
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Level08_AfterChestCheckpoint_RestoresKeyChestBarrierAndValves()
+        {
+            const string scene = "Level08_Sewer";
+            if (!Application.CanStreamedLevelBeLoaded(scene)) Assert.Ignore(scene + " is not in the build yet.");
+            Time.captureFramerate = 30;
+            SceneManager.LoadScene(scene);
+            yield return null;
+            yield return null;
+            var coordinator = Object.FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (!coordinator.StartNewGame("city-08-start"))
+                Assert.That(coordinator.ConfirmRestartAndStartNewGame("city-08-start"), Is.True);
+            yield return null;
+            QaGhostMode.Apply();
+            var saved = new List<string>();
+            coordinator.CheckpointSaved += saved.Add;
+
+            var route = QaRoutes.Level08();
+            var cut = route.FindIndex(step => step is QaAutopilot.Mark mark && mark.CheckpointId == "after-chest");
+            var pilot = QaAutopilot.Attach(Object.FindAnyObjectByType<PlayerInteractor>().gameObject, route.GetRange(0, cut));
+            var started = Time.unscaledTime;
+            while ((!pilot.Finished || !saved.Contains("after-chest")) && Time.unscaledTime - started < 300f)
+            {
+                if (pilot.Failed) Assert.Fail("Route failed: " + pilot.FailureReason);
+                yield return null;
+            }
+            Assert.That(saved, Does.Contain("after-chest"), "Opening the chest should save the after-chest checkpoint.");
+            Object.Destroy(pilot);
+
+            var session = Object.FindAnyObjectByType<LevelSession>();
+            var player = Object.FindAnyObjectByType<PlayerInteractor>().transform;
+            session.Inventory.RemoveQuestItem("market_exit_key");
+            player.position = new Vector3(5.5f, 4.5f, 0f);
+            Assert.That(coordinator.RetryFromCheckpoint(), Is.True, "Retry from checkpoint failed.");
+            yield return null;
+            yield return null;
+
+            Assert.That(session.Inventory.HasQuestItem("market_exit_key"), Is.True);
+            Assert.That(session.Inventory.HasQuestItem("sewer_chest_key"), Is.False, "The chest key is consumed by the chest.");
+            Assert.That(GameObject.Find("Maintenance Chest").GetComponent<AnimatedQuestChest>().CaptureWorldState().state, Is.EqualTo("open"));
+            Assert.That(GameObject.Find("Sewer Barrier").GetComponent<GateInteractable>().IsOpen, Is.True);
+            foreach (var valve in new[] { "Valve Circle", "Valve Triangle", "Valve Square" })
+                Assert.That(GameObject.Find(valve).GetComponent<SpriteRenderer>().sprite.name, Does.Contain("valve_03"), valve + " should stay open");
+            foreach (var id in new[] { "valve_a_opened", "valve_b_opened", "valve_c_opened" })
+                Assert.That(session.Progress.IsCompleted(id), Is.True);
+            Assert.That(Vector2.Distance(player.position, new Vector2(24.5f, 30f)), Is.LessThan(0.6f), "Player should respawn at the after-chest anchor.");
+            Time.captureFramerate = 0;
+        }
+}
 }
