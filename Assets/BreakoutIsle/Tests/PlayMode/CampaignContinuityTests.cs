@@ -206,5 +206,84 @@ namespace BreakoutIsle.Tests
             Assert.That(Vector2.Distance(player.position, new Vector2(24.5f, 30f)), Is.LessThan(0.6f), "Player should respawn at the after-chest anchor.");
             Time.captureFramerate = 0;
         }
-}
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Level08To09_StartsWithoutQuestItems_AndLevel09CarriesOnlyPortPass()
+        {
+            if (!Application.CanStreamedLevelBeLoaded("Level09_NightMarket")) Assert.Ignore("Level 9 is not in the build yet.");
+            Time.captureFramerate = 30;
+            SceneManager.LoadScene("Level08_Sewer");
+            yield return null;
+            yield return null;
+            var coordinator = Object.FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (!coordinator.StartNewGame("city-08-start"))
+                Assert.That(coordinator.ConfirmRestartAndStartNewGame("city-08-start"), Is.True);
+            yield return null;
+            QaGhostMode.Apply();
+            var pilot = QaAutopilot.Attach(Object.FindAnyObjectByType<PlayerInteractor>().gameObject, QaRoutes.Level08());
+            var started = Time.unscaledTime;
+            while (SceneManager.GetActiveScene().name != "Level09_NightMarket" && Time.unscaledTime - started < 300f)
+            {
+                if (pilot != null && pilot.Failed) Assert.Fail("Level 8 route failed: " + pilot.FailureReason);
+                yield return null;
+            }
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Level09_NightMarket"));
+            yield return null;
+            yield return null;
+
+            var session = Object.FindAnyObjectByType<LevelSession>();
+            Assert.That(session.Inventory.QuestItems, Is.Empty, "Level 9 starts with no quest items.");
+            session.Inventory.AddQuestItem("port_pass");
+            var transition = Object.FindAnyObjectByType<CampaignTransitionService>();
+            var carryover = (CampaignCarryoverData)typeof(CampaignTransitionService)
+                .GetMethod("CaptureCarryover", BindingFlags.Instance | BindingFlags.NonPublic).Invoke(transition, new object[] { "city-10" });
+            Assert.That(carryover.questItemIds, Is.EqualTo(new[] { "port_pass" }), "Only the port pass goes on to Level 10.");
+            Time.captureFramerate = 0;
+        }
+
+        [UnityTest, Timeout(600000)]
+        public IEnumerator Level09_AfterPassCheckpoint_KeepsPassAndCamerasOff()
+        {
+            const string scene = "Level09_NightMarket";
+            if (!Application.CanStreamedLevelBeLoaded(scene)) Assert.Ignore(scene + " is not in the build yet.");
+            Time.captureFramerate = 30;
+            SceneManager.LoadScene(scene);
+            yield return null;
+            yield return null;
+            var coordinator = Object.FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (!coordinator.StartNewGame("city-09-start"))
+                Assert.That(coordinator.ConfirmRestartAndStartNewGame("city-09-start"), Is.True);
+            yield return null;
+            QaGhostMode.Apply();
+            var saved = new List<string>();
+            coordinator.CheckpointSaved += saved.Add;
+
+            var route = QaRoutes.Level09();
+            var cut = route.FindIndex(step => step is QaAutopilot.Mark mark && mark.CheckpointId == "after-pass");
+            var pilot = QaAutopilot.Attach(Object.FindAnyObjectByType<PlayerInteractor>().gameObject, route.GetRange(0, cut));
+            var started = Time.unscaledTime;
+            while ((!pilot.Finished || !saved.Contains("after-pass")) && Time.unscaledTime - started < 300f)
+            {
+                if (pilot.Failed) Assert.Fail("Route failed: " + pilot.FailureReason);
+                yield return null;
+            }
+            Assert.That(saved, Does.Contain("after-pass"), "Taking the pass should save the after-pass checkpoint.");
+            Object.Destroy(pilot);
+
+            var session = Object.FindAnyObjectByType<LevelSession>();
+            var player = Object.FindAnyObjectByType<PlayerInteractor>().transform;
+            session.Inventory.RemoveQuestItem("port_pass");
+            player.position = new Vector3(5f, 4f, 0f);
+            Assert.That(coordinator.RetryFromCheckpoint(), Is.True, "Retry from checkpoint failed.");
+            yield return null;
+            yield return null;
+
+            Assert.That(session.Inventory.HasQuestItem("port_pass"), Is.True);
+            Assert.That(session.Progress.IsCompleted("market_cameras_disabled"), Is.True);
+            foreach (var camera in Object.FindObjectsByType<SecurityCamera>())
+                Assert.That(camera.IsPowered, Is.False, camera.name + " should stay off after the retry");
+            Assert.That(Vector2.Distance(player.position, new Vector2(50.5f, 19.5f)), Is.LessThan(0.6f), "Player should respawn at the after-pass anchor.");
+            Time.captureFramerate = 0;
+        }
+    }
 }

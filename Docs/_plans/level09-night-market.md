@@ -42,7 +42,7 @@ Như `level08-sewer.md` (build bằng `BatchCommands.BuildLevel09`).
 
 - [ ] Phase 3: QA route và chuyển màn
   - [ ] Task 3.1: `city-09` trong `QaRoutes`; `Ghost_Level09`, `Stealth_Level09` (cửa trước, ném pháo kéo đám đông), `Stealth_Level09_BackDoor` (cửa sau, ném thịt dụ chó). Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
-  - [ ] Task 3.2: Test checkpoint `after-pass` (giữ `port_pass`, camera vẫn tắt); `CampaignContinuityTests` 8 → 9 → sang 10 còn đúng `port_pass`. Files: `Tests/PlayMode/CampaignContinuityTests.cs`
+  - [x] Task 3.2: Test checkpoint `after-pass` (giữ `port_pass`, camera vẫn tắt); `CampaignContinuityTests` 8 → 9 → sang 10 còn đúng `port_pass`. Files: `Tests/PlayMode/CampaignContinuityTests.cs`
   - [ ] Checkpoint 3: EditMode + PlayMode pass toàn bộ; ảnh overview Màn 9 đã duyệt.
 
 ## Rủi ro
