@@ -37,10 +37,10 @@ cảnh sát (4 cầm đèn pin) · mô tả objective dịch sang tiếng Việt
   - [x] Task 1.5: Dịch mô tả `Level08_Objectives.asset` sang tiếng Việt kèm ký hiệu van; thông báo tờ mật mã khi vào màn; text kết thúc chapter cho `city-09` trong `GameHudController`. Files: `Data/Level08_Objectives.asset`, `Editor/Level08SceneBuilder.cs`, `Runtime/UI/GameHudController.cs`
   - [x] Checkpoint 1: EditMode pass; scene build sạch; ghost run đi hết 6 objective và kết thúc chapter.
 
-- [ ] Phase 2: Gạt sai van
+- [x] Phase 2: Gạt sai van
   - [x] Task 2.1: Event `SequenceReset` trong `ObjectiveProgress`/`LevelSession` + EditMode test: gạt sai → nhóm reset, event phát đúng một lần với `sewer-valves`. Files: `Runtime/Gameplay/ObjectiveProgress.cs`, `Runtime/Gameplay/LevelSession.cs`, `Tests/EditMode/QuestSaveProgressTests.cs`
   - [x] Task 2.2: `SequenceResetFeedback` trên van: sprite về `valve_00`, cho gạt lại, tiếng động 10 m, thông báo "Sai thứ tự! Các van đã khoá lại."; builder gắn vào 3 van. Files: `Runtime/Gameplay/SequenceResetFeedback.cs`, `Editor/Level08SceneBuilder.cs`
-  - [ ] Checkpoint 2: EditMode pass; PlayMode test gạt sai một lần rồi gạt lại đúng vẫn mở được cửa chắn.
+  - [x] Checkpoint 2: EditMode pass; PlayMode test gạt sai một lần rồi gạt lại đúng vẫn mở được cửa chắn.
 
 - [ ] Phase 3: QA route và chuyển màn
   - [ ] Task 3.1: `city-08` trong `QaRoutes` (SceneOrder, `city-08-start`), route có một lần gạt sai; `Ghost_Level08`, `Stealth_Level08`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
