@@ -34,6 +34,7 @@ namespace BreakoutIsle.Editor
                 "Mở khoá ca nô trước khi hết giờ"
             }, new Vector2(4.5f, 5.5f), "city-10-start");
             kit.Ambience("ambience.city");
+            PlaceRoomContent(kit);
 
             kit.Finish(MapLayout(), "9 rooms + 9 corridors: gate, courier locker, crane, boat key, boat.");
         }
@@ -101,6 +102,89 @@ namespace BreakoutIsle.Editor
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
         }
+
+        // ------------------------------------------------------------------ rooms
+        private static void PlaceRoomContent(LevelKit kit)
+        {
+            // R0 Harbor road — start, a dumpster to hide in, lamp and bollards.
+            Dumpster(kit, "city-10-dumpster-road", new Vector2(9.5f, 7.6f), new Vector2(9.5f, 6.4f));
+            Lamp(kit, "Road Lamp", new Vector2(6.5f, 8.6f));
+            Solid(kit, "Road Bollard A", "bollard", new Vector2(11.6f, 3f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Solid(kit, "Road Bollard B", "bollard", new Vector2(11.6f, 7f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+
+            // R1 Gate post — the harbor gate seals C2 until the pass is swiped (objective 1, consumes port_pass).
+            var g = Level10Layout.Gate;
+            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2((g.Left + g.Right + 1) * 0.5f, g.Bottom), "city-10-harbor-gate",
+                "harbor_access_opened", "Quẹt thẻ mở cổng cảng", false, new Vector2(g.Right - g.Left + 1, 0.9f), new Vector2(0f, 0.45f));
+            Solid(kit, "Gate Post Desk", "police_desk", new Vector2(19.8f, 4.6f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Solid(kit, "Gate Post Alarm", "alarm_light_00", new Vector2(26.4f, 8.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            kit.PointLight("Gate post light", new Vector2(23f, 5.5f), 5f, 0.8f, LampColor);
+
+            // R2 Container yard A — the hub: a container maze with shadow lanes between the rows.
+            Container(kit, "Yard A Container NW", "container_00", new Vector2(18.5f, 22.6f));
+            Container(kit, "Yard A Container NE", "container_01", new Vector2(27.5f, 22.6f));
+            Container(kit, "Yard A Container SW", "container_02", new Vector2(18.5f, 16.4f));
+            Container(kit, "Yard A Container SE", "container_00", new Vector2(27.5f, 16.4f));
+            Container(kit, "Yard A Container Centre", "container_01", new Vector2(23f, 19.6f));
+            Solid(kit, "Yard A Crates", "crate_stack", new Vector2(31f, 25.2f));
+            kit.DarkZone(new Vector2(23f, 17.4f), new Vector2(7f, 2f), "Yard A south lane shadow");
+            kit.DarkZone(new Vector2(23f, 23.4f), new Vector2(7f, 2f), "Yard A north lane shadow");
+            kit.SupportPickup("Yard A Stone", "stone", new Vector2(17f, 25.4f), "city-10-stone-yard");
+            kit.SupportPickup("Yard A Bottle", "glass_bottle", new Vector2(31.6f, 14.8f), "city-10-bottle-yard");
+
+            // R3 Courier office — the accomplice's locker (objective 2) under an always-on camera; a dumpster out back.
+            var locker = kit.Chest("Courier Locker", new Vector2(4f, 22.6f), "city-10-courier-locker", "courier_package_found", "Mở tủ ký gửi");
+            var a = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "courier_locker_00"));
+            var b = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "courier_locker_01"));
+            locker.GetComponent<SpriteRenderer>().sprite = a;
+            LevelKit.SetArray(locker, "openFrames", new[] { a, a, b, b });
+            Solid(kit, "Office Crates", "crate_stack", new Vector2(8.6f, 23.4f));
+            Dumpster(kit, "city-10-dumpster-office", new Vector2(8.4f, 16.6f), new Vector2(8.4f, 17.8f));
+            kit.SecurityCameraAt("Camera Courier Office", new Vector2(9.6f, 24.6f), 135f);
+            kit.PointLight("Office lamp", new Vector2(5f, 21f), 4.5f, 0.8f, LampColor);
+
+            // R4 Crane cabin — the console lifts the blocking container off the mouth of C4 (objective 3).
+            var consoleIdle = kit.Prop("Crane Console", Theme, "crane_console_00", new Vector2(34f, 6.4f), true, new Vector2(1.2f, 0.6f), new Vector2(0f, 0.3f));
+            var consoleRun = kit.Prop("Crane Console (running)", Theme, "crane_console_03", new Vector2(34f, 6.4f), true, new Vector2(1.2f, 0.6f), new Vector2(0f, 0.3f));
+            consoleRun.SetActive(false);
+            kit.QuestAction(consoleIdle, "city-10-crane-console", "container_route_opened", "Điều khiển cần cẩu", "interact", 1f);
+
+            // R5 Container yard B — blocking container at the mouth of C4, the accomplice's container with the boat key.
+            var k = Level10Layout.Blocker;
+            var blocking = kit.Prop("Blocking Container", Theme, "container_01", new Vector2((k.Left + k.Right + 1) * 0.5f, k.Bottom + 1f), true,
+                new Vector2(k.Right - k.Left + 1, k.Top - k.Bottom + 1), new Vector2(0f, (k.Top - k.Bottom + 1) * 0.5f - 1f));
+            var lowered = Container(kit, "Lowered Container", "container_01", new Vector2(45f, 24.4f));
+            lowered.SetActive(false);
+            kit.Reveal("container_route_opened", new[] { consoleRun, lowered }, new[] { consoleIdle, blocking });
+            var accomplice = Container(kit, "Accomplice Container", "container_02", new Vector2(49.5f, 22.6f));
+            kit.QuestAction(accomplice, "city-10-accomplice-container", "boat_key_found", "Mở gói hàng, lấy chìa ca nô", "interact", 1.6f);
+            kit.Checkpoint("after-boat-key", new Vector2(40.5f, 17f), "boat_key_found");
+            kit.SupportPickup("Yard B Energy", "energy_drink", new Vector2(51f, 15f), "city-10-energy-yard");
+
+            // R6 Warehouse — crates, drums, deep shadow and a dumpster.
+            Solid(kit, "Warehouse Crates West", "crate_stack", new Vector2(17.4f, 32f));
+            Solid(kit, "Warehouse Crates East", "crate_stack", new Vector2(28.6f, 36.4f));
+            Solid(kit, "Warehouse Drum", "oil_drum_00", new Vector2(25.4f, 32f), new Vector2(0.6f, 0.5f));
+            Dumpster(kit, "city-10-dumpster-warehouse", new Vector2(18.6f, 36.2f), new Vector2(18.6f, 35f));
+            kit.DarkZone(new Vector2(23f, 34f), new Vector2(14f, 6f), "Warehouse darkness");
+            kit.SupportPickup("Warehouse Can", "tin_can", new Vector2(27f, 32f), "city-10-can-warehouse");
+
+            // R7 Pier — the boat on the water (objective 5) ends the game.
+            var boat = kit.Prop("Escape Boat", Theme, "boat", new Vector2(50f, 36.6f), false);
+            kit.QuestAction(boat, "city-10-boat", "boat_escape_started", "Mở khoá ca nô", "interact", 1.5f);
+            kit.AutoAdvance("boat_escape_started", 1.4f, "Rook nổ máy ca nô, rời đảo…");
+            Solid(kit, "Pier Alarm West", "alarm_light_00", new Vector2(38.6f, 34.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Solid(kit, "Pier Alarm East", "alarm_light_01", new Vector2(46f, 34.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Lamp(kit, "Pier Lamp", new Vector2(43f, 31.6f));
+
+            // R8 Workers' shed — crates, a dumpster, the second energy drink for the long way round.
+            Solid(kit, "Shed Crates", "crate_stack", new Vector2(3f, 36.4f));
+            Dumpster(kit, "city-10-dumpster-shed", new Vector2(8.4f, 36.2f), new Vector2(8.4f, 35f));
+            kit.SupportPickup("Shed Energy", "energy_drink", new Vector2(4.5f, 32.5f), "city-10-energy-shed");
+        }
+
+        private static GameObject Container(LevelKit kit, string name, string sprite, Vector2 at) =>
+            Solid(kit, name, sprite, at, new Vector2(2.8f, 1.4f), new Vector2(0f, 0.3f));
 
         // ------------------------------------------------------------------ map
         private static LevelMapLayout MapLayout()

@@ -94,6 +94,68 @@ namespace BreakoutIsle.Tests
             Assert.That(seen.Any(c => Level10Layout.AreaAt(c) == "R7"), Is.True);
         }
 
+        private const string ScenePath = "Assets/BreakoutIsle/Scenes/Level10_Harbor.unity";
+
+        [Test]
+        public void BuiltScene_KeepsCorridorsFreeOfGameplayObjects()
+        {
+            WithScene(scene =>
+            {
+                var offenders = new List<string>();
+                foreach (var root in scene.GetRootGameObjects())
+                foreach (var t in root.GetComponentsInChildren<Transform>(true))
+                {
+                    var go = t.gameObject;
+                    var gameplay = go.GetComponent<Gameplay.IPlayerInteractable>() != null || go.GetComponent<Gameplay.HidingSpot>() != null ||
+                                   go.GetComponent<Gameplay.CheckpointAnchor>() != null || go.GetComponent<Gameplay.DarkZone>() != null ||
+                                   go.GetComponent<Gameplay.SupportItemPickup>() != null ||
+                                   (go.GetComponent<SpriteRenderer>() != null && go.GetComponent<Gameplay.GuardBrain>() == null &&
+                                    go.GetComponentInParent<Gameplay.PlayerInteractor>() == null && go.GetComponentInParent<Gameplay.GuardBrain>() == null);
+                    if (gameplay && Level10Layout.IsCorridorCell(t.position)) offenders.Add(go.name + " @ " + (Vector2)t.position);
+                }
+                Assert.That(offenders, Is.Empty, "Corridors must only be for walking.");
+            });
+        }
+
+        [Test]
+        public void BuiltScene_PlacesObjectivesHidingAndCameraInTheirRooms()
+        {
+            WithScene(scene =>
+            {
+                var roots = scene.GetRootGameObjects();
+                string RoomOf(Vector3 p)
+                {
+                    var cell = Vector2Int.FloorToInt(p);
+                    return Level10Layout.Rooms.FirstOrDefault(r => r.Area.Contains(cell))?.Id;
+                }
+                string RoomOfNamed(string name)
+                {
+                    var go = roots.FirstOrDefault(g => g.name == name);
+                    Assert.That(go, Is.Not.Null, name + " is missing");
+                    return RoomOf(go.transform.position);
+                }
+                Assert.That(RoomOfNamed("Harbor Gate"), Is.EqualTo("R1"));
+                Assert.That(RoomOfNamed("Courier Locker"), Is.EqualTo("R3"));
+                Assert.That(RoomOfNamed("Crane Console"), Is.EqualTo("R4"));
+                Assert.That(RoomOfNamed("Blocking Container"), Is.EqualTo("R5"));
+                Assert.That(RoomOfNamed("Accomplice Container"), Is.EqualTo("R5"));
+                Assert.That(RoomOfNamed("Escape Boat"), Is.EqualTo("R7"));
+                var hiding = roots.SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true)).Select(h => RoomOf(h.transform.position)).OrderBy(id => id);
+                Assert.That(hiding, Is.EqualTo(new[] { "R0", "R3", "R6", "R8" }));
+                var cameras = roots.SelectMany(r => r.GetComponentsInChildren<Gameplay.SecurityCamera>(true)).Select(c => RoomOf(c.transform.position));
+                Assert.That(cameras, Is.EqualTo(new[] { "R3" }));
+                Assert.That(roots.SelectMany(r => r.GetComponentsInChildren<Gameplay.SupportItemPickup>(true)).Count(), Is.EqualTo(5));
+            });
+        }
+
+        private static void WithScene(System.Action<UnityEngine.SceneManagement.Scene> check)
+        {
+            if (!System.IO.File.Exists(ScenePath)) Assert.Ignore("Level 10 scene has not been built yet.");
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene(ScenePath, UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try { check(scene); }
+            finally { UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true); }
+        }
+
         private static HashSet<Vector2Int> Flood(HashSet<Vector2Int> walkable)
         {
             var start = new Vector2Int(Level10Layout.Rooms[0].Area.Left, Level10Layout.Rooms[0].Area.Bottom);
