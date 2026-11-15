@@ -42,10 +42,10 @@ cảnh sát (4 cầm đèn pin) · mô tả objective dịch sang tiếng Việt
   - [x] Task 2.2: `SequenceResetFeedback` trên van: sprite về `valve_00`, cho gạt lại, tiếng động 10 m, thông báo "Sai thứ tự! Các van đã khoá lại."; builder gắn vào 3 van. Files: `Runtime/Gameplay/SequenceResetFeedback.cs`, `Editor/Level08SceneBuilder.cs`
   - [x] Checkpoint 2: EditMode pass; PlayMode test gạt sai một lần rồi gạt lại đúng vẫn mở được cửa chắn.
 
-- [ ] Phase 3: QA route và chuyển màn
+- [x] Phase 3: QA route và chuyển màn
   - [x] Task 3.1: `city-08` trong `QaRoutes` (SceneOrder, `city-08-start`), route có một lần gạt sai; `Ghost_Level08`, `Stealth_Level08`. Files: `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/LevelAcceptanceTests.cs`
   - [x] Task 3.2: Test checkpoint `after-chest`: restore giữ `market_exit_key`, hòm mở, cửa chắn mở, 3 van mở; `CampaignContinuityTests` chạy liền 7 → 8 còn `cipher_note` + outfit thường, sang 9 không mang quest item. Files: `Tests/PlayMode/CampaignContinuityTests.cs`
-  - [ ] Checkpoint 3: EditMode + PlayMode pass toàn bộ; ảnh overview Màn 8 đã duyệt.
+  - [x] Checkpoint 3: EditMode + PlayMode pass toàn bộ; ảnh overview Màn 8 đã duyệt.
 
 ## Rủi ro
 
