@@ -551,6 +551,13 @@ namespace BreakoutIsle.Gameplay
             return count;
         }
 
+        /// <summary>Site-wide alarm (Level 10 finale): every guard on duty looks harder, without leaving its post.</summary>
+        public static void RaiseVigilance(float seconds)
+        {
+            foreach (var guard in Active)
+                if (guard != null) guard._visionBonusTimer = Mathf.Max(guard._visionBonusTimer, seconds);
+        }
+
         public static void TriggerAlarm(Vector2 position, float radius)
         {
             foreach (var guard in Active)

@@ -36,6 +36,7 @@ namespace BreakoutIsle.Editor
             kit.Ambience("ambience.city");
             PlaceRoomContent(kit);
             PlaceGuards(kit);
+            PlaceFinale(kit);
 
             kit.Finish(MapLayout(), "9 rooms + 9 corridors: gate, courier locker, crane, boat key, boat.");
         }
@@ -175,7 +176,7 @@ namespace BreakoutIsle.Editor
             kit.QuestAction(boat, "city-10-boat", "boat_escape_started", "Mở khoá ca nô", "interact", 1.5f);
             kit.AutoAdvance("boat_escape_started", 1.4f, "Rook nổ máy ca nô, rời đảo…");
             Solid(kit, "Pier Alarm West", "alarm_light_00", new Vector2(38.6f, 34.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
-            Solid(kit, "Pier Alarm East", "alarm_light_01", new Vector2(46f, 34.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Solid(kit, "Pier Alarm East", "alarm_light_00", new Vector2(46f, 34.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             Lamp(kit, "Pier Lamp", new Vector2(43f, 31.6f));
 
             // R8 Workers' shed — crates, a dumpster, the second energy drink for the long way round.
@@ -202,6 +203,21 @@ namespace BreakoutIsle.Editor
             var pier = kit.Guard("Pier Patrol", new Vector2(38f, 33f), new[] { new Vector2(38f, 33f), new Vector2(51f, 33f) }, flashlight: true);
             pier.gameObject.SetActive(false);
             kit.Reveal("boat_key_found", new[] { pier.gameObject });
+        }
+
+        /// <summary>The 60 s finale: starts with the boat key, flashes the alarm lamps, ends at the boat or in capture.</summary>
+        private static void PlaceFinale(LevelKit kit)
+        {
+            var go = new GameObject("Finale Countdown");
+            var finale = go.AddComponent<FinaleCountdown>();
+            LevelKit.Set(finale, "session", kit.Session);
+            LevelKit.Set(finale, "player", kit.Player.GetComponent<PlayerStealthState>());
+            var lamps = new List<SpriteRenderer>();
+            foreach (var name in new[] { "Gate Post Alarm", "Pier Alarm West", "Pier Alarm East" })
+                lamps.Add(GameObject.Find(name).GetComponent<SpriteRenderer>());
+            LevelKit.SetArray(finale, "alarmLights", lamps.ToArray());
+            LevelKit.Set(finale, "lightOff", LevelKit.SpriteAt(LevelKit.PropPath(Theme, "alarm_light_00")));
+            LevelKit.Set(finale, "lightOn", LevelKit.SpriteAt(LevelKit.PropPath(Theme, "alarm_light_01")));
         }
 
         private static GameObject Container(LevelKit kit, string name, string sprite, Vector2 at) =>

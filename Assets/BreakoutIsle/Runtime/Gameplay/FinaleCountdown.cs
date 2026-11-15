@@ -1,4 +1,5 @@
 using System;
+using BreakoutIsle.Audio;
 using UnityEngine;
 
 namespace BreakoutIsle.Gameplay
@@ -51,6 +52,15 @@ namespace BreakoutIsle.Gameplay
 
         [SerializeField] private LevelSession session;
         [SerializeField] private PlayerStealthState player;
+        [Tooltip("Alarm lamps that flash while the clock runs.")]
+        [SerializeField] private SpriteRenderer[] alarmLights = Array.Empty<SpriteRenderer>();
+        [SerializeField] private Sprite lightOff;
+        [SerializeField] private Sprite lightOn;
+
+        private const float VigilanceRefreshSeconds = 10f;
+        private const float BlinkSeconds = 0.4f;
+        private float _vigilanceTimer;
+        private float _blinkTimer;
 
         private readonly FinaleClock _clock = new FinaleClock();
         private bool _resyncPending;
@@ -81,13 +91,41 @@ namespace BreakoutIsle.Gameplay
 
         private void OnObjectiveCompleted(string id)
         {
-            if (id == StartObjective) { _clock.Start(); Started?.Invoke(); }
-            else if (id == EndObjective) _clock.Stop();
+            if (id == StartObjective) { _clock.Start(); BeginAlarm(); }
+            else if (id == EndObjective) { _clock.Stop(); EndAlarm(); }
         }
 
         /// <summary>Called by <see cref="ForestGameplayResetter"/> on checkpoint retry; re-read progress next frame, once the
         /// restore has finished.</summary>
         public void ResetForRetry() => _resyncPending = true;
+
+        /// <summary>Siren: every guard on Suspicious-level alert, the lamps flash, the chase music plays.</summary>
+        private void BeginAlarm()
+        {
+            _vigilanceTimer = 0f;
+            _blinkTimer = 0f;
+            AudioService.Instance?.CrossfadeMusic("music.chase");
+            Started?.Invoke();
+        }
+
+        private void TickAlarm(float deltaTime)
+        {
+            _vigilanceTimer -= deltaTime;
+            if (_vigilanceTimer <= 0f)
+            {
+                _vigilanceTimer = VigilanceRefreshSeconds;
+                GuardBrain.RaiseVigilance(VigilanceRefreshSeconds + 1f);
+            }
+            _blinkTimer += deltaTime;
+            var on = Mathf.FloorToInt(_blinkTimer / BlinkSeconds) % 2 == 0;
+            foreach (var lamp in alarmLights) if (lamp != null) lamp.sprite = on ? lightOn : lightOff;
+        }
+
+        private void EndAlarm()
+        {
+            foreach (var lamp in alarmLights) if (lamp != null) lamp.sprite = lightOff;
+            AudioService.Instance?.CrossfadeMusic("music.stealth");
+        }
 
         private void Update()
         {
@@ -96,9 +134,12 @@ namespace BreakoutIsle.Gameplay
                 _resyncPending = false;
                 var wasRunning = _clock.Running;
                 _clock.Resync(session.Progress.IsCompleted(StartObjective), session.Progress.IsCompleted(EndObjective));
-                if (_clock.Running && !wasRunning) Started?.Invoke();
+                if (_clock.Running) BeginAlarm();
+                else if (wasRunning) EndAlarm();
             }
+            if (_clock.Running) TickAlarm(Time.deltaTime);
             if (!_clock.Tick(Time.deltaTime)) return;
+            EndAlarm();
             Expired?.Invoke();
             session?.ShowMessage("Hết giờ! Cảnh sát đã vây kín cầu tàu.");
             if (player != null) player.Capture();
