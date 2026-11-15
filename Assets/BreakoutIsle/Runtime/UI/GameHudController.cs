@@ -362,6 +362,9 @@ namespace BreakoutIsle.UI
             else if (nextLevelId == "city-09")
                 ShowCampaignVictory("HOÀN THÀNH MÀN 8",
                     "Rook đã thoát khỏi cống ngầm và trèo lên chợ đêm.\nMàn 9 – Chợ đêm sẽ được cập nhật sau.");
+            else if (nextLevelId == "city-10")
+                ShowCampaignVictory("HOÀN THÀNH MÀN 9",
+                    "Rook đã lấy được thẻ cảng và ra tới cổng bến.\nMàn 10 – Bến cảng sẽ được cập nhật sau.");
             else
                 ShowCampaignVictory("HOÀN THÀNH MAP 1–2",
                     "Rook đã trốn lên xe tải về thành phố cảng.\nMap 3 – Thành phố cảng sẽ được cập nhật sau.");

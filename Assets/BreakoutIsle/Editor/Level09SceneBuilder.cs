@@ -34,6 +34,8 @@ namespace BreakoutIsle.Editor
             kit.Ambience("ambience.city");
             PlaceCamerasAndBreaker(kit);
             PlaceRoomContent(kit);
+            PlaceGuards(kit);
+            PlaceCivilians(kit);
 
             kit.Finish(MapLayout(), "9 rooms + 11 corridors: breaker, records room pass, harbor gate.");
         }
@@ -163,8 +165,8 @@ namespace BreakoutIsle.Editor
 
             // R5 Police station — desks and a filing stack; no hiding.
             Solid(kit, "Station Desk A", "police_desk", new Vector2(41.5f, 22.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            Solid(kit, "Station Desk B", "police_desk", new Vector2(44.5f, 17.6f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            Solid(kit, "Station Files", "crate_stack", new Vector2(45.8f, 24.4f));
+            Solid(kit, "Station Desk B", "police_desk", new Vector2(44.8f, 24.2f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Solid(kit, "Station Files", "crate_stack", new Vector2(45.8f, 16.4f));
             kit.PointLight("Station lights", new Vector2(42f, 21f), 6f, 0.8f, new Color(0.85f, 0.9f, 1f));
 
             // R6 Records room — the harbor pass on the desk (objective 2) and the level's checkpoint.
@@ -188,6 +190,37 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Car Park Drum", "oil_drum_01", new Vector2(29.6f, 36.6f), new Vector2(0.6f, 0.5f));
             kit.DarkZone(new Vector2(25f, 34f), new Vector2(12f, 7f), "Car park darkness");
             kit.SupportPickup("Car Park Energy", "energy_drink", new Vector2(20.5f, 36.2f), "city-09-energy-carpark");
+        }
+
+        /// <summary>Six police and one dog; every waypoint sits on a room cell, on the 0.5 m guard pathfinding grid.</summary>
+        private static void PlaceGuards(LevelKit kit)
+        {
+            // R1: slow beat at the west head of the stall aisle, looking down it.
+            kit.Guard("Stalls Watch", new Vector2(3f, 20f), new[] { new Vector2(3f, 20f), new Vector2(3f, 18.5f) }, patrolSpeed: 1.2f);
+            // R2: circles the centre of the square around crowd B.
+            kit.Guard("Square Patrol", new Vector2(22.5f, 17f), new[]
+            {
+                new Vector2(22.5f, 17f), new Vector2(30.5f, 17f), new Vector2(30.5f, 21f), new Vector2(22.5f, 21f)
+            });
+            // R4: flashlight patrol across the station yard, under the back door.
+            kit.Guard("Yard Patrol", new Vector2(36f, 6.5f), new[] { new Vector2(36f, 6.5f), new Vector2(41.5f, 6.5f) }, flashlight: true);
+            // R5: the desk officer turns between the desk and the wall; the patrol walks the south band past the back door.
+            kit.Guard("Desk Officer", new Vector2(41.5f, 24f), new[] { new Vector2(41.5f, 24f), new Vector2(41.5f, 24.5f) }, patrolSpeed: 0.5f);
+            kit.Guard("Station Patrol", new Vector2(39.5f, 17f), new[] { new Vector2(39.5f, 17f), new Vector2(45.5f, 17f) });
+            // R7: paces the west wall of the gate yard.
+            kit.Guard("Gate Watch", new Vector2(39.5f, 32f), new[] { new Vector2(39.5f, 32f), new Vector2(39.5f, 36f) }, patrolSpeed: 1.6f);
+            // R3 ↔ R4: the dog sniffs along the power alley and the yard through C5.
+            kit.Dog("Alley Dog", new Vector2(19.5f, 5f), new[] { new Vector2(19.5f, 5f), new Vector2(39f, 5f) });
+        }
+
+        /// <summary>Five standing bystanders (crowds come in Phase 2): stall vendors and a shopper in R1, two in R2.</summary>
+        private static void PlaceCivilians(LevelKit kit)
+        {
+            kit.Civilian("Vendor South Row", new Vector2(10.5f, 15.6f), "Civilian02", new[] { Vector2.up, Vector2.left });
+            kit.Civilian("Vendor North Row", new Vector2(4.5f, 24.2f), "Civilian01", new[] { Vector2.down, Vector2.right });
+            kit.Civilian("Stall Shopper", new Vector2(8f, 19.5f), "Civilian03", new[] { Vector2.left, Vector2.right });
+            kit.Civilian("Square Onlooker West", new Vector2(20.5f, 21.8f), "Civilian04", new[] { Vector2.down, Vector2.right });
+            kit.Civilian("Square Onlooker East", new Vector2(32.5f, 21.8f), "Civilian05", new[] { Vector2.down, Vector2.left });
         }
 
         private static void Stall(LevelKit kit, string name, string sprite, Vector2 at) =>

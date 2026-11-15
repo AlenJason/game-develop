@@ -26,6 +26,9 @@ VARIANTS = {
     'Civilian02': ((88, 92, 56), (150, 52, 46), (70, 74, 82)),
     'Civilian03': ((112, 110, 104), (70, 120, 78), (150, 128, 88)),
     'PawnOwner': ((52, 48, 46), (110, 40, 70), (40, 38, 40)),
+    # Level 9 night-market crowd: two more looks so a cluster does not repeat colours.
+    'Civilian04': ((140, 60, 40), (210, 150, 60), (60, 70, 96)),
+    'Civilian05': ((96, 84, 60), (120, 150, 170), (88, 60, 44)),
 }
 UNIFORM_V = 0.36  # value of the Guard navy mid tone
 

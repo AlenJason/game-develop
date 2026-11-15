@@ -110,6 +110,33 @@ namespace BreakoutIsle.Tests
             });
         }
 
+        [Test]
+        public void BuiltScene_HasSixPoliceOneDogFiveCivilians_PatrollingRoomCells()
+        {
+            WithScene(scene =>
+            {
+                var walkable = Level09Layout.WalkableCells();
+                var all = scene.GetRootGameObjects();
+                var guards = all.SelectMany(r => r.GetComponentsInChildren<Gameplay.GuardBrain>(true)).ToList();
+                var dogs = all.SelectMany(r => r.GetComponentsInChildren<Gameplay.PoliceDogBrain>(true)).ToList();
+                Assert.That(guards.Count, Is.EqualTo(6));
+                Assert.That(dogs.Count, Is.EqualTo(1));
+                Assert.That(all.SelectMany(r => r.GetComponentsInChildren<Gameplay.CivilianWitness>(true)).Count(), Is.GreaterThanOrEqualTo(5));
+                foreach (var brain in guards.Cast<Component>().Concat(dogs))
+                {
+                    var points = new UnityEditor.SerializedObject(brain).FindProperty("patrolPoints");
+                    Assert.That(points.arraySize, Is.GreaterThan(0), brain.name + " has no patrol route");
+                    for (var i = 0; i < points.arraySize; i++)
+                    {
+                        var p = ((Transform)points.GetArrayElementAtIndex(i).objectReferenceValue).position;
+                        var cell = new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
+                        Assert.That(walkable.Contains(cell) && !Level09Layout.IsCorridorCell(p), Is.True,
+                            $"{brain.name} waypoint {i} at {(Vector2)p} is not on a room cell");
+                    }
+                }
+            });
+        }
+
         private static void WithScene(System.Action<UnityEngine.SceneManagement.Scene> check)
         {
             if (!System.IO.File.Exists(ScenePath)) Assert.Ignore("Level 9 scene has not been built yet.");
