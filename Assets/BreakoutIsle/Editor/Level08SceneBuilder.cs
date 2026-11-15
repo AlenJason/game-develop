@@ -35,6 +35,9 @@ namespace BreakoutIsle.Editor
                 "Mở nắp cống lên chợ"
             }, new Vector2(5.5f, 4.5f), "city-08-start");
             kit.Ambience("ambience.city");
+            var intro = new GameObject("Cipher Note Reminder").AddComponent<LevelIntroMessage>();
+            LevelKit.Set(intro, "session", kit.Session);
+            LevelKit.Set(intro, "message", "Tờ mật mã: ● → ▲ → ■");
             PlaceRoomContent(kit);
             PlaceGuards(kit);
 
