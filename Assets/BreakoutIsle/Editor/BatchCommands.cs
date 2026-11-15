@@ -58,6 +58,15 @@ namespace BreakoutIsle.Editor
         }
         public static void CaptureLevel09() =>
             SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Level09_NightMarket.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "level09_overview.png"), 24);
+        public static void BuildLevel10() => Run(() => { Level10SceneBuilder.Build(); ConfigureCampaign(); });
+        [MenuItem("Breakout Isle/Play Level 10")]
+        public static void PlayLevel10()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/BreakoutIsle/Scenes/Level10_Harbor.unity");
+            EditorApplication.update += EnterPlayWhenIdle;
+        }
+        public static void CaptureLevel10() =>
+            SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Level10_Harbor.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "level10_overview.png"), 24);
         public static void BuildMap2() => Run(() => { Level04SceneBuilder.Build(); Level05SceneBuilder.Build(); Level06SceneBuilder.Build(); ConfigureCampaign(); });
         public static void ConfigureCampaignOnly() => Run(ConfigureCampaign);
 
@@ -67,7 +76,7 @@ namespace BreakoutIsle.Editor
             var order = new[]
             {
                 "Bootstrap", "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard",
-                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket"
+                "Level04_ForestEdge", "Level05_Swamp", "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor"
             };
             var scenes = new System.Collections.Generic.List<EditorBuildSettingsScene>();
             foreach (var name in order)

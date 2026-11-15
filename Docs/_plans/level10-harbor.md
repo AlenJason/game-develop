@@ -28,7 +28,7 @@ Như `level08-sewer.md` (build bằng `BatchCommands.BuildLevel10`).
 
 - [ ] Phase 1: Dựng map, đồ, cảnh sát; đi hết màn được (chưa có finale)
   - [x] Task 1.1: `Level10Layout` + `Level10LayoutTests` (9/9, không chồng lấn, chỉ vùng nối mới kề nhau, flood fill khi cổng + container mở; không tới R2 khi cổng đóng, không tới R5 khi container chặn; ô nước không walkable). Files: `Editor/Level10Layout.cs`, `Tests/EditMode/Level10LayoutTests.cs`
-  - [ ] Task 1.2: Builder phần tile + map layout + `BatchCommands.BuildLevel10`/`CaptureLevel10` + `ConfigureCampaign`. Files: `Editor/Level10SceneBuilder.cs`, `Editor/BatchCommands.cs`
+  - [x] Task 1.2: Builder phần tile + map layout + `BatchCommands.BuildLevel10`/`CaptureLevel10` + `ConfigureCampaign`. Files: `Editor/Level10SceneBuilder.cs`, `Editor/BatchCommands.cs`
   - [ ] Task 1.3: Sprite ca nô `boat.png` từ `skiff.png` (script đổi màu, QC như Màn 7). Files: `Tools/recolor_boat.py`, `Art/Environment/City/Props/boat.png`, `Art/Environment/City/Props/props.json`
   - [ ] Task 1.4: Nội dung room: cổng (obj 1), tủ ký gửi (obj 2), cần cẩu + container chặn/hạ (obj 3), container đồng bọn → `boat_key` + checkpoint `after-boat-key` (obj 4), ca nô (obj 5), mê cung container R2, 4 `dumpster`, 1 camera R3, 5 support. Test hành lang trống. Files: `Editor/Level10SceneBuilder.cs`, `Tests/EditMode/Level10LayoutTests.cs`
   - [ ] Task 1.5: 6 cảnh sát + 1 cảnh sát cầu tàu (tắt sẵn); điểm tuần tra trên ô room; dịch mô tả `Level10_Objectives`. Files: `Editor/Level10SceneBuilder.cs`, `Data/Level10_Objectives.asset`
