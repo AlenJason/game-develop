@@ -61,19 +61,16 @@ Mọi khe giữa hai dải thành **7–8 ô**. Hành lang dài nhất 8 ô (gi�
 
 | Room / mép | Loại dãy | Ghi chú |
 | --- | --- | --- |
-| R0 bắc (trừ C1) | mặt tiền | quay vào lối lên; lưng nhà là mép nam R1 |
-| R1 bắc | mặt tiền | khu dân cư: nhà trọ, nhà dân, tiệm đồng hồ |
-| R1 tây, R0 tây | hông | lấn ra ngoài map một nửa (camera cắt) |
-| R1 đông / R2 tây (khe 14–18, trừ C3) | hông | một cột nhà hông |
-| R2 bắc (trừ C10) | mặt tiền | **điểm nhấn: rạp phim** lệch 1/3 |
-| R2 nam = R3 bắc (trừ C4) | mặt tiền của R3 | R2 thấy mái |
-| R2 đông (khe 34–37, trừ C6) | hông | |
-| R3 nam, R0 nam, R4 nam | lưng | mép đáy map |
-| R3 đông / R4 tây (khe 28–32, trừ C5) | hông | |
-| R4 bắc (trừ C7) | mặt tiền | xưởng sửa xe, quán nhậu |
-| R8 bắc, R7 bắc (trừ cổng) | mặt tiền | lấn ra ngoài map phía trên |
-| R7 nam, R8 nam | lưng | mép nam R7/R8 |
+| Mép nam map (dưới R0, R3, R4) | lưng | mái lấn 1 ô vào room; dưới C2, C5 một nhà lưng riêng, mái chạm mép hành lang |
+| R0, R3, R4 bắc; C2, C5 bắc | mặt tiền | mái chạm mép nam R1/R2: room phía trên thấy mái |
+| R1, R2 bắc; sau đồn và phòng hồ sơ | mặt tiền | **điểm nhấn: rạp phim** góc trái quảng trường; mái chạm mép nam R7/R8 |
+| C3, C6 (khe 14–18, 34–37) | hông | nhà hông quay về R1/R2, trên hoặc dưới hành lang tuỳ chỗ trống |
+| R0, R1 tây; R8 tây; R4, R7 đông | hông | lấn ra ngoài map một nửa |
+| C11 | mặt tiền bắc + một nhà lưng nam | |
+| R7, R8 bắc | mặt tiền | mép bắc map; chừa khe cho đường ra cổng cảng |
 | R5, R6 | **giữ tường** | đồn cảnh sát là nhà thật có tường (`Nguyên tắc tạo map` §3) |
+
+Camera giới hạn trong (0,0)–(56,46) để thấy trọn dãy nhà mép bắc.
 
 ## Nền (làm sau khi xong nhà)
 
@@ -100,7 +97,7 @@ Vạch kẻ (vạch qua đường, ô đỗ xe, dải cảnh báo, vạch giữa
 - [x] 17 sprite nhà (`ew_*` 10 mặt tiền + 3 lưng + 4 hông) trong `props.json`, preview đã duyệt
 - [x] Layout mới: 9 room / 11 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
 - [ ] Không còn tường gạch quây room ngoài trời; ô tường dưới nhà là tường vô hình
-- [ ] Build kiểm tra: không mái nào che ô đi được, mọi nhà chạm đường đi
+- [x] Build kiểm tra: không mái nào che ô đi được, mọi nhà chạm đường đi
 - [ ] Nền theo chức năng, chỗ đổi nền mềm, không khoảng đen dưới mái
 - [ ] EditMode + PlayMode Màn 9 pass (`Level09LayoutTests`, `Level09CrowdTests`, `Ghost_Level09`, `Stealth_Level09`,
       `Level09_AfterPassCheckpoint`, `Level08To09`); Màn 7 build lại không đổi

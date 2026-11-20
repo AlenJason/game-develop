@@ -34,6 +34,7 @@ namespace BreakoutIsle.Editor
             kit.Ambience("ambience.city");
             PlaceCamerasAndBreaker(kit);
             PlaceRoomContent(kit);
+            PlaceHouses(kit);
             PlaceGuards(kit);
             PlaceCivilians(kit);
 
@@ -113,6 +114,52 @@ namespace BreakoutIsle.Editor
             kit.Floor.RefreshAllTiles();
         }
 
+        // ------------------------------------------------------------------ houses (Docs/_specs/level09-houses.md)
+        // Houses are the walls of the outdoor rooms. Each gap between room bands holds one front row facing the room
+        // south of it (the room north of it sees the roofs); the map's south edge shows house backs whose roofs reach a
+        // tile over the street; side houses (gable to the camera) close the east / west gaps. R5 / R6 keep their walls.
+        private static void PlaceHouses(LevelKit kit)
+        {
+            var houses = new HouseRows(kit, Theme);
+            // south edge of the map: house backs, roofs 1 tile over the room edge
+            houses.BackRow(1.6f, 2f, 1f, "ew_back_tin", "ew_back_flat");  // under R0
+            houses.BackRow(10.9f, 4f, 1f, "ew_back_tile");  // under C2
+            houses.BackRow(15.9f, 2f, 1f, "ew_back_flat", "ew_back_tin", "0.3");  // under R3
+            houses.BackRow(28.3f, 4f, 1f, "ew_back_flat");  // under C5
+            houses.BackRow(33.0f, 2f, 1f, "ew_back_tile", "ew_back_tin");  // under R4
+            houses.Row(-0.875f, 2f, "ew_side_wood_r");  // R0 west
+            houses.Row(43.0f, 2f, "ew_side_plaster_l");  // R4 east
+            // between the bottom and middle bands: fronts facing the bottom rooms, roofs to the middle rooms
+            houses.Row(-0.95f, 8f, "ew_ramen_machiya");  // R0 north, west of C1
+            houses.Row(7.0f, 8f, "ew_narrow_tenement");  // R0 north, east of C1
+            houses.Row(11.05f, 6f, "ew_izakaya_bar");  // C2 north
+            houses.Row(16.0f, 7f, "ew_family_house");  // R3 north, west of C4
+            houses.Row(24.0f, 7f, "ew_clock_shop");  // R3 north, east of C4
+            houses.Row(28.3f, 6f, "ew_narrow_tenement");  // C5 north
+            houses.Row(33.6f, 8f, "ew_garage");  // R4 north, west of C7
+            houses.Row(42.0f, 8f, "ew_izakaya_bar");  // R4 north, east of C7
+            houses.Row(14.0f, 13.37f, "ew_side_plaster_l");  // below C3, faces R1
+            houses.Row(34.0f, 13.37f, "ew_side_wood_l");  // below C6, faces R2
+            // between the middle and top bands
+            houses.Row(-0.875f, 15f, "ew_side_plaster_r");  // R1 west
+            houses.Row(-0.875f, 20.35f, "ew_side_wood_r");
+            houses.Row(-0.6f, 26f, "ew_stacked_patchwork", "ew_family_house", "ew_clock_shop");  // R1 north
+            houses.Row(14.06f, 21f, "ew_side_wood_l");  // above C3, faces R1
+            houses.Row(17.03f, 26f, "ew_cinema");  // R2 north, landmark on the left third
+            houses.Row(27.0f, 26f, "ew_clock_shop", "ew_corner_grocery", "ew_narrow_tenement");  // R2 north, east of C10
+            houses.Row(44.0f, 26f, "ew_corner_grocery");  // behind the station
+            houses.Row(49.97f, 25f, "ew_ramen_machiya");  // behind the records room
+            houses.BackRow(31.6f, 35f, 0.5f, "ew_back_flat");  // under C11
+            houses.Row(15.875f, 33f, "ew_side_plaster_r");  // R8 west
+            houses.Row(49.0f, 33f, "ew_side_wood_l");  // R7 east
+            // north edge of the map: fronts facing the top rooms
+            houses.Row(18.4f, 40f, "ew_bathhouse", "ew_corner_grocery");  // R8 north
+            houses.Row(31.1f, 37f, "ew_family_house");  // C11 north
+            houses.Row(37.6f, 40f, "ew_stacked_patchwork", "4.2", "ew_garage");  // R7 north, gap for the harbor gate road
+            houses.Finish(Level09Layout.WalkableCells());
+            kit.CameraBounds(new Rect(0f, 0f, 56f, 46f));
+        }
+
         // ------------------------------------------------------------------ cameras (objective 1)
         private static void PlaceCamerasAndBreaker(LevelKit kit)
         {
@@ -159,13 +206,13 @@ namespace BreakoutIsle.Editor
             // R3 Power alley — breaker (placed with the cameras), a dumpster, shadow along the north wall, meat for the dog.
             Dumpster(kit, "city-09-dumpster-alley", new Vector2(25.2f, 5.0f), new Vector2(25.2f, 4.0f));
             kit.DarkZone(new Vector2(21.5f, 5.5f), new Vector2(11f, 2f), "Power alley north shadow");
-            kit.SupportPickup("Alley Meat", "meat", new Vector2(17.2f, 2.8f), "city-09-meat-alley");
+            kit.SupportPickup("Alley Meat", "meat", new Vector2(17.2f, 3.8f), "city-09-meat-alley");
 
             // R4 Station yard — crates and drums by the back door, a dumpster.
             Solid(kit, "Yard Crates", "crate_stack", new Vector2(34f, 6.4f));
             Solid(kit, "Yard Drum", "oil_drum_00", new Vector2(35.2f, 6.4f), new Vector2(0.6f, 0.5f));
-            Dumpster(kit, "city-09-dumpster-yard", new Vector2(37.6f, 2.4f), new Vector2(37.6f, 4.2f));
-            kit.SupportPickup("Yard Stone", "stone", new Vector2(41.6f, 3f), "city-09-stone-yard");
+            Dumpster(kit, "city-09-dumpster-yard", new Vector2(37.6f, 3.4f), new Vector2(37.6f, 5.2f));
+            kit.SupportPickup("Yard Stone", "stone", new Vector2(41.6f, 3.6f), "city-09-stone-yard");
 
             // R5 Police station — desks and a filing stack; no hiding.
             Solid(kit, "Station Desk A", "police_desk", new Vector2(41.5f, 22.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
