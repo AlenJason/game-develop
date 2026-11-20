@@ -22,6 +22,6 @@ push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.control
 - [x] Phase 3: Ống xả bán nguyệt to (góp ý 20/11)
   - [x] Task 3.1: Vẽ lại `outfall_closed/open` 160×128: miệng bán nguyệt sát sàn rộng 5 ô (~nửa tường R7), cửa song phủ cả lòng ống, rêu bám vỏ/vành + rêu rủ xuống miệng ống
   - [x] Task 3.2: Builder: khối chặn miệng ống theo bề rộng mới; test Màn 8 pass; chụp overview
-- [ ] Phase 4: Rêu rõ hơn, cửa sắt nhỏ, dòng nước chảy (góp ý 20/11)
+- [x] Phase 4: Rêu rõ hơn, cửa sắt nhỏ, dòng nước chảy (góp ý 20/11)
   - [x] Task 4.1: Vẽ lại ống xả: rêu sáng/dày hơn, rêu bám song sắt; bỏ ổ khoá giữa song, thêm cửa sắt chữ nhật ở chân cửa song (khoá ở mép cửa; trạng thái mở = cửa nhỏ bật ra); 4 frame dòng nước `outfall_stream_00..03`
   - [x] Task 4.2: `LoopingSprite` (lặp frame) + builder: dòng nước chảy từ miệng ống xuống rãnh thoát trên sàn R7; test Màn 8 pass; chụp overview
