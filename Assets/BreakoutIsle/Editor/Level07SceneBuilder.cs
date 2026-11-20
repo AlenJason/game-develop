@@ -130,12 +130,17 @@ namespace BreakoutIsle.Editor
         /// </summary>
         private static void PaintGround(LevelKit kit)
         {
-            var walk = new HashSet<Vector2Int>(Level07Layout.WalkableCells().Where(c => !Level07Layout.IsInterior(Level07Layout.AreaAt(c))));
-            int GroundAt(int x, int y)
-            {
-                var c = new Vector2Int(x, y);
-                return walk.Contains(c) ? GroundOf[Level07Layout.AreaAt(c)] : 0;
-            }
+            var walk = Level07Layout.WalkableCells().Where(c => !Level07Layout.IsInterior(Level07Layout.AreaAt(c))).ToList();
+            PaintBlendGround(kit, walk, c => GroundOf[Level07Layout.AreaAt(c)]);
+        }
+
+        /// <summary>Blend ground over <paramref name="cells"/>; <paramref name="groundOf"/> gives each cell's index in
+        /// <see cref="GroundNames"/> (1 concrete, 2 asphalt, 3 cobble, 4 dirt), every other cell is the lot (0).</summary>
+        internal static void PaintBlendGround(LevelKit kit, ICollection<Vector2Int> cells, Func<Vector2Int, int> groundOf)
+        {
+            var ground = cells.ToDictionary(c => c, groundOf);
+            var walk = ground.Keys;
+            int GroundAt(int x, int y) => ground.TryGetValue(new Vector2Int(x, y), out var g) ? g : 0;
 
             // Inside one ground only same-material variants (no puddle tile dropped into a dirt yard).
             var full = new Func<int, int, Tile>[]

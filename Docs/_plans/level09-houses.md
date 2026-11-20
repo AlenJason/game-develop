@@ -35,7 +35,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [ ] Checkpoint 2: EditMode pass; build sạch; ảnh overview có nhà đã duyệt.
 
 - [ ] Phase 3: Nền
-  - [ ] Task 3.1: Tách `PaintBlendGround` dùng chung; Màn 7 build lại không đổi. Files: `Editor/Level07SceneBuilder.cs`
+  - [x] Task 3.1: Tách `PaintBlendGround` dùng chung; Màn 7 build lại không đổi. Files: `Editor/Level07SceneBuilder.cs`
   - [ ] Task 3.2: Bỏ 6 gian hàng ở R1/R2. Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Task 3.3: Nền Màn 9: lòng đường nhựa + lề bê tông 1 ô sát nhà, R2 quảng trường đá lát; vạch kẻ ở vị trí mới. Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 3: EditMode + PlayMode Màn 9 pass toàn bộ; ảnh overview cuối đã duyệt.
