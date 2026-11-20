@@ -47,15 +47,18 @@ namespace BreakoutIsle.Editor
         // ------------------------------------------------------------------ tiles
         private static void PaintTiles(LevelKit kit)
         {
-            var sewer = Mix("sewer_floor", "sewer_floor", "sewer_grate");
+            // Flattened tiles (Tools/generate_ground_blend_tiles.py) so floors read as one surface, not a 32 px grid;
+            // no lone grate cells in the stone floor — grates only on the bridges.
+            var stone = BlendTile("ground_sewer_floor");
+            Func<int, int, Tile> sewer = (x, y) => stone;
             var floors = new Dictionary<string, Func<int, int, Tile>>
             {
                 ["R0"] = sewer, ["R1"] = sewer, ["R3"] = sewer, ["R4"] = sewer, ["R6"] = sewer,
-                ["R2"] = Mix("concrete", "concrete", "concrete_oil_stain"),
-                ["R5"] = Mix("concrete", "concrete", "concrete_cracked"),
-                ["R7"] = Mix("concrete", "concrete_cracked", "concrete"),
+                ["R2"] = Mix("ground_concrete", "ground_concrete", "ground_concrete_oil_stain"),
+                ["R5"] = Mix("ground_concrete", "ground_concrete", "ground_concrete_cracked"),
+                ["R7"] = Mix("ground_concrete", "ground_concrete_cracked", "ground_concrete"),
             };
-            var corridor = LevelKit.Tile(Theme, "sewer_floor");
+            var corridor = stone;
             foreach (var room in Level08Layout.Rooms)
             {
                 var a = room.Area;
@@ -95,9 +98,25 @@ namespace BreakoutIsle.Editor
                         kit.Walls.SetTile(pos, brick);
                 }
             }
+            // Each source wall tile carries its own top ledge, so stacked cells striped. Swap to cap/body pieces
+            // (Tools/generate_wall_course_tiles.py): ledge only where no wall sits above, courses run on below.
+            var pieces = new Dictionary<Tile, (Tile cap, Tile body)>
+            {
+                [sewerWall] = (WallPiece("sewer_wall", "cap"), WallPiece("sewer_wall", "body")),
+                [brick] = (WallPiece("brick_wall", "cap"), WallPiece("brick_wall", "body")),
+            };
+            var source = new Dictionary<Vector3Int, Tile>();
+            foreach (var pos in kit.Walls.cellBounds.allPositionsWithin)
+                if (kit.Walls.GetTile(pos) is Tile t && pieces.ContainsKey(t)) source[pos] = t;
+            foreach (var pair in source)
+                kit.Walls.SetTile(pair.Key, source.ContainsKey(pair.Key + Vector3Int.up) ? pieces[pair.Value].body : pieces[pair.Value].cap);
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
         }
+
+        private static Tile WallPiece(string wall, string part) =>
+            LevelKit.TileFromSprite("City/Blend", "wall_" + wall + "_" + part + "_solid",
+                LevelKit.Root + "/Art/Environment/City/Tiles/Blend/wall_" + wall + "_" + part + ".png", true);
 
         // ------------------------------------------------------------------ room content (spec "Nội dung từng room")
         private static readonly Color SewerLight = new Color(0.62f, 0.86f, 0.8f);

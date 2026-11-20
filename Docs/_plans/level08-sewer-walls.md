@@ -1,0 +1,21 @@
+# Plan: Tường cao, đường ống, van trên ống, ống xả – Màn 8
+
+Spec: `Docs/_specs/level08-sewer-walls.md` · Branch: `feat/level08-map-create`
+
+Mỗi checkbox: làm xong → tự chạy test Unity (EditMode, PlayMode lọc `Level08`) → tick → commit theo `hook-commit`,
+push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.controller`, `PoliceDog.controller`,
+`RookPrison.controller`, `RookPlayer.prefab`. Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`.
+
+- [ ] Phase 0: Nền/tường liền mạch (đã làm, chưa commit)
+  - [x] Task 0.1: `ground_sewer_floor`, tile tường cap/body, builder Màn 8 dùng tile Blend. Files: `Tools/generate_ground_blend_tiles.py`, `Tools/generate_wall_course_tiles.py`, `Editor/Level07SceneBuilder.cs`, `Editor/Level08SceneBuilder.cs`
+- [ ] Phase 1: Vẽ asset bằng code (`Tools/draw_sewer_walls.py`)
+  - [ ] Task 1.1: Mặt tường `face_upper/lower` (đá + gạch) và 16 gờ `walltop_*`; ảnh mock một phòng để duyệt
+  - [ ] Task 1.2: Ống (ngang, dọc, khuỷu, mặt bích) + `valve_pipe_00..03`
+  - [ ] Task 1.3: Ống xả `outfall_closed/open` 96×96 lồi khỏi tường
+  - [ ] Checkpoint 1: script kiểm 32 px lưới, alpha 0/255, mặt tường lặp ngang không lộ đường nối
+- [ ] Phase 2: Dựng vào Màn 8
+  - [ ] Task 2.1: Builder vẽ mặt tường bắc 2 ô + gờ autotile; `Bounds` lên y 37; test layout pass
+  - [ ] Task 2.2: Ống ngang theo tường bắc + ống bắc qua kênh
+  - [ ] Task 2.3: Van chuyển lên ống dọc ở tường bắc R1/R2/R4; cập nhật `QaRoutes`
+  - [ ] Task 2.4: Ống xả thay nắp cống R7 (đóng/mở, chuyển màn, chữ hiển thị, marker map); cập nhật `QaRoutes`
+  - [ ] Checkpoint 2: EditMode + PlayMode Màn 8 pass; ảnh overview mới ở `Docs/_specs/art-style/level08_overview.png`

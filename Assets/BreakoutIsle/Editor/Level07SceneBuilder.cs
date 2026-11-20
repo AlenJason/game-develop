@@ -119,7 +119,7 @@ namespace BreakoutIsle.Editor
             ["R4"] = Wood, ["C8"] = Wood, ["R5"] = StoreConcrete,
         };
 
-        private static Tile BlendTile(string name) =>
+        internal static Tile BlendTile(string name) =>
             LevelKit.TileFromSprite("City/Blend", name, LevelKit.Root + "/Art/Environment/City/Tiles/Blend/" + name + ".png", false);
 
         /// <summary>
