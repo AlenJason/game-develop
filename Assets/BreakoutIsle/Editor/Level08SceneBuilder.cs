@@ -91,8 +91,16 @@ namespace BreakoutIsle.Editor
         {
             var open = Level08Layout.WalkableCells();
             foreach (var w in Level08Layout.Water) foreach (var c in w.All()) open.Add(c);
-            var faces = Level08Layout.NorthFaces();
+            open.RemoveWhere(Level08Layout.PipePassage.Contains);
+            var faces = Level08Layout.NorthFaces(wallOverPassage: true);
             var b = Level08Layout.Bounds;
+            // The pipe passage is painted as wall without a collider, drawn over Rook once his feet are inside it (y ≥ 24).
+            var cover = kit.ExtraTilemap("Pipe passage cover", "Vision", -Level08Layout.PipePassage.Bottom * 100, false);
+            void Paint(Vector2Int c, string name)
+            {
+                if (Level08Layout.PipePassage.Contains(c)) cover.SetTile(new Vector3Int(c.x, c.y, 0), SewerTile(name, false));
+                else kit.Walls.SetTile(new Vector3Int(c.x, c.y, 0), SewerTile(name));
+            }
             var tops = new HashSet<Vector2Int>();
             foreach (var c in open.Concat(faces.Keys))
             for (var dx = -1; dx <= 1; dx++)
@@ -106,14 +114,13 @@ namespace BreakoutIsle.Editor
             foreach (var f in faces)
             {
                 var edge = (open.Contains(f.Key + Vector2Int.left) ? 1 : 0) | (open.Contains(f.Key + Vector2Int.right) ? 2 : 0);
-                kit.Walls.SetTile(new Vector3Int(f.Key.x, f.Key.y, 0),
-                    SewerTile($"face_{WallMaterial(f.Key)}_{(f.Value == 1 ? "lower" : "upper")}_{edge}"));
+                Paint(f.Key, $"face_{WallMaterial(f.Key)}_{(f.Value == 1 ? "lower" : "upper")}_{edge}");
             }
             foreach (var t in tops)
             {
                 var mask = (tops.Contains(t + Vector2Int.up) ? 0 : 1) | (tops.Contains(t + Vector2Int.right) ? 0 : 2) |
                            (tops.Contains(t + Vector2Int.down) ? 0 : 4) | (tops.Contains(t + Vector2Int.left) ? 0 : 8);
-                kit.Walls.SetTile(new Vector3Int(t.x, t.y, 0), SewerTile($"walltop_{WallMaterial(t)}_{mask:00}"));
+                Paint(t, $"walltop_{WallMaterial(t)}_{mask:00}");
             }
             // Characters stand in front of the 2-row faces: walls always draw behind every actor (y-sorted, ≥ -3700 here).
             kit.Walls.GetComponent<TilemapRenderer>().sortingOrder = -10000;
@@ -126,9 +133,10 @@ namespace BreakoutIsle.Editor
             // Actors layer so the pipes draw over the wall faces; no collider, decoration only.
             var pipes = kit.ExtraTilemap("Wall pipes", "Vision", -9990, false);
             void Put(Vector2Int c, string name) => pipes.SetTile(new Vector3Int(c.x, c.y, 0), SewerTile(name, false));
-            var faces = Level08Layout.NorthFaces();
+            var faces = Level08Layout.NorthFaces(wallOverPassage: true);
             foreach (var f in faces)
-                if (f.Value == Level08Layout.FaceHeight) Put(f.Key, f.Key.x % 4 == 0 ? "pipe_h_flange" : "pipe_h");
+                if (f.Value == Level08Layout.FaceHeight && !Level08Layout.PipePassage.Contains(f.Key))
+                    Put(f.Key, f.Key.x % 4 == 0 ? "pipe_h_flange" : "pipe_h");
             foreach (var (c, vertical) in Level08Layout.ChannelPipes())
                 Put(c, vertical ? (c.y % 4 == 0 ? "pipe_v_flange" : "pipe_v") : (c.x % 4 == 0 ? "pipe_h_flange" : "pipe_h"));
             // A vertical channel pipe tees off the wall pipe and runs down the face to the water.
@@ -201,18 +209,26 @@ namespace BreakoutIsle.Editor
             kit.DarkZone(new Vector2(45f, 5f), new Vector2(3f, 6f), "Maintenance shelf shadow");
             kit.PointLight("Maintenance bulb", new Vector2(40.5f, 5f), 4.5f, 0.75f, LampColor);
 
-            // R3 tunnel pipe (Docs/_specs/level08-pipe-tunnel.md) — a big pipe on R3's north wall over the C7 tunnel pours
-            // water into the channel until the third valve shuts it off; then its small door opens onto the long tunnel.
+            // R3 tunnel pipe (Docs/_specs/level08-pipe-tunnel.md) — a small round pipe in R3's north wall face, at the foot
+            // of the wall over the C7 passage. Water pours from it into the channel until the third valve shuts it off;
+            // then its grate unlocks and Rook crawls in. The object stands on the floor edge so the wall never hides it
+            // from the interactor; the sprite rises on the wall.
             var bar = Level08Layout.Barrier;
-            var pipeAt = new Vector2((bar.Left + bar.Right + 1) * 0.5f, Level08Layout.RoomById("R3").Area.Top + 0.3f);
-            var pipeWet = Looping(kit.Prop("Tunnel Pipe (flowing)", Theme, "outfall_closed_00", pipeAt, false), "outfall_closed_");
-            var pipeDry = kit.Prop("Tunnel Pipe (dry)", Theme, "outfall_closed_dry", pipeAt, false);
-            var pipeOpen = kit.Prop("Tunnel Pipe (open)", Theme, "outfall_open_dry", pipeAt, false);
-            var pipeStream = Looping(kit.Dressing("Tunnel pipe stream", Theme, "pipe_stream_00", pipeAt + new Vector2(0f, 12f / 32f), -8), "pipe_stream_");
-            PipeBlocker(pipeWet, false);
-            PipeBlocker(pipeDry, false);
-            PipeBlocker(pipeOpen, true);
-            kit.QuestAction(pipeDry, "city-08-pipe-door", "pipe_door_opened", "Mở cửa ống cống", "interact", 1.5f);
+            var pipeAt = new Vector2((bar.Left + bar.Right + 1) * 0.5f, bar.Bottom - 0.02f);
+            var pipeWet = Looping(kit.Prop("Tunnel Pipe (flowing)", Theme, "round_pipe_wet_00", pipeAt, false), "round_pipe_wet_");
+            var pipeDry = kit.Prop("Tunnel Pipe (dry)", Theme, "round_pipe_dry", pipeAt, false);
+            var pipeOpen = kit.Prop("Tunnel Pipe (open)", Theme, "round_pipe_open", pipeAt, false);
+            var pipeStream = Looping(kit.Dressing("Tunnel pipe stream", Theme, "pipe_stream_00", pipeAt, -8), "pipe_stream_");
+            foreach (var shut in new[] { pipeWet, pipeDry })
+            {
+                // The grate blocks the passage row; a child, since the interactor's sight check ignores the target's own colliders.
+                var grate = new GameObject("Grate (blocks walking)") { layer = LayerMask.NameToLayer("World") };
+                grate.transform.SetParent(shut.transform, false);
+                var box = grate.AddComponent<BoxCollider2D>();
+                box.size = new Vector2(bar.Right - bar.Left + 1, 0.5f);
+                box.offset = new Vector2(0f, 0.3f);
+            }
+            kit.QuestAction(pipeDry, "city-08-pipe-door", "pipe_door_opened", "Mở song cống tròn", "interact", 1.1f);
             kit.Reveal("valve_c_opened", Array.Empty<GameObject>(), new[] { pipeWet, pipeStream });
             kit.Reveal("valve_c_opened", new[] { pipeDry }, null, "pipe_door_opened");
             kit.Reveal("pipe_door_opened", new[] { pipeOpen });
@@ -242,7 +258,7 @@ namespace BreakoutIsle.Editor
             outfallOpen.SetActive(false);
             kit.QuestAction(outfallClosed, "city-08-manhole", "sewer_exit_opened", "Mở khoá song ống xả lên chợ", "interact", 1.5f);
             kit.Reveal("sewer_exit_opened", new[] { outfallOpen }, new[] { outfallClosed });
-            PipeBlocker(outfallClosed, false);
+            PipeBlocker(outfallClosed);
             kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook chui qua ống xả lên chợ đêm…");
             // A wide stream runs from the pipe mouth across R7 and under its south wall (decoration, walkable).
             // Sprite top (pivot) sits 12 px under the pipe lip; the water ends at row 182, on the south wall edge.
@@ -264,19 +280,15 @@ namespace BreakoutIsle.Editor
             kit.PointLight("Exit outfall light", new Vector2(outfallAt.x, 33f), 3.5f, 0.8f, SewerLight);
         }
 
-        /// <summary>The pipe juts over the top floor row and blocks walking; open, only its small door (±0.5) lets Rook
-        /// through. Children of the pipe, since the interactor's sight check ignores the target's own colliders.</summary>
-        private static void PipeBlocker(GameObject pipe, bool doorOpen)
+        /// <summary>The outfall juts over the top floor row and blocks walking. A child of the pipe, since the interactor's
+        /// sight check ignores the target's own colliders.</summary>
+        private static void PipeBlocker(GameObject pipe)
         {
-            var boxes = doorOpen ? new[] { (-1.35f, 1.7f), (1.35f, 1.7f) } : new[] { (0f, 4.4f) };
-            foreach (var (x, width) in boxes)
-            {
-                var mouth = new GameObject("Mouth (blocks walking)") { layer = LayerMask.NameToLayer("World") };
-                mouth.transform.SetParent(pipe.transform, false);
-                var box = mouth.AddComponent<BoxCollider2D>();
-                box.size = new Vector2(width, 0.7f);
-                box.offset = new Vector2(x, 0.35f);
-            }
+            var mouth = new GameObject("Mouth (blocks walking)") { layer = LayerMask.NameToLayer("World") };
+            mouth.transform.SetParent(pipe.transform, false);
+            var box = mouth.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(4.4f, 0.7f);
+            box.offset = new Vector2(0f, 0.35f);
         }
 
         private static GameObject Looping(GameObject go, string framePrefix)

@@ -19,11 +19,17 @@ namespace BreakoutIsle.Editor
         /// a wall-top row sits above them.</summary>
         public const int FaceHeight = 2;
 
-        /// <summary>North wall faces: cell → row above the floor (1 = lower row, touching the floor; 2 = upper row).</summary>
-        public static Dictionary<Vector2Int, int> NorthFaces()
+        /// <summary>The C7 tunnel cells inside R3's north wall, behind the round pipe: walkable, but painted as wall over
+        /// Rook so he vanishes into the pipe and comes out in the tunnel behind it.</summary>
+        public static readonly Cells PipePassage = new Cells(24, 24, 25, 26);
+
+        /// <summary>North wall faces: cell → row above the floor (1 = lower row, touching the floor; 2 = upper row).
+        /// <paramref name="wallOverPassage"/> treats <see cref="PipePassage"/> as wall (how the walls are painted).</summary>
+        public static Dictionary<Vector2Int, int> NorthFaces(bool wallOverPassage = false)
         {
             var open = WalkableCells();
             foreach (var w in Water) foreach (var c in w.All()) open.Add(c);
+            if (wallOverPassage) open.RemoveWhere(PipePassage.Contains);
             var faces = new Dictionary<Vector2Int, int>();
             foreach (var c in open)
             {
