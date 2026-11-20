@@ -211,26 +211,26 @@ namespace BreakoutIsle.Editor
             LevelKit.SetArray(chest, "openFrames", frames);
             kit.Checkpoint("after-chest", new Vector2(24.5f, 30f), "market_exit_key_found");
 
-            // R7 Market exit — a big outfall pipe juts out of the north wall (3×3 tiles); unlock its gate to leave
+            // R7 Market exit — a big half-round outfall pipe juts out of half the north wall (5×4 tiles); unlock its gate to leave
             // (objective 6). The object stands on the top floor row so the wall never hides it from the interactor;
             // the sprite (bottom pivot) rises over the wall. The stable id is kept from the old manhole for saves.
-            var outfallAt = new Vector2(43.5f, Level08Layout.RoomById("R7").Area.Top + 0.3f);
+            var outfallAt = new Vector2(42.5f, Level08Layout.RoomById("R7").Area.Top + 0.3f);
             var outfallClosed = kit.Prop("Market Outfall (closed)", Theme, "outfall_closed", outfallAt, false);
             var outfallOpen = kit.Prop("Market Outfall (open)", Theme, "outfall_open", outfallAt, false);
             outfallOpen.SetActive(false);
-            kit.QuestAction(outfallClosed, "city-08-manhole", "sewer_exit_opened", "Mở khoá song ống xả lên chợ", "interact", 1.2f);
+            kit.QuestAction(outfallClosed, "city-08-manhole", "sewer_exit_opened", "Mở khoá song ống xả lên chợ", "interact", 1.5f);
             kit.Reveal("sewer_exit_opened", new[] { outfallOpen }, new[] { outfallClosed });
             // Child of the outfall: the interactor's sight check ignores the target's own colliders.
             var mouth = new GameObject("Mouth (blocks walking)") { layer = LayerMask.NameToLayer("World") };
             mouth.transform.SetParent(outfallClosed.transform, false);
             var box = mouth.AddComponent<BoxCollider2D>();
-            box.size = new Vector2(2.4f, 0.7f);
+            box.size = new Vector2(4.4f, 0.7f);
             box.offset = new Vector2(0f, 0.35f);
             kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook chui qua ống xả lên chợ đêm…");
             kit.DarkZone(new Vector2(41f, 32.2f), new Vector2(9f, 3.2f), "Market exit north shadow");
             Solid(kit, "Exit Alarm Light", "alarm_light_00", new Vector2(38f, 32.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.PointLight("Exit alarm glow", new Vector2(38f, 33.2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
-            kit.PointLight("Exit outfall light", new Vector2(43.5f, 33f), 3.5f, 0.8f, SewerLight);
+            kit.PointLight("Exit outfall light", new Vector2(42.5f, 33f), 3.5f, 0.8f, SewerLight);
         }
 
         /// <summary>Five police, four with flashlights; every waypoint sits on a dry room cell. Sight is 5 m in the dark
@@ -295,7 +295,7 @@ namespace BreakoutIsle.Editor
                     new LevelMapMarker("Valve square marker", new Vector2(25.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "■", 8f),
                     new LevelMapMarker("Barrier marker", new Vector2(25f, 28.5f), new Color(0.8f, 0.8f, 0.85f), "CỬA CHẮN", 8f),
                     new LevelMapMarker("Chest marker", new Vector2(24.5f, 32.5f), new Color(1f, 0.7f, 0.3f), "HÒM", 8f),
-                    new LevelMapMarker("Outfall marker", new Vector2(43.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "ỐNG XẢ", 10f)
+                    new LevelMapMarker("Outfall marker", new Vector2(42.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "ỐNG XẢ", 10f)
                 });
         }
     }
