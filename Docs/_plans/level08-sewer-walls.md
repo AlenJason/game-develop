@@ -12,7 +12,7 @@ push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.control
   - [x] Task 1.1: Mặt tường `face_upper/lower` (đá + gạch) và 16 gờ `walltop_*`; ảnh mock một phòng để duyệt
   - [x] Task 1.2: Ống (ngang, dọc, khuỷu, mặt bích) + `valve_pipe_00..03`
   - [x] Task 1.3: Ống xả `outfall_closed/open` 96×96 lồi khỏi tường
-  - [ ] Checkpoint 1: script kiểm 32 px lưới, alpha 0/255, mặt tường lặp ngang không lộ đường nối
+  - [x] Checkpoint 1: script kiểm 32 px lưới, alpha 0/255, mặt tường lặp ngang không lộ đường nối
 - [ ] Phase 2: Dựng vào Màn 8
   - [ ] Task 2.1: Builder vẽ mặt tường bắc 2 ô + gờ autotile; `Bounds` lên y 37; test layout pass
   - [ ] Task 2.2: Ống ngang theo tường bắc + ống bắc qua kênh

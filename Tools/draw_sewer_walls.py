@@ -246,6 +246,22 @@ def register_props():
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
+def check():
+    """Tile 32×32, props bội số 32, alpha 0/255; mặt tường nối ngang khít (cạnh trái-phải lệch không hơn trong lòng tile)."""
+    files = sorted(OUT_TILES.glob("*.png")) + sorted(PROPS.glob("valve_pipe_*.png")) + sorted(PROPS.glob("outfall_*.png"))
+    for f in files:
+        a = np.asarray(Image.open(f).convert("RGBA"))
+        assert a.shape[0] % 32 == 0 and a.shape[1] % 32 == 0, f
+        assert f.parent != OUT_TILES or a.shape[:2] == (32, 32), f
+        assert set(np.unique(a[..., 3])) <= {0, 255}, f
+    for f in OUT_TILES.glob("face_*_0.png"):
+        a = np.asarray(Image.open(f).convert("RGB")).astype(float)
+        seam = np.abs(a[:, 0] - a[:, 31]).mean()
+        inner = np.abs(np.diff(a, axis=1)).mean()
+        assert seam <= inner * 1.5, (f, seam, inner)
+    print(f"check ok: {len(files)} files")
+
+
 def main():
     OUT_TILES.mkdir(exist_ok=True)
     faces()
@@ -254,6 +270,7 @@ def main():
     valve_on_pipe()
     outfall()
     register_props()
+    check()
 
 
 if __name__ == "__main__":
