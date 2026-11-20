@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BreakoutIsle.Gameplay;
 using UnityEditor;
 using UnityEngine;
@@ -48,33 +49,18 @@ namespace BreakoutIsle.Editor
 
         private static void PaintTiles(LevelKit kit)
         {
-            var floors = new Dictionary<string, Func<int, int, Tile>>
-            {
-                ["R0"] = Mix("asphalt", "asphalt_cracked", "asphalt_drain"),
-                ["R1"] = Mix("cobblestone", "cobblestone", "cobblestone_puddle"),
-                ["R2"] = Mix("cobblestone", "cobblestone", "cobblestone_puddle"),
-                ["R3"] = Mix("dirt_alley", "dirt_alley", "asphalt_puddle"),
-                ["R4"] = Mix("concrete", "concrete_cracked", "concrete_oil_stain"),
-                ["R5"] = Mix("concrete", "concrete", "concrete_bay_line"),
-                ["R6"] = Mix("wood_planks", "wood_planks", "wood_planks"),
-                ["R7"] = Mix("asphalt", "asphalt", "asphalt_cracked"),
-                ["R8"] = Mix("asphalt", "asphalt_cracked", "asphalt_puddle"),
-            };
-            var corridorFloor = new Dictionary<string, string>
-            {
-                ["C1"] = "asphalt", ["C2"] = "dirt_alley", ["C3"] = "cobblestone", ["C4"] = "dirt_alley", ["C5"] = "dirt_alley",
-                ["C6"] = "concrete", ["C7"] = "concrete", ["C8"] = "wood_planks", ["C9"] = "asphalt", ["C10"] = "asphalt", ["C11"] = "asphalt",
-            };
+            // Only the police station (concrete) and its records room + door (wood) keep square floors; every outdoor
+            // surface is blend ground (PaintGround) and leaves Floor empty for the painted markings.
+            var station = Mix("concrete", "concrete", "concrete_bay_line");
+            var wood = LevelKit.Tile(Theme, "wood_planks");
+            Tile Indoor(string id, int x, int y) => id == "R5" ? station(x, y) : id == "R6" || id == "C8" ? wood : null;
             foreach (var room in Level09Layout.Rooms)
             {
                 var a = room.Area;
-                kit.Room(a.Left, a.Bottom, a.Right, a.Top, floors[room.Id]);
+                kit.Room(a.Left, a.Bottom, a.Right, a.Top, (x, y) => Indoor(room.Id, x, y));
             }
             foreach (var c in Level09Layout.Corridors)
-            {
-                var tile = LevelKit.Tile(Theme, corridorFloor[c.Id]);
-                foreach (var p in c.Parts) kit.Room(p.Left, p.Bottom, p.Right, p.Top, (x, y) => tile);
-            }
+                foreach (var p in c.Parts) kit.Room(p.Left, p.Bottom, p.Right, p.Top, (x, y) => Indoor(c.Id, x, y));
 
             // Painted markings: crosswalks at the square exits, parking bays, the hazard strip before the harbor gate.
             var crossH = LevelKit.Tile(Theme, "crosswalk_h");
@@ -84,9 +70,9 @@ namespace BreakoutIsle.Editor
             kit.PaintFloor(22, 14, 23, 14, (x, y) => crossH);  // C4 mouth
             kit.PaintFloor(25, 25, 26, 25, (x, y) => crossH);  // C10 mouth
             var bay = LevelKit.Tile(Theme, "concrete_bay_line");
-            for (var x = 20; x <= 29; x += 3) kit.PaintFloor(x, 37, x, 39, (cx, cy) => bay);
+            for (var x = 20; x <= 29; x += 3) kit.PaintFloor(x, 36, x, 38, (cx, cy) => bay);
             var road = LevelKit.Tile(Theme, "road_line_h");
-            kit.PaintFloor(38, 35, 48, 35, (x, y) => road);
+            kit.PaintFloor(39, 36, 47, 36, (x, y) => road);
             var hazard = LevelKit.Tile(Theme, "concrete_hazard");
             kit.PaintFloor(41, 37, 45, 37, (x, y) => hazard);
 
@@ -111,8 +97,31 @@ namespace BreakoutIsle.Editor
                         kit.Walls.SetTile(pos, pair.Value);
                 }
             }
+            PaintGround(kit);
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
+        }
+
+        private const int Sidewalk = 1, Road = 2, Plaza = 3;   // Level07SceneBuilder.GroundNames: concrete, asphalt, cobble
+
+        /// <summary>
+        /// Outdoor ground (Docs/_specs/level09-houses.md): a one-tile concrete sidewalk along every room edge that meets a
+        /// house or fence (it breaks at alley mouths so the road runs in), asphalt road in the rest of the rooms and in the
+        /// alleys, and the central square paved with stone inside its sidewalk.
+        /// </summary>
+        private static void PaintGround(LevelKit kit)
+        {
+            var walk = Level09Layout.WalkableCells();
+            var indoor = new[] { "R5", "R6", "C8" };
+            var outdoor = walk.Where(c => !indoor.Contains(Level09Layout.AreaAt(c))).ToList();
+            bool Edge(Vector2Int c) => !walk.Contains(c + Vector2Int.up) || !walk.Contains(c + Vector2Int.down) ||
+                                       !walk.Contains(c + Vector2Int.left) || !walk.Contains(c + Vector2Int.right);
+            PaintBlendGround(kit, outdoor, c =>
+            {
+                var id = Level09Layout.AreaAt(c);
+                if (id[0] == 'C') return Road;
+                return Edge(c) ? Sidewalk : id == "R2" ? Plaza : Road;
+            });
         }
 
         // ------------------------------------------------------------------ houses (Docs/_specs/level09-houses.md)

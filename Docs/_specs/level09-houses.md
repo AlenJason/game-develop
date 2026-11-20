@@ -98,7 +98,7 @@ dual-grid như Màn 7 (`level07-ground-blend.md`), dùng bộ tile blend có s�
 - [x] Layout mới: 9 room / 11 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
 - [x] Không còn tường gạch quây room ngoài trời; ô tường dưới nhà là tường vô hình
 - [x] Build kiểm tra: không mái nào che ô đi được, mọi nhà chạm đường đi
-- [ ] Không còn gian hàng; lòng đường + lề đi bộ + quảng trường đá lát, chỗ đổi nền mềm, không khoảng đen dưới mái
-- [ ] EditMode + PlayMode Màn 9 pass (`Level09LayoutTests`, `Level09CrowdTests`, `Ghost_Level09`, `Stealth_Level09`,
+- [x] Không còn gian hàng; lòng đường + lề đi bộ + quảng trường đá lát, chỗ đổi nền mềm, không khoảng đen dưới mái
+- [x] EditMode + PlayMode Màn 9 pass (`Level09LayoutTests`, `Level09CrowdTests`, `Ghost_Level09`, `Stealth_Level09`,
       `Level09_AfterPassCheckpoint`, `Level08To09`); Màn 7 build lại không đổi
 - [ ] Ảnh overview Màn 9 đã duyệt
