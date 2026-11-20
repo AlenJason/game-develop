@@ -6,7 +6,7 @@ Mỗi checkbox: làm xong → tự chạy test Unity (EditMode, PlayMode lọc `
 push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.controller`, `PoliceDog.controller`,
 `RookPrison.controller`, `RookPlayer.prefab`. Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`.
 
-- [ ] Phase 0: Nền/tường liền mạch (đã làm, chưa commit)
+- [x] Phase 0: Nền/tường liền mạch (đã làm, chưa commit)
   - [x] Task 0.1: `ground_sewer_floor`, tile tường cap/body, builder Màn 8 dùng tile Blend. Files: `Tools/generate_ground_blend_tiles.py`, `Tools/generate_wall_course_tiles.py`, `Editor/Level07SceneBuilder.cs`, `Editor/Level08SceneBuilder.cs`
 - [ ] Phase 1: Vẽ asset bằng code (`Tools/draw_sewer_walls.py`)
   - [x] Task 1.1: Mặt tường `face_upper/lower` (đá + gạch) và 16 gờ `walltop_*`; ảnh mock một phòng để duyệt
