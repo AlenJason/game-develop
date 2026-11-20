@@ -216,8 +216,9 @@ namespace BreakoutIsle.Editor
             // the sprite (bottom pivot) rises over the wall. The stable id is kept from the old manhole for saves.
             var r7 = Level08Layout.RoomById("R7").Area;
             var outfallAt = new Vector2((r7.Left + r7.Right + 1) * 0.5f, r7.Top + 0.3f);
-            var outfallClosed = kit.Prop("Market Outfall (closed)", Theme, "outfall_closed", outfallAt, false);
-            var outfallOpen = kit.Prop("Market Outfall (open)", Theme, "outfall_open", outfallAt, false);
+            // The pipe runs back through the wall; water flows out of its tunnel (4 looping frames per state).
+            var outfallClosed = Looping(kit.Prop("Market Outfall (closed)", Theme, "outfall_closed_00", outfallAt, false), "outfall_closed_");
+            var outfallOpen = Looping(kit.Prop("Market Outfall (open)", Theme, "outfall_open_00", outfallAt, false), "outfall_open_");
             outfallOpen.SetActive(false);
             kit.QuestAction(outfallClosed, "city-08-manhole", "sewer_exit_opened", "Mở khoá song ống xả lên chợ", "interact", 1.5f);
             kit.Reveal("sewer_exit_opened", new[] { outfallOpen }, new[] { outfallClosed });
@@ -228,20 +229,13 @@ namespace BreakoutIsle.Editor
             box.size = new Vector2(4.4f, 0.7f);
             box.offset = new Vector2(0f, 0.35f);
             kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook chui qua ống xả lên chợ đêm…");
-            // Water runs out of the pipe mouth across the floor into a drain grate (decoration, walkable).
-            // Sprite top (pivot) sits 10 px under the pipe lip; its pool (row 131 of 160) wraps the drain grate.
-            var streamTop = outfallAt + new Vector2(0f, 10f / 32f);
-            var stream = kit.Dressing("Outfall stream", Theme, "outfall_stream_00", streamTop, -8);
-            var flow = stream.AddComponent<LoopingSprite>();
-            var streamFrames = new Sprite[4];
-            for (var i = 0; i < 4; i++) streamFrames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "outfall_stream_" + i.ToString("00")));
-            LevelKit.SetArray(flow, "frames", streamFrames);
-            var drain = Vector3Int.FloorToInt(streamTop + new Vector2(-0.5f, -131f / 32f));
-            kit.Floor.SetTile(drain, LevelKit.Tile(Theme, "sewer_grate"));
+            // A wide stream runs from the pipe mouth across R7 and under its south wall (decoration, walkable).
+            // Sprite top (pivot) sits 12 px under the pipe lip; the water ends at row 182, on the south wall edge.
+            Looping(kit.Dressing("Outfall stream", Theme, "outfall_stream_00", outfallAt + new Vector2(0f, 12f / 32f), -8), "outfall_stream_");
             kit.DarkZone(new Vector2(41f, 32.2f), new Vector2(9f, 3.2f), "Market exit north shadow");
-            // Alarm bolted to the north wall (its base plate on the lower face row), clear of the outfall.
-            kit.Prop("Exit Alarm Light", Theme, "alarm_light_00", new Vector2(38f, r7.Top + 1.05f), false);
-            kit.PointLight("Exit alarm glow", new Vector2(38f, r7.Top + 2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
+            // Alarm bolted to the lower wall face under the pipe, clear of the outfall (sorts behind Rook at the wall).
+            kit.Prop("Exit Alarm Light", Theme, "alarm_wall_00", new Vector2(37.9f, r7.Top + 0.95f), false);
+            kit.PointLight("Exit alarm glow", new Vector2(37.9f, r7.Top + 2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
             // Moss creeps over the R7 wall, thickest around the outfall.
             var moss = kit.ExtraTilemap("Wall moss", "Vision", -9995, false);
             foreach (var f in Level08Layout.NorthFaces())
@@ -253,6 +247,14 @@ namespace BreakoutIsle.Editor
                     SewerTile($"moss_{(f.Value == 1 ? "lower" : "upper")}_{level}_{(f.Key.x + f.Value) & 1}", false));
             }
             kit.PointLight("Exit outfall light", new Vector2(outfallAt.x, 33f), 3.5f, 0.8f, SewerLight);
+        }
+
+        private static GameObject Looping(GameObject go, string framePrefix)
+        {
+            var frames = new Sprite[4];
+            for (var i = 0; i < frames.Length; i++) frames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, framePrefix + i.ToString("00")));
+            LevelKit.SetArray(go.AddComponent<LoopingSprite>(), "frames", frames);
+            return go;
         }
 
         /// <summary>Five police, four with flashlights; every waypoint sits on a dry room cell. Sight is 5 m in the dark
