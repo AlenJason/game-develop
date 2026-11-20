@@ -1965,6 +1965,70 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_plaster_r",
+      "file": "ew_side_plaster_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_plaster_l",
+      "file": "ew_side_plaster_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_wood_r",
+      "file": "ew_side_wood_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_wood_l",
+      "file": "ew_side_wood_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {

@@ -25,7 +25,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
 - [ ] Phase 1: Sprite nhà
   - [x] Task 1.1: Xuất 10 mẫu `ew_*` vào `City/Props` + `props.json`; in kích thước. Files: `Tools/draw_eastward_houses.py`, `Art/Environment/City/Props/ew_*.png`, `props.json`
   - [x] Task 1.2: Vẽ 3 mẫu lưng `ew_back_*`. Files: `Tools/draw_eastward_houses.py`
-  - [ ] Task 1.3: Vẽ 4 mẫu hông `ew_side_*_l/_r`. Files: `Tools/draw_eastward_houses.py`
+  - [x] Task 1.3: Vẽ 4 mẫu hông `ew_side_*_l/_r`. Files: `Tools/draw_eastward_houses.py`
   - [ ] Checkpoint 1: preview 17 mẫu đã duyệt; Unity import đủ `.meta`, sprite đúng pivot.
 
 - [ ] Phase 2: Bố cục và nhà
