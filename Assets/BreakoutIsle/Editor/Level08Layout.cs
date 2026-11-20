@@ -77,6 +77,22 @@ namespace BreakoutIsle.Editor
             new Cells(6, 18, 7, 19), new Cells(20, 18, 21, 19), new Cells(27, 18, 28, 19),
         };
 
+        /// <summary>Pipes over the channels: down R1 and R4 (these columns), across R3 (this row). Bridge cells are not
+        /// water, so the pipe passes under the grates.</summary>
+        public static readonly int[] ChannelPipeColumns = { 6, 45 };
+        public const int ChannelPipeRow = 19;
+
+        public static IEnumerable<(Vector2Int cell, bool vertical)> ChannelPipes()
+        {
+            var r3 = RoomById("R3").Area;
+            foreach (var w in Water)
+            foreach (var c in w.All())
+            {
+                if (System.Array.IndexOf(ChannelPipeColumns, c.x) >= 0) yield return (c, true);
+                else if (c.y == ChannelPipeRow && r3.Contains(c)) yield return (c, false);
+            }
+        }
+
         /// <summary>The sewer barrier across the mouth of R6 (closed until valve_c_opened).</summary>
         public static readonly Cells Barrier = new Cells(23, 28, 26, 28);
 

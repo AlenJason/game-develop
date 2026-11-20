@@ -15,7 +15,7 @@ push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.control
   - [x] Checkpoint 1: script kiểm 32 px lưới, alpha 0/255, mặt tường lặp ngang không lộ đường nối
 - [ ] Phase 2: Dựng vào Màn 8
   - [x] Task 2.1: Builder vẽ mặt tường bắc 2 ô + gờ autotile; `Bounds` lên y 37; test layout pass
-  - [ ] Task 2.2: Ống ngang theo tường bắc + ống bắc qua kênh
+  - [x] Task 2.2: Ống ngang theo tường bắc + ống bắc qua kênh
   - [ ] Task 2.3: Van chuyển lên ống dọc ở tường bắc R1/R2/R4; cập nhật `QaRoutes`
   - [ ] Task 2.4: Ống xả thay nắp cống R7 (đóng/mở, chuyển màn, chữ hiển thị, marker map); cập nhật `QaRoutes`
   - [ ] Checkpoint 2: EditMode + PlayMode Màn 8 pass; ảnh overview mới ở `Docs/_specs/art-style/level08_overview.png`

@@ -74,6 +74,7 @@ namespace BreakoutIsle.Editor
             foreach (var w in Level08Layout.Water) kit.WaterRect(w.Left, w.Bottom, w.Right, w.Top, water);
 
             PaintWalls(kit);
+            PaintPipes(kit);
             foreach (var map in new[] { kit.Floor, kit.Walls, kit.Water, kit.Decor })
             {
                 map.CompressBounds();
@@ -114,6 +115,25 @@ namespace BreakoutIsle.Editor
             }
             // Characters stand in front of the 2-row faces: walls always draw behind every actor (y-sorted, ≥ -3700 here).
             kit.Walls.GetComponent<TilemapRenderer>().sortingOrder = -10000;
+        }
+
+        /// <summary>Pipes run along every north wall (upper face row) and over the channels: down R1 and R4, across R3.
+        /// Where a grate bridge crosses, the pipe passes under it so nobody walks on a pipe.</summary>
+        private static void PaintPipes(LevelKit kit)
+        {
+            // Actors layer so the pipes draw over the wall faces; no collider, decoration only.
+            var pipes = kit.ExtraTilemap("Wall pipes", "Vision", -9990, false);
+            void Put(Vector2Int c, string name) => pipes.SetTile(new Vector3Int(c.x, c.y, 0), SewerTile(name, false));
+            var faces = Level08Layout.NorthFaces();
+            foreach (var f in faces)
+                if (f.Value == Level08Layout.FaceHeight) Put(f.Key, f.Key.x % 4 == 0 ? "pipe_h_flange" : "pipe_h");
+            foreach (var (c, vertical) in Level08Layout.ChannelPipes())
+                Put(c, vertical ? (c.y % 4 == 0 ? "pipe_v_flange" : "pipe_v") : (c.x % 4 == 0 ? "pipe_h_flange" : "pipe_h"));
+            // A vertical channel pipe tees off the wall pipe and runs down the face to the water.
+            foreach (var f in faces)
+                if (Array.IndexOf(Level08Layout.ChannelPipeColumns, f.Key.x) >= 0 && Level08Layout.IsWater(f.Key + Vector2Int.down * f.Value))
+                    Put(f.Key, f.Value == Level08Layout.FaceHeight ? "pipe_tee_down" : "pipe_v");
+            pipes.RefreshAllTiles();
         }
 
         /// <summary>Pump room, maintenance room and market exit are built rooms: brick instead of sewer stone.</summary>
