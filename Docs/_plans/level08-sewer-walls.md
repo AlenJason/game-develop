@@ -28,3 +28,8 @@ push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.control
 - [x] Phase 5: Ống xả giữa tường, chuông trên tường, nước nhiều + ngẫu nhiên, rêu trên tường (góp ý 20/11)
   - [x] Task 5.1: Vẽ: dòng nước rộng hơn, lượn ngẫu nhiên, có tràn ở miệng ống và vũng ở rãnh, gợn sáng ngẫu nhiên (4 frame lặp khít); tile phủ rêu cho mặt tường (3 mức dày)
   - [x] Task 5.2: Builder: ống xả ra giữa tường R7, chuông báo động gắn lên tường, rêu dày dần về phía ống xả; test Màn 8 pass; chụp overview
+- [ ] Phase 6: Rêu đúng art style, ống xuyên tường có nước bên trong, dòng suối (góp ý 20/11)
+  - [x] Task 6.1: Rêu vẽ lại theo `path_moss_*` (teal tối, bão hoà thấp, chùm có khối, sáng trên-trái, không lấm tấm): trên ống, trên song sắt, tile phủ tường
+  - [ ] Task 6.2: Ống xả: thân ống dài ra xuyên qua tường, lòng ống là đường hầm sâu có nước chảy ra (4 frame cho mỗi trạng thái)
+  - [ ] Task 6.3: Dòng suối rộng ~2–3 ô chảy từ ống tới tường nam R7 (bỏ rãnh nhỏ), 4 frame
+  - [ ] Task 6.4: Builder: frame lặp cho ống xả + suối, chuông gắn gọn trên mặt tường dưới đường ống; test Màn 8 pass; chụp overview
