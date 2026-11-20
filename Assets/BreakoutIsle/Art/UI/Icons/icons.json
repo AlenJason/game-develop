@@ -144,6 +144,15 @@
         32
       ],
       "pixelsPerUnit": 32
+    },
+    {
+      "id": "pickaxe",
+      "file": "pickaxe.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
     }
   ]
 }
