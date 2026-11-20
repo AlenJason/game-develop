@@ -96,7 +96,7 @@ Vạch kẻ (vạch qua đường, ô đỗ xe, dải cảnh báo, vạch giữa
 
 - [x] 17 sprite nhà (`ew_*` 10 mặt tiền + 3 lưng + 4 hông) trong `props.json`, preview đã duyệt
 - [x] Layout mới: 9 room / 11 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
-- [ ] Không còn tường gạch quây room ngoài trời; ô tường dưới nhà là tường vô hình
+- [x] Không còn tường gạch quây room ngoài trời; ô tường dưới nhà là tường vô hình
 - [x] Build kiểm tra: không mái nào che ô đi được, mọi nhà chạm đường đi
 - [ ] Nền theo chức năng, chỗ đổi nền mềm, không khoảng đen dưới mái
 - [ ] EditMode + PlayMode Màn 9 pass (`Level09LayoutTests`, `Level09CrowdTests`, `Ghost_Level09`, `Stealth_Level09`,

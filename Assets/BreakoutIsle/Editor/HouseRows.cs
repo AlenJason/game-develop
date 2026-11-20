@@ -39,8 +39,8 @@ namespace BreakoutIsle.Editor
         private readonly Transform _root;
         /// <summary>Solid footprint of each house (a back row clipped at its street edge): blocks, and must cover no path.</summary>
         public readonly List<Rect> Rects = new List<Rect>();
-        /// <summary>Whole drawn sprite of each house, for the lots under them.</summary>
-        public readonly List<Rect> Sprites = new List<Rect>();
+        /// <summary>Whole drawn sprite of each house, for the lots under them and the fence check.</summary>
+        public readonly List<(string Name, Rect Rect)> Sprites = new List<(string, Rect)>();
 
         public HouseRows(LevelKit kit, string theme)
         {
@@ -74,7 +74,7 @@ namespace BreakoutIsle.Editor
                 shadow.transform.localScale = new Vector3((left + right) / 2f, 1.3f, 1f);
                 shadow.transform.SetParent(_root, true);
                 Rects.Add(Rect.MinMaxRect(x - left, foot, x + right, Mathf.Min(foot + height, clipTop)));
-                Sprites.Add(Rect.MinMaxRect(x - left, foot, x + right, foot + height));
+                Sprites.Add((entry, Rect.MinMaxRect(x - left, foot, x + right, foot + height)));
                 x += right - 0.03f;
             }
         }

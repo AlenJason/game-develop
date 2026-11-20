@@ -90,16 +90,17 @@ namespace BreakoutIsle.Editor
             var hazard = LevelKit.Tile(Theme, "concrete_hazard");
             kit.PaintFloor(41, 37, 45, 37, (x, y) => hazard);
 
-            var brick = LevelKit.Tile(Theme, "brick_wall", true);
-            var corrugated = LevelKit.Tile(Theme, "corrugated_wall", true);
+            // Outdoors the houses are the walls (PlaceHouses); what is left becomes the low tin fence. Only the police
+            // station and its records room keep real walls.
+            var tin = LevelKit.Tile(Theme, "corrugated_wall", true);
             var warehouse = LevelKit.Tile(Theme, "warehouse_wall", true);
             var b = Level09Layout.Bounds;
-            kit.SurroundWithWalls(brick, new Rect(b.Left, b.Bottom, b.Right - b.Left, b.Top - b.Bottom));
+            kit.SurroundWithWalls(tin, new Rect(b.Left, b.Bottom, b.Right - b.Left, b.Top - b.Bottom));
             foreach (var cell in kit.Walkable)
             foreach (var d in new[] { new Vector3Int(1, 1, 0), new Vector3Int(-1, 1, 0), new Vector3Int(1, -1, 0), new Vector3Int(-1, -1, 0) })
-                if (!kit.Walkable.Contains(cell + d) && !kit.Walls.HasTile(cell + d)) kit.Walls.SetTile(cell + d, brick);
+                if (!kit.Walkable.Contains(cell + d) && !kit.Walls.HasTile(cell + d)) kit.Walls.SetTile(cell + d, tin);
 
-            var themed = new Dictionary<string, Tile> { ["R3"] = corrugated, ["R8"] = corrugated, ["R5"] = warehouse, ["R6"] = warehouse };
+            var themed = new Dictionary<string, Tile> { ["R5"] = warehouse, ["R6"] = warehouse };
             foreach (var pos in kit.Walls.cellBounds.allPositionsWithin)
             {
                 if (!kit.Walls.HasTile(pos)) continue;
@@ -157,6 +158,26 @@ namespace BreakoutIsle.Editor
             houses.Row(31.1f, 37f, "ew_family_house");  // C11 north
             houses.Row(37.6f, 40f, "ew_stacked_patchwork", "4.2", "ew_garage");  // R7 north, gap for the harbor gate road
             houses.Finish(Level09Layout.WalkableCells());
+            DressTinFence(kit, houses.Rects, houses.Sprites);
+            CheckFenceClearOfHouses(kit, houses.Sprites);
+
+            // Pale concrete lots 4 tiles around every path and under every house, darker than the walkable floor, so no
+            // roof stands on the void; the camera keeps inside them.
+            var lots = kit.ExtraTilemap("Lots (not walkable)", "World", -106, false);
+            lots.color = new Color(0.72f, 0.72f, 0.76f);
+            var concrete = BlendTile("ground_concrete");
+            void Lot(int x, int y)
+            {
+                if (y >= 0) lots.SetTile(new Vector3Int(x, y, 0), concrete);
+            }
+            foreach (var w in kit.Walkable)
+                for (var dx = -4; dx <= 4; dx++)
+                    for (var dy = -4; dy <= 4; dy++)
+                        Lot(w.x + dx, w.y + dy);
+            foreach (var (_, r) in houses.Sprites)
+                for (var y = Mathf.FloorToInt(r.yMin) - 1; y <= Mathf.CeilToInt(r.yMax); y++)
+                    for (var x = Mathf.FloorToInt(r.xMin) - 1; x <= Mathf.CeilToInt(r.xMax); x++)
+                        Lot(x, y);
             kit.CameraBounds(new Rect(0f, 0f, 56f, 46f));
         }
 
