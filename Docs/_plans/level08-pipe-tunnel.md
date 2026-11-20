@@ -2,7 +2,7 @@
 
 Spec: `Docs/_specs/level08-pipe-tunnel.md`.
 
-- [ ] Phase 1: Art
+- [x] Phase 1: Art
   - [x] Task 1.1: Ống khô (`outfall_closed_dry`, `outfall_open_dry`) + dòng nước ngắn `pipe_stream_00..03` xuống kênh R3
   - [x] Task 1.2: Icon cuốc chim `pickaxe`, prop `dig_cracked`, `dig_hole`; đăng ký icon trong HUD
 - [ ] Phase 2: Layout + nhiệm vụ + builder
