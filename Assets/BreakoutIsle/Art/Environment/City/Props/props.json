@@ -1757,6 +1757,166 @@
       "anchor": "center",
       "role": "interactable",
       "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "ew_ramen_machiya",
+      "file": "ew_ramen_machiya.png",
+      "size": [
+        192,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_narrow_tenement",
+      "file": "ew_narrow_tenement.png",
+      "size": [
+        128,
+        256
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_corner_grocery",
+      "file": "ew_corner_grocery.png",
+      "size": [
+        192,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_cinema",
+      "file": "ew_cinema.png",
+      "size": [
+        256,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_garage",
+      "file": "ew_garage.png",
+      "size": [
+        208,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_bathhouse",
+      "file": "ew_bathhouse.png",
+      "size": [
+        224,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_family_house",
+      "file": "ew_family_house.png",
+      "size": [
+        176,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_izakaya_bar",
+      "file": "ew_izakaya_bar.png",
+      "size": [
+        160,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_stacked_patchwork",
+      "file": "ew_stacked_patchwork.png",
+      "size": [
+        176,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_clock_shop",
+      "file": "ew_clock_shop.png",
+      "size": [
+        144,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {
