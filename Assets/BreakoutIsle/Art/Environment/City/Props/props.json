@@ -1343,8 +1343,40 @@
       "source": "Tools/draw_sewer_walls.py"
     },
     {
-      "id": "outfall_closed",
-      "file": "outfall_closed.png",
+      "id": "alarm_wall_00",
+      "file": "alarm_wall_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "anchor": "feet",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "alarm_wall_01",
+      "file": "alarm_wall_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "anchor": "feet",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_00",
+      "file": "outfall_closed_00.png",
       "size": [
         160,
         128
@@ -1359,8 +1391,104 @@
       "source": "Tools/draw_sewer_walls.py"
     },
     {
-      "id": "outfall_open",
-      "file": "outfall_open.png",
+      "id": "outfall_closed_01",
+      "file": "outfall_closed_01.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_02",
+      "file": "outfall_closed_02.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_03",
+      "file": "outfall_closed_03.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_00",
+      "file": "outfall_open_00.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_01",
+      "file": "outfall_open_01.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_02",
+      "file": "outfall_open_02.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_03",
+      "file": "outfall_open_03.png",
       "size": [
         160,
         128
@@ -1378,8 +1506,8 @@
       "id": "outfall_stream_00",
       "file": "outfall_stream_00.png",
       "size": [
-        64,
-        160
+        128,
+        192
       ],
       "pixelsPerUnit": 32,
       "pivot": [
@@ -1394,8 +1522,8 @@
       "id": "outfall_stream_01",
       "file": "outfall_stream_01.png",
       "size": [
-        64,
-        160
+        128,
+        192
       ],
       "pixelsPerUnit": 32,
       "pivot": [
@@ -1410,8 +1538,8 @@
       "id": "outfall_stream_02",
       "file": "outfall_stream_02.png",
       "size": [
-        64,
-        160
+        128,
+        192
       ],
       "pixelsPerUnit": 32,
       "pivot": [
@@ -1426,8 +1554,8 @@
       "id": "outfall_stream_03",
       "file": "outfall_stream_03.png",
       "size": [
-        64,
-        160
+        128,
+        192
       ],
       "pixelsPerUnit": 32,
       "pivot": [
