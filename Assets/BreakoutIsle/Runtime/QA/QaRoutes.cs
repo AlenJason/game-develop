@@ -460,13 +460,13 @@ namespace BreakoutIsle.QA
                 new Go(V(24.9f, 23.3f)),
                 new Go(V(24.9f, 29.2f), label: "qua cửa chắn đã mở"),
                 new Go(V(24.5f, 31.4f), label: "tới hòm"),
-                new Interact("market_exit_key_found", "mở hòm lấy chìa nắp cống"),
+                new Interact("market_exit_key_found", "mở hòm lấy chìa ống xả"),
                 new Mark("after-chest"),
                 new Go(V(28.4f, 30.9f)),
                 new Go(V(36.6f, 30.9f), label: "qua ống sang lối lên chợ"),
                 new Go(V(38f, 31.8f), sneak: true, label: "vào bóng tối sát tường bắc"),
-                new Go(V(43.5f, 31.1f), sneak: true, label: "tới nắp cống"),
-                new Interact("sewer_exit_opened", "mở nắp cống lên chợ")
+                new Go(V(43.5f, 32.6f), sneak: true, label: "tới ống xả"),
+                new Interact("sewer_exit_opened", "mở khoá song ống xả lên chợ")
             });
             return route;
         }

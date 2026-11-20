@@ -58,7 +58,7 @@ MonoBehaviour:
     consumeRequiredItem: 0
     rewardQuestItemId: sewer_chest_key
   - id: market_exit_key_found
-    description: "M\u1EDF h\xF2m sau c\u1EEDa ch\u1EAFn l\u1EA5y ch\xECa n\u1EAFp c\u1ED1ng"
+    description: "M\u1EDF h\xF2m sau c\u1EEDa ch\u1EAFn l\u1EA5y ch\xECa \u1ED1ng x\u1EA3"
     prerequisiteId: maintenance_chest_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
@@ -68,7 +68,7 @@ MonoBehaviour:
     consumeRequiredItem: 1
     rewardQuestItemId: market_exit_key
   - id: sewer_exit_opened
-    description: "M\u1EDF n\u1EAFp c\u1ED1ng l\xEAn ch\u1EE3"
+    description: "M\u1EDF song s\u1EAFt \u1ED1ng x\u1EA3 l\xEAn ch\u1EE3"
     prerequisiteId: market_exit_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0

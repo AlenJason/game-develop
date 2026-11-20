@@ -132,7 +132,7 @@ namespace BreakoutIsle.Tests
                 Assert.That(RoomOf("Maintenance Chest Key"), Is.EqualTo("R5"));
                 Assert.That(RoomOf("Sewer Barrier"), Is.EqualTo("R6"));
                 Assert.That(RoomOf("Maintenance Chest"), Is.EqualTo("R6"));
-                Assert.That(RoomOf("Market Manhole (closed)"), Is.EqualTo("R7"));
+                Assert.That(RoomOf("Market Outfall (closed)"), Is.EqualTo("R7"));
                 var hiding = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true))
                     .Select(h => Level08Layout.AreaAt(Vector2Int.FloorToInt(h.transform.position))).OrderBy(id => id);
                 Assert.That(hiding, Is.EqualTo(new[] { "R2", "R5" }));

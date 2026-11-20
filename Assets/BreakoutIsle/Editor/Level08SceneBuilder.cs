@@ -12,7 +12,7 @@ namespace BreakoutIsle.Editor
     /// <summary>
     /// Level 8 — Sewer (Map 3). Eight rooms joined by corridors (see <see cref="Level08Layout"/>), split by water
     /// channels: turn three valves in the cipher order ● → ▲ → ■ to raise the barrier, take the maintenance chest key,
-    /// open the chest behind the barrier for the market exit key, then climb out through the manhole.
+    /// open the chest behind the barrier for the market exit key, then leave through the outfall pipe.
     /// Spec: Docs/_specs/level08-sewer.md.
     /// </summary>
     public static class Level08SceneBuilder
@@ -32,8 +32,8 @@ namespace BreakoutIsle.Editor
                 "Gạt van ▲ (thứ hai) ở kênh tây",
                 "Gạt van ■ (thứ ba) ở phòng bơm",
                 "Lấy chìa khóa hòm ở phòng bảo trì",
-                "Mở hòm sau cửa chắn lấy chìa nắp cống",
-                "Mở nắp cống lên chợ"
+                "Mở hòm sau cửa chắn lấy chìa ống xả",
+                "Mở song sắt ống xả lên chợ"
             }, new Vector2(5.5f, 4.5f), "city-08-start");
             kit.Ambience("ambience.city");
             var intro = new GameObject("Cipher Note Reminder").AddComponent<LevelIntroMessage>();
@@ -42,7 +42,7 @@ namespace BreakoutIsle.Editor
             PlaceRoomContent(kit);
             PlaceGuards(kit);
 
-            kit.Finish(MapLayout(), "8 rooms + 9 corridors split by water channels: three valves, barrier, chest, manhole exit.");
+            kit.Finish(MapLayout(), "8 rooms + 9 corridors split by water channels: three valves, barrier, chest, outfall pipe exit.");
         }
 
         // ------------------------------------------------------------------ tiles
@@ -211,17 +211,26 @@ namespace BreakoutIsle.Editor
             LevelKit.SetArray(chest, "openFrames", frames);
             kit.Checkpoint("after-chest", new Vector2(24.5f, 30f), "market_exit_key_found");
 
-            // R7 Market exit — the manhole up to the night market (objective 6).
-            var manholeClosed = kit.Dressing("Market Manhole (closed)", Theme, "manhole_00", new Vector2(43.5f, 31.8f), -8);
-            var manholeOpen = kit.Dressing("Market Manhole (open)", Theme, "manhole_03", new Vector2(43.5f, 31.8f), -8);
-            manholeOpen.SetActive(false);
-            kit.QuestAction(manholeClosed, "city-08-manhole", "sewer_exit_opened", "Mở nắp cống lên chợ", "interact", 1.1f);
-            kit.Reveal("sewer_exit_opened", new[] { manholeOpen }, new[] { manholeClosed });
-            kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook trèo lên chợ đêm…");
+            // R7 Market exit — a big outfall pipe juts out of the north wall (3×3 tiles); unlock its gate to leave
+            // (objective 6). The object stands on the top floor row so the wall never hides it from the interactor;
+            // the sprite (bottom pivot) rises over the wall. The stable id is kept from the old manhole for saves.
+            var outfallAt = new Vector2(43.5f, Level08Layout.RoomById("R7").Area.Top + 0.3f);
+            var outfallClosed = kit.Prop("Market Outfall (closed)", Theme, "outfall_closed", outfallAt, false);
+            var outfallOpen = kit.Prop("Market Outfall (open)", Theme, "outfall_open", outfallAt, false);
+            outfallOpen.SetActive(false);
+            kit.QuestAction(outfallClosed, "city-08-manhole", "sewer_exit_opened", "Mở khoá song ống xả lên chợ", "interact", 1.2f);
+            kit.Reveal("sewer_exit_opened", new[] { outfallOpen }, new[] { outfallClosed });
+            // Child of the outfall: the interactor's sight check ignores the target's own colliders.
+            var mouth = new GameObject("Mouth (blocks walking)") { layer = LayerMask.NameToLayer("World") };
+            mouth.transform.SetParent(outfallClosed.transform, false);
+            var box = mouth.AddComponent<BoxCollider2D>();
+            box.size = new Vector2(2.4f, 0.7f);
+            box.offset = new Vector2(0f, 0.35f);
+            kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook chui qua ống xả lên chợ đêm…");
             kit.DarkZone(new Vector2(41f, 32.2f), new Vector2(9f, 3.2f), "Market exit north shadow");
             Solid(kit, "Exit Alarm Light", "alarm_light_00", new Vector2(38f, 32.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.PointLight("Exit alarm glow", new Vector2(38f, 33.2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
-            kit.PointLight("Exit shaft light", new Vector2(43.5f, 32f), 3.5f, 0.8f, SewerLight);
+            kit.PointLight("Exit outfall light", new Vector2(43.5f, 33f), 3.5f, 0.8f, SewerLight);
         }
 
         /// <summary>Five police, four with flashlights; every waypoint sits on a dry room cell. Sight is 5 m in the dark
@@ -243,7 +252,7 @@ namespace BreakoutIsle.Editor
             // R5: slow beat along the north wall, past the C6 mouth.
             kit.Guard("Maintenance Watch", new Vector2(40f, 7.5f), new[] { new Vector2(40f, 7.5f), new Vector2(43f, 7.5f) },
                 flashlight: true, visionRange: sight, patrolSpeed: 1.6f);
-            // R7: slow beat along the south wall; the manhole sits in the shadow by the north wall.
+            // R7: slow beat along the south wall; the outfall sits in the shadow by the north wall.
             kit.Guard("Market Exit Watch", new Vector2(39f, 29f), new[] { new Vector2(39f, 29f), new Vector2(44f, 29f) },
                 flashlight: true, visionRange: sight, patrolSpeed: 1.6f);
         }
@@ -286,7 +295,7 @@ namespace BreakoutIsle.Editor
                     new LevelMapMarker("Valve square marker", new Vector2(25.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "■", 8f),
                     new LevelMapMarker("Barrier marker", new Vector2(25f, 28.5f), new Color(0.8f, 0.8f, 0.85f), "CỬA CHẮN", 8f),
                     new LevelMapMarker("Chest marker", new Vector2(24.5f, 32.5f), new Color(1f, 0.7f, 0.3f), "HÒM", 8f),
-                    new LevelMapMarker("Manhole marker", new Vector2(43.5f, 31.5f), new Color(1f, 0.48f, 0.27f), "NẮP CỐNG", 10f)
+                    new LevelMapMarker("Outfall marker", new Vector2(43.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "ỐNG XẢ", 10f)
                 });
         }
     }
