@@ -1,0 +1,49 @@
+# Plan: Màn 9 – thay tường bằng dãy nhà, làm lại nền
+
+Spec: `Docs/_specs/level09-houses.md` · Branch: `plan/level09-houses`
+
+## Quy trình mỗi checkbox
+
+Như `level08-sewer.md`: tự chạy test Unity (đóng Unity Editor trước khi chạy batch), build bằng
+`BatchCommands.BuildLevel09`, ảnh bằng `BatchCommands.CaptureLevel09`; hoàn tác churn `Guard.controller`,
+`PoliceDog.controller`, `RookPrison.controller`, `RookPlayer.prefab`. Pass thì tick, commit một checkbox một commit.
+Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở của việc khác (`GuardBrain.cs`,
+`DirectPlayCarryover.cs`, `GuardSensesCheat.cs`, `Assets/_Recovery/`, `note.txt`).
+
+## Quyết định kiến trúc
+
+- Sprite nhà: `Tools/draw_eastward_houses.py` xuất thẳng vào `Art/Environment/City/Props` và đăng ký `props.json`
+  bằng `draw_slum_houses.register`; preview vẫn ở `Docs/_specs/art-style/`.
+- Đặt nhà: `Editor/HouseRows.cs` (dãy mặt tiền / lưng / hông, `HouseRects`, kiểm tra che ô đi được + chạm đường,
+  biến ô tường dưới nhà thành vô hình, lô đất dưới nhà). Màn 7 giữ code cũ.
+  `ponytail:` Màn 7 có bản riêng trong `Level07SceneBuilder.RowCore`; gộp về `HouseRows` khi sửa Màn 7 lần tới.
+- Kích thước nhà (trái/phải pivot, cao) in ra từ script Python, chép vào bảng trong `HouseRows`, như Màn 7.
+- Nền: tách `Level07SceneBuilder.PaintGround` thành `PaintBlendGround(kit, walkable, groundAt)` dùng chung.
+
+## Phase
+
+- [ ] Phase 1: Sprite nhà
+  - [ ] Task 1.1: Xuất 10 mẫu `ew_*` vào `City/Props` + `props.json`; in kích thước. Files: `Tools/draw_eastward_houses.py`, `Art/Environment/City/Props/ew_*.png`, `props.json`
+  - [ ] Task 1.2: Vẽ 3 mẫu lưng `ew_back_*`. Files: `Tools/draw_eastward_houses.py`
+  - [ ] Task 1.3: Vẽ 4 mẫu hông `ew_side_*_l/_r`. Files: `Tools/draw_eastward_houses.py`
+  - [ ] Checkpoint 1: preview 17 mẫu đã duyệt; Unity import đủ `.meta`, sprite đúng pivot.
+
+- [ ] Phase 2: Bố cục và nhà
+  - [ ] Task 2.1: Layout mới (R0/R3/R4 thấp lại, R7/R8 +2, bounds 0–41); dời đồ/lính/camera/route theo; `Level09LayoutTests` pass. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`
+  - [ ] Task 2.2: `HouseRows` + dãy nhà quanh mọi room ngoài trời theo bảng spec; kiểm tra che ô/chạm đường khi build. Files: `Editor/HouseRows.cs`, `Editor/Level09SceneBuilder.cs`
+  - [ ] Task 2.3: Tường ngoài trời còn lại thành hàng rào thấp; lô đất dưới nhà; bỏ tường gạch quây room. Files: `Editor/Level09SceneBuilder.cs`
+  - [ ] Checkpoint 2: EditMode pass; build sạch; ảnh overview có nhà đã duyệt.
+
+- [ ] Phase 3: Nền
+  - [ ] Task 3.1: Tách `PaintBlendGround` dùng chung; Màn 7 build lại không đổi. Files: `Editor/Level07SceneBuilder.cs`
+  - [ ] Task 3.2: Nền Màn 9 theo chức năng + vạch kẻ ở vị trí mới. Files: `Editor/Level09SceneBuilder.cs`
+  - [ ] Checkpoint 3: EditMode + PlayMode Màn 9 pass toàn bộ; ảnh overview cuối đã duyệt.
+
+## Rủi ro
+
+| Rủi ro | Mức | Giảm thiểu |
+|---|---|---|
+| Mái che ô đi được / lính, người chơi khuất sau mái | Cao | Build ném lỗi nếu che; dãy lưng mép mái đúng mép room |
+| Route stealth kẹt sau khi dời dải trên/dưới | Trung bình | Chỉ dời đúng ±2 / thu dải dưới; chạy `Stealth_Level09` ở Checkpoint 3 |
+| Sprite hông/lưng lệch style mặt tiền | Trung bình | Dùng chung lớp đợt 4 (`EHouse`, `volume`, `casting`); duyệt preview |
+| Unity Editor đang mở chặn batch | Thấp | Nhờ người dùng đóng trước mỗi lần build/test |
