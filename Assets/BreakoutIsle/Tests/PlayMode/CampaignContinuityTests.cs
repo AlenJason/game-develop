@@ -106,7 +106,7 @@ namespace BreakoutIsle.Tests
             Assert.That(session.Progress.IsCompleted("cipher_note_found"), Is.True);
             var safe = GameObject.Find("Pawnshop Safe").GetComponent<AnimatedQuestChest>();
             Assert.That(safe.CaptureWorldState().state, Is.EqualTo("open"));
-            Assert.That(Vector2.Distance(player.position, new Vector2(41.5f, 29.4f)), Is.LessThan(0.6f), "Player should respawn at the after-cipher anchor.");
+            Assert.That(Vector2.Distance(player.position, new Vector2(71.5f, 29.4f)), Is.LessThan(0.6f), "Player should respawn at the after-cipher anchor.");
 
             // Level 8 hand-over: only the cipher note is carried among quest items, together with the outfit.
             session.Inventory.AddQuestItem("civilian_clothes");

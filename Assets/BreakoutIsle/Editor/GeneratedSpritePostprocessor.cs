@@ -163,7 +163,9 @@ namespace BreakoutIsle.Editor
             importer.textureType = TextureImporterType.Sprite;
             importer.spriteImportMode = SpriteImportMode.Single;
             importer.spritePixelsPerUnit = 32f;
-            importer.spritePivot = new Vector2(0.5f, 0.5f);
+            // Tall tiles (e.g. the 32×64 tin fence) rise over the cell behind: the pivot keeps the bottom 32 px on the cell.
+            importer.GetSourceTextureWidthAndHeight(out _, out var height);
+            SetSpritePivot(importer, 0.5f, height > 32 ? 16f / height : 0.5f);
             importer.alphaIsTransparency = true;
         }
 

@@ -22,6 +22,12 @@ namespace BreakoutIsle.Editor
         public static void BuildLevel05() => Run(Level05SceneBuilder.Build);
         public static void BuildLevel06() => Run(Level06SceneBuilder.Build);
         public static void BuildSwitch0607() => Run(() => { Switch0607SceneBuilder.Build(); ConfigureCampaign(); });
+        [MenuItem("Breakout Isle/Play Switch 06-07")]
+        public static void PlaySwitch0607()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/BreakoutIsle/Scenes/Switch0607_ForestToCity.unity");
+            EditorApplication.update += EnterPlayWhenIdle;
+        }
         public static void CaptureSwitch0607() =>
             SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Switch0607_ForestToCity.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "switch0607_overview.png"), 24);
         public static void BuildLevel07() => Run(() => { Level07SceneBuilder.Build(); ConfigureCampaign(); });
@@ -33,11 +39,18 @@ namespace BreakoutIsle.Editor
             EditorApplication.update += EnterPlayWhenIdle;
         }
 
-        // Entering Play while a startup compile is pending reloads scripts mid-play; wait until the editor is idle.
+        // Entering Play while a startup compile / reload request is pending reloads scripts mid-play (Reload Domain is off),
+        // which drops runtime event subscriptions — e.g. pressing E at a level exit then no longer loads the next scene.
+        // isCompiling alone is not enough right after launch, so wait until the editor has been idle for 3 seconds.
+        private static double _idleSince = -1;
+
         private static void EnterPlayWhenIdle()
         {
-            if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+            if (EditorApplication.isCompiling || EditorApplication.isUpdating) { _idleSince = -1; return; }
+            if (_idleSince < 0) _idleSince = EditorApplication.timeSinceStartup;
+            if (EditorApplication.timeSinceStartup - _idleSince < 3.0) return;
             EditorApplication.update -= EnterPlayWhenIdle;
+            _idleSince = -1;
             EditorApplication.isPlaying = true;
         }
 

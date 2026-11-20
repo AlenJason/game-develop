@@ -316,6 +316,7 @@ namespace BreakoutIsle.Editor
             var renderer = go.AddComponent<SpriteRenderer>();
             renderer.sprite = FindSprite(Root + "/Art/Characters/" + look + "/idle/idle.png", "idle_S_00");
             renderer.sortingLayerName = "Actors";
+            renderer.sortingOrder = YSortRenderer.SortingOrderForY(position.y, 100);   // correct before the first LateUpdate too
             go.AddComponent<YSortRenderer>();
             var animator = go.AddComponent<Animator>();
             animator.runtimeAnimatorController = CivilianAnimationBuilder.Get(look);
@@ -339,7 +340,8 @@ namespace BreakoutIsle.Editor
         }
 
         /// <summary>Bystander cluster: a moving trigger shadow with witnesses around it; nothing in it blocks movement.</summary>
-        public CrowdCluster Crowd(string name, Vector2 center, string[] looks, Vector2[] route = null, float radius = 2f, float walkSpeed = 0.6f)
+        public CrowdCluster Crowd(string name, Vector2 center, string[] looks, Vector2[] route = null, float radius = 2f, float walkSpeed = 0.6f,
+            Rect wanderArea = default, int seed = 0)
         {
             var go = new GameObject(name);
             go.transform.position = center;
@@ -352,6 +354,10 @@ namespace BreakoutIsle.Editor
             Set(crowd, "radius", radius);
             Set(crowd, "walkSpeed", walkSpeed);
             SetVectors(crowd, "route", route ?? System.Array.Empty<Vector2>());
+            var crowdSo = new SerializedObject(crowd);
+            crowdSo.FindProperty("wanderArea").rectValue = wanderArea;
+            crowdSo.FindProperty("seed").intValue = seed;
+            crowdSo.ApplyModifiedPropertiesWithoutUndo();
             for (var i = 0; i < looks.Length; i++)
             {
                 var angle = i * Mathf.PI * 2f / looks.Length;
@@ -396,6 +402,19 @@ namespace BreakoutIsle.Editor
         }
 
         // ------------------------------------------------------------------ props + interactables
+        /// <summary>Grid-shaped collider with no sprite (Tile.ColliderType.Grid uses the cell outline): a wall you
+        /// cannot see, for edges drawn by props (forest, house rows) instead of wall tiles.</summary>
+        public static UnityEngine.Tilemaps.Tile InvisibleSolidTile()
+        {
+            const string path = Root + "/Tiles/Forest/invisible_solid.asset";
+            var tile = AssetDatabase.LoadAssetAtPath<UnityEngine.Tilemaps.Tile>(path);
+            if (tile != null) return tile;
+            tile = ScriptableObject.CreateInstance<UnityEngine.Tilemaps.Tile>();
+            tile.colliderType = UnityEngine.Tilemaps.Tile.ColliderType.Grid;
+            AssetDatabase.CreateAsset(tile, path);
+            return tile;
+        }
+
         public static string PropPath(string theme, string name) => Art + theme + "/Props/" + name + ".png";
 
         public GameObject Prop(string name, string theme, string sprite, Vector2 position, bool solid, Vector2? colliderSize = null, Vector2? colliderOffset = null)
@@ -735,6 +754,47 @@ namespace BreakoutIsle.Editor
             var trigger = exit.AddComponent<CampaignExitTrigger>();
             Set(trigger, "transitionService", Transition);
             return trigger;
+        }
+
+        /// <summary>Keeps the follow camera's view inside <paramref name="area"/> so the void past the map never shows.</summary>
+        public void CameraBounds(Rect area)
+        {
+            var so = new SerializedObject(Camera.GetComponent<PixelCameraFollow>());
+            so.FindProperty("bounds").rectValue = area;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>A separate view area (an interior placed away from the map): the camera keeps to it while Rook is inside.</summary>
+        public void CameraRoom(Rect area)
+        {
+            var so = new SerializedObject(Camera.GetComponent<PixelCameraFollow>());
+            var rooms = so.FindProperty("rooms");
+            rooms.arraySize++;
+            rooms.GetArrayElementAtIndex(rooms.arraySize - 1).rectValue = area;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        /// <summary>
+        /// A door on wall cell <paramref name="cell"/>: interact (E) to walk through to <paramref name="destination"/>. The
+        /// wall tile there is swapped for the door's own 1×1 solid collider so the interact ray is not blocked by the wall.
+        /// </summary>
+        public DoorPortal Door(string name, Vector2Int cell, Vector2 destination, string stableId, string prompt)
+        {
+            var go = new GameObject(name);
+            go.layer = LayerMask.NameToLayer("Interactable");
+            go.transform.position = new Vector3(cell.x + 0.5f, cell.y + 0.5f, 0f);
+            Walls.SetTile(new Vector3Int(cell.x, cell.y, 0), null);
+            go.AddComponent<BoxCollider2D>().size = Vector2.one;
+            var trigger = go.AddComponent<CircleCollider2D>();
+            trigger.isTrigger = true;
+            trigger.radius = 0.9f;
+            var door = go.AddComponent<DoorPortal>();
+            Set(door, "persistentId", stableId);
+            Set(door, "prompt", prompt);
+            var so = new SerializedObject(door);
+            so.FindProperty("destination").vector2Value = destination;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            return door;
         }
 
         public Light2D PointLight(string name, Vector2 position, float radius, float intensity, Color color)

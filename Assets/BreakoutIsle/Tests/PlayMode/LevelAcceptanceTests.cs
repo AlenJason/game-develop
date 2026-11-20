@@ -83,6 +83,8 @@ namespace BreakoutIsle.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level09() => RunLevel(9, ghost: false);
         [UnityTest, Timeout(600000)]
+        public IEnumerator Stealth_Level10() => RunLevel(10, ghost: false, QaRoutes.Level10Stealth());
+        [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level07_BackDoor() => RunLevel(7, ghost: false, QaRoutes.Level07BackDoor());
 
         private static IEnumerator RunLevel(int index, bool ghost, System.Collections.Generic.List<QaAutopilot.Step> routeOverride = null)

@@ -60,8 +60,10 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private Vector2 post;
         [Tooltip("Walk from the post around the counter to the shop floor, in order.")]
         [SerializeField] private Vector2[] aisle;
-        [Tooltip("Shop floor the owner listens to and walks on (world rect).")]
+        [Tooltip("Shop floor the owner walks on (world rect); a noise there pulls the owner out.")]
         [SerializeField] private Rect hearingArea;
+        [Tooltip("Whole shop room: a noise anywhere in it is heard too (e.g. a can stopped by the counter); the owner walks to the nearest point of the floor.")]
+        [SerializeField] private Rect shopArea;
         [SerializeField] private string distractedObjectiveId = "pawnshop_owner_distracted";
         [SerializeField] private float walkSpeed = 1.8f;
         [SerializeField] private Animator animator;
@@ -114,8 +116,10 @@ namespace BreakoutIsle.Gameplay
 
         private void OnItemLanded(Vector2 point, float radius)
         {
-            if (!hearingArea.Contains(point)) return;
-            _logic.Hear(point, true);
+            if (!hearingArea.Contains(point) && !shopArea.Contains(point)) return;
+            var floor = new Vector2(Mathf.Clamp(point.x, hearingArea.xMin + 0.3f, hearingArea.xMax - 0.3f),
+                Mathf.Clamp(point.y, hearingArea.yMin + 0.3f, hearingArea.yMax - 0.3f));
+            _logic.Hear(floor, true);
             _path.Clear();
             // ponytail: a noise heard mid-way back through the aisle walks straight to it (kinematic, may clip the
             // counter); track the aisle index if that ever shows.

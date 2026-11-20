@@ -16,6 +16,27 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void WanderingCrowd_StrollsAndPausesInsideItsArea_AndReplaysTheSameWalkAfterReset()
+        {
+            var area = Rect.MinMaxRect(0f, 0f, 10f, 3f);
+            var motion = new CrowdMotion(new Vector2(5f, 1f), null, 1f, area, seed: 7);
+            var path = new System.Collections.Generic.List<Vector2>();
+            int moving = 0, still = 0;
+            for (var i = 0; i < 600; i++)
+            {
+                var p = motion.Tick(0.1f);
+                path.Add(p);
+                Assert.That(area.Contains(p) || p == new Vector2(5f, 1f), Is.True, $"left the area at {p}");
+                if (motion.IsMoving) moving++; else still++;
+            }
+            Assert.That(moving, Is.GreaterThan(100), "It walks.");
+            Assert.That(still, Is.GreaterThan(20), "It lingers between strolls.");
+            Assert.That(Vector2.Distance(path[100], path[400]), Is.GreaterThan(0f), "Random targets, not one spot.");
+            motion.Reset();
+            for (var i = 0; i < 600; i++) Assert.That(motion.Tick(0.1f), Is.EqualTo(path[i]), "Seeded walk replays exactly.");
+        }
+
+        [Test]
         public void LuredCrowd_GoesToTheBlast_ThenWalksBackHomeAfterEightSeconds()
         {
             var motion = new CrowdMotion(Vector2.zero, null, 1f);

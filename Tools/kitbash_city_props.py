@@ -922,6 +922,21 @@ def market_stall(variant):
     return finish(im)
 
 
+def market_stall_back(variant):
+    """Sạp quay lưng (dãy lề nam, mặt quầy hướng lên đường): mái + hàng như sạp thường, mặt trước ngăn kéo thay bằng vách ván sau."""
+    im = market_stall(variant)
+    clear(im, (8, 62, 88, 86))
+    tex(im, (9, 62, 87, 84), tile("wood_planks"), 0.72, (3, 0))
+    d = ImageDraw.Draw(im)
+    for y in (67, 72, 77, 82):  # mép ván ngang
+        d.line([(10, y), (86, y)], fill=(58, 40, 30, 255))
+    for x in (30, 66):  # nẹp đứng
+        d.rectangle([x, 62, x + 2, 84], fill=(84, 60, 42, 255))
+    for x in (10, 82):  # chân bàn
+        d.rectangle([x, 84, x + 4, 88], fill=(70, 50, 36, 255))
+    return finish(im)
+
+
 def market_breaker(i):
     """Cầu dao hệ thống camera khu chợ (4 frame): hộp cầu dao Prison đổi vỏ vàng cảnh báo."""
     return finish(recolor(prop(f"breaker_{i:02}"), HAZARD, (0.45, 0.72), 0.75, 1.0))
@@ -1495,6 +1510,7 @@ def build():
                               [(f"manhole_{i:02}", manhole(i), "nắp cống lên chợ") for i in range(4)]),
         ("Màn 9 – Chợ đêm & đồn cảnh sát", [
             ("market_stall_00", market_stall(0), "sạp chợ"), ("market_stall_01", market_stall(1), "sạp chợ"),
+            ("market_stall_back_00", market_stall_back(0), "sạp quay lưng"), ("market_stall_back_01", market_stall_back(1), "sạp quay lưng"),
             ("police_desk", police_desk(), "thẻ ra vào cảng"), ("street_lamp", street_lamp(), "đèn đường")] +
             [(f"market_breaker_{i:02}", market_breaker(i), "cầu dao camera") for i in range(4)]),
         ("Màn 10 – Bến cảng", [(f"harbor_gate_{i:02}", harbor_gate(i), "cổng cảng") for i in range(4)] + [
