@@ -1378,8 +1378,8 @@
       "id": "outfall_stream_00",
       "file": "outfall_stream_00.png",
       "size": [
-        32,
-        96
+        64,
+        160
       ],
       "pixelsPerUnit": 32,
       "pivot": [
@@ -1394,8 +1394,8 @@
       "id": "outfall_stream_01",
       "file": "outfall_stream_01.png",
       "size": [
-        32,
-        96
+        64,
+        160
       ],
       "pixelsPerUnit": 32,
       "pivot": [
@@ -1410,8 +1410,8 @@
       "id": "outfall_stream_02",
       "file": "outfall_stream_02.png",
       "size": [
-        32,
-        96
+        64,
+        160
       ],
       "pixelsPerUnit": 32,
       "pivot": [
@@ -1426,8 +1426,8 @@
       "id": "outfall_stream_03",
       "file": "outfall_stream_03.png",
       "size": [
-        32,
-        96
+        64,
+        160
       ],
       "pixelsPerUnit": 32,
       "pivot": [
