@@ -1373,6 +1373,70 @@
       "anchor": "feet",
       "role": "interactable",
       "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_00",
+      "file": "outfall_stream_00.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_01",
+      "file": "outfall_stream_01.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_02",
+      "file": "outfall_stream_02.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_03",
+      "file": "outfall_stream_03.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
     }
   ],
   "animations": {
