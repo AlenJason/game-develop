@@ -211,10 +211,11 @@ namespace BreakoutIsle.Editor
             LevelKit.SetArray(chest, "openFrames", frames);
             kit.Checkpoint("after-chest", new Vector2(24.5f, 30f), "market_exit_key_found");
 
-            // R7 Market exit — a big half-round outfall pipe juts out of half the north wall (5×4 tiles); unlock its gate to leave
+            // R7 Market exit — a big half-round outfall pipe juts out of the middle of the north wall (5×4 tiles); unlock its door to leave
             // (objective 6). The object stands on the top floor row so the wall never hides it from the interactor;
             // the sprite (bottom pivot) rises over the wall. The stable id is kept from the old manhole for saves.
-            var outfallAt = new Vector2(42.5f, Level08Layout.RoomById("R7").Area.Top + 0.3f);
+            var r7 = Level08Layout.RoomById("R7").Area;
+            var outfallAt = new Vector2((r7.Left + r7.Right + 1) * 0.5f, r7.Top + 0.3f);
             var outfallClosed = kit.Prop("Market Outfall (closed)", Theme, "outfall_closed", outfallAt, false);
             var outfallOpen = kit.Prop("Market Outfall (open)", Theme, "outfall_open", outfallAt, false);
             outfallOpen.SetActive(false);
@@ -228,17 +229,30 @@ namespace BreakoutIsle.Editor
             box.offset = new Vector2(0f, 0.35f);
             kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook chui qua ống xả lên chợ đêm…");
             // Water runs out of the pipe mouth across the floor into a drain grate (decoration, walkable).
-            var stream = kit.Dressing("Outfall stream", Theme, "outfall_stream_00", outfallAt + new Vector2(0f, 0.1f), -8);
+            // Sprite top (pivot) sits 10 px under the pipe lip; its pool (row 131 of 160) wraps the drain grate.
+            var streamTop = outfallAt + new Vector2(0f, 10f / 32f);
+            var stream = kit.Dressing("Outfall stream", Theme, "outfall_stream_00", streamTop, -8);
             var flow = stream.AddComponent<LoopingSprite>();
             var streamFrames = new Sprite[4];
             for (var i = 0; i < 4; i++) streamFrames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "outfall_stream_" + i.ToString("00")));
             LevelKit.SetArray(flow, "frames", streamFrames);
-            var drain = Vector3Int.FloorToInt(outfallAt + new Vector2(0f, -3f));
+            var drain = Vector3Int.FloorToInt(streamTop + new Vector2(-0.5f, -131f / 32f));
             kit.Floor.SetTile(drain, LevelKit.Tile(Theme, "sewer_grate"));
             kit.DarkZone(new Vector2(41f, 32.2f), new Vector2(9f, 3.2f), "Market exit north shadow");
-            Solid(kit, "Exit Alarm Light", "alarm_light_00", new Vector2(38f, 32.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
-            kit.PointLight("Exit alarm glow", new Vector2(38f, 33.2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
-            kit.PointLight("Exit outfall light", new Vector2(42.5f, 33f), 3.5f, 0.8f, SewerLight);
+            // Alarm bolted to the north wall (its base plate on the lower face row), clear of the outfall.
+            kit.Prop("Exit Alarm Light", Theme, "alarm_light_00", new Vector2(38f, r7.Top + 1.05f), false);
+            kit.PointLight("Exit alarm glow", new Vector2(38f, r7.Top + 2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
+            // Moss creeps over the R7 wall, thickest around the outfall.
+            var moss = kit.ExtraTilemap("Wall moss", "Vision", -9995, false);
+            foreach (var f in Level08Layout.NorthFaces())
+            {
+                if (f.Key.x < r7.Left || f.Key.x > r7.Right || f.Key.y <= r7.Top) continue;
+                var d = Mathf.Abs(f.Key.x + 0.5f - outfallAt.x);
+                var level = d <= 3f ? 3 : d <= 4.5f ? 2 : 1;
+                moss.SetTile(new Vector3Int(f.Key.x, f.Key.y, 0),
+                    SewerTile($"moss_{(f.Value == 1 ? "lower" : "upper")}_{level}_{(f.Key.x + f.Value) & 1}", false));
+            }
+            kit.PointLight("Exit outfall light", new Vector2(outfallAt.x, 33f), 3.5f, 0.8f, SewerLight);
         }
 
         /// <summary>Five police, four with flashlights; every waypoint sits on a dry room cell. Sight is 5 m in the dark
@@ -303,7 +317,7 @@ namespace BreakoutIsle.Editor
                     new LevelMapMarker("Valve square marker", new Vector2(25.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "■", 8f),
                     new LevelMapMarker("Barrier marker", new Vector2(25f, 28.5f), new Color(0.8f, 0.8f, 0.85f), "CỬA CHẮN", 8f),
                     new LevelMapMarker("Chest marker", new Vector2(24.5f, 32.5f), new Color(1f, 0.7f, 0.3f), "HÒM", 8f),
-                    new LevelMapMarker("Outfall marker", new Vector2(42.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "ỐNG XẢ", 10f)
+                    new LevelMapMarker("Outfall marker", new Vector2(41.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "ỐNG XẢ", 10f)
                 });
         }
     }

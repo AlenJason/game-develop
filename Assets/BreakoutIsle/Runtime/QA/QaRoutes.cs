@@ -465,7 +465,7 @@ namespace BreakoutIsle.QA
                 new Go(V(28.4f, 30.9f)),
                 new Go(V(36.6f, 30.9f), label: "qua ống sang lối lên chợ"),
                 new Go(V(38f, 31.8f), sneak: true, label: "vào bóng tối sát tường bắc"),
-                new Go(V(42.5f, 32.6f), sneak: true, label: "tới ống xả"),
+                new Go(V(41.5f, 32.6f), sneak: true, label: "tới ống xả"),
                 new Interact("sewer_exit_opened", "mở khoá song ống xả lên chợ")
             });
             return route;

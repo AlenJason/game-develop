@@ -27,4 +27,4 @@ push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.control
   - [x] Task 4.2: `LoopingSprite` (lặp frame) + builder: dòng nước chảy từ miệng ống xuống rãnh thoát trên sàn R7; test Màn 8 pass; chụp overview
 - [ ] Phase 5: Ống xả giữa tường, chuông trên tường, nước nhiều + ngẫu nhiên, rêu trên tường (góp ý 20/11)
   - [x] Task 5.1: Vẽ: dòng nước rộng hơn, lượn ngẫu nhiên, có tràn ở miệng ống và vũng ở rãnh, gợn sáng ngẫu nhiên (4 frame lặp khít); tile phủ rêu cho mặt tường (3 mức dày)
-  - [ ] Task 5.2: Builder: ống xả ra giữa tường R7, chuông báo động gắn lên tường, rêu dày dần về phía ống xả; test Màn 8 pass; chụp overview
+  - [x] Task 5.2: Builder: ống xả ra giữa tường R7, chuông báo động gắn lên tường, rêu dày dần về phía ống xả; test Màn 8 pass; chụp overview
