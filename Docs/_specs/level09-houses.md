@@ -97,7 +97,7 @@ Vạch kẻ (vạch qua đường, ô đỗ xe, dải cảnh báo, vạch giữa
 
 ## Acceptance criteria
 
-- [ ] 17 sprite nhà (`ew_*` 10 mặt tiền + 3 lưng + 4 hông) trong `props.json`, preview đã duyệt
+- [x] 17 sprite nhà (`ew_*` 10 mặt tiền + 3 lưng + 4 hông) trong `props.json`, preview đã duyệt
 - [ ] Layout mới: 9 room / 11 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
 - [ ] Không còn tường gạch quây room ngoài trời; ô tường dưới nhà là tường vô hình
 - [ ] Build kiểm tra: không mái nào che ô đi được, mọi nhà chạm đường đi
