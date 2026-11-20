@@ -50,8 +50,8 @@ Bỏ `maintenance_chest_key_found` / `sewer_chest_key`.
 
 ## 5. Tiêu chí xong
 
-- [ ] Ống R3 chảy nước tới khi đủ 3 van; sau đó khô, mở được cửa, đi vào được.
-- [ ] Đường cống dài nối R3 → R6, tường bắc cao 2 ô liền mạch, test layout pass.
-- [ ] Cuốc chim ở R5; cuốc đất ở R6 ra hòm; hòm cho chìa ống xả; checkpoint `after-chest` khôi phục đúng.
-- [ ] Art mới: lưới 32 px, alpha 0/255, cùng bảng màu City.
-- [ ] EditMode + PlayMode Màn 8 pass (Ghost/Stealth, checkpoint, campaign 7→8→9); ảnh overview chụp lại.
+- [x] Ống R3 chảy nước tới khi đủ 3 van; sau đó khô, mở được cửa, đi vào được.
+- [x] Đường cống dài nối R3 → R6, tường bắc cao 2 ô liền mạch, test layout pass.
+- [x] Cuốc chim ở R5; cuốc đất ở R6 ra hòm; hòm cho chìa ống xả; checkpoint `after-chest` khôi phục đúng.
+- [x] Art mới: lưới 32 px, alpha 0/255, cùng bảng màu City.
+- [x] EditMode + PlayMode Màn 8 pass (Ghost/Stealth, checkpoint, campaign 7→8→9); ảnh overview chụp lại.
