@@ -29,7 +29,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Checkpoint 1: preview 17 mẫu đã duyệt; Unity import đủ `.meta`, sprite đúng pivot.
 
 - [ ] Phase 2: Bố cục và nhà
-  - [ ] Task 2.1: Layout mới (R0/R3/R4 thấp lại, R7/R8 +2, bounds 0–41); dời đồ/lính/camera/route theo; `Level09LayoutTests` pass. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`
+  - [x] Task 2.1: Layout mới (R0/R3/R4 thấp lại, R7/R8 +2, bounds 0–41); dời đồ/lính/camera/route theo; `Level09LayoutTests` pass. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`
   - [ ] Task 2.2: `HouseRows` + dãy nhà quanh mọi room ngoài trời theo bảng spec; kiểm tra che ô/chạm đường khi build. Files: `Editor/HouseRows.cs`, `Editor/Level09SceneBuilder.cs`
   - [ ] Task 2.3: Tường ngoài trời còn lại thành hàng rào thấp; lô đất dưới nhà; bỏ tường gạch quây room. Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 2: EditMode pass; build sạch; ảnh overview có nhà đã duyệt.

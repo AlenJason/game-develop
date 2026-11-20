@@ -174,11 +174,11 @@ namespace BreakoutIsle.Editor
         }
 
         /// <summary>Mostly the base tile, with sparse deterministic variants so floors do not look tiled.</summary>
-        internal static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB)
+        internal static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB) =>
+            Mix(BlendTile(baseTile), BlendTile(variantA), BlendTile(variantB));
+
+        internal static Func<int, int, Tile> Mix(Tile t0, Tile t1, Tile t2)
         {
-            var t0 = BlendTile(baseTile);
-            var t1 = BlendTile(variantA);
-            var t2 = BlendTile(variantB);
             return (x, y) =>
             {
                 var h = unchecked((uint)(x * 73856093) ^ (uint)(y * 19349663));

@@ -503,7 +503,7 @@ namespace BreakoutIsle.QA
             CarriedOutfit("civilian"),
             new Go(V(10.5f, 4.9f), label: "ra hẻm sang hẻm điện"),
             new Go(V(16.2f, 4.9f)),
-            new Go(V(19.5f, 6.6f), label: "tới cầu dao"),
+            new Go(V(19.5f, 4.6f), label: "tới cầu dao"),
             new Interact("market_cameras_disabled", "ngắt cầu dao camera"),
             new Go(V(16.2f, 4.9f), label: "quay về lối lên"),
             new Go(V(5.5f, 4.9f)),
@@ -534,12 +534,12 @@ namespace BreakoutIsle.QA
             new Go(V(33.1f, 24.1f)),
             new Go(V(25.5f, 24.4f), label: "băng dải bắc quảng trường"),
             new Go(V(25.5f, 26.5f), label: "tới lối lên bãi xe"),
-            new Go(V(25.5f, 31.5f), label: "lên bãi đỗ xe"),
-            new Go(V(31f, 33.5f), label: "băng qua bãi xe tối"),
-            new Go(V(33.5f, 33.5f), label: "vào hẻm sang cổng cảng"),
+            new Go(V(25.5f, 33.5f), label: "lên bãi đỗ xe"),
+            new Go(V(31f, 35.5f), label: "băng qua bãi xe tối"),
+            new Go(V(33.5f, 35.5f), label: "vào hẻm sang cổng cảng"),
             new WaitFor(() => Heading("Gate Watch", 1f, 0f, minX: 40.5f, maxX: 42.5f), "chờ lính gác cổng đi về phía đông", 40f),
-            new Go(V(40f, 34.6f)),
-            new Go(V(43.5f, 35.3f), label: "tới cổng"),
+            new Go(V(40f, 36.6f)),
+            new Go(V(43.5f, 37.3f), label: "tới cổng"),
             new Interact("harbor_gate_opened", "quẹt thẻ mở cổng")
         };
         /// <summary>Level 10: swipe the pass at the gate, the courier locker, the crane, the accomplice's container, then the

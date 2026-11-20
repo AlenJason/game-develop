@@ -41,6 +41,10 @@ namespace BreakoutIsle.Editor
         }
 
         // ------------------------------------------------------------------ tiles
+        /// <summary>Square floor tiles from City/Tiles (the blend ground comes in a later pass).</summary>
+        private static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB) =>
+            Level07SceneBuilder.Mix(LevelKit.Tile(Theme, baseTile), LevelKit.Tile(Theme, variantA), LevelKit.Tile(Theme, variantB));
+
         private static void PaintTiles(LevelKit kit)
         {
             var floors = new Dictionary<string, Func<int, int, Tile>>
@@ -79,11 +83,11 @@ namespace BreakoutIsle.Editor
             kit.PaintFloor(22, 14, 23, 14, (x, y) => crossH);  // C4 mouth
             kit.PaintFloor(25, 25, 26, 25, (x, y) => crossH);  // C10 mouth
             var bay = LevelKit.Tile(Theme, "concrete_bay_line");
-            for (var x = 20; x <= 29; x += 3) kit.PaintFloor(x, 35, x, 37, (cx, cy) => bay);
+            for (var x = 20; x <= 29; x += 3) kit.PaintFloor(x, 37, x, 39, (cx, cy) => bay);
             var road = LevelKit.Tile(Theme, "road_line_h");
-            kit.PaintFloor(38, 33, 48, 33, (x, y) => road);
+            kit.PaintFloor(38, 35, 48, 35, (x, y) => road);
             var hazard = LevelKit.Tile(Theme, "concrete_hazard");
-            kit.PaintFloor(41, 35, 45, 35, (x, y) => hazard);
+            kit.PaintFloor(41, 37, 45, 37, (x, y) => hazard);
 
             var brick = LevelKit.Tile(Theme, "brick_wall", true);
             var corrugated = LevelKit.Tile(Theme, "corrugated_wall", true);
@@ -121,7 +125,7 @@ namespace BreakoutIsle.Editor
                 kit.SecurityCameraAt("Camera Square South-East", new Vector2(33.4f, 14.4f), 45f),
                 kit.SecurityCameraAt("Camera Station Door", new Vector2(38.6f, 23.6f), 180f),
             };
-            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(19.5f, 7.4f),
+            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(19.5f, 5.4f),
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
         }
 
@@ -130,8 +134,8 @@ namespace BreakoutIsle.Editor
         {
             // R0 Sewer exit — Rook climbs out of the open manhole; a dumpster to hide in.
             kit.Dressing("Manhole below (open)", Theme, "manhole_03", new Vector2(5.5f, 5.1f), -8);
-            Lamp(kit, "Exit Lamp", new Vector2(2.8f, 7.6f));
-            Dumpster(kit, "city-09-dumpster-exit", new Vector2(7.6f, 7.0f), new Vector2(7.6f, 6.0f));
+            Lamp(kit, "Exit Lamp", new Vector2(2.8f, 6.6f));
+            Dumpster(kit, "city-09-dumpster-exit", new Vector2(7.6f, 6.0f), new Vector2(7.6f, 5.0f));
 
             // R1 West stalls — two rows of stalls (crowd A stands between them), throwables.
             Stall(kit, "Stall Row South West", "market_stall_00", new Vector2(4.5f, 16.6f));
@@ -153,13 +157,13 @@ namespace BreakoutIsle.Editor
             kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(32.6f, 16f), "city-09-bottle-square");
 
             // R3 Power alley — breaker (placed with the cameras), a dumpster, shadow along the north wall, meat for the dog.
-            Dumpster(kit, "city-09-dumpster-alley", new Vector2(25.2f, 7.0f), new Vector2(25.2f, 6.0f));
-            kit.DarkZone(new Vector2(21.5f, 7.5f), new Vector2(11f, 2f), "Power alley north shadow");
+            Dumpster(kit, "city-09-dumpster-alley", new Vector2(25.2f, 5.0f), new Vector2(25.2f, 4.0f));
+            kit.DarkZone(new Vector2(21.5f, 5.5f), new Vector2(11f, 2f), "Power alley north shadow");
             kit.SupportPickup("Alley Meat", "meat", new Vector2(17.2f, 2.8f), "city-09-meat-alley");
 
             // R4 Station yard — crates and drums by the back door, a dumpster.
-            Solid(kit, "Yard Crates", "crate_stack", new Vector2(34f, 8.4f));
-            Solid(kit, "Yard Drum", "oil_drum_00", new Vector2(35.2f, 8.4f), new Vector2(0.6f, 0.5f));
+            Solid(kit, "Yard Crates", "crate_stack", new Vector2(34f, 6.4f));
+            Solid(kit, "Yard Drum", "oil_drum_00", new Vector2(35.2f, 6.4f), new Vector2(0.6f, 0.5f));
             Dumpster(kit, "city-09-dumpster-yard", new Vector2(37.6f, 2.4f), new Vector2(37.6f, 4.2f));
             kit.SupportPickup("Yard Stone", "stone", new Vector2(41.6f, 3f), "city-09-stone-yard");
 
@@ -177,19 +181,19 @@ namespace BreakoutIsle.Editor
             kit.PointLight("Records lamp", new Vector2(51.5f, 22f), 3.5f, 0.7f, LampColor);
 
             // R7 Harbor gate — badge out with the pass (objective 3, not consumed) and leave for the harbor.
-            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2(43.5f, 36f), "city-09-harbor-gate", "harbor_gate_opened",
+            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2(43.5f, 38f), "city-09-harbor-gate", "harbor_gate_opened",
                 "Quẹt thẻ mở cổng cảng", false, new Vector2(3f, 0.9f), new Vector2(0f, 0.45f));
             kit.AutoAdvance("harbor_gate_opened", 1.4f, "Rook ra tới bến cảng…");
-            Solid(kit, "Gate Alarm West", "alarm_light_00", new Vector2(40.4f, 36.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
-            Solid(kit, "Gate Alarm East", "alarm_light_01", new Vector2(46.6f, 36.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
-            Lamp(kit, "Gate Lamp", new Vector2(38.8f, 31.6f));
+            Solid(kit, "Gate Alarm West", "alarm_light_00", new Vector2(40.4f, 38.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Solid(kit, "Gate Alarm East", "alarm_light_01", new Vector2(46.6f, 38.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Lamp(kit, "Gate Lamp", new Vector2(38.8f, 33.6f));
 
             // R8 Car park — the safe way round to the gate: bollards, a drum, a large shadow, an energy drink.
-            Bollard(kit, "Car Park Bollard A", new Vector2(22f, 33.4f));
-            Bollard(kit, "Car Park Bollard B", new Vector2(27f, 33.4f));
-            Solid(kit, "Car Park Drum", "oil_drum_01", new Vector2(29.6f, 36.6f), new Vector2(0.6f, 0.5f));
-            kit.DarkZone(new Vector2(25f, 34f), new Vector2(12f, 7f), "Car park darkness");
-            kit.SupportPickup("Car Park Energy", "energy_drink", new Vector2(20.5f, 36.2f), "city-09-energy-carpark");
+            Bollard(kit, "Car Park Bollard A", new Vector2(22f, 35.4f));
+            Bollard(kit, "Car Park Bollard B", new Vector2(27f, 35.4f));
+            Solid(kit, "Car Park Drum", "oil_drum_01", new Vector2(29.6f, 38.6f), new Vector2(0.6f, 0.5f));
+            kit.DarkZone(new Vector2(25f, 36f), new Vector2(12f, 7f), "Car park darkness");
+            kit.SupportPickup("Car Park Energy", "energy_drink", new Vector2(20.5f, 38.2f), "city-09-energy-carpark");
         }
 
         /// <summary>Six police and one dog; every waypoint sits on a room cell, on the 0.5 m guard pathfinding grid.</summary>
@@ -208,7 +212,7 @@ namespace BreakoutIsle.Editor
             kit.Guard("Desk Officer", new Vector2(41.5f, 24f), new[] { new Vector2(41.5f, 24f), new Vector2(41.5f, 24.5f) }, patrolSpeed: 0.5f);
             kit.Guard("Station Patrol", new Vector2(39.5f, 17f), new[] { new Vector2(39.5f, 17f), new Vector2(45.5f, 17f) });
             // R7: paces the yard in front of the gate.
-            kit.Guard("Gate Watch", new Vector2(40f, 32f), new[] { new Vector2(40f, 32f), new Vector2(48f, 32f) }, patrolSpeed: 1.2f);
+            kit.Guard("Gate Watch", new Vector2(40f, 34f), new[] { new Vector2(40f, 34f), new Vector2(48f, 34f) }, patrolSpeed: 1.2f);
             // R3 ↔ R4: the dog sniffs the east end of the power alley and the yard through C5, clear of the breaker.
             kit.Dog("Alley Dog", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(39f, 5f) });
         }
@@ -251,9 +255,9 @@ namespace BreakoutIsle.Editor
             return LevelKit.Layout("CHỢ ĐÊM · MÀN 09/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
                 {
-                    new LevelMapMarker("Breaker marker", new Vector2(19.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
+                    new LevelMapMarker("Breaker marker", new Vector2(19.5f, 5.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
                     new LevelMapMarker("Pass marker", new Vector2(51.5f, 22.5f), new Color(1f, 0.7f, 0.3f), "THẺ", 8f),
-                    new LevelMapMarker("Gate marker", new Vector2(43.5f, 36.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
+                    new LevelMapMarker("Gate marker", new Vector2(43.5f, 38.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
                 });
         }
     }
