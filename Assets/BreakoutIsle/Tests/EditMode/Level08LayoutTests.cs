@@ -185,6 +185,26 @@ namespace BreakoutIsle.Tests
             return seen;
         }
 
+        [Test]
+        public void NorthWalls_FitFullHeightAboveEveryTopRow()
+        {
+            var open = Level08Layout.WalkableCells();
+            foreach (var w in Level08Layout.Water) foreach (var c in w.All()) open.Add(c);
+            var faces = Level08Layout.NorthFaces();
+            foreach (var c in open)
+            {
+                if (open.Contains(c + Vector2Int.up)) continue;
+                for (var d = 1; d <= Level08Layout.FaceHeight + 1; d++) // two face rows, then the wall top
+                {
+                    var f = c + Vector2Int.up * d;
+                    Assert.That(open.Contains(f), Is.False, $"north wall of {c} runs into open ground at {f}");
+                    Assert.That(f.y < Level08Layout.Bounds.Top, Is.True, $"north wall of {c} leaves the map at {f}");
+                }
+                Assert.That(faces.ContainsKey(c + Vector2Int.up * (Level08Layout.FaceHeight + 1)), Is.False,
+                    $"wall top above {c} is a face of another area");
+            }
+        }
+
         private static IEnumerable<(string, IEnumerable<Vector2Int>)> AllAreas()
         {
             foreach (var r in Level08Layout.Rooms) yield return (r.Id, r.Area.All());

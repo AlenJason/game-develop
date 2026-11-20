@@ -13,7 +13,30 @@ namespace BreakoutIsle.Editor
     /// </summary>
     public static class Level08Layout
     {
-        public static readonly Cells Bounds = new Cells(0, 0, 49, 35);
+        public static readonly Cells Bounds = new Cells(0, 0, 49, 37); // y 34..36 hold the R6/R7 north walls
+
+        /// <summary>Rows of wall face above the top row of every open area (Docs/_specs/level08-sewer-walls.md);
+        /// a wall-top row sits above them.</summary>
+        public const int FaceHeight = 2;
+
+        /// <summary>North wall faces: cell → row above the floor (1 = lower row, touching the floor; 2 = upper row).</summary>
+        public static Dictionary<Vector2Int, int> NorthFaces()
+        {
+            var open = WalkableCells();
+            foreach (var w in Water) foreach (var c in w.All()) open.Add(c);
+            var faces = new Dictionary<Vector2Int, int>();
+            foreach (var c in open)
+            {
+                if (open.Contains(c + Vector2Int.up)) continue;
+                for (var d = 1; d <= FaceHeight; d++)
+                {
+                    var f = c + Vector2Int.up * d;
+                    if (open.Contains(f)) break;
+                    faces[f] = d;
+                }
+            }
+            return faces;
+        }
 
         public static readonly Room[] Rooms =
         {

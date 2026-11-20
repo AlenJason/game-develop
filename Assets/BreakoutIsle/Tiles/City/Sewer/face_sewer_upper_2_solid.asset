@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
-  m_Name: wall_brick_wall_cap_solid
+  m_Name: face_sewer_upper_2_solid
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: 21300000, guid: c2bd941a74cff4149be781429a0e7cd9, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 66bfc65945125491fa2884fd32f684ae, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1

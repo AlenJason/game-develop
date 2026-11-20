@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BreakoutIsle.Gameplay;
 using UnityEditor;
 using UnityEngine;
@@ -72,51 +73,64 @@ namespace BreakoutIsle.Editor
             var water = LevelKit.Tile(Theme, "sewer_water", true);
             foreach (var w in Level08Layout.Water) kit.WaterRect(w.Left, w.Bottom, w.Right, w.Top, water);
 
-            var sewerWall = LevelKit.Tile(Theme, "sewer_wall", true);
-            var brick = LevelKit.Tile(Theme, "brick_wall", true);
-            var bounds = Level08Layout.Bounds;
-            kit.SurroundWithWalls(sewerWall, new Rect(bounds.Left, bounds.Bottom, bounds.Right - bounds.Left, bounds.Top - bounds.Bottom));
-            // SurroundWithWalls only fills cardinal neighbours of walkable cells; also close diagonal notches and the
-            // edges of channels that run up to a room wall.
-            var open = new HashSet<Vector3Int>(kit.Walkable);
-            foreach (var w in Level08Layout.Water) foreach (var c in w.All()) open.Add(new Vector3Int(c.x, c.y, 0));
-            foreach (var cell in open)
-            foreach (var d in new[] { new Vector3Int(1, 1, 0), new Vector3Int(-1, 1, 0), new Vector3Int(1, -1, 0), new Vector3Int(-1, -1, 0),
-                         Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right })
-                if (!kit.Walkable.Contains(cell + d) && !kit.Walls.HasTile(cell + d) && !kit.Water.HasTile(cell + d))
-                    kit.Walls.SetTile(cell + d, sewerWall);
-
-            // Pump room, maintenance room and market exit are built rooms: brick walls instead of sewer stone.
-            var brickRooms = new[] { "R2", "R5", "R7" };
-            foreach (var pos in kit.Walls.cellBounds.allPositionsWithin)
+            PaintWalls(kit);
+            foreach (var map in new[] { kit.Floor, kit.Walls, kit.Water, kit.Decor })
             {
-                if (!kit.Walls.HasTile(pos)) continue;
-                foreach (var id in brickRooms)
-                {
-                    var a = Level08Layout.RoomById(id).Area;
-                    if (pos.x >= a.Left - 1 && pos.x <= a.Right + 1 && pos.y >= a.Bottom - 1 && pos.y <= a.Top + 1)
-                        kit.Walls.SetTile(pos, brick);
-                }
+                map.CompressBounds();
+                map.RefreshAllTiles();
+                EditorUtility.SetDirty(map);
             }
-            // Each source wall tile carries its own top ledge, so stacked cells striped. Swap to cap/body pieces
-            // (Tools/generate_wall_course_tiles.py): ledge only where no wall sits above, courses run on below.
-            var pieces = new Dictionary<Tile, (Tile cap, Tile body)>
-            {
-                [sewerWall] = (WallPiece("sewer_wall", "cap"), WallPiece("sewer_wall", "body")),
-                [brick] = (WallPiece("brick_wall", "cap"), WallPiece("brick_wall", "body")),
-            };
-            var source = new Dictionary<Vector3Int, Tile>();
-            foreach (var pos in kit.Walls.cellBounds.allPositionsWithin)
-                if (kit.Walls.GetTile(pos) is Tile t && pieces.ContainsKey(t)) source[pos] = t;
-            foreach (var pair in source)
-                kit.Walls.SetTile(pair.Key, source.ContainsKey(pair.Key + Vector3Int.up) ? pieces[pair.Value].body : pieces[pair.Value].cap);
-            kit.Walls.RefreshAllTiles();
-            kit.Floor.RefreshAllTiles();
         }
 
-        private static Tile WallPiece(string wall, string part) =>
-            LevelKit.TileFromSprite("City/Blend", "wall_" + wall + "_" + part + "_solid",
-                LevelKit.Root + "/Art/Environment/City/Tiles/Blend/wall_" + wall + "_" + part + ".png", true);
+        /// <summary>Tall north walls (two face rows, Tools/draw_sewer_walls.py) and wall-top slabs everywhere else,
+        /// auto-joined by which sides face open ground. Spec: Docs/_specs/level08-sewer-walls.md.</summary>
+        private static void PaintWalls(LevelKit kit)
+        {
+            var open = Level08Layout.WalkableCells();
+            foreach (var w in Level08Layout.Water) foreach (var c in w.All()) open.Add(c);
+            var faces = Level08Layout.NorthFaces();
+            var b = Level08Layout.Bounds;
+            var tops = new HashSet<Vector2Int>();
+            foreach (var c in open.Concat(faces.Keys))
+            for (var dx = -1; dx <= 1; dx++)
+            for (var dy = -1; dy <= 1; dy++)
+            {
+                var n = new Vector2Int(c.x + dx, c.y + dy);
+                if (!open.Contains(n) && !faces.ContainsKey(n) && n.x >= b.Left && n.x <= b.Right && n.y >= b.Bottom && n.y <= b.Top)
+                    tops.Add(n);
+            }
+
+            foreach (var f in faces)
+            {
+                var edge = (open.Contains(f.Key + Vector2Int.left) ? 1 : 0) | (open.Contains(f.Key + Vector2Int.right) ? 2 : 0);
+                kit.Walls.SetTile(new Vector3Int(f.Key.x, f.Key.y, 0),
+                    SewerTile($"face_{WallMaterial(f.Key)}_{(f.Value == 1 ? "lower" : "upper")}_{edge}"));
+            }
+            foreach (var t in tops)
+            {
+                var mask = (tops.Contains(t + Vector2Int.up) ? 0 : 1) | (tops.Contains(t + Vector2Int.right) ? 0 : 2) |
+                           (tops.Contains(t + Vector2Int.down) ? 0 : 4) | (tops.Contains(t + Vector2Int.left) ? 0 : 8);
+                kit.Walls.SetTile(new Vector3Int(t.x, t.y, 0), SewerTile($"walltop_{WallMaterial(t)}_{mask:00}"));
+            }
+            // Characters stand in front of the 2-row faces: walls always draw behind every actor (y-sorted, ≥ -3700 here).
+            kit.Walls.GetComponent<TilemapRenderer>().sortingOrder = -10000;
+        }
+
+        /// <summary>Pump room, maintenance room and market exit are built rooms: brick instead of sewer stone.</summary>
+        private static string WallMaterial(Vector2Int cell)
+        {
+            foreach (var id in new[] { "R2", "R5", "R7" })
+            {
+                var a = Level08Layout.RoomById(id).Area;
+                if (cell.x >= a.Left - 1 && cell.x <= a.Right + 1 && cell.y >= a.Bottom - 1 && cell.y <= a.Top + Level08Layout.FaceHeight + 1)
+                    return "brick";
+            }
+            return "sewer";
+        }
+
+        private static Tile SewerTile(string name, bool solid = true) =>
+            LevelKit.TileFromSprite("City/Sewer", name + (solid ? "_solid" : ""),
+                LevelKit.Root + "/Art/Environment/City/Tiles/Sewer/" + name + ".png", solid);
 
         // ------------------------------------------------------------------ room content (spec "Nội dung từng room")
         private static readonly Color SewerLight = new Color(0.62f, 0.86f, 0.8f);
