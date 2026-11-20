@@ -64,7 +64,9 @@ namespace BreakoutIsle.Gameplay
         public event Action ObjectivesPressed;
         public event Action<int> SlotSelected;
 
-        private void Awake()
+        private void Awake() => Setup();
+
+        private void Setup()
         {
             if (inputActions == null)
             {
@@ -97,6 +99,8 @@ namespace BreakoutIsle.Gameplay
 
         private void OnEnable()
         {
+            // A script reload during Play keeps the serializable InputActionMap but drops the callback arrays.
+            if (_map == null || _slotCallbacks == null) Setup();
             if (_map == null)
                 return;
 

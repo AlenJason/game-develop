@@ -751,6 +751,532 @@
       "anchor": "center",
       "role": "authored_extra",
       "occlusionPolicy": "normal"
+    },
+    {
+      "id": "slum_shack_tin",
+      "file": "slum_shack_tin.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_hut_stilts",
+      "file": "slum_hut_stilts.png",
+      "size": [
+        160,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_house_twostorey",
+      "file": "slum_house_twostorey.png",
+      "size": [
+        160,
+        224
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0179
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_shack_collapsed",
+      "file": "slum_shack_collapsed.png",
+      "size": [
+        192,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_tin_r",
+      "file": "slum_side_tin_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_plank_r",
+      "file": "slum_side_plank_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_tin_l",
+      "file": "slum_side_tin_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_plank_l",
+      "file": "slum_side_plank_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_tin",
+      "file": "slum_back_tin.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_plank",
+      "file": "slum_back_plank.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_noodle_stall",
+      "file": "slum_noodle_stall.png",
+      "size": [
+        160,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_container_home",
+      "file": "slum_container_home.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_ladder_stilt",
+      "file": "slum_ladder_stilt.png",
+      "size": [
+        128,
+        216
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0185
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_tenement_narrow",
+      "file": "slum_tenement_narrow.png",
+      "size": [
+        128,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_tarp_shelter",
+      "file": "slum_tarp_shelter.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_repair_shop",
+      "file": "slum_repair_shop.png",
+      "size": [
+        192,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_pigeon_loft",
+      "file": "slum_pigeon_loft.png",
+      "size": [
+        160,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_water_house",
+      "file": "slum_water_house.png",
+      "size": [
+        160,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_shrine_house",
+      "file": "slum_shrine_house.png",
+      "size": [
+        128,
+        168
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0238
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_stacked_shack",
+      "file": "slum_stacked_shack.png",
+      "size": [
+        160,
+        224
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0179
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_brick",
+      "file": "slum_back_brick.png",
+      "size": [
+        192,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_tall",
+      "file": "slum_back_tall.png",
+      "size": [
+        128,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_narrow",
+      "file": "slum_back_narrow.png",
+      "size": [
+        96,
+        144
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0278
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_sign",
+      "file": "pawn_sign.png",
+      "size": [
+        48,
+        104
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0385
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "trash_pile",
+      "file": "trash_pile.png",
+      "size": [
+        64,
+        40
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "tire_stack",
+      "file": "tire_stack.png",
+      "size": [
+        40,
+        48
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0833
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_shelf",
+      "file": "pawn_shelf.png",
+      "size": [
+        64,
+        80
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "shadow_blob",
+      "file": "shadow_blob.png",
+      "size": [
+        64,
+        16
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "bottom_center",
+      "role": "decal",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_house",
+      "file": "pawn_house.png",
+      "size": [
+        240,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_backdoor",
+      "file": "pawn_backdoor.png",
+      "size": [
+        128,
+        136
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0294
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_low_house",
+      "file": "slum_low_house.png",
+      "size": [
+        160,
+        112
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0357
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "market_stall_back_00",
+      "file": "market_stall_back_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_stall_back_01",
+      "file": "market_stall_back_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
     }
   ],
   "animations": {

@@ -118,7 +118,7 @@ namespace BreakoutIsle.Editor
             var g = Level10Layout.Gate;
             kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2((g.Left + g.Right + 1) * 0.5f, g.Bottom), "city-10-harbor-gate",
                 "harbor_access_opened", "Quẹt thẻ mở cổng cảng", false, new Vector2(g.Right - g.Left + 1, 0.9f), new Vector2(0f, 0.45f));
-            Solid(kit, "Gate Post Desk", "police_desk", new Vector2(19.8f, 4.6f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Solid(kit, "Gate Post Desk", "police_desk", new Vector2(26.6f, 3.2f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
             Solid(kit, "Gate Post Alarm", "alarm_light_00", new Vector2(26.4f, 8.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.PointLight("Gate post light", new Vector2(23f, 5.5f), 5f, 0.8f, LampColor);
 
@@ -131,6 +131,7 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Yard A Crates", "crate_stack", new Vector2(31f, 25.2f));
             kit.DarkZone(new Vector2(23f, 17.4f), new Vector2(7f, 2f), "Yard A south lane shadow");
             kit.DarkZone(new Vector2(23f, 23.4f), new Vector2(7f, 2f), "Yard A north lane shadow");
+            kit.DarkZone(new Vector2(16.9f, 19.6f), new Vector2(1.8f, 3.2f), "Yard A west corner shadow");
             kit.SupportPickup("Yard A Stone", "stone", new Vector2(17f, 25.4f), "city-10-stone-yard");
             kit.SupportPickup("Yard A Bottle", "glass_bottle", new Vector2(31.6f, 14.8f), "city-10-bottle-yard");
 
@@ -169,7 +170,7 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Warehouse Drum", "oil_drum_00", new Vector2(25.4f, 32f), new Vector2(0.6f, 0.5f));
             Dumpster(kit, "city-10-dumpster-warehouse", new Vector2(18.6f, 36.2f), new Vector2(18.6f, 35f));
             kit.DarkZone(new Vector2(23f, 34f), new Vector2(14f, 6f), "Warehouse darkness");
-            kit.SupportPickup("Warehouse Can", "tin_can", new Vector2(27f, 32f), "city-10-can-warehouse");
+            kit.SupportPickup("Warehouse Can", "tin_can", new Vector2(21.4f, 32.4f), "city-10-can-warehouse");
 
             // R7 Pier — the boat on the water (objective 5) ends the game.
             var boat = kit.Prop("Escape Boat", Theme, "boat", new Vector2(50f, 36.6f), false);
@@ -189,18 +190,18 @@ namespace BreakoutIsle.Editor
         /// on room cells, on the 0.5 m pathfinding grid.</summary>
         private static void PlaceGuards(LevelKit kit)
         {
-            // R1: the gate post guard turns at his desk.
-            kit.Guard("Gate Post Guard", new Vector2(20f, 6f), new[] { new Vector2(20f, 6f), new Vector2(20f, 6.5f) }, patrolSpeed: 0.5f);
-            // R2: two flashlight patrols — the west column and the north band — and a sentry by the lane to yard B.
+            // R1: the gate post guard turns at his desk in the east booth.
+            kit.Guard("Gate Post Guard", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(27f, 5.5f) }, patrolSpeed: 0.5f);
+            // R2: two flashlight patrols — the west column and the north band.
             kit.Guard("Yard West Patrol", new Vector2(16.5f, 15f), new[] { new Vector2(16.5f, 15f), new Vector2(16.5f, 25f) }, flashlight: true);
             kit.Guard("Yard North Patrol", new Vector2(20f, 25f), new[] { new Vector2(20f, 25f), new Vector2(31f, 25f) }, flashlight: true);
-            kit.Guard("Yard Sentry", new Vector2(31f, 19.5f), new[] { new Vector2(31f, 19.5f), new Vector2(31f, 20f) }, patrolSpeed: 0.5f);
-            // R4: walks the west side of the crane cabin by the mouth of C5.
-            kit.Guard("Crane Patrol", new Vector2(30.5f, 3f), new[] { new Vector2(30.5f, 3f), new Vector2(30.5f, 8f) }, patrolSpeed: 1.6f);
-            // R6: posted at the warehouse door to the pier.
+            // R4: walks the east side of the crane cabin.
+            kit.Guard("Crane Patrol", new Vector2(37.5f, 3f), new[] { new Vector2(37.5f, 3f), new Vector2(37.5f, 8f) }, patrolSpeed: 1.6f);
+            // R6: one patrols the dark west aisle, one is posted at the door to the pier.
+            kit.Guard("Warehouse Patrol", new Vector2(19f, 33f), new[] { new Vector2(19f, 33f), new Vector2(19f, 36.5f) }, patrolSpeed: 1.2f);
             kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 33.5f), new[] { new Vector2(29.5f, 33.5f), new Vector2(29.5f, 34f) }, patrolSpeed: 0.5f);
             // R7: the pier patrol appears with the alarm (objective 4).
-            var pier = kit.Guard("Pier Patrol", new Vector2(38f, 33f), new[] { new Vector2(38f, 33f), new Vector2(51f, 33f) }, flashlight: true);
+            var pier = kit.Guard("Pier Patrol", new Vector2(38f, 32f), new[] { new Vector2(38f, 32f), new Vector2(51f, 32f) }, flashlight: true, patrolSpeed: 1.6f);
             pier.gameObject.SetActive(false);
             kit.Reveal("boat_key_found", new[] { pier.gameObject });
         }

@@ -8,9 +8,9 @@ namespace BreakoutIsle.Editor
     /// <summary>
     /// Switch Scene Map 2 → Map 3: after the truck escape Rook walks a stone road through the forest to the edge of the
     /// port city. No threats. The road goes straight, meets a T-junction (west branch is a dead end), turns right, left,
-    /// left, right and opens onto a cobbled square ringed by houses; wooden arrow signs on the verge point the way.
-    /// The forest road is one continuous sprite (Tools/draw_switch_road.py) over grass, so its flagstones span tile
-    /// boundaries; the square and alley are autotiled with the path_cobble_* tiles (Tools/generate_city_extra_tiles.py).
+    /// left, right, crosses a river on a wooden bridge and ends at the cliff that walls off the city; wooden arrow signs on
+    /// the verge point the way. At the collapsed tunnel mouth the player presses E to slip into the shanty town (Level 07);
+    /// the city itself is not shown. The forest road is one continuous sprite (Tools/draw_switch_road.py) over grass.
     /// </summary>
     public static class Switch0607SceneBuilder
     {
@@ -23,19 +23,10 @@ namespace BreakoutIsle.Editor
             Cells(11, 22, 22, 25), // D: west
             Cells(11, 28, 14, 28), // E: river bank between the bridge and the tunnel
         };
-        // Forest edge: a river (rows 26–27) crossed by a short wooden bridge, then a rock cliff (rows 29–31) with a
-        // half-collapsed tunnel propped up by a log; its narrow passage leads onto the square (Tools/draw_switch_tunnel.py).
+        // Forest edge: a river (rows 26–27) crossed by a short wooden bridge, then a rock cliff (rows 29–31, the top of the
+        // map) with a half-collapsed tunnel; its mouth is the exit (Tools/draw_switch_tunnel.py).
         private const int RiverBottom = 26, RiverTop = 27, CliffBottom = 29, CliffTop = 31;
         private static readonly RectInt Bridge = Cells(12, 26, 13, 27);
-        private static readonly RectInt Tunnel = Cells(12, 29, 13, 31);
-        private static readonly RectInt Square = Cells(6, 32, 25, 37);
-        private static readonly RectInt Alley = Cells(13, 38, 18, 42);
-        // Houses: wall outline + plank floor, not walkable. They enclose the square and the alley.
-        private static readonly (RectInt area, string wall)[] Houses =
-        {
-            (Cells(1, 32, 5, 37), "brick_wall"), (Cells(26, 32, 30, 37), "corrugated_wall"),
-            (Cells(1, 38, 12, 42), "brick_wall"), (Cells(19, 38, 30, 42), "warehouse_wall"),
-        };
 
         private static readonly (string sprite, Vector2 at)[] Signs =
         {
@@ -44,7 +35,7 @@ namespace BreakoutIsle.Editor
             ("path_sign_up", new Vector2(23.6f, 11.4f)),   // heading east, road turns north (left turn)
             ("path_sign_left", new Vector2(23.5f, 23.3f)), // heading north, road turns west (left turn)
             ("path_sign_up", new Vector2(10.4f, 23.4f)),   // heading west, road turns north (right turn)
-            ("path_sign_up", new Vector2(15.5f, 28.1f)),   // over the bridge, through the tunnel
+            ("path_sign_up", new Vector2(15.5f, 28.1f)),   // over the bridge, into the tunnel
         };
 
         private static RectInt Cells(int left, int bottom, int right, int top) => new RectInt(left, bottom, right - left + 1, top - bottom + 1);
@@ -56,17 +47,8 @@ namespace BreakoutIsle.Editor
             return false;
         }
 
-        private static bool IsCity(int x, int y) => In(Square, x, y) || In(Alley, x, y);
-
-        private static bool IsHouse(int x, int y)
-        {
-            foreach (var h in Houses) if (In(h.area, x, y)) return true;
-            return false;
-        }
-
-        /// <summary>Neighbours that do not get a grass fringe: stone, houses, and the forest edge the road comes from.</summary>
-        private static bool Open(int x, int y) =>
-            (y < 0 && IsRoad(x, 0)) || IsRoad(x, y) || IsCity(x, y) || IsHouse(x, y) || y >= CliffBottom && y <= CliffTop;
+        /// <summary>Cells trees keep clear of: the road (and its run off the south edge) and the cliff.</summary>
+        private static bool Open(int x, int y) => (y < 0 && IsRoad(x, 0)) || IsRoad(x, y) || y >= CliffBottom && y <= CliffTop;
 
         [MenuItem("Breakout Isle/Scenes/Build Switch 06-07 Forest To City")]
         public static void Build()
@@ -76,21 +58,18 @@ namespace BreakoutIsle.Editor
 
             var grass = LevelKit.Tile("Forest", "grass_dark");
             var boundary = LevelKit.Tile("Forest", "grass_dark", true);
-            var planks = LevelKit.Tile("City", "wood_planks");
 
-            var bounds = new RectInt(-1, -1, 34, 45);
+            var bounds = new RectInt(-1, -1, 34, CliffTop + 2); // the map ends at the top of the cliff
             for (var y = bounds.yMin; y < bounds.yMax; y++)
             for (var x = bounds.xMin; x < bounds.xMax; x++)
                 kit.Floor.SetTile(new Vector3Int(x, y, 0), grass);
             for (var y = 0; y < bounds.yMax; y++)
             for (var x = 0; x < bounds.xMax; x++)
-                if (IsCity(x, y)) kit.Room(x, y, x, y, AutoTile);
-                else if (IsRoad(x, y)) kit.Room(x, y, x, y, (_, _) => grass); // walkable; the road sprite draws the stones
+                if (IsRoad(x, y)) kit.Room(x, y, x, y, (_, _) => grass); // walkable; the road sprite draws the stones
             var bank = LevelKit.Tile("Forest", "earth_path");
             for (var x = bounds.xMin; x < bounds.xMax; x++) kit.Floor.SetTile(new Vector3Int(x, RiverTop + 1, 0), bank);
             var water = LevelKit.Tile("Forest", "water_deep");
             kit.Room(Bridge.xMin, Bridge.yMin, Bridge.xMax - 1, Bridge.yMax - 1, (_, _) => water); // walkable water under the planks
-            kit.Room(Tunnel.xMin, Tunnel.yMin, Tunnel.xMax - 1, Tunnel.yMax - 1, (_, _) => LevelKit.Tile("Forest", "earth_path"));
             foreach (var (from, to) in new[] { (bounds.xMin, Bridge.xMin - 1), (Bridge.xMax, bounds.xMax - 1) })
             {
                 kit.WaterRect(from, RiverBottom, to, RiverBottom, LevelKit.Tile("Forest", "shore_bottom"));
@@ -98,45 +77,26 @@ namespace BreakoutIsle.Editor
             }
             kit.SurroundWithWalls(boundary, new Rect(bounds.xMin, bounds.yMin, bounds.width, bounds.height));
             // Walls draw above the road sprite: beside the road they would hide its dirt verge, so make them invisible.
-            var invisible = InvisibleSolidTile();
+            var invisible = LevelKit.InvisibleSolidTile();
             for (var y = 0; y < bounds.yMax; y++)
             for (var x = 0; x < bounds.xMax; x++)
             {
                 var cell = new Vector3Int(x, y, 0);
                 if (kit.Walls.GetTile(cell) == boundary && NearRoad(x, y)) kit.Walls.SetTile(cell, invisible);
             }
-            // The cliff is one sprite; its cells are solid except the tunnel, and the log + rubble narrow the passage.
+            // The cliff is one sprite over solid, invisible cells; the tunnel is not walked through, it is the exit.
             for (var y = CliffBottom; y <= CliffTop; y++)
             for (var x = bounds.xMin; x < bounds.xMax; x++)
-                if (!In(Tunnel, x, y)) kit.Walls.SetTile(new Vector3Int(x, y, 0), invisible);
+                kit.Walls.SetTile(new Vector3Int(x, y, 0), invisible);
             kit.Prop("Forest Edge Cliff", "Forest", "switch0607_cliff", new Vector2(-1f, 28.5f), false);
-            var rubble = new GameObject("Tunnel Prop And Rubble", typeof(BoxCollider2D));
-            rubble.layer = LayerMask.NameToLayer("World");
-            rubble.transform.position = new Vector2(14f, 30f);
-            rubble.GetComponent<BoxCollider2D>().size = new Vector2(1.3f, 3f);
             kit.Dressing("River Bridge", "Forest", "switch0607_bridge", new Vector2(11.75f, 25.6f), -85);
-            // The road runs on off the south edge (drawn by the road sprite, blocked by an invisible collider) and the
-            // alley off the north edge (solid cobbles).
+            // The road runs on off the south edge (drawn by the road sprite, blocked by an invisible collider).
             for (var x = 6; x <= 9; x++) kit.Walls.SetTile(new Vector3Int(x, -1, 0), null);
             var southEdge = new GameObject("Road South Edge", typeof(BoxCollider2D));
             southEdge.layer = LayerMask.NameToLayer("World");
             southEdge.transform.position = new Vector2(8f, -0.5f);
             southEdge.GetComponent<BoxCollider2D>().size = new Vector2(4f, 1f);
             kit.Dressing("Stone Road", "Forest", "switch0607_road", new Vector2(0f, -1f), -97); // under the river's water
-            var cobbleSolid = LevelKit.Tile("City", "cobblestone", true);
-            for (var x = Alley.xMin; x < Alley.xMax; x++) kit.Walls.SetTile(new Vector3Int(x, Alley.yMax, 0), cobbleSolid);
-            foreach (var (area, wallName) in Houses)
-            {
-                var wall = LevelKit.Tile("City", wallName, true);
-                for (var y = area.yMin; y < area.yMax; y++)
-                for (var x = area.xMin; x < area.xMax; x++)
-                {
-                    var edge = x == area.xMin || x == area.xMax - 1 || y == area.yMin || y == area.yMax - 1;
-                    var cell = new Vector3Int(x, y, 0);
-                    kit.Walls.SetTile(cell, edge ? wall : null);
-                    kit.Floor.SetTile(cell, planks);
-                }
-            }
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
 
@@ -157,28 +117,21 @@ namespace BreakoutIsle.Editor
                      })
                 kit.Dressing("Verge " + sprite, "Forest", sprite, at, -80);
 
-            // City edge: lamps, clutter by the houses, and the alley that leads into the shanty town.
-            Level07SceneBuilder.Lamp(kit, "Square Lamp W", new Vector2(7.2f, 36.4f));
-            Level07SceneBuilder.Lamp(kit, "Square Lamp E", new Vector2(24.6f, 36.4f));
-            Level07SceneBuilder.Lamp(kit, "Alley Lamp", new Vector2(13.6f, 41.6f));
-            kit.Prop("Square Crates", "City", "crate_stack", new Vector2(24f, 33.2f), true);
-            kit.Prop("Square Drum", "City", "oil_drum_00", new Vector2(6.8f, 33f), true, new Vector2(0.6f, 0.4f), new Vector2(0f, 0.2f));
-            kit.Prop("Square Dumpster", "City", "dumpster", new Vector2(9.5f, 37.3f), true, new Vector2(2.2f, 0.8f), new Vector2(0f, 0.4f));
-
-            var gate = new GameObject("City Gate - alley entrance");
-            gate.transform.position = new Vector2(16f, 41.6f);
-            kit.QuestAction(gate, "switch-06-07-city-gate", "city_edge_reached", "Đi vào khu ổ chuột", radius: 1.4f);
+            // Exit: the mouth of the collapsed tunnel. Press E there to slip into the shanty town.
+            var gate = new GameObject("Tunnel Mouth - into the shanty town");
+            gate.transform.position = new Vector2(12.7f, 28.6f);
+            kit.QuestAction(gate, "switch-06-07-city-gate", "city_edge_reached", "Đi vào khu ổ chuột", radius: 1.3f);
             kit.AutoAdvance("city_edge_reached", 0.6f, "Rook lẩn vào khu ổ chuột của thành phố cảng…");
 
-            var layout = LevelKit.Layout("ĐƯỜNG VÀO PHỐ · MAP 2 → MAP 3", new Rect(0f, 0f, 32f, 44f), new[]
+            var layout = LevelKit.Layout("ĐƯỜNG VÀO PHỐ · MAP 2 → MAP 3", new Rect(0f, 0f, 32f, CliffTop + 1), new[]
             {
-                new LevelMapRegion("Forest road", new Rect(0, 0, 32, 31), new Color(0.33f, 0.52f, 0.35f), "RỪNG"),
-                new LevelMapRegion("City edge", new Rect(1, 32, 30, 11), new Color(0.55f, 0.52f, 0.48f), "RÌA PHỐ"),
+                new LevelMapRegion("Forest road", new Rect(0, 0, 32, RiverBottom), new Color(0.33f, 0.52f, 0.35f), "RỪNG"),
+                new LevelMapRegion("Cliff", new Rect(0, CliffBottom, 32, 3), new Color(0.45f, 0.5f, 0.52f), "VÁCH ĐÁ"),
             }, new[]
             {
-                new LevelMapMarker("City gate marker", new Vector2(16f, 41f), new Color(1f, 0.48f, 0.27f), "PHỐ", 10f),
+                new LevelMapMarker("Tunnel marker", new Vector2(12.7f, 29f), new Color(1f, 0.48f, 0.27f), "HẦM", 10f),
             });
-            kit.Finish(layout, "stone road through the forest with a T-junction, four turns and arrow signs, ending at the city square.");
+            kit.Finish(layout, "stone road through the forest with a T-junction, four turns, arrow signs and a river bridge, ending at a collapsed tunnel in the cliff.");
         }
 
         private static bool NearRoad(int x, int y)
@@ -187,28 +140,6 @@ namespace BreakoutIsle.Editor
             for (var dx = -1; dx <= 1; dx++)
                 if (IsRoad(x + dx, y + dy)) return true;
             return false;
-        }
-
-        /// <summary>Grid-shaped collider with no sprite (Tile.ColliderType.Grid uses the cell outline).</summary>
-        private static Tile InvisibleSolidTile()
-        {
-            const string path = LevelKit.Root + "/Tiles/Forest/invisible_solid.asset";
-            var tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
-            if (tile != null) return tile;
-            tile = ScriptableObject.CreateInstance<Tile>();
-            tile.colliderType = Tile.ColliderType.Grid;
-            AssetDatabase.CreateAsset(tile, path);
-            return tile;
-        }
-
-        /// <summary>Square/alley cobbles: grass fringe along the bottom edge, plain cobbles where the road comes in.</summary>
-        private static Tile AutoTile(int x, int y)
-        {
-            bool O(int dx, int dy) => Open(x + dx, y + dy);
-            if (!O(0, -1)) return LevelKit.Tile("City", "path_cobble_edge_bottom");
-            if (!O(-1, -1)) return LevelKit.Tile("City", "path_cobble_inner_bl");
-            if (!O(1, -1)) return LevelKit.Tile("City", "path_cobble_inner_br");
-            return LevelKit.Tile("City", "cobblestone");
         }
 
         /// <summary>Dense staggered rows of trees so both sides of the road read as a solid wall of forest. A tree's

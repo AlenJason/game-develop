@@ -44,6 +44,8 @@ namespace BreakoutIsle.Editor
                 if (first) { bounds = b; first = false; }
                 else bounds.Encapsulate(b);
             }
+            foreach (var sprite in Object.FindObjectsByType<SpriteRenderer>()) // props drawn past the tiles (house rows, trees)
+                if (sprite.sprite != null && sprite.enabled) bounds.Encapsulate(sprite.bounds);
             bounds.Expand(2f);
             var width = Mathf.CeilToInt(bounds.size.x * pixelsPerUnit);
             var height = Mathf.CeilToInt(bounds.size.y * pixelsPerUnit);
@@ -58,6 +60,12 @@ namespace BreakoutIsle.Editor
             foreach (var other in Object.FindObjectsByType<Camera>())
                 if (other != cam) other.enabled = false;
             foreach (var canvas in Object.FindObjectsByType<Canvas>()) canvas.enabled = false;
+            // 2D point lights build their mesh in LateUpdate, which never runs in a batch capture: build it now so the
+            // overview shows the lights the player sees.
+            var updateMesh = typeof(UnityEngine.Rendering.Universal.Light2D).GetMethod("UpdateMesh",
+                System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            foreach (var light in Object.FindObjectsByType<UnityEngine.Rendering.Universal.Light2D>())
+                updateMesh?.Invoke(light, new object[] { true });
             var rt = new RenderTexture(width, height, 24, RenderTextureFormat.ARGB32);
             cam.targetTexture = rt;
             cam.Render();

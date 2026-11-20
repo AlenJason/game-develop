@@ -12,9 +12,9 @@ namespace BreakoutIsle.Tests
         private static readonly Vector2Int[] Cardinal = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
         [Test]
-        public void Layout_HasEightRoomsAndNineCorridors()
+        public void Layout_HasNineRoomsAndNineCorridors()
         {
-            Assert.That(Level07Layout.Rooms.Length, Is.EqualTo(8));
+            Assert.That(Level07Layout.Rooms.Length, Is.EqualTo(9));       // 8 rooms + R8, the street before the pawnshop house
             Assert.That(Level07Layout.Corridors.Length, Is.EqualTo(9));
         }
 
@@ -27,7 +27,7 @@ namespace BreakoutIsle.Tests
             {
                 Assert.That(owner.ContainsKey(c), Is.False, $"{id} overlaps {(owner.TryGetValue(c, out var o) ? o : "")} at {c}");
                 owner[c] = id;
-                var b = Level07Layout.Bounds;
+                var b = Level07Layout.IsInterior(id) ? Level07Layout.InteriorBounds : Level07Layout.Bounds;
                 Assert.That(c.x > b.Left && c.x < b.Right && c.y > b.Bottom && c.y < b.Top, Is.True, $"{id} touches the boundary at {c}");
             }
         }
@@ -53,6 +53,13 @@ namespace BreakoutIsle.Tests
                 touching.Add((a, b));
             }
 
+            // A door across a wall counts as touching (the shop interior lies away from the map).
+            foreach (var d in Level07Layout.Doors)
+            {
+                Assert.That(Level07Layout.AreaAt(d.Outside), Is.EqualTo(d.OutsideArea), $"door {d.Id} outside cell");
+                Assert.That(Level07Layout.AreaAt(d.Inside), Is.EqualTo(d.InsideArea), $"door {d.Id} inside cell");
+                touching.Add((d.OutsideArea, d.InsideArea)); touching.Add((d.InsideArea, d.OutsideArea));
+            }
             foreach (var k in Level07Layout.Corridors)
             {
                 Assert.That(touching.Contains((k.Id, k.From)), Is.True, $"{k.Id} does not reach {k.From}");
@@ -72,6 +79,11 @@ namespace BreakoutIsle.Tests
                 var c = queue.Dequeue();
                 foreach (var d in Cardinal)
                     if (walkable.Contains(c + d) && seen.Add(c + d)) queue.Enqueue(c + d);
+                foreach (var door in Level07Layout.Doors)
+                {
+                    if (c == door.Outside && seen.Add(door.Inside)) queue.Enqueue(door.Inside);
+                    if (c == door.Inside && seen.Add(door.Outside)) queue.Enqueue(door.Outside);
+                }
             }
             Assert.That(seen.Count, Is.EqualTo(walkable.Count), "Some cells are unreachable from R0.");
         }
@@ -135,7 +147,7 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void BuiltScene_PlacesOneCivilianInLaundryAndTwoInSquare()
+        public void BuiltScene_PlacesOneCivilianInLaundryAndTheMarketInSquare()
         {
             const string path = "Assets/BreakoutIsle/Scenes/Level07_ShantyTown.unity";
             if (!System.IO.File.Exists(path)) Assert.Ignore("Level 7 scene has not been built yet.");
@@ -145,7 +157,7 @@ namespace BreakoutIsle.Tests
                 var rooms = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.CivilianWitness>(true))
                     .Where(c => c.GetComponent<Gameplay.PawnshopOwner>() == null)
                     .Select(c => Level07Layout.AreaAt(Vector2Int.FloorToInt(c.transform.position))).OrderBy(id => id).ToList();
-                Assert.That(rooms, Is.EqualTo(new[] { "R1", "R3", "R3" }));
+                Assert.That(rooms, Is.EqualTo(new[] { "R1" }.Concat(Enumerable.Repeat("R3", 30))));   // 12 vendors + 18 shoppers
             }
             finally
             {
@@ -155,7 +167,7 @@ namespace BreakoutIsle.Tests
 
         private static IEnumerable<(string, IEnumerable<Vector2Int>)> AllAreas()
         {
-            foreach (var r in Level07Layout.Rooms) yield return (r.Id, r.Area.All());
+            foreach (var r in Level07Layout.Rooms) yield return (r.Id, r.Parts.SelectMany(p => p.All()));
             foreach (var k in Level07Layout.Corridors) yield return (k.Id, k.Parts.SelectMany(p => p.All()));
         }
     }
