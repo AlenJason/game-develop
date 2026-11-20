@@ -26,7 +26,7 @@ dải màu của `valve_00` (thân teal) và `concrete`; bánh xe van cắt từ
 | P1 | **Ống ngang** chạy suốt mặt tường bắc ở ô `face_upper` | Ống tròn ~10 px, sáng trên, tối dưới, mối nối mặt bích mỗi 2 ô; khuỷu ở hai đầu cắm vào gờ. |
 | P2 | **Ống bắc ngang kênh nước** | Đoạn ống ngang nằm trên mặt nước ở các kênh (R1, R3, R4), không chặn đường đi. |
 | V1 | **Van trên ống dọc** | Ống dọc từ ống ngang xuống chân tường; van (bánh xe từ `valve_00..03`, 4 frame) gắn trên ống dọc ở ô `face_lower`. Người chơi đứng ở hàng sàn sát tường để gạt (bán kính 1.3). Dùng cho cả 3 van ● ▲ ■. |
-| E1 | **Ống xả lối ra** (thay nắp cống R7) | Ống bê tông miệng bán nguyệt sát sàn, rộng 5 ô (~nửa tường R7) × cao 4 ô, rêu bám, cửa song phủ cả lòng ống; **lồi ra** khỏi tường bắc R7 (miệng ống chồm xuống hàng sàn trên cùng), lòng tối, song sắt. 2 trạng thái: đóng (song + khoá) / mở (song bật sang bên). Gạt → `sewer_exit_opened` → chuyển màn. |
+| E1 | **Ống xả lối ra** (thay nắp cống R7) | Ống bê tông miệng bán nguyệt rộng 5 ô ở giữa tường bắc R7, thân ống kéo dài xuyên qua gờ tường; lòng ống là đường hầm sâu có nước chảy ra (4 frame). Song sắt phủ lòng ống, cửa sắt chữ nhật nhỏ ở chân song có khoá ở mép. Rêu theo `path_moss_*` (teal tối, chùm có khối). Từ miệng ống một dòng suối rộng ~2 ô chảy qua R7 rồi chui dưới tường nam. Đóng (cửa nhỏ khoá) / mở (cửa nhỏ bật ra). Gạt → `sewer_exit_opened` → chuyển màn. Chuông báo động gắn mặt tường dưới đường ống. |
 
 Thay đổi layout: mặt tường chiếm 3 hàng ngay trên hàng sàn trên cùng (2 mặt + 1 gờ), nằm trong khoảng trống sẵn có
 giữa các phòng; biên map tăng từ y 35 → 37 cho R6/R7. Ô đi được, kênh nước, hành lang **không đổi**.
