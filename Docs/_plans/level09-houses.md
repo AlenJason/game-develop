@@ -18,7 +18,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   biến ô tường dưới nhà thành vô hình, lô đất dưới nhà). Màn 7 giữ code cũ.
   `ponytail:` Màn 7 có bản riêng trong `Level07SceneBuilder.RowCore`; gộp về `HouseRows` khi sửa Màn 7 lần tới.
 - Kích thước nhà (trái/phải pivot, cao) in ra từ script Python, chép vào bảng trong `HouseRows`, như Màn 7.
-- Nền: tách `Level07SceneBuilder.PaintGround` thành `PaintBlendGround(kit, walkable, groundAt)` dùng chung.
+- Nền: tách `Level07SceneBuilder.PaintGround` thành `PaintBlendGround(kit, cells, groundAt)` dùng chung.
 
 ## Phase
 
@@ -36,7 +36,8 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
 
 - [ ] Phase 3: Nền
   - [ ] Task 3.1: Tách `PaintBlendGround` dùng chung; Màn 7 build lại không đổi. Files: `Editor/Level07SceneBuilder.cs`
-  - [ ] Task 3.2: Nền Màn 9 theo chức năng + vạch kẻ ở vị trí mới. Files: `Editor/Level09SceneBuilder.cs`
+  - [ ] Task 3.2: Bỏ 6 gian hàng ở R1/R2. Files: `Editor/Level09SceneBuilder.cs`
+  - [ ] Task 3.3: Nền Màn 9: lòng đường nhựa + lề bê tông 1 ô sát nhà, R2 quảng trường đá lát; vạch kẻ ở vị trí mới. Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 3: EditMode + PlayMode Màn 9 pass toàn bộ; ảnh overview cuối đã duyệt.
 
 ## Rủi ro

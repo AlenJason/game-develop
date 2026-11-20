@@ -74,23 +74,23 @@ Camera giới hạn trong (0,0)–(56,46) để thấy trọn dãy nhà mép b�
 
 ## Nền (làm sau khi xong nhà)
 
-Theo chức năng, chuyển mềm bằng dual-grid như Màn 7 (`level07-ground-blend.md`), dùng bộ tile blend có sẵn
-(`concrete`, `asphalt`, `cobble`, `dirt`):
+Đợt duyệt nhà: **bỏ 6 gian hàng** ở R1 và R2; thay bằng đường đi, quảng trường, lề đi bộ. Nền chuyển mềm bằng
+dual-grid như Màn 7 (`level07-ground-blend.md`), dùng bộ tile blend có sẵn:
 
-| Nền | Room / hành lang |
+| Nền | Ô |
 | --- | --- |
-| Đá cuội (chợ) | R1, R2, C3 |
-| Nhựa đường (đường xe) | R0, R7, R8, C1, C9, C10, C11 |
-| Đất (hẻm) | R3, C2, C4, C5 |
-| Bê tông (sân, lô đất) | R4, C6, C7, lô đất quanh nhà |
+| Lề đi bộ (bê tông) | 1 ô sát mép mọi room ngoài trời (ô có cạnh giáp nhà / hàng rào); đứt ở miệng hẻm cho đường chảy vào |
+| Lòng đường (nhựa) | phần còn lại của R0, R1, R3, R4, R7, R8 và mọi hành lang ngoài trời |
+| Quảng trường (đá lát) | phần trong lề của R2; giữ cột đèn, cột chắn, đám đông đi vòng |
 | Giữ sàn vuông | R5 bê tông đồn, R6 + C8 sàn gỗ (trong nhà) |
 
-`PaintGround` của Màn 7 tách thành hàm dùng chung (`walkable`, `groundAt`), Màn 7 build lại không đổi.
-Vạch kẻ (vạch qua đường, ô đỗ xe, dải cảnh báo, vạch giữa đường) giữ ở vị trí mới.
+Ưu tiên blend: đá lát > nhựa > bê tông (nền cao tràn lên nền thấp). Vạch kẻ ở vị trí mới: vạch giữa đường R7
+(y 36), ô đỗ xe R8 (y 36–38), dải cảnh báo trước cổng, vạch qua đường ở các miệng hẻm của quảng trường.
+`PaintGround` của Màn 7 tách thành hàm dùng chung nhận ô + nền của từng ô; Màn 7 build lại không đổi.
 
 ## Ngoài phạm vi
 
-Đổi đồ thị room, thêm/bớt lính hay camera, vẽ thêm mẫu mặt tiền, đổi ánh sáng ngày/đêm.
+Đổi đồ thị room, thêm/bớt lính hay camera, vẽ thêm mẫu mặt tiền hay prop trang trí (bồn hoa…), đổi ánh sáng ngày/đêm.
 
 ## Acceptance criteria
 
@@ -98,7 +98,7 @@ Vạch kẻ (vạch qua đường, ô đỗ xe, dải cảnh báo, vạch giữa
 - [x] Layout mới: 9 room / 11 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
 - [x] Không còn tường gạch quây room ngoài trời; ô tường dưới nhà là tường vô hình
 - [x] Build kiểm tra: không mái nào che ô đi được, mọi nhà chạm đường đi
-- [ ] Nền theo chức năng, chỗ đổi nền mềm, không khoảng đen dưới mái
+- [ ] Không còn gian hàng; lòng đường + lề đi bộ + quảng trường đá lát, chỗ đổi nền mềm, không khoảng đen dưới mái
 - [ ] EditMode + PlayMode Màn 9 pass (`Level09LayoutTests`, `Level09CrowdTests`, `Ghost_Level09`, `Stealth_Level09`,
       `Level09_AfterPassCheckpoint`, `Level08To09`); Màn 7 build lại không đổi
 - [ ] Ảnh overview Màn 9 đã duyệt
