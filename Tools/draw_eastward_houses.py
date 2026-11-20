@@ -834,6 +834,97 @@ def clock_shop():
     return save(hs, "ew_clock_shop")
 
 
+# ===================================================================== lưng + hông (Docs/_specs/level09-houses.md)
+def ew_back(name, w, mat, roof, roof_color, seed):
+    """LƯNG nhà cho dãy phía nam một room: tường hậu trơn (không cửa chính), ô thoáng cao, ống nước, cục nóng, hộp
+    điện, đồ chất chân tường. Mái là mặt trên sáng nhất như mặt tiền; mép mái nằm trên mép room."""
+    hs = House(w, 160)
+    base = hs.h - 5
+    r = random.Random(seed)
+
+    def items(h, f):
+        for i in range(max(1, (w - 60) // 56)):                       # ô thoáng nhỏ trên cao
+            x0 = 30 + i * 60 + r.randint(-4, 4)
+            window(h, x0, f["top"] + 16, x0 + 12, f["top"] + 26, lit=r.random() < 0.4)
+        ac_unit(h, w - 64, f["top"] + 34)
+        meter_box(h, 26, f["top"] + 44)
+        stickers(h, w // 2 - 6, f["top"] + 40, 14, 16, seed)
+        pipe(h, w - 30, f["top"] + 2, f["bottom"] - 2)
+        cable_run(h, 20, f["top"] + 4, f["bottom"] - 4)
+        trash_bag(h, 40, f["bottom"] - 1)
+        if w > 170:
+            drum(h, w - 74, f["bottom"])
+        gas_bottle(h, w // 2 + 14, f["bottom"])
+    fl = [dict(x0=14, x1=w - 15, h=base - 64, mat=mat, items=[items])]
+    top = floors_up(hs, fl, base)
+    if roof == "tile":
+        rt = roof_clay(hs, 18, w - 19, top, 42, roof_color, seed)
+        chimney(hs, w // 3, rt - 10, rt + 14, 8)
+    elif roof == "flat":
+        rt = roof_flat(hs, 14, w - 15, top, 26)
+        tank(hs, w - 52, rt - 12, 22, 24, roof_color)
+        roof_vent(hs, 40, rt + 8)
+    else:
+        rt = roof_mono(hs, 14, w - 15, top, 40, roof_color, seed, patches=2, rocks=2)
+        antenna(hs, w // 3, rt - 14, rt + 10)
+    lived_in(hs, 14, w - 15, top, base, seed)
+    return save(hs, name)
+
+
+def ew_side(name, mat, roof_color, facing, awning_colors, seed):
+    """HÔNG nhà cho dãy đông/tây (nóc bắc–nam, đầu hồi quay về camera): tường nam + đầu hồi ở dưới, hai mái dốc
+    nhìn từ trên — mái trái hứng sáng, mái phải khuất. Mặt nhà hướng vào room không thấy được nên báo hướng bằng mái
+    hiên + đèn lồng nhô ra phía `facing`. Vẽ riêng trái/phải, không lật (giữ sáng trên-trái)."""
+    hs = House(96, 192)
+    base, wall_top, apex, L = hs.h - 5, hs.h - 68, hs.h - 96, 88
+    cx, e0, e1 = 48, 4, 91
+
+    def items(h, f):
+        window(h, cx - 9, f["top"] + 18, cx + 9, f["top"] + 32, lit=seed % 2 == 0)
+        poster(h, e0 + 9, f["top"] + 24, 8, 12, (150, 70, 52) if seed % 2 else (66, 96, 120), seed)
+        meter_box(h, e1 - 26, f["top"] + 38)
+        pipe(h, e1 - 12, f["top"] + 2, f["bottom"] - 2)
+        trash_bag(h, cx + 10, f["bottom"] - 1)
+    fl = [dict(x0=e0 + 6, x1=e1 - 6, h=base - wall_top, mat=mat, items=[items])]
+    floors_up(hs, fl, base)
+    hs.part(hs.poly([(e0 + 6, wall_top), (cx, apex + 6), (e1 - 6, wall_top)]),     # đầu hồi ván dọc
+            lambda x, y: WOOD_V.at(x + seed, y), lambda x, y: 0.95)
+    hs.part(hs.rect(cx - 3, apex + 18, cx + 3, apex + 24), lambda x, y: S.INTERIOR, rim=False)
+    tin = S.Corr(horizontal=True, rust=0.25)
+    slope = (wall_top + 4 - apex) / (cx - e0)
+    left = hs.poly([(e0, wall_top + 4), (cx, apex), (cx, apex - L), (e0, wall_top + 4 - L)])
+    right = hs.poly([(cx, apex), (e1, wall_top + 4), (e1, wall_top + 4 - L), (cx, apex - L)])
+    hs.part(left, lambda x, y: tin.shade(x, int(y + (x - e0) * slope), roof_color),           # mặt trên hứng sáng
+            lambda x, y: 1.5 - 0.15 * (y - (apex - L)) / (L + 40))
+    hs.part(right, lambda x, y: tin.shade(x, int(y - (x - cx) * slope), roof_color),          # mặt khuất sáng
+            lambda x, y: 0.82 - 0.08 * (y - (apex - L)) / (L + 40))
+    for y in range(apex - L, apex + 1):                              # nóc: chụp nóc sáng, mép phải tối
+        hs.put(cx - 1, y, mul(roof_color, 1.7)); hs.put(cx, y, mul(roof_color, 1.4)); hs.put(cx + 1, y, OUT)
+    for x in range(e0 + 6, e1 - 5):                                  # bóng cứng của hai mép mái đổ lên đầu hồi / tường
+        edge = wall_top + 4 - (x - e0) * slope if x < cx else apex + (x - cx) * slope
+        hs.darken(hs.rect(x, int(edge) + 1, x, int(edge) + 7), 0.66)
+    roof_vent(hs, cx - 30 if facing == "right" else cx + 18, apex - L + 30)
+    ay = apex - L // 2
+    if facing == "right":
+        aw = hs.poly([(e1 - 4, ay - 14), (95, ay - 10), (95, ay + 12), (e1 - 4, ay + 14)])
+        lamp = (88, ay + 16)
+    else:
+        aw = hs.poly([(0, ay - 10), (e0 + 4, ay - 14), (e0 + 4, ay + 14), (0, ay + 12)])
+        lamp = (2, ay + 16)
+    casting(lambda h: h.part(aw, lambda x, y: awning_colors[(y // 4) % 2], lambda x, y: 1.0))(hs)
+    lantern(hs, *lamp)
+    lived_in(hs, e0 + 6, e1 - 6, wall_top, base, seed)
+    return save(hs, name)
+
+
+BACKS = [lambda: ew_back("ew_back_tile", 176, tex(S.CONC, (150, 136, 108)), "tile", CLAY, 201),
+         lambda: ew_back("ew_back_flat", 160, CONCW, "flat", (150, 150, 140), 202),
+         lambda: ew_back("ew_back_tin", 192, tex(CORR, TIN_TEAL), "tin", TIN_RUST, 203)]
+SIDES = [lambda: ew_side("ew_side_plaster_r", tex(S.CONC, (110, 112, 96)), (150, 82, 62), "right", ((150, 58, 46), (196, 184, 156)), 211),
+         lambda: ew_side("ew_side_plaster_l", tex(S.CONC, (110, 112, 96)), (150, 82, 62), "left", ((150, 58, 46), (196, 184, 156)), 212),
+         lambda: ew_side("ew_side_wood_r", PLANK, (90, 104, 112), "right", ((52, 80, 116), (180, 170, 150)), 213),
+         lambda: ew_side("ew_side_wood_l", PLANK, (90, 104, 112), "left", ((52, 80, 116), (180, 170, 150)), 214)]
+
 HOUSES = [ramen_machiya, narrow_tenement, corner_grocery, cinema, garage,
           bathhouse, family_house, izakaya_bar, stacked_patchwork, clock_shop]
 
@@ -878,9 +969,12 @@ def preview(items, path, per_row=5, gap=12):
 
 
 if __name__ == "__main__":
-    items = [f() for f in HOUSES]
+    only = {"--backs": BACKS, "--sides": SIDES}
+    picked = [only[a] for a in sys.argv[1:] if a in only]
+    items = [f() for f in (sum(picked, []) if picked else HOUSES + BACKS + SIDES)]
     S.register(items)
-    preview(items, PREVIEW)
+    if not picked:
+        preview(items, PREVIEW, per_row=6)
     for n, img in items:                                             # kích thước cho Editor/HouseRows.cs (ô, quanh pivot)
         l, t, r, _ = img.getbbox()
         print(f'["{n}"] = ({(img.width / 2 - l) / 32:.3f}f, {(r - img.width / 2) / 32:.3f}f, {(img.height - t - S.FOOT) / 32:.3f}f),')
