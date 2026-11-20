@@ -205,6 +205,17 @@ namespace BreakoutIsle.Tests
             }
         }
 
+        [Test]
+        public void Valves_SitOnLowerNorthFace_AboveADryCellOfTheirRoom()
+        {
+            var faces = Level08Layout.NorthFaces();
+            foreach (var (symbol, room, face) in Level08Layout.Valves)
+            {
+                Assert.That(faces.TryGetValue(face, out var row) && row == 1, Is.True, $"valve {symbol} is not on a lower north face");
+                Assert.That(Level08Layout.AreaAt(face + Vector2Int.down), Is.EqualTo(room), $"valve {symbol} is not turned from {room}");
+            }
+        }
+
         private static IEnumerable<(string, IEnumerable<Vector2Int>)> AllAreas()
         {
             foreach (var r in Level08Layout.Rooms) yield return (r.Id, r.Area.All());

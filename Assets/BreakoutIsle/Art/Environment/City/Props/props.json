@@ -1288,9 +1288,9 @@
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.25
       ],
-      "anchor": "center",
+      "anchor": "feet",
       "role": "interactable",
       "source": "Tools/draw_sewer_walls.py"
     },
@@ -1304,9 +1304,9 @@
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.25
       ],
-      "anchor": "center",
+      "anchor": "feet",
       "role": "interactable",
       "source": "Tools/draw_sewer_walls.py"
     },
@@ -1320,9 +1320,9 @@
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.25
       ],
-      "anchor": "center",
+      "anchor": "feet",
       "role": "interactable",
       "source": "Tools/draw_sewer_walls.py"
     },
@@ -1336,9 +1336,9 @@
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.25
       ],
-      "anchor": "center",
+      "anchor": "feet",
       "role": "interactable",
       "source": "Tools/draw_sewer_walls.py"
     },

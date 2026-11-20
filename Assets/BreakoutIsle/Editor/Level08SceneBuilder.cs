@@ -133,6 +133,11 @@ namespace BreakoutIsle.Editor
             foreach (var f in faces)
                 if (Array.IndexOf(Level08Layout.ChannelPipeColumns, f.Key.x) >= 0 && Level08Layout.IsWater(f.Key + Vector2Int.down * f.Value))
                     Put(f.Key, f.Value == Level08Layout.FaceHeight ? "pipe_tee_down" : "pipe_v");
+            foreach (var v in Level08Layout.Valves)
+            {
+                Put(v.face, "pipe_v");
+                Put(v.face + Vector2Int.up, "pipe_tee_down");
+            }
             pipes.RefreshAllTiles();
         }
 
@@ -164,13 +169,13 @@ namespace BreakoutIsle.Editor
             kit.DarkZone(new Vector2(9.5f, 3.5f), new Vector2(3f, 3f), "Entrance shadow");
 
             // R1 West channel — valve ▲ on the west bank, crates on the east bank, shadow along the west bank.
-            Valve(kit, "Valve Triangle", "city-08-valve-triangle", "valve_b_opened", "▲", new Vector2(4.5f, 21.5f));
+            Valve(kit, "Valve Triangle", "city-08-valve-triangle", "valve_b_opened", "▲", Level08Layout.ValvePosition("▲"));
             Solid(kit, "West Bank Crates", "crate_stack", new Vector2(10.5f, 23.2f));
             kit.SupportPickup("West Stone", "stone", new Vector2(3.5f, 15.5f), "city-08-stone-west");
             kit.DarkZone(new Vector2(4.5f, 20f), new Vector2(5f, 10f), "West bank and bridge shadow");
 
             // R2 Pump room — valve ■, drums and crates, a dumpster to hide in (south-west corner).
-            Valve(kit, "Valve Square", "city-08-valve-square", "valve_c_opened", "■", new Vector2(25.5f, 7.5f));
+            Valve(kit, "Valve Square", "city-08-valve-square", "valve_c_opened", "■", Level08Layout.ValvePosition("■"));
             Solid(kit, "Pump Drum A", "oil_drum_00", new Vector2(19f, 7.4f), new Vector2(0.6f, 0.5f));
             Solid(kit, "Pump Drum B", "oil_drum_01", new Vector2(20.2f, 7.4f), new Vector2(0.6f, 0.5f));
             Solid(kit, "Pump Crates", "crate_stack", new Vector2(21.6f, 7.4f));
@@ -183,7 +188,7 @@ namespace BreakoutIsle.Editor
             kit.DarkZone(new Vector2(24.5f, 22f), new Vector2(13f, 4f), "Junction north shadow");
 
             // R4 East channel — valve ● on the west bank (the channel blocks the east half).
-            Valve(kit, "Valve Circle", "city-08-valve-circle", "valve_a_opened", "●", new Vector2(39.5f, 20.5f));
+            Valve(kit, "Valve Circle", "city-08-valve-circle", "valve_a_opened", "●", Level08Layout.ValvePosition("●"));
             kit.SupportPickup("East Bottle", "glass_bottle", new Vector2(41.5f, 15.5f), "city-08-bottle-east");
 
             // R5 Maintenance room — the chest key on the shelf (needs all three valves), a dumpster.
@@ -246,15 +251,16 @@ namespace BreakoutIsle.Editor
         /// <summary>A valve: QuestAction plus feedback that animates valve_00..03, snaps back on a wrong order and clanks.</summary>
         private static GameObject Valve(LevelKit kit, string name, string stableId, string objectiveId, string symbol, Vector2 at)
         {
-            var valve = Solid(kit, name, "valve_00", at, new Vector2(0.7f, 0.5f), new Vector2(0f, -0.1f));
-            kit.QuestAction(valve, stableId, objectiveId, "Gạt van " + symbol, "interact", 1f);
+            // On the wall pipe (the wall already blocks): no body collider; turned from the floor row below.
+            var valve = kit.Prop(name, Theme, "valve_pipe_00", at, false);
+            kit.QuestAction(valve, stableId, objectiveId, "Gạt van " + symbol, "interact", 1.3f);
             var feedback = valve.AddComponent<SequenceResetFeedback>();
             LevelKit.Set(feedback, "session", kit.Session);
             LevelKit.Set(feedback, "objectiveId", objectiveId);
             LevelKit.Set(feedback, "symbol", symbol);
             LevelKit.Set(feedback, "spriteRenderer", valve.GetComponent<SpriteRenderer>());
             var frames = new Sprite[4];
-            for (var i = 0; i < 4; i++) frames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "valve_" + i.ToString("00")));
+            for (var i = 0; i < 4; i++) frames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "valve_pipe_" + i.ToString("00")));
             LevelKit.SetArray(feedback, "openFrames", frames);
             return valve;
         }

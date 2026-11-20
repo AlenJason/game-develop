@@ -401,7 +401,7 @@ namespace BreakoutIsle.QA
             if (wrongValve)
                 route.AddRange(new Step[]
                 {
-                    new Go(V(25.5f, 6.6f), label: "tới van ■"),
+                    new Go(V(25.5f, 8.4f), label: "tới van ■"),
                     new Interact(label: "thử gạt van ■ sai thứ tự"),
                     new Wait(0.6f, "nghe tiếng van khoá lại"),
                 });
@@ -412,7 +412,8 @@ namespace BreakoutIsle.QA
                 new Go(V(22.9f, 13.6f)),
                 new Go(V(30.6f, 16.9f), label: "băng qua nửa nam ngã ba"),
                 new Go(V(36.6f, 16.9f), label: "qua ống sang kênh đông"),
-                new Go(V(39.5f, 19.6f), label: "tới van ●"),
+                new Go(V(39.5f, 19.6f)),
+                new Go(V(39.5f, 23.4f), label: "tới van ●"),
                 new Interact("valve_a_opened", "gạt van ●"),
                 new Go(V(35.4f, 16.9f), label: "quay lại ống ngã ba"),
                 new WaitFor(() => Heading("Junction Patrol", -1f, 0f, maxX: 25f, maxY: 16f), "chờ lính ngã ba đi về phía tây", 40f),
@@ -426,7 +427,8 @@ namespace BreakoutIsle.QA
                 new Go(V(9f, 21.9f)),
                 new Go(V(7.6f, 19.6f), sneak: true),
                 new Go(V(6.4f, 18.9f), sneak: true, label: "qua cầu lưới vào bóng tối"),
-                new Go(V(4.5f, 20.6f), sneak: true, label: "tới van ▲"),
+                new Go(V(4.5f, 20.6f), sneak: true),
+                new Go(V(3.5f, 24.4f), sneak: true, label: "tới van ▲"),
                 new Interact("valve_b_opened", "gạt van ▲"),
                 new Go(V(5.4f, 14.6f), sneak: true, label: "xuống bờ tây"),
                 new Go(V(5.5f, 9f), label: "về lối vào"),
@@ -435,7 +437,7 @@ namespace BreakoutIsle.QA
                 new WaitFor(() => Heading("Pump Room Patrol", 1f, 0f, minX: 22f, maxX: 24.5f), "chờ lính phòng bơm đi về phía đông"),
                 new Go(V(22.9f, 8.8f), label: "nép góc bắc phòng bơm"),
                 new WaitFor(() => Heading("Pump Room Patrol", 1f, 0f, minX: 24f), "chờ lính phòng bơm đi qua dưới van"),
-                new Go(V(25.5f, 6.6f), label: "tới van ■"),
+                new Go(V(25.5f, 8.4f), label: "tới van ■"),
                 new Interact("valve_c_opened", "gạt van ■"),
                 new WaitFor(() => Heading("Pump Room Patrol", -1f, 0f, maxX: 24f), "chờ lính phòng bơm rời miệng ống phụ"),
                 new Go(V(27.6f, 4.6f), label: "vào ống phụ"),

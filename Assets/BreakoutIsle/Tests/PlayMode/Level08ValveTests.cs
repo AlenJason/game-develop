@@ -34,11 +34,11 @@ namespace BreakoutIsle.Tests
             {
                 Assert.That(session.CompleteObjective("valve_a_opened"), Is.True);
                 yield return new WaitForSeconds(0.8f);
-                Assert.That(circle.sprite.name, Does.Contain("valve_03"));
+                Assert.That(circle.sprite.name, Does.Contain("valve_pipe_03"));
 
                 Assert.That(session.CompleteObjective("valve_c_opened"), Is.False);
                 yield return null;
-                Assert.That(circle.sprite.name, Does.Contain("valve_00"), "Opened valves must close on a wrong order.");
+                Assert.That(circle.sprite.name, Does.Contain("valve_pipe_00"), "Opened valves must close on a wrong order.");
                 Assert.That(noises.Count, Is.EqualTo(1));
                 Assert.That(Vector2.Distance(noises[0], GameObject.Find("Valve Square").transform.position), Is.LessThan(0.1f));
                 Assert.That(barrier.IsOpen, Is.False);

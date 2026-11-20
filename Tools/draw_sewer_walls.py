@@ -236,9 +236,12 @@ def register_props():
     import json
     path = PROPS / "props.json"
     data = json.loads(path.read_text())
-    entries = [(f"valve_pipe_{i:02d}", [64, 64], [0.5, 0.5], "center", "interactable") for i in range(4)]
+    # Pivot 0.25: the valve object stands on the floor edge (so walls never hide it from the interactor) and the
+    # sprite draws half a tile higher, on the wall pipe.
+    entries = [(f"valve_pipe_{i:02d}", [64, 64], [0.5, 0.25], "feet", "interactable") for i in range(4)]
     entries += [(n, [96, 96], [0.5, 0.0], "feet", "interactable") for n in ("outfall_closed", "outfall_open")]
-    known = {p["id"] for p in data["props"]}
+    data["props"] = [p for p in data["props"] if p["id"] not in {e[0] for e in entries}]
+    known = set()
     for pid, size, pivot, anchor, role in entries:
         if pid not in known:
             data["props"].append({"id": pid, "file": pid + ".png", "size": size, "pixelsPerUnit": 32, "pivot": pivot,

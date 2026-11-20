@@ -77,6 +77,20 @@ namespace BreakoutIsle.Editor
             new Cells(6, 18, 7, 19), new Cells(20, 18, 21, 19), new Cells(27, 18, 28, 19),
         };
 
+        /// <summary>Valves sit on vertical pipes on the north walls: the lower face cell of each, with the dry room cell
+        /// below it where Rook stands to turn it. ● R4, ▲ R1, ■ R2.</summary>
+        public static readonly (string symbol, string room, Vector2Int face)[] Valves =
+        {
+            ("●", "R4", new Vector2Int(39, 24)), ("▲", "R1", new Vector2Int(3, 25)), ("■", "R2", new Vector2Int(25, 9)),
+        };
+
+        public static Vector2 ValvePosition(string symbol)
+        {
+            // On the floor edge just below the wall (sprite pivot puts the valve on the pipe above).
+            foreach (var v in Valves) if (v.symbol == symbol) return v.face + new Vector2(0.5f, -0.02f);
+            throw new System.ArgumentException(symbol);
+        }
+
         /// <summary>Pipes over the channels: down R1 and R4 (these columns), across R3 (this row). Bridge cells are not
         /// water, so the pipe passes under the grates.</summary>
         public static readonly int[] ChannelPipeColumns = { 6, 45 };

@@ -200,7 +200,7 @@ namespace BreakoutIsle.Tests
             Assert.That(GameObject.Find("Maintenance Chest").GetComponent<AnimatedQuestChest>().CaptureWorldState().state, Is.EqualTo("open"));
             Assert.That(GameObject.Find("Sewer Barrier").GetComponent<GateInteractable>().IsOpen, Is.True);
             foreach (var valve in new[] { "Valve Circle", "Valve Triangle", "Valve Square" })
-                Assert.That(GameObject.Find(valve).GetComponent<SpriteRenderer>().sprite.name, Does.Contain("valve_03"), valve + " should stay open");
+                Assert.That(GameObject.Find(valve).GetComponent<SpriteRenderer>().sprite.name, Does.Contain("valve_pipe_03"), valve + " should stay open");
             foreach (var id in new[] { "valve_a_opened", "valve_b_opened", "valve_c_opened" })
                 Assert.That(session.Progress.IsCompleted(id), Is.True);
             Assert.That(Vector2.Distance(player.position, new Vector2(24.5f, 30f)), Is.LessThan(0.6f), "Player should respawn at the after-chest anchor.");
