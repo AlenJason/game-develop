@@ -227,6 +227,14 @@ namespace BreakoutIsle.Editor
             box.size = new Vector2(4.4f, 0.7f);
             box.offset = new Vector2(0f, 0.35f);
             kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook chui qua ống xả lên chợ đêm…");
+            // Water runs out of the pipe mouth across the floor into a drain grate (decoration, walkable).
+            var stream = kit.Dressing("Outfall stream", Theme, "outfall_stream_00", outfallAt + new Vector2(0f, 0.1f), -8);
+            var flow = stream.AddComponent<LoopingSprite>();
+            var streamFrames = new Sprite[4];
+            for (var i = 0; i < 4; i++) streamFrames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "outfall_stream_" + i.ToString("00")));
+            LevelKit.SetArray(flow, "frames", streamFrames);
+            var drain = Vector3Int.FloorToInt(outfallAt + new Vector2(0f, -3f));
+            kit.Floor.SetTile(drain, LevelKit.Tile(Theme, "sewer_grate"));
             kit.DarkZone(new Vector2(41f, 32.2f), new Vector2(9f, 3.2f), "Market exit north shadow");
             Solid(kit, "Exit Alarm Light", "alarm_light_00", new Vector2(38f, 32.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             kit.PointLight("Exit alarm glow", new Vector2(38f, 33.2f), 3.5f, 0.7f, new Color(1f, 0.45f, 0.35f));
