@@ -205,21 +205,15 @@ namespace BreakoutIsle.Editor
             Lamp(kit, "Exit Lamp", new Vector2(2.8f, 6.6f));
             Dumpster(kit, "city-09-dumpster-exit", new Vector2(7.6f, 6.0f), new Vector2(7.6f, 5.0f));
 
-            // R1 West stalls — two rows of stalls (crowd A stands between them), throwables.
-            Stall(kit, "Stall Row South West", "market_stall_00", new Vector2(4.5f, 16.6f));
-            Stall(kit, "Stall Row South East", "market_stall_01", new Vector2(10.5f, 16.6f));
-            Stall(kit, "Stall Row North West", "market_stall_01", new Vector2(4.5f, 22.6f));
-            Stall(kit, "Stall Row North East", "market_stall_00", new Vector2(10.5f, 22.6f));
+            // R1 West street — crowd A stands in the road, throwables.
             kit.SupportPickup("Stalls Firecracker", "firecracker", new Vector2(12.5f, 19.5f), "city-09-firecracker-stalls");
             kit.SupportPickup("Stalls Can", "tin_can", new Vector2(2.8f, 19.5f), "city-09-can-stalls");
 
-            // R2 Central square — four lamps, bollards, two stalls; crowd B circles the centre.
+            // R2 Central square — a paved plaza: four lamps, bollards; crowd B circles the centre.
             Lamp(kit, "Square Lamp NW", new Vector2(19.8f, 24.6f));
             Lamp(kit, "Square Lamp NE", new Vector2(33.2f, 24.6f));
             Lamp(kit, "Square Lamp SW", new Vector2(19.8f, 14.4f));
             Lamp(kit, "Square Lamp SE", new Vector2(31.6f, 14.4f));
-            Stall(kit, "Square Stall West", "market_stall_00", new Vector2(22f, 22.6f));
-            Stall(kit, "Square Stall East", "market_stall_01", new Vector2(31f, 22.6f));
             Bollard(kit, "Square Bollard A", new Vector2(25f, 15.4f));
             Bollard(kit, "Square Bollard B", new Vector2(28f, 15.4f));
             kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(32.6f, 16f), "city-09-bottle-square");
@@ -300,9 +294,6 @@ namespace BreakoutIsle.Editor
                 new Vector2(24.5f, 19f), new Vector2(28.5f, 19f), new Vector2(28.5f, 22f), new Vector2(24.5f, 22f)
             });
         }
-
-        private static void Stall(LevelKit kit, string name, string sprite, Vector2 at) =>
-            Solid(kit, name, sprite, at, new Vector2(2.6f, 0.9f), new Vector2(0f, 0.45f));
 
         private static void Bollard(LevelKit kit, string name, Vector2 at) =>
             Solid(kit, name, "bollard", at, new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
