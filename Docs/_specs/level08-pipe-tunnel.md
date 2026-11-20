@@ -32,11 +32,13 @@ Bỏ `maintenance_chest_key_found` / `sewer_chest_key`.
 
 ## 3. Đối tượng
 
-- **Ống cống R3** (tâm x 25.0, chân 23.3, cùng bộ hình với ống xả R7, rộng 5 ô):
-  - *Ướt*: `outfall_closed_00..03`, có dòng nước `pipe_stream_00..03` chảy từ miệng ống xuống kênh R3. Không tương tác được.
-  - *Khô* (sau `valve_c_opened`): `outfall_closed_dry`, dòng nước ẩn; E → `pipe_door_opened`.
-  - *Mở*: `outfall_open_dry`; cửa sắt nhỏ ở chân song thành lối đi vào hàng cửa (x 24.5–25.5).
-  - Va chạm: phần ống lồi trên hàng sàn trên cùng chặn đi; lúc mở chỉ chừa khe cửa.
+- **Ống cống R3** — miệng cống **tròn nhỏ 2×2 ô** gắn trên mặt tường bắc R3 (theo ống tròn của KR Sewer Central),
+  chân ống chạm sàn ở x 24–26, nhìn thẳng vào lòng ống tối có song sắt + khoá:
+  - *Ướt*: `round_pipe_wet_00..03`, nước tràn qua mép dưới thành dòng hẹp `pipe_stream_00..03` xuống kênh R3.
+  - *Khô* (sau `valve_c_opened`): `round_pipe_dry`, dòng nước ẩn; E → `pipe_door_opened`.
+  - *Mở*: `round_pipe_open`, nắp song bật sang trái; Rook chui vào lòng ống.
+  - Đoạn cống xuyên tường (24–25, 24–26) vẫn vẽ là tường (gờ + mặt tường, không va chạm) đè lên Rook, để Rook "chui
+    vào ống" rồi hiện ra ở đoạn cống phía sau. Lúc đóng, một thanh chắn ở hàng cửa ngăn đi qua.
 - **Cuốc chim** `pickaxe`: icon 32 px (cán gỗ + lưỡi thép, cùng bảng màu `shovel`), thay vị trí chìa trên kệ R5. HUD: "Cuốc chim".
 - **Đất nứt** `dig_cracked` (prop 64 px, đất khô màu City nứt nẻ) ở nam R6 (24.5, 32.6); E "Cuốc đất" → `buried_chest_dug`
   → thay bằng hố `dig_hole` + hòm `maintenance_chest_*` trồi lên.

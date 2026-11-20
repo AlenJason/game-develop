@@ -306,21 +306,12 @@ def outfall():
 
     DL, DR, DT = FX - 15, FX + 15, B - 40
 
-    def frame(f, door_open, wet=True):
+    def frame(f, door_open):
         a = static.copy()
-        if not wet:  # nước đã khoá: đáy hầm ẩm tối, vài vệt đọng loang sáng
-            damp = conc[yy % 32, xx % 32] * (0.42 - 0.25 * t_map[..., None])
-            a[channel & ~hang, :3] = damp[channel & ~hang]
-            r2 = random.Random(4)
-            for _ in range(10):
-                x0, y0 = r2.randrange(W), r2.randrange(y_far, B)
-                if channel[y0, x0] and not hang[y0, x0]:
-                    a[y0, x0:x0 + r2.choice((2, 3, 4)), :3] = np.array([52.0, 64, 70]) * (1 - 0.4 * t_map[y0, x0])
         wtex = water[(yy - 8 * f) % 32, xx % 32] * (0.95 - 0.55 * t_map[..., None])  # nước trôi ra phía người xem
-        if wet:
-            a[channel & ~hang, :3] = wtex[channel & ~hang]
+        a[channel & ~hang, :3] = wtex[channel & ~hang]
         r2 = random.Random(3)
-        for _ in range(26 if wet else 0):  # gợn sáng trôi theo dòng (tuần hoàn 32 hàng)
+        for _ in range(26):  # gợn sáng trôi theo dòng (tuần hoàn 32 hàng)
             x0, y0 = r2.randrange(W), r2.randrange(32)
             for y in range((y0 + 8 * f) % 32 + y_far - y_far % 32, B + 1, 32):
                 if 0 <= y < H and channel[y, x0] and not hang[y, x0]:
@@ -380,8 +371,6 @@ def outfall():
     for f in range(4):
         save(frame(f, False), PROPS / f"outfall_closed_{f:02d}.png")
         save(frame(f, True), PROPS / f"outfall_open_{f:02d}.png")
-    save(frame(0, False, wet=False), PROPS / "outfall_closed_dry.png")  # ống cống R3 sau khi khoá van
-    save(frame(0, True, wet=False), PROPS / "outfall_open_dry.png")
 
 
 # ------------------------------------------------------------------ E2 dòng suối từ ống xả tới tường nam R7
@@ -389,11 +378,11 @@ def outfall():
 # lượn mượt, bờ ướt + vài hòn đá ven bờ; vân nước và vệt sáng trôi xuống 8 px/frame (chu kỳ 32).
 STREAM = (128, 192)
 STREAM_END = 182  # hàng chạm tường nam R7; phần dưới để trống (ảnh giữ bội số 32)
-PIPE_STREAM = (128, 128)
-PIPE_STREAM_END = 118  # ống cống R3: từ miệng ống (chân 23.3) xuống mép kênh y 20
+PIPE_STREAM = (64, 160)
+PIPE_STREAM_END = 128  # miệng cống tròn R3: từ chân ống (y 23.98) xuống mép kênh y 20
 
 
-def outfall_stream(name="outfall_stream", size=STREAM, end=STREAM_END):
+def outfall_stream(name="outfall_stream", size=STREAM, end=STREAM_END, narrow=False):
     import math
     water = load(TILES / "sewer_water.png")[..., :3]
     cobble = load(TILES / "cobblestone.png")[..., :3]
@@ -403,6 +392,9 @@ def outfall_stream(name="outfall_stream", size=STREAM, end=STREAM_END):
     ph = [rnd.uniform(0, 6.28) for _ in range(3)]
     cx = [64 + 8 * math.sin(y / 31 + ph[0]) + 4 * math.sin(y / 13 + ph[1]) for y in range(H)]
     hw = [max(26.0, 46 - y * 0.9) + 4 * math.sin(y / 17 + ph[2]) + 2 * math.sin(y / 6) for y in range(H)]
+    if narrow:  # dòng hẹp từ miệng cống tròn: rộng ~1 ô, lượn nhẹ
+        cx = [W / 2 + 4 * math.sin(y / 23 + ph[0]) + 2 * math.sin(y / 9 + ph[1]) for y in range(H)]
+        hw = [max(11.0, 17 - y * 0.25) + 2 * math.sin(y / 11 + ph[2]) + math.sin(y / 5) for y in range(H)]
     yy, xx = np.mgrid[0:H, 0:W]
     wm = np.abs(xx - np.array(cx)[:, None]) <= np.array(hw)[:, None]
     wm[STREAM_END:] = False
@@ -414,11 +406,11 @@ def outfall_stream(name="outfall_stream", size=STREAM, end=STREAM_END):
     wet &= ~wm
     wet[STREAM_END:] = False
     stones = []
-    for y in range(40, STREAM_END - 20, 22):  # đá ven bờ, nửa ngập nửa nổi
+    for y in range(40, STREAM_END - 20, 22 if not narrow else 999):  # đá ven bờ, nửa ngập nửa nổi
         for sd in (-1, 1):
             if rnd.random() < 0.7:
                 stones.append((cx[y] + sd * (hw[y] - rnd.uniform(0, 4)), y + rnd.randrange(-6, 6), rnd.choice((3, 3, 4, 5))))
-    streaks = [(rnd.randrange(W), rnd.randrange(32), rnd.choice((3, 4, 6))) for _ in range(60)]
+    streaks = [(rnd.randrange(W), rnd.randrange(32), rnd.choice((3, 4, 6))) for _ in range(60 * W // 128)]
     for f in range(4):
         a = np.zeros((H, W, 4))
         a[wet, :3] = (30, 40, 44)
@@ -480,6 +472,113 @@ def alarm_wall():
         a[50, 24:40, :3] = OUTLINE[:3]
         a[50, 24:40, 3] = 255
         save(a, PROPS / f"alarm_wall_{f:02d}.png")
+
+
+# ------------------------------------------------------------------ miệng cống tròn R3 (theo ống tròn KR Sewer Central)
+# 64×64, tròn trọn trên mặt tường (2×2 ô), gốc = giữa mép đáy (chân tường). Vành bê tông sáng trên-trái, lòng ống là
+# các vòng đốt ống nhỏ dần vào sâu; nước chảy ở đáy lòng ống và tràn qua mép dưới. Song sắt dọc + đai ngang, khoá gỉ
+# ở mép phải; trạng thái mở = nắp song bật sang trái (vẽ nghiêng hẹp).
+def round_pipe():
+    conc = load(TILES / "Blend" / "ground_concrete.png")[..., :3]
+    water = load(TILES / "sewer_water.png")[..., :3]
+    px = VALVE[VALVE[..., 3] > 0][:, :3]
+    rust = px[np.argmax(px[:, 0] - px[:, 2])]
+    S, C, R, RI = 64, 31.5, 30.5, 23.5
+    yy, xx = np.mgrid[0:S, 0:S]
+    r = np.hypot(xx - C, yy - C)
+    tex = conc[yy % 32, xx % 32]
+    ring = (r <= R) & (r > RI)
+    inner = r <= RI
+    light = 1.12 - 0.22 * ((xx - C) + (yy - C)) / R  # sáng trên-trái
+    base = np.zeros((S, S, 4))
+    base[ring, :3] = (tex * light[..., None])[ring]
+    lip = ring & (r > R - 2)
+    base[lip, :3] *= 0.8
+    in_edge = ring & (r <= RI + 2) & (yy < C)  # mép trong phía trên đổ bóng vào lòng
+    base[in_edge, :3] *= 0.7
+    base[inner, :3] = (12, 15, 18)
+    for k, sd in enumerate((0.8, 0.62, 0.46, 0.32), 1):  # vòng đốt ống lùi xa (tâm nhích lên: nhìn hơi từ trên)
+        cy = C - 3 * k
+        edge = (np.abs(np.hypot(xx - C, yy - cy) - RI * sd) < 0.7) & inner
+        base[edge, :3] = np.array([46.0, 54, 58]) * (1 - 0.16 * k)
+    far = (np.hypot(xx - C, yy - (C - 12)) < RI * 0.3) & inner
+    base[far, :3] = (5, 7, 9)
+    base[ring | inner, 3] = 255
+    rnd = random.Random(31)
+    tops = {x: int(np.where(ring[:, x])[0][0]) for x in range(S) if ring[:, x].any() and abs(x - C) < R * 0.8}
+    moss_fill(base, drape((S, S), tops, rnd, 1, 4) & ring)
+    for cx_, cy_, rr in ((10, 44, 4), (54, 40, 3), (20, 8, 3)):
+        moss_fill(base, clump((S, S), cx_, cy_, rr, rnd) & ring)
+    channel = inner & (yy > C + 9)  # mặt nước đáy lòng ống
+    spill = ring & (yy > C) & (np.abs(xx - C) < 9 - (yy - C - RI) * 0.0) & (yy > C + RI - 1)  # tràn qua mép dưới
+
+    def bars(a, door_open):
+        g = inner
+        for x in range(int(C) - 18, int(C) + 19, 6):
+            if door_open:
+                break
+            col = np.where(g[:, x])[0]
+            a[col[0]:col[-1] + 1, x, :3] = PROFILE[4, :3]
+            a[col[0]:col[-1] + 1, x + 1, :3] = PROFILE[6, :3]
+        if not door_open:
+            for y in (int(C) - 6, int(C) + 6):
+                cols = g[y]
+                a[y, cols, :3] = PROFILE[3, :3]
+                a[y + 1, cols, :3] = PROFILE[6, :3]
+            band = (np.abs(r - (RI - 0.5)) < 1.2)  # đai tròn giữ song
+            a[band, :3] = PROFILE[5, :3]
+            ly, lx = int(C) - 3, int(C + RI) - 4  # khoá gỉ ở mép phải
+            a[ly:ly + 7, lx - 3:lx + 4, :3] = rust
+            a[ly:ly + 2, lx - 3:lx + 4, :3] = np.minimum(rust * 1.3 + 20, 255)
+            a[ly - 3:ly, lx - 2:lx + 3, :3] = PROFILE[6, :3]
+            a[ly - 2:ly, lx - 1:lx + 2, :3] = (12, 15, 18)
+            a[ly + 3:ly + 5, lx, :3] = (20, 14, 12)
+            box = np.zeros((S, S), bool)
+            box[ly - 3:ly + 7, lx - 3:lx + 4] = True
+            out = _shift(box, 1, 0) | _shift(box, -1, 0) | _shift(box, 0, 1) | _shift(box, 0, -1)
+            a[out & ~box, :3] = OUTLINE[:3]
+        else:  # nắp song bật sang trái, nhìn nghiêng: dải hẹp có song ngang
+            for x in range(2, 9):
+                y0, y1 = int(C) - 20 + (8 - x), int(C) + 20 - (8 - x)
+                a[y0:y1, x, :3] = PROFILE[4, :3] if x % 3 else PROFILE[6, :3]
+                a[y0:y1, x, 3] = 255
+            for y in range(int(C) - 18, int(C) + 19, 6):
+                a[y, 2:9, :3] = PROFILE[2, :3]
+            leaf = (xx >= 1) & (xx <= 9) & (np.abs(yy - C) <= 21)
+            leaf &= a[..., 3] > 0
+            edge = leaf & ~(_shift(leaf, 1, 0) & _shift(leaf, -1, 0) & _shift(leaf, 0, 1) & _shift(leaf, 0, -1))
+            a[edge, :3] = OUTLINE[:3]
+
+    def finish(a):
+        solid = a[..., 3] > 0
+        out = solid & ~(_shift(solid, 1, 0) & _shift(solid, -1, 0) & _shift(solid, 0, 1) & _shift(solid, 0, -1))
+        keep = np.zeros_like(out)
+        keep[:, :10] = True  # nắp song mở có viền riêng
+        a[out & ~(keep & (r > R + 0.5)), :3] = OUTLINE[:3]
+        return a
+
+    for f in range(4):
+        a = base.copy()
+        w = water[(yy - 8 * f) % 32, (xx + 4 * f) % 32]
+        a[channel, :3] = (w * 0.85)[channel]
+        a[spill, :3] = (w * 1.05)[spill]
+        r2 = random.Random(7)
+        for _ in range(8):
+            x0, y0 = r2.randrange(S), r2.randrange(32)
+            y = (y0 + 8 * f) % 32 + 32
+            if 0 <= y < S and (channel | spill)[y, x0]:
+                a[y, x0, :3] = np.minimum(a[y, x0, :3] * 1.6 + 20, 255)
+        bars(a, False)
+        save(finish(a), PROPS / f"round_pipe_wet_{f:02d}.png")
+    a = base.copy()
+    damp = (tex * 0.35)
+    a[channel, :3] = damp[channel]
+    bars(a, False)
+    save(finish(a), PROPS / "round_pipe_dry.png")
+    a = base.copy()
+    a[channel, :3] = damp[channel]
+    bars(a, True)
+    save(finish(a), PROPS / "round_pipe_open.png")
 
 
 # ------------------------------------------------------------------ phòng đào đất R6: đất nứt → hố đào
@@ -603,9 +702,10 @@ def register_props():
                 for n in ("outfall_closed", "outfall_open") for i in range(4)]
     entries += [(f"outfall_stream_{i:02d}", list(STREAM), [0.5, 1.0], "top", "decor") for i in range(4)]
     entries += [(f"pipe_stream_{i:02d}", list(PIPE_STREAM), [0.5, 1.0], "top", "decor") for i in range(4)]
-    entries += [(n, list(OUTFALL), [0.5, 0.0], "feet", "interactable") for n in ("outfall_closed_dry", "outfall_open_dry")]
+    entries += [(n, [64, 64], [0.5, 0.0], "feet", "interactable")
+                for n in [f"round_pipe_wet_{i:02d}" for i in range(4)] + ["round_pipe_dry", "round_pipe_open"]]
     entries += [(n, [64, 64], [0.5, 0.5], "center", "interactable") for n in ("dig_cracked", "dig_hole")]
-    drop = {e[0] for e in entries} | {"outfall_closed", "outfall_open"}  # bản 1 frame cũ
+    drop = {e[0] for e in entries} | {"outfall_closed", "outfall_open", "outfall_closed_dry", "outfall_open_dry"}  # bản cũ
     data["props"] = [p for p in data["props"] if p["id"] not in drop]
     known = set()
     for pid, size, pivot, anchor, role in entries:
@@ -639,7 +739,8 @@ def main():
     valve_on_pipe()
     outfall()
     outfall_stream()
-    outfall_stream("pipe_stream", PIPE_STREAM, PIPE_STREAM_END)
+    outfall_stream("pipe_stream", PIPE_STREAM, PIPE_STREAM_END, narrow=True)
+    round_pipe()
     dig_spot()
     pickaxe_icon()
     wall_moss()

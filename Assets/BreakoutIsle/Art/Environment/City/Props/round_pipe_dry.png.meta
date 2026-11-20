@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: f8ba9476f43b14cf38dddf62b4ea0cad
+guid: 5dcf4f0c08b9e4036ab15996624433f1
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5210897012587563511
-    second: outfall_open_dry_0
+      213: 7112837435524997986
+    second: round_pipe_dry_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: outfall_open_dry_0
+      name: round_pipe_dry_0
       rect:
         serializedVersion: 2
-        x: 3
-        y: 0
-        width: 155
-        height: 114
+        x: 1
+        y: 1
+        width: 62
+        height: 62
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7f90d647933d05840800000000000000
-      internalID: 5210897012587563511
+      spriteID: 263619156ffd5b260800000000000000
+      internalID: 7112837435524997986
       vertices: []
       indices: 
       edges: []
