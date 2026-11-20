@@ -18,4 +18,4 @@ push branch hiện tại. Sau mỗi lần build: hoàn tác churn `Guard.control
   - [x] Task 2.2: Ống ngang theo tường bắc + ống bắc qua kênh
   - [x] Task 2.3: Van chuyển lên ống dọc ở tường bắc R1/R2/R4; cập nhật `QaRoutes`
   - [x] Task 2.4: Ống xả thay nắp cống R7 (đóng/mở, chuyển màn, chữ hiển thị, marker map); cập nhật `QaRoutes`
-  - [ ] Checkpoint 2: EditMode + PlayMode Màn 8 pass; ảnh overview mới ở `Docs/_specs/art-style/level08_overview.png`
+  - [x] Checkpoint 2: EditMode + PlayMode Màn 8 pass; ảnh overview mới ở `Docs/_specs/art-style/level08_overview.png`

@@ -41,9 +41,9 @@ giữa các phòng; biên map tăng từ y 35 → 37 cho R6/R7. Ô đi được,
 
 ## 4. Tiêu chí xong
 
-- [ ] Mọi phòng/hành lang có mặt tường bắc cao 2 ô liền mạch, không sọc lưới; gờ tường nối góc đúng.
-- [ ] Ống ngang chạy theo tường bắc và bắc qua các kênh nước; ống dọc mang van ở R1, R2, R4.
-- [ ] Gạt được cả 3 van từ hàng sàn sát tường; gạt sai vẫn reset và đổi sprite đúng.
-- [ ] Ống xả R7 lồi ra khỏi tường, đóng/mở đúng trạng thái, chuyển màn được.
-- [ ] Tile/props mới: 32 px lưới, alpha 0/255, kiểm bằng script; ảnh overview chụp lại.
-- [ ] EditMode + PlayMode của Màn 8 pass (Ghost/Stealth, checkpoint, campaign 7→8→9).
+- [x] Mọi phòng/hành lang có mặt tường bắc cao 2 ô liền mạch, không sọc lưới; gờ tường nối góc đúng.
+- [x] Ống ngang chạy theo tường bắc và bắc qua các kênh nước; ống dọc mang van ở R1, R2, R4.
+- [x] Gạt được cả 3 van từ hàng sàn sát tường; gạt sai vẫn reset và đổi sprite đúng.
+- [x] Ống xả R7 lồi ra khỏi tường, đóng/mở đúng trạng thái, chuyển màn được.
+- [x] Tile/props mới: 32 px lưới, alpha 0/255, kiểm bằng script; ảnh overview chụp lại.
+- [x] EditMode + PlayMode của Màn 8 pass (Ghost/Stealth, checkpoint, campaign 7→8→9).
