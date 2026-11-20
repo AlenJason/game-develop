@@ -1565,6 +1565,134 @@
       "anchor": "top",
       "role": "decor",
       "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_00",
+      "file": "pipe_stream_00.png",
+      "size": [
+        128,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_01",
+      "file": "pipe_stream_01.png",
+      "size": [
+        128,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_02",
+      "file": "pipe_stream_02.png",
+      "size": [
+        128,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_03",
+      "file": "pipe_stream_03.png",
+      "size": [
+        128,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_dry",
+      "file": "outfall_closed_dry.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_dry",
+      "file": "outfall_open_dry.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "dig_cracked",
+      "file": "dig_cracked.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "dig_hole",
+      "file": "dig_hole.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
     }
   ],
   "animations": {

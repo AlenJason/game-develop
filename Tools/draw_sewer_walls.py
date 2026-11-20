@@ -12,6 +12,7 @@ from PIL import Image
 
 CITY = Path("Assets/BreakoutIsle/Art/Environment/City")
 TILES, PROPS = CITY / "Tiles", CITY / "Props"
+ICONS = Path("Assets/BreakoutIsle/Art/UI/Icons")
 OUT_TILES = TILES / "Sewer"
 FACES = {"sewer": "wall_sewer_wall_body", "brick": "wall_brick_wall_body"}
 
@@ -305,12 +306,21 @@ def outfall():
 
     DL, DR, DT = FX - 15, FX + 15, B - 40
 
-    def frame(f, door_open):
+    def frame(f, door_open, wet=True):
         a = static.copy()
+        if not wet:  # nước đã khoá: đáy hầm ẩm tối, vài vệt đọng loang sáng
+            damp = conc[yy % 32, xx % 32] * (0.42 - 0.25 * t_map[..., None])
+            a[channel & ~hang, :3] = damp[channel & ~hang]
+            r2 = random.Random(4)
+            for _ in range(10):
+                x0, y0 = r2.randrange(W), r2.randrange(y_far, B)
+                if channel[y0, x0] and not hang[y0, x0]:
+                    a[y0, x0:x0 + r2.choice((2, 3, 4)), :3] = np.array([52.0, 64, 70]) * (1 - 0.4 * t_map[y0, x0])
         wtex = water[(yy - 8 * f) % 32, xx % 32] * (0.95 - 0.55 * t_map[..., None])  # nước trôi ra phía người xem
-        a[channel & ~hang, :3] = wtex[channel & ~hang]
+        if wet:
+            a[channel & ~hang, :3] = wtex[channel & ~hang]
         r2 = random.Random(3)
-        for _ in range(26):  # gợn sáng trôi theo dòng (tuần hoàn 32 hàng)
+        for _ in range(26 if wet else 0):  # gợn sáng trôi theo dòng (tuần hoàn 32 hàng)
             x0, y0 = r2.randrange(W), r2.randrange(32)
             for y in range((y0 + 8 * f) % 32 + y_far - y_far % 32, B + 1, 32):
                 if 0 <= y < H and channel[y, x0] and not hang[y, x0]:
@@ -370,6 +380,8 @@ def outfall():
     for f in range(4):
         save(frame(f, False), PROPS / f"outfall_closed_{f:02d}.png")
         save(frame(f, True), PROPS / f"outfall_open_{f:02d}.png")
+    save(frame(0, False, wet=False), PROPS / "outfall_closed_dry.png")  # ống cống R3 sau khi khoá van
+    save(frame(0, True, wet=False), PROPS / "outfall_open_dry.png")
 
 
 # ------------------------------------------------------------------ E2 dòng suối từ ống xả tới tường nam R7
@@ -377,13 +389,16 @@ def outfall():
 # lượn mượt, bờ ướt + vài hòn đá ven bờ; vân nước và vệt sáng trôi xuống 8 px/frame (chu kỳ 32).
 STREAM = (128, 192)
 STREAM_END = 182  # hàng chạm tường nam R7; phần dưới để trống (ảnh giữ bội số 32)
+PIPE_STREAM = (128, 128)
+PIPE_STREAM_END = 118  # ống cống R3: từ miệng ống (chân 23.3) xuống mép kênh y 20
 
 
-def outfall_stream():
+def outfall_stream(name="outfall_stream", size=STREAM, end=STREAM_END):
     import math
     water = load(TILES / "sewer_water.png")[..., :3]
     cobble = load(TILES / "cobblestone.png")[..., :3]
-    W, H = STREAM
+    W, H = size
+    STREAM_END = end
     rnd = random.Random(21)
     ph = [rnd.uniform(0, 6.28) for _ in range(3)]
     cx = [64 + 8 * math.sin(y / 31 + ph[0]) + 4 * math.sin(y / 13 + ph[1]) for y in range(H)]
@@ -426,7 +441,7 @@ def outfall_stream():
             a[edge & ~top, :3] = OUTLINE[:3]
             a[m | ring_, 3] = 255
         a[wm | wet, 3] = 255
-        save(a, PROPS / f"outfall_stream_{f:02d}.png")
+        save(a, PROPS / f"{name}_{f:02d}.png")
 
 
 # ------------------------------------------------------------------ rêu phủ mặt tường (tile trong suốt, 3 mức dày)
@@ -467,6 +482,114 @@ def alarm_wall():
         save(a, PROPS / f"alarm_wall_{f:02d}.png")
 
 
+# ------------------------------------------------------------------ phòng đào đất R6: đất nứt → hố đào
+# Đất lấy từ dirt_alley (City), làm khô/xám cho hợp cống; vết nứt đi ngẫu nhiên từ tâm, mép dưới vết nứt đón sáng.
+def dig_spot():
+    dirt = load(TILES / "dirt_alley.png")[..., :3]
+    yy, xx = np.mgrid[0:64, 0:64]
+    tex = dirt[yy % 32, xx % 32]
+    tex = tex * 0.8 + tex.mean(axis=-1, keepdims=True) * 0.2
+    cx, cy, rx, ry = 32, 36, 27, 15
+    d = ((xx - cx) / rx) ** 2 + ((yy - cy) / ry) ** 2
+    rnd = random.Random(12)
+    edge = d <= 1 + 0.12 * np.sin(np.arctan2(yy - cy, xx - cx) * 5 + 1.3)
+    rim = edge & ~_shift(edge, 1, 0) | edge & ~_shift(edge, -1, 0) | edge & ~_shift(edge, 0, 1) | edge & ~_shift(edge, 0, -1)
+
+    a = np.zeros((64, 64, 4))
+    a[edge, :3] = (tex * (1.08 - 0.25 * np.clip(d, 0, 1))[..., None])[edge]
+    cracks = np.zeros((64, 64), bool)
+    for k in range(8):  # nứt toả từ tâm, rẽ nhánh
+        ang = k * 0.8 + rnd.uniform(-0.3, 0.3)
+        x, y = cx + rnd.uniform(-3, 3), cy + rnd.uniform(-2, 2)
+        for step in range(rnd.randint(12, 22)):
+            ang += rnd.uniform(-0.5, 0.5)
+            x, y = x + np.cos(ang), y + np.sin(ang) * 0.6
+            xi, yi = int(round(x)), int(round(y))
+            if 0 <= xi < 64 and 0 <= yi < 64:
+                cracks[yi, xi] = True
+                if step > 5 and rnd.random() < 0.08:  # nhánh ngắn
+                    bx, by, ba = x, y, ang + rnd.choice((-1, 1)) * 0.9
+                    for _ in range(rnd.randint(3, 6)):
+                        bx, by = bx + np.cos(ba), by + np.sin(ba) * 0.6
+                        if 0 <= int(by) < 64 and 0 <= int(bx) < 64:
+                            cracks[int(by), int(bx)] = True
+    cracks &= edge & ~rim
+    lit = _shift(cracks, 1, 0) & edge & ~cracks
+    a[lit, :3] = np.minimum(a[lit, :3] * 1.25 + 6, 255)
+    a[cracks, :3] = (34, 26, 22)
+    a[rim, :3] = OUTLINE[:3]
+    a[edge, 3] = 255
+    save(a, PROPS / "dig_cracked.png")
+
+    # hố đào: lòng hố tối dần vào giữa, gờ đất xới quanh miệng (sáng phía trên-trái)
+    b = np.zeros((64, 64, 4))
+    hole = ((xx - cx) / 19) ** 2 + ((yy - cy) / 10) ** 2 <= 1
+    mound = (((xx - cx) / 28) ** 2 + ((yy - cy) / 16) ** 2 <= 1) & ~hole
+    for _ in range(9):  # cục đất xới
+        mx, my = rnd.randrange(8, 56), rnd.randrange(22, 52)
+        mound |= (((xx - mx) ** 2 + ((yy - my) * 1.5) ** 2) <= rnd.choice((6, 9, 12))) & ~hole
+    b[mound, :3] = (tex * 0.95)[mound]
+    top = mound & ~_shift(mound, 1, 0)
+    b[top, :3] = np.minimum(b[top, :3] * 1.3 + 8, 255)
+    depth = np.clip(1 - (((xx - cx) / 19) ** 2 + ((yy - cy) / 10) ** 2), 0, 1)
+    b[hole, :3] = (tex * (0.42 - 0.3 * depth)[..., None])[hole]
+    inner_lip = hole & ~_shift(hole, 1, 0)  # mép hố phía trên đổ bóng xuống
+    b[_shift(inner_lip, -1, 0) & hole, :3] *= 0.6
+    solid = mound | hole
+    out = solid & ~(_shift(solid, 1, 0) & _shift(solid, -1, 0) & _shift(solid, 0, 1) & _shift(solid, 0, -1))
+    b[out, :3] = OUTLINE[:3]
+    b[solid, 3] = 255
+    save(b, PROPS / "dig_hole.png")
+
+
+# ------------------------------------------------------------------ icon cuốc chim (32 px, alpha nhị phân)
+# Cán gỗ chéo + lưỡi thép cong hai đầu nhọn; màu cán lấy từ icon xẻng, thép lấy từ kim loại ống (PROFILE).
+def pickaxe_icon():
+    shovel = load(ICONS / "shovel.png")
+    px = shovel[shovel[..., 3] > 200][:, :3]
+    wood = px[(px[:, 0] > px[:, 2] + 50) & (px[:, 0] > 120)].mean(axis=0)
+    a = np.zeros((32, 32, 4))
+    body = np.zeros((32, 32), bool)
+    shade = np.zeros((32, 32))
+    for t in np.linspace(0, 1, 60):  # cán: từ dưới-trái lên giữa lưỡi
+        x, y = 5 + t * 15, 28 - t * 21
+        for dx in (0, 1):
+            body[int(y), int(x) + dx] = True
+            shade[int(y), int(x) + dx] = 1 + dx * 0.0
+    head = np.zeros((32, 32), bool)
+    for t in np.linspace(-1, 1, 80):  # lưỡi: cung parabol vuông góc với cán, hai đầu nhọn
+        x = 20 + t * 12
+        y = 11 + t * 8 - 6 * (1 - t * t)
+        w = 2.4 * (1 - abs(t) ** 1.5) + 0.3
+        for dy in np.arange(-w, w + 0.01, 0.5):
+            xi, yi = int(round(x + dy * 0.6)), int(round(y + dy * 0.8))
+            if 0 <= xi < 32 and 0 <= yi < 32:
+                head[yi, xi] = True
+    steel = PROFILE[:, :3]
+    yy, xx = np.mgrid[0:32, 0:32]
+    a[body, :3] = wood
+    a[body & (xx % 2 == 0), :3] = wood * 0.78
+    a[head, :3] = steel[4]
+    top = head & ~_shift(head, 1, 0)
+    a[top, :3] = np.minimum(steel[2] * 1.35 + 20, 255)
+    bot = head & ~_shift(head, -1, 0)
+    a[bot & ~top, :3] = steel[7] * 0.8
+    collar = (np.abs(xx - 20) <= 1) & (np.abs(yy - 6) <= 1)  # đai buộc lưỡi vào cán
+    a[collar, :3] = steel[6]
+    solid = body | head | collar
+    out = _shift(solid, 1, 0) | _shift(solid, -1, 0) | _shift(solid, 0, 1) | _shift(solid, 0, -1)
+    out &= ~solid
+    a[out, :3] = OUTLINE[:3]
+    a[solid | out, 3] = 255
+    save(a, ICONS / "pickaxe.png")
+    import json
+    path = ICONS / "icons.json"
+    data = json.loads(path.read_text())
+    if not any(i["id"] == "pickaxe" for i in data["icons"]):
+        data["icons"].append({"id": "pickaxe", "file": "pickaxe.png", "size": [32, 32], "pixelsPerUnit": 32})
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
 def register_props():
     """Ghi các props mới vào props.json (GeneratedSpritePostprocessor đọc kích thước/pivot từ đây)."""
     import json
@@ -479,6 +602,9 @@ def register_props():
     entries += [(f"{n}_{i:02d}", list(OUTFALL), [0.5, 0.0], "feet", "interactable")
                 for n in ("outfall_closed", "outfall_open") for i in range(4)]
     entries += [(f"outfall_stream_{i:02d}", list(STREAM), [0.5, 1.0], "top", "decor") for i in range(4)]
+    entries += [(f"pipe_stream_{i:02d}", list(PIPE_STREAM), [0.5, 1.0], "top", "decor") for i in range(4)]
+    entries += [(n, list(OUTFALL), [0.5, 0.0], "feet", "interactable") for n in ("outfall_closed_dry", "outfall_open_dry")]
+    entries += [(n, [64, 64], [0.5, 0.5], "center", "interactable") for n in ("dig_cracked", "dig_hole")]
     drop = {e[0] for e in entries} | {"outfall_closed", "outfall_open"}  # bản 1 frame cũ
     data["props"] = [p for p in data["props"] if p["id"] not in drop]
     known = set()
@@ -513,6 +639,9 @@ def main():
     valve_on_pipe()
     outfall()
     outfall_stream()
+    outfall_stream("pipe_stream", PIPE_STREAM, PIPE_STREAM_END)
+    dig_spot()
+    pickaxe_icon()
     wall_moss()
     alarm_wall()
     register_props()
