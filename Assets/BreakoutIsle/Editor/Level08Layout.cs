@@ -13,7 +13,7 @@ namespace BreakoutIsle.Editor
     /// </summary>
     public static class Level08Layout
     {
-        public static readonly Cells Bounds = new Cells(0, 0, 49, 37); // y 34..36 hold the R6/R7 north walls
+        public static readonly Cells Bounds = new Cells(0, 0, 49, 41); // y 38..40 hold the R6 north wall (dig room)
 
         /// <summary>Rows of wall face above the top row of every open area (Docs/_specs/level08-sewer-walls.md);
         /// a wall-top row sits above them.</summary>
@@ -46,7 +46,7 @@ namespace BreakoutIsle.Editor
             new Room("R3", "Channel junction", "NGÃ BA", new Cells(18, 14, 30, 23)),
             new Room("R4", "East channel", "KÊNH ĐÔNG", new Cells(37, 14, 46, 23)),
             new Room("R5", "Maintenance room", "BẢO TRÌ", new Cells(37, 2, 46, 8)),
-            new Room("R6", "Barrier vault", "HẦM CHẮN", new Cells(20, 28, 28, 33)),
+            new Room("R6", "Dig room", "PHÒNG ĐẤT", new Cells(20, 32, 28, 37)),
             new Room("R7", "Market exit", "LỐI LÊN CHỢ", new Cells(37, 28, 45, 33)),
         };
 
@@ -58,8 +58,10 @@ namespace BreakoutIsle.Editor
             new Corridor("C4", "R2", "R3", new Cells(22, 9, 23, 13)),
             new Corridor("C5", "R3", "R4", new Cells(31, 16, 36, 17)),
             new Corridor("C6", "R4", "R5", new Cells(41, 9, 42, 13)),
-            new Corridor("C7", "R3", "R6", new Cells(24, 24, 25, 27)),
-            new Corridor("C8", "R6", "R7", new Cells(29, 30, 36, 31)),
+            // C7: the long pipe tunnel (Docs/_specs/level08-pipe-tunnel.md) — up through R3's north wall behind the pipe door,
+            // west, north, then east into the dig room.
+            new Corridor("C7", "R3", "R6", new Cells(24, 24, 25, 28), new Cells(14, 27, 23, 28), new Cells(14, 29, 15, 34), new Cells(16, 33, 19, 34)),
+            new Corridor("C8", "R6", "R7", new Cells(29, 32, 36, 33)),
             new Corridor("C9", "R2", "R5", new Cells(28, 4, 36, 5)),
         };
 
@@ -107,8 +109,8 @@ namespace BreakoutIsle.Editor
             }
         }
 
-        /// <summary>The sewer barrier across the mouth of R6 (closed until valve_c_opened).</summary>
-        public static readonly Cells Barrier = new Cells(23, 28, 26, 28);
+        /// <summary>The pipe door row at the mouth of the C7 tunnel in R3's north wall (closed until pipe_door_opened).</summary>
+        public static readonly Cells Barrier = new Cells(24, 24, 25, 24);
 
         public static Room RoomById(string id)
         {
