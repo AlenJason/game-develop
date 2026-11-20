@@ -155,79 +155,136 @@ def valve_on_pipe():
         save(a, PROPS / f"valve_pipe_{i:02d}.png")
 
 
-# ------------------------------------------------------------------ E1 ống xả lồi ra khỏi tường (96×96 = 3×3 ô)
+# ------------------------------------------------------------------ E1 ống xả lồi ra khỏi tường
+# Miệng bán nguyệt đặt sát sàn, rộng 5 ô (~nửa tường R7), cao 4 ô; cửa song phủ cả lòng ống; rêu bám vỏ, vành và rủ
+# xuống miệng ống. Gốc sprite = giữa mép đáy (đường sàn).
+OUTFALL = (160, 128)
+
+
 def outfall():
     conc = load(TILES / "Blend" / "ground_concrete.png")[..., :3]
     water = load(TILES / "sewer_water.png")[..., :3]
+    moss = load(TILES / "sewer_wall.png")[..., :3].reshape(-1, 3)
+    moss = moss[(moss[:, 1] > moss[:, 2] + 8) & (moss[:, 1] > 60)]
     px = VALVE[VALVE[..., 3] > 0][:, :3]
     rust = px[np.argmax(px[:, 0] - px[:, 2])]  # cam gỉ đậm nhất của bánh xe van
-    W, R, FX, FY, BACK = 96, 39, 48, 56, 17  # mặt trước tâm (48,56); vỏ ống lùi vào tường 17 px
-    yy, xx = np.mgrid[0:W, 0:W]
-    tex = lambda: conc[yy % 32, xx % 32]
+    W, H = OUTFALL
+    R, RING, FX, B, BACK = 76, 11, 80, H - 1, 22  # bán kính ngoài, dày vành, tâm x, đường sàn, vỏ lùi vào tường
+    yy, xx = np.mgrid[0:H, 0:W]
+    tex = conc[yy % 32, xx % 32]
 
-    def disk(cy, r):
-        return (xx - FX) ** 2 + (yy - cy) ** 2 <= r * r
+    def half(cy, r):  # nửa đĩa phía trên đường cy
+        return ((xx - FX) ** 2 + (yy - cy) ** 2 <= r * r) & (yy <= B)
 
-    img = np.zeros((W, W, 4))
-    shell = np.zeros((W, W), bool)
-    for cy in range(FY - BACK, FY):  # thân trụ: chồng đĩa từ sau ra trước
-        shell |= disk(cy, R)
-    side = np.abs(xx - FX) / R  # hai bên hông tối dần, đỉnh sáng (ánh sáng trên-trái)
+    img = np.zeros((H, W, 4))
+    shell = np.zeros((H, W), bool)
+    for cy in range(B - BACK, B):  # thân ống: chồng nửa đĩa từ trong tường ra
+        shell |= half(cy, R)
+    side = np.abs(xx - FX) / R
     k_shell = 0.95 - 0.45 * side ** 2 - 0.12 * (xx > FX)
-    img[shell, :3] = (tex() * k_shell[..., None])[shell]
-    img[shell, 3] = 255
-    front, hole = disk(FY, R), disk(FY, R - 8)
+    img[shell, :3] = (tex * k_shell[..., None])[shell]
+    front, hole = half(B, R), half(B, R - RING)
     ring = front & ~hole
-    k_ring = 1.1 - 0.25 * ((xx - FX) + (yy - FY)) / (2 * R)  # vành trước: sáng trên-trái
-    img[ring, :3] = (tex() * k_ring[..., None])[ring]
-    img[ring, 3] = 255
-    inner = disk(FY, R - 9)
-    rim = hole & ~inner  # bóng mép trong
-    img[rim, :3] = (34, 40, 44)
-    img[rim, 3] = 255
-    depth = np.clip((FY - yy + R) / (2 * R), 0, 1)  # lòng ống: tối dần vào sâu
-    img[inner, :3] = (np.array([12.0, 15.0, 18.0]) + 26 * (1 - depth[..., None]))[inner]
-    img[inner, 3] = 255
-    puddle = inner & (yy > FY + 18)  # nước đọng đáy ống
-    img[puddle, :3] = water[yy % 32, xx % 32][puddle] * 0.8
-    for cx, cy, r in ((30, 30, 3), (64, 24, 2), (70, 70, 2)):  # vết nứt nhỏ trên vỏ/vành
+    k_ring = 1.12 - 0.12 * (xx - FX) / R - 0.2 * (yy - (B - R)) / R  # vành trước: sáng trên-trái
+    img[ring, :3] = (tex * k_ring[..., None])[ring]
+    inner = half(B, R - RING - 1)
+    img[hole & ~inner, :3] = (34, 40, 44)  # bóng mép trong
+    depth = np.clip((yy - (B - R)) / R, 0, 1)  # lòng ống: sâu và tối ở trên, hắt sáng nhẹ ở đáy
+    img[inner, :3] = (np.array([10.0, 13.0, 16.0]) + 22 * depth[..., None])[inner]
+    puddle = inner & (yy > B - 9)
+    img[puddle, :3] = water[yy % 32, xx % 32][puddle] * 0.75
+    img[shell | front, 3] = 255
+    for cx, cy, r in ((40, 60, 3), (118, 52, 2), (128, 100, 3)):  # vết nứt / sứt
         m = ((xx - cx) ** 2 + (yy - cy) ** 2 <= r * r) & (shell | ring)
         img[m, :3] *= 0.6
-    # viền tối 1 px quanh hình
+
+    rnd = random.Random(8)
+    moss = moss * np.array([0.8, 0.95, 0.72])  # rêu cống: xanh rêu tối, bớt vàng
+
+    def moss_px(k=1.0):
+        return np.minimum(moss[rnd.randrange(len(moss))] * k, 255)
+
+    surface = (shell & ~front) | ring  # mặt vỏ nhìn thấy + vành trước (không gồm lòng ống)
+    # Mũ rêu trên đỉnh vỏ: mỗi cột phủ xuống một độ sâu ngẫu nhiên, mép dưới lởm chởm
+    depth_col = [rnd.choice((0, 2, 3, 4, 5, 6, 8, 10)) for _ in range(W)]
+    for x in range(W):
+        ys = np.where(shell[:, x])[0]
+        if len(ys) == 0 or abs(x - FX) > R * 0.82:
+            continue
+        d = depth_col[x] if abs(x - FX) < R * 0.6 else depth_col[x] // 2
+        for y in range(ys[0], ys[0] + d):
+            img[y, x, :3] = moss_px(1.15 if y == ys[0] else rnd.uniform(0.7, 1.0))
+    # Rêu mọc ở chân vành (ẩm sát sàn)
+    for x in range(W):
+        ys = np.where(ring[:, x])[0]
+        if len(ys) == 0:
+            continue
+        for y in range(B - rnd.choice((0, 2, 3, 5, 7, 9)), B):
+            if ring[y, x]:
+                img[y, x, :3] = moss_px(rnd.uniform(0.65, 0.95))
+    # Mảng rêu lẻ trên vành và vỏ
+    for _ in range(45):
+        x, y = rnd.randrange(W), rnd.randrange(H)
+        if not surface[y, x]:
+            continue
+        r = rnd.choice((2, 3, 3, 4, 5))
+        blob = ((xx - x) ** 2 + ((yy - y) * 1.5) ** 2 <= r * r) & surface
+        for by, bx in zip(*np.where(blob)):
+            img[by, bx, :3] = moss_px(1.1 if by < y - r / 2 else rnd.uniform(0.7, 0.95))  # mép trên đón sáng
+    # Tua rêu rủ từ mép trong vành xuống miệng ống (vẽ trước song sắt: song nằm phía trước)
+    for x in range(FX - R + RING + 3, FX + R - RING - 2):
+        if rnd.random() < 0.6:
+            top = next((y for y in range(H) if inner[y, x]), None)
+            if top is None:
+                continue
+            length = rnd.choice((2, 3, 5, 7, 9, 12, 16)) if abs(x - FX) < R * 0.7 else rnd.choice((1, 2, 4))
+            for y in range(top - 1, min(top + length, B - 9)):
+                img[y, x, :3] = moss_px(1.0 - 0.55 * max(y - top, 0) / length)
+    # viền tối 1 px quanh hình; mép đáy chạm sàn tối
     solid = img[..., 3] > 0
     edge = solid & ~(np.roll(solid, 1, 0) & np.roll(solid, -1, 0) & np.roll(solid, 1, 1) & np.roll(solid, -1, 1))
     img[edge, :3] = OUTLINE[:3]
+    img[B, :, :3][solid[B]] = OUTLINE[:3]
     base = img.copy()
 
-    def bars(a, x0, x1, step):
-        for x in range(x0, x1, step):  # song dọc bằng kim loại ống
-            col = inner[:, x] | (hole[:, x] & False)
-            a[col, x - 1:x + 2] = PROFILE[3:6]
-            a[col, x - 2] = a[col, x + 2] = OUTLINE
-        for y in (FY - 12, FY + 12):  # 2 thanh ngang
-            row = inner[y]
-            a[y - 1:y + 2, row] = PROFILE[3:6][:, None, :]
-        return a
+    def bar_v(a, x, y0, y1):
+        a[y0:y1, x - 1:x + 2, :3] = PROFILE[3:6, :3]
+        a[y0:y1, x - 2, :3] = a[y0:y1, x + 2, :3] = OUTLINE[:3]
 
-    closed = bars(base.copy(), FX - 25, FX + 26, 10)
-    lock = np.s_[FY - 2:FY + 7, FX - 5:FX + 6]  # ổ khoá gỉ giữa cửa song, quai phía trên
-    closed[lock][..., :3] = rust
-    closed[FY - 2:FY + 1, FX - 5:FX + 6, :3] = np.minimum(rust * 1.3 + 20, 255)  # mặt trên đón sáng
-    closed[FY - 6:FY - 2, FX - 3:FX + 4, :3] = PROFILE[6, :3]
-    closed[FY - 5:FY - 2, FX - 1:FX + 2, :3] = (12, 15, 18)
-    closed[lock][..., 3] = 255
-    closed[FY - 2, FX - 5:FX + 6] = closed[FY + 6, FX - 5:FX + 6] = OUTLINE
-    closed[FY - 2:FY + 7, FX - 5] = closed[FY - 2:FY + 7, FX + 5] = OUTLINE
-    closed[FY + 2:FY + 4, FX, :3] = (20, 14, 12)
+    def bar_h(a, y, mask_row):
+        a[y - 1:y + 2, mask_row, :3] = PROFILE[3:6, :3][:, None, :]
+        a[y - 2, mask_row, :3] = a[y + 2, mask_row, :3] = OUTLINE[:3]
+
+    # Cửa song phủ cả lòng ống: song dọc mỗi 11 px, vòm song theo mép trong, 2 thanh ngang
+    closed = base.copy()
+    gate = half(B, R - RING - 2)
+    for x in range(FX - 55, FX + 56, 11):
+        col = np.where(gate[:, x])[0]
+        if len(col):
+            bar_v(closed, x, col[0], B)
+    arch = gate & ~half(B, R - RING - 5)
+    closed[arch, :3] = PROFILE[4, :3]
+    for y in (B - 26, B - 46):
+        bar_h(closed, y, gate[y])
+    ly, lx = B - 26, FX  # ổ khoá gỉ to trên thanh ngang dưới
+    closed[ly - 4:ly + 8, lx - 7:lx + 8, :3] = rust
+    closed[ly - 4:ly - 1, lx - 7:lx + 8, :3] = np.minimum(rust * 1.3 + 20, 255)
+    closed[ly - 9:ly - 4, lx - 4:lx + 5, :3] = PROFILE[6, :3]
+    closed[ly - 8:ly - 4, lx - 2:lx + 3, :3] = (12, 15, 18)
+    closed[ly - 4, lx - 7:lx + 8, :3] = closed[ly + 7, lx - 7:lx + 8, :3] = OUTLINE[:3]
+    closed[ly - 4:ly + 8, lx - 7, :3] = closed[ly - 4:ly + 8, lx + 7, :3] = OUTLINE[:3]
+    closed[ly + 1:ly + 4, lx, :3] = (20, 14, 12)
     save(closed, PROPS / "outfall_closed.png")
 
-    opened = base.copy()  # cửa song mở bật ra ngoài, nằm nghiêng sát mép phải (nhìn thấy hẹp)
-    for i, x in enumerate(range(FX + R - 10, FX + R - 2, 3)):
-        top, bot = FY - 26 + i * 2, FY + 30 - i
-        opened[top:bot, x:x + 2] = PROFILE[4:6][None, :, :]
-        opened[top:bot, x + 2] = OUTLINE
-    for y in (FY - 12, FY + 12):
-        opened[y:y + 2, FX + R - 10:FX + R - 1] = PROFILE[4:6][:, None, :]
+    # Mở: cửa song bật ra, nằm nghiêng sát chân vành phải (nhìn thấy hẹp)
+    opened = base.copy()
+    x0 = FX + R - RING - 12
+    for i, x in enumerate(range(x0, x0 + 15, 4)):
+        bar_v(opened, x, B - 58 + i * 3, B - 1)
+    for y in (B - 26, B - 46):
+        row = np.zeros(W, bool)
+        row[x0 - 1:x0 + 15] = True
+        bar_h(opened, y, row)
     save(opened, PROPS / "outfall_open.png")
 
 
@@ -239,7 +296,7 @@ def register_props():
     # Pivot 0.25: the valve object stands on the floor edge (so walls never hide it from the interactor) and the
     # sprite draws half a tile higher, on the wall pipe.
     entries = [(f"valve_pipe_{i:02d}", [64, 64], [0.5, 0.25], "feet", "interactable") for i in range(4)]
-    entries += [(n, [96, 96], [0.5, 0.0], "feet", "interactable") for n in ("outfall_closed", "outfall_open")]
+    entries += [(n, list(OUTFALL), [0.5, 0.0], "feet", "interactable") for n in ("outfall_closed", "outfall_open")]
     data["props"] = [p for p in data["props"] if p["id"] not in {e[0] for e in entries}]
     known = set()
     for pid, size, pivot, anchor, role in entries:

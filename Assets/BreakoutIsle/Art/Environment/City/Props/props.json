@@ -1346,8 +1346,8 @@
       "id": "outfall_closed",
       "file": "outfall_closed.png",
       "size": [
-        96,
-        96
+        160,
+        128
       ],
       "pixelsPerUnit": 32,
       "pivot": [
@@ -1362,8 +1362,8 @@
       "id": "outfall_open",
       "file": "outfall_open.png",
       "size": [
-        96,
-        96
+        160,
+        128
       ],
       "pixelsPerUnit": 32,
       "pivot": [
