@@ -44,28 +44,47 @@ MonoBehaviour:
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
-  - id: maintenance_chest_key_found
-    description: "L\u1EA5y ch\xECa kh\xF3a h\xF2m \u1EDF ph\xF2ng b\u1EA3o tr\xEC"
+  - id: pickaxe_found
+    description: "L\u1EA5y cu\u1ED1c chim \u1EDF ph\xF2ng b\u1EA3o tr\xEC"
+    prerequisiteId: 
+    requiredCompletedObjectiveIds: []
+    canCompleteOutOfOrder: 1
+    sequenceGroupId: 
+    sequenceIndex: 0
+    requiredQuestItemId: 
+    consumeRequiredItem: 0
+    rewardQuestItemId: pickaxe
+  - id: pipe_door_opened
+    description: "M\u1EDF c\u1EEDa \u1ED1ng c\u1ED1ng khi n\u01B0\u1EDBc \u0111\xE3 ng\u1EEBng"
+    prerequisiteId: valve_c_opened
+    requiredCompletedObjectiveIds: []
+    canCompleteOutOfOrder: 1
+    sequenceGroupId: 
+    sequenceIndex: 0
+    requiredQuestItemId: 
+    consumeRequiredItem: 0
+    rewardQuestItemId: 
+  - id: buried_chest_dug
+    description: "Cu\u1ED1c m\u1EA3nh \u0111\u1EA5t n\u1EE9t \u1EDF cu\u1ED1i \u0111\u01B0\u1EDDng c\u1ED1ng"
     prerequisiteId: 
     requiredCompletedObjectiveIds:
-    - valve_a_opened
-    - valve_b_opened
-    - valve_c_opened
+    - pickaxe_found
+    - pipe_door_opened
     canCompleteOutOfOrder: 0
     sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: cipher_note
+    requiredQuestItemId: pickaxe
     consumeRequiredItem: 0
-    rewardQuestItemId: sewer_chest_key
+    rewardQuestItemId: 
   - id: market_exit_key_found
-    description: "M\u1EDF h\xF2m sau c\u1EEDa ch\u1EAFn l\u1EA5y ch\xECa \u1ED1ng x\u1EA3"
-    prerequisiteId: maintenance_chest_key_found
+    description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa \u1ED1ng x\u1EA3"
+    prerequisiteId: buried_chest_dug
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
     sequenceGroupId: 
     sequenceIndex: 0
-    requiredQuestItemId: sewer_chest_key
-    consumeRequiredItem: 1
+    requiredQuestItemId: 
+    consumeRequiredItem: 0
     rewardQuestItemId: market_exit_key
   - id: sewer_exit_opened
     description: "M\u1EDF song s\u1EAFt \u1ED1ng x\u1EA3 l\xEAn ch\u1EE3"

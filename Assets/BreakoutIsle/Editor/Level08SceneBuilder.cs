@@ -31,8 +31,10 @@ namespace BreakoutIsle.Editor
                 "Gạt van ● (thứ nhất) ở kênh đông",
                 "Gạt van ▲ (thứ hai) ở kênh tây",
                 "Gạt van ■ (thứ ba) ở phòng bơm",
-                "Lấy chìa khóa hòm ở phòng bảo trì",
-                "Mở hòm sau cửa chắn lấy chìa ống xả",
+                "Lấy cuốc chim ở phòng bảo trì",
+                "Mở cửa ống cống khi nước đã ngừng",
+                "Cuốc mảnh đất nứt ở cuối đường cống",
+                "Mở hòm lấy chìa ống xả",
                 "Mở song sắt ống xả lên chợ"
             }, new Vector2(5.5f, 4.5f), "city-08-start");
             kit.Ambience("ambience.city");
@@ -42,7 +44,7 @@ namespace BreakoutIsle.Editor
             PlaceRoomContent(kit);
             PlaceGuards(kit);
 
-            kit.Finish(MapLayout(), "8 rooms + 9 corridors split by water channels: three valves, barrier, chest, outfall pipe exit.");
+            kit.Finish(MapLayout(), "8 rooms + 9 corridors split by water channels: three valves shut off a pipe, a long tunnel to a dig room, outfall pipe exit.");
         }
 
         // ------------------------------------------------------------------ tiles
@@ -191,25 +193,43 @@ namespace BreakoutIsle.Editor
             Valve(kit, "Valve Circle", "city-08-valve-circle", "valve_a_opened", "●", Level08Layout.ValvePosition("●"));
             kit.SupportPickup("East Bottle", "glass_bottle", new Vector2(41.5f, 15.5f), "city-08-bottle-east");
 
-            // R5 Maintenance room — the chest key on the shelf (needs all three valves), a dumpster.
+            // R5 Maintenance room — the pickaxe on the shelf (digs up the chest in R6), a dumpster.
             Solid(kit, "Maintenance Shelf", "crate_stack", new Vector2(45.6f, 6.6f));
-            kit.QuestPickup("Maintenance Chest Key", "brass_key", new Vector2(44.4f, 6.5f), "city-08-chest-key", "sewer_chest_key",
-                "maintenance_chest_key_found", "Lấy chìa khóa hòm bảo trì");
+            kit.QuestPickup("Pickaxe", "pickaxe", new Vector2(44.4f, 6.5f), "city-08-pickaxe", "pickaxe", "pickaxe_found", "Lấy cuốc chim");
             Dumpster(kit, "city-08-dumpster-maintenance", new Vector2(39f, 2.4f), new Vector2(39f, 4.3f));
             kit.SupportPickup("Maintenance Energy", "energy_drink", new Vector2(41.5f, 7.2f), "city-08-energy-maintenance");
             kit.DarkZone(new Vector2(45f, 5f), new Vector2(3f, 6f), "Maintenance shelf shadow");
             kit.PointLight("Maintenance bulb", new Vector2(40.5f, 5f), 4.5f, 0.75f, LampColor);
 
-            // R6 Barrier vault — the barrier opens with the third valve; the chest holds the market exit key (checkpoint).
-            var b = Level08Layout.Barrier;
-            kit.Gate("Sewer Barrier", Theme, "sewer_barrier_", new Vector2((b.Left + b.Right + 1) * 0.5f, b.Bottom), "city-08-barrier",
-                "valve_c_opened", "Cửa chắn cống", true, new Vector2(b.Right - b.Left + 1, 0.9f), new Vector2(0f, 0.45f));
-            var chest = kit.Chest("Maintenance Chest", new Vector2(24.5f, 32.2f), "city-08-chest", "market_exit_key_found", "Mở hòm bảo trì");
+            // R3 tunnel pipe (Docs/_specs/level08-pipe-tunnel.md) — a big pipe on R3's north wall over the C7 tunnel pours
+            // water into the channel until the third valve shuts it off; then its small door opens onto the long tunnel.
+            var bar = Level08Layout.Barrier;
+            var pipeAt = new Vector2((bar.Left + bar.Right + 1) * 0.5f, Level08Layout.RoomById("R3").Area.Top + 0.3f);
+            var pipeWet = Looping(kit.Prop("Tunnel Pipe (flowing)", Theme, "outfall_closed_00", pipeAt, false), "outfall_closed_");
+            var pipeDry = kit.Prop("Tunnel Pipe (dry)", Theme, "outfall_closed_dry", pipeAt, false);
+            var pipeOpen = kit.Prop("Tunnel Pipe (open)", Theme, "outfall_open_dry", pipeAt, false);
+            var pipeStream = Looping(kit.Dressing("Tunnel pipe stream", Theme, "pipe_stream_00", pipeAt + new Vector2(0f, 12f / 32f), -8), "pipe_stream_");
+            PipeBlocker(pipeWet, false);
+            PipeBlocker(pipeDry, false);
+            PipeBlocker(pipeOpen, true);
+            kit.QuestAction(pipeDry, "city-08-pipe-door", "pipe_door_opened", "Mở cửa ống cống", "interact", 1.5f);
+            kit.Reveal("valve_c_opened", Array.Empty<GameObject>(), new[] { pipeWet, pipeStream });
+            kit.Reveal("valve_c_opened", new[] { pipeDry }, null, "pipe_door_opened");
+            kit.Reveal("pipe_door_opened", new[] { pipeOpen });
+            kit.PointLight("Tunnel bend light", new Vector2(15f, 31f), 3f, 0.55f, SewerLight);
+
+            // R6 Dig room — empty; cracked earth on the south side. The pickaxe digs up a chest holding the market exit key.
+            var dig = kit.Dressing("Cracked Earth", Theme, "dig_cracked", new Vector2(24.5f, 33f), -7);
+            kit.QuestAction(dig, "city-08-dig", "buried_chest_dug", "Cuốc đất", "interact", 1.1f);
+            var hole = kit.Dressing("Dug Hole", Theme, "dig_hole", new Vector2(24.5f, 33f), -7);
+            var chest = kit.Chest("Buried Chest", new Vector2(24.5f, 32.9f), "city-08-chest", "market_exit_key_found", "Mở hòm lấy chìa ống xả");
             var frames = new Sprite[4];
             for (var i = 0; i < 4; i++) frames[i] = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "maintenance_chest_" + i.ToString("00")));
             chest.GetComponent<SpriteRenderer>().sprite = frames[0];
             LevelKit.SetArray(chest, "openFrames", frames);
-            kit.Checkpoint("after-chest", new Vector2(24.5f, 30f), "market_exit_key_found");
+            kit.Reveal("buried_chest_dug", new[] { hole, chest.gameObject }, new[] { dig });
+            kit.Checkpoint("after-chest", new Vector2(24.5f, 35f), "market_exit_key_found");
+            kit.PointLight("Dig room light", new Vector2(24.5f, 34.5f), 4f, 0.6f, SewerLight);
 
             // R7 Market exit — a big half-round outfall pipe juts out of the middle of the north wall (5×4 tiles); unlock its door to leave
             // (objective 6). The object stands on the top floor row so the wall never hides it from the interactor;
@@ -222,12 +242,7 @@ namespace BreakoutIsle.Editor
             outfallOpen.SetActive(false);
             kit.QuestAction(outfallClosed, "city-08-manhole", "sewer_exit_opened", "Mở khoá song ống xả lên chợ", "interact", 1.5f);
             kit.Reveal("sewer_exit_opened", new[] { outfallOpen }, new[] { outfallClosed });
-            // Child of the outfall: the interactor's sight check ignores the target's own colliders.
-            var mouth = new GameObject("Mouth (blocks walking)") { layer = LayerMask.NameToLayer("World") };
-            mouth.transform.SetParent(outfallClosed.transform, false);
-            var box = mouth.AddComponent<BoxCollider2D>();
-            box.size = new Vector2(4.4f, 0.7f);
-            box.offset = new Vector2(0f, 0.35f);
+            PipeBlocker(outfallClosed, false);
             kit.AutoAdvance("sewer_exit_opened", 1.4f, "Rook chui qua ống xả lên chợ đêm…");
             // A wide stream runs from the pipe mouth across R7 and under its south wall (decoration, walkable).
             // Sprite top (pivot) sits 12 px under the pipe lip; the water ends at row 182, on the south wall edge.
@@ -247,6 +262,21 @@ namespace BreakoutIsle.Editor
                     SewerTile($"moss_{(f.Value == 1 ? "lower" : "upper")}_{level}_{(f.Key.x + f.Value) & 1}", false));
             }
             kit.PointLight("Exit outfall light", new Vector2(outfallAt.x, 33f), 3.5f, 0.8f, SewerLight);
+        }
+
+        /// <summary>The pipe juts over the top floor row and blocks walking; open, only its small door (±0.5) lets Rook
+        /// through. Children of the pipe, since the interactor's sight check ignores the target's own colliders.</summary>
+        private static void PipeBlocker(GameObject pipe, bool doorOpen)
+        {
+            var boxes = doorOpen ? new[] { (-1.35f, 1.7f), (1.35f, 1.7f) } : new[] { (0f, 4.4f) };
+            foreach (var (x, width) in boxes)
+            {
+                var mouth = new GameObject("Mouth (blocks walking)") { layer = LayerMask.NameToLayer("World") };
+                mouth.transform.SetParent(pipe.transform, false);
+                var box = mouth.AddComponent<BoxCollider2D>();
+                box.size = new Vector2(width, 0.7f);
+                box.offset = new Vector2(x, 0.35f);
+            }
         }
 
         private static GameObject Looping(GameObject go, string framePrefix)
@@ -317,8 +347,8 @@ namespace BreakoutIsle.Editor
                     new LevelMapMarker("Valve circle marker", new Vector2(39.5f, 20.5f), new Color(1f, 0.85f, 0.3f), "●", 8f),
                     new LevelMapMarker("Valve triangle marker", new Vector2(4.5f, 21.5f), new Color(1f, 0.85f, 0.3f), "▲", 8f),
                     new LevelMapMarker("Valve square marker", new Vector2(25.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "■", 8f),
-                    new LevelMapMarker("Barrier marker", new Vector2(25f, 28.5f), new Color(0.8f, 0.8f, 0.85f), "CỬA CHẮN", 8f),
-                    new LevelMapMarker("Chest marker", new Vector2(24.5f, 32.5f), new Color(1f, 0.7f, 0.3f), "HÒM", 8f),
+                    new LevelMapMarker("Pipe door marker", new Vector2(25f, 24.5f), new Color(0.8f, 0.8f, 0.85f), "CỬA ỐNG", 8f),
+                    new LevelMapMarker("Dig marker", new Vector2(24.5f, 33f), new Color(1f, 0.7f, 0.3f), "ĐẤT NỨT", 8f),
                     new LevelMapMarker("Outfall marker", new Vector2(41.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "ỐNG XẢ", 10f)
                 });
         }

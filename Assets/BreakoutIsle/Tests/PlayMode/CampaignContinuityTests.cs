@@ -156,10 +156,10 @@ namespace BreakoutIsle.Tests
             Time.captureFramerate = 0;
         }
 
-        /// <summary>Level 8: the after-chest checkpoint restores the market exit key, the open chest, the raised barrier and
-        /// all three valves.</summary>
+        /// <summary>Level 8: the after-chest checkpoint restores the market exit key, the open buried chest, the open tunnel
+        /// pipe and all three valves.</summary>
         [UnityTest, Timeout(600000)]
-        public IEnumerator Level08_AfterChestCheckpoint_RestoresKeyChestBarrierAndValves()
+        public IEnumerator Level08_AfterChestCheckpoint_RestoresKeyChestPipeAndValves()
         {
             const string scene = "Level08_Sewer";
             if (!Application.CanStreamedLevelBeLoaded(scene)) Assert.Ignore(scene + " is not in the build yet.");
@@ -196,14 +196,15 @@ namespace BreakoutIsle.Tests
             yield return null;
 
             Assert.That(session.Inventory.HasQuestItem("market_exit_key"), Is.True);
-            Assert.That(session.Inventory.HasQuestItem("sewer_chest_key"), Is.False, "The chest key is consumed by the chest.");
-            Assert.That(GameObject.Find("Maintenance Chest").GetComponent<AnimatedQuestChest>().CaptureWorldState().state, Is.EqualTo("open"));
-            Assert.That(GameObject.Find("Sewer Barrier").GetComponent<GateInteractable>().IsOpen, Is.True);
+            Assert.That(session.Inventory.HasQuestItem("pickaxe"), Is.True);
+            Assert.That(GameObject.Find("Buried Chest").GetComponent<AnimatedQuestChest>().CaptureWorldState().state, Is.EqualTo("open"));
+            Assert.That(GameObject.Find("Tunnel Pipe (open)"), Is.Not.Null, "The tunnel pipe should stay open.");
+            Assert.That(GameObject.Find("Cracked Earth"), Is.Null, "The dug earth should stay dug.");
             foreach (var valve in new[] { "Valve Circle", "Valve Triangle", "Valve Square" })
                 Assert.That(GameObject.Find(valve).GetComponent<SpriteRenderer>().sprite.name, Does.Contain("valve_pipe_03"), valve + " should stay open");
             foreach (var id in new[] { "valve_a_opened", "valve_b_opened", "valve_c_opened" })
                 Assert.That(session.Progress.IsCompleted(id), Is.True);
-            Assert.That(Vector2.Distance(player.position, new Vector2(24.5f, 30f)), Is.LessThan(0.6f), "Player should respawn at the after-chest anchor.");
+            Assert.That(Vector2.Distance(player.position, new Vector2(24.5f, 35f)), Is.LessThan(0.6f), "Player should respawn at the after-chest anchor.");
             Time.captureFramerate = 0;
         }
 

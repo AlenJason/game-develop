@@ -116,7 +116,7 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void BuiltScene_PlacesValvesBarrierChestAndExitInTheirRooms()
+        public void BuiltScene_PlacesValvesPipeChestAndExitInTheirRooms()
         {
             WithScene(scene =>
             {
@@ -129,9 +129,9 @@ namespace BreakoutIsle.Tests
                 Assert.That(RoomOf("Valve Circle"), Is.EqualTo("R4"));
                 Assert.That(RoomOf("Valve Triangle"), Is.EqualTo("R1"));
                 Assert.That(RoomOf("Valve Square"), Is.EqualTo("R2"));
-                Assert.That(RoomOf("Maintenance Chest Key"), Is.EqualTo("R5"));
-                Assert.That(RoomOf("Sewer Barrier"), Is.EqualTo("R6"));
-                Assert.That(RoomOf("Maintenance Chest"), Is.EqualTo("R6"));
+                Assert.That(RoomOf("Pickaxe"), Is.EqualTo("R5"));
+                Assert.That(RoomOf("Tunnel Pipe (flowing)"), Is.EqualTo("R3"));
+                Assert.That(RoomOf("Buried Chest"), Is.EqualTo("R6"));
                 Assert.That(RoomOf("Market Outfall (closed)"), Is.EqualTo("R7"));
                 var hiding = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true))
                     .Select(h => Level08Layout.AreaAt(Vector2Int.FloorToInt(h.transform.position))).OrderBy(id => id);
