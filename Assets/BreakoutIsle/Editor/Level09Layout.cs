@@ -20,7 +20,7 @@ namespace BreakoutIsle.Editor
         /// ring <see cref="InteriorBounds"/>. Outside, the station is a house on R9; its door (E) joins them (Docs/_specs/level09-houses.md).
         /// </summary>
         public const int InteriorShift = 30;
-        public static readonly Cells InteriorBounds = new Cells(67, 15, 84, 26);
+        public static readonly Cells InteriorBounds = new Cells(67, 15, 84, 28);   // up to the tall north walls' tops
         public static bool IsInterior(string id) => id == "R5" || id == "R6" || id == "C8";
 
         public static readonly Room[] Rooms =

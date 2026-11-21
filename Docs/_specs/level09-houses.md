@@ -100,6 +100,7 @@ nội thất nằm ngoài map và chỉ vào được bằng cửa (E, `DoorPort
 | Nhà đồn | Chân nhà y 21, x 38.4..47; cửa ở ô (42, 21) ↔ trong đồn ở tường tây (67, 19) (đúng chỗ cửa trước cũ, nên lính, camera, route trong đồn giữ nguyên) |
 | C9 | Dời sang phía đông nhà đồn: (47..48, 21..32), nối R9 ↔ R7 |
 | Nhà quanh | Bỏ tạp hoá + ramen sau đồn cũ; thêm 2 nhà hông phía đông R9/C9 |
+| Tường trong đồn | Tường bắc mọi phòng trong đồn là mặt gạch cao 2 ô + gờ; các phía khác là gờ nhìn từ trên, tự nối góc (tile `face_brick_*` / `walltop_brick_*` của Màn 8); `InteriorBounds` lên y 28 |
 
 Hai đường vào đồn vẫn là hai lối tới sân trước (đông người qua quảng trường / vắng nhưng có chó qua sân sau), chung một cửa.
 

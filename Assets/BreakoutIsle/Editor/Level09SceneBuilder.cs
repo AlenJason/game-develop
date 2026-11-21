@@ -80,7 +80,6 @@ namespace BreakoutIsle.Editor
             // Outdoors the houses are the walls (PlaceHouses); what is left becomes the low tin fence. Only the police
             // station and its records room keep real walls.
             var tin = LevelKit.Tile(Theme, "corrugated_wall", true);
-            var warehouse = LevelKit.Tile(Theme, "warehouse_wall", true);
             var b = Level09Layout.Bounds;
             kit.SurroundWithWalls(tin, new Rect(b.Left, b.Bottom, b.Right - b.Left, b.Top - b.Bottom));
             var ib = Level09Layout.InteriorBounds;
@@ -89,20 +88,55 @@ namespace BreakoutIsle.Editor
             foreach (var d in new[] { new Vector3Int(1, 1, 0), new Vector3Int(-1, 1, 0), new Vector3Int(1, -1, 0), new Vector3Int(-1, -1, 0) })
                 if (!kit.Walkable.Contains(cell + d) && !kit.Walls.HasTile(cell + d)) kit.Walls.SetTile(cell + d, tin);
 
-            var themed = new Dictionary<string, Tile> { ["R5"] = warehouse, ["R6"] = warehouse };
-            foreach (var pos in kit.Walls.cellBounds.allPositionsWithin)
-            {
-                if (!kit.Walls.HasTile(pos)) continue;
-                foreach (var pair in themed)
-                {
-                    var a = Level09Layout.RoomById(pair.Key).Area;
-                    if (pos.x >= a.Left - 1 && pos.x <= a.Right + 1 && pos.y >= a.Bottom - 1 && pos.y <= a.Top + 1)
-                        kit.Walls.SetTile(pos, pair.Value);
-                }
-            }
+            PaintStationWalls(kit);
             PaintGround(kit);
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
+        }
+
+        /// <summary>
+        /// Inside the station: tall north walls (two brick face rows) and wall-top slabs elsewhere, auto-joined by which
+        /// sides face the floor; the tiles are Level 8's (Tools/draw_sewer_walls.py, Docs/_specs/level08-sewer-walls.md).
+        /// Walls keeps an invisible solid cell under each; the visuals sit on Ground so every actor draws in front of them.
+        /// The inner door cell stays open (PlaceDoors shows the floor there).
+        /// </summary>
+        private static void PaintStationWalls(LevelKit kit)
+        {
+            const int faceHeight = 2;
+            var open = new HashSet<Vector2Int>(Level09Layout.WalkableCells().Where(c => Level09Layout.IsInterior(Level09Layout.AreaAt(c))));
+            var doors = new HashSet<Vector2Int>(Level09Layout.Doors.Select(d => d.InsideWall));
+            var faces = new Dictionary<Vector2Int, int>();
+            foreach (var c in open.Where(c => !open.Contains(c + Vector2Int.up)))
+                for (var d = 1; d <= faceHeight && !open.Contains(c + Vector2Int.up * d); d++)
+                    faces[c + Vector2Int.up * d] = d;
+            var tops = new HashSet<Vector2Int>();
+            foreach (var c in open.Concat(faces.Keys))
+                for (var dx = -1; dx <= 1; dx++)
+                    for (var dy = -1; dy <= 1; dy++)
+                    {
+                        var n = new Vector2Int(c.x + dx, c.y + dy);
+                        if (!open.Contains(n) && !faces.ContainsKey(n) && !doors.Contains(n)) tops.Add(n);
+                    }
+
+            var look = kit.ExtraTilemap("Station walls", "World", -90, false);
+            var solid = LevelKit.InvisibleSolidTile();
+            void Paint(Vector2Int c, string name)
+            {
+                kit.Walls.SetTile(new Vector3Int(c.x, c.y, 0), solid);
+                look.SetTile(new Vector3Int(c.x, c.y, 0),
+                    LevelKit.TileFromSprite("City/Sewer", name, LevelKit.Root + "/Art/Environment/City/Tiles/Sewer/" + name + ".png", false));
+            }
+            foreach (var f in faces)
+            {
+                var edge = (open.Contains(f.Key + Vector2Int.left) ? 1 : 0) | (open.Contains(f.Key + Vector2Int.right) ? 2 : 0);
+                Paint(f.Key, $"face_brick_{(f.Value == 1 ? "lower" : "upper")}_{edge}");
+            }
+            foreach (var t in tops)
+            {
+                var mask = (tops.Contains(t + Vector2Int.up) ? 0 : 1) | (tops.Contains(t + Vector2Int.right) ? 0 : 2) |
+                           (tops.Contains(t + Vector2Int.down) ? 0 : 4) | (tops.Contains(t + Vector2Int.left) ? 0 : 8);
+                Paint(t, $"walltop_brick_{mask:00}");
+            }
         }
 
         private const int Sidewalk = 1, Road = 2, Plaza = 3;   // Level07SceneBuilder.GroundNames: concrete, asphalt, cobble
@@ -185,6 +219,12 @@ namespace BreakoutIsle.Editor
             houses.Row(37.6f, 40f, "ew_stacked_patchwork", "4.2", "ew_garage");  // R7 north, gap for the harbor gate road
             houses.Finish(Level09Layout.WalkableCells());
             DressTinFence(kit, houses.Rects, houses.Sprites);
+            // The fence takes the station's invisible wall cells for house walls and runs side fences along them: clear those.
+            var sideRuns = kit.Floor.transform.parent.Find("Tin fence side runs").GetComponent<Tilemap>();
+            var ib = Level09Layout.InteriorBounds;
+            for (var x = ib.Left; x <= ib.Right; x++)
+                for (var y = ib.Bottom; y <= ib.Top; y++)
+                    sideRuns.SetTile(new Vector3Int(x, y, 0), null);
             CheckFenceClearOfHouses(kit, houses.Sprites);
 
             // Pale concrete lots 4 tiles around every path and under every house, darker than the walkable floor, so no
