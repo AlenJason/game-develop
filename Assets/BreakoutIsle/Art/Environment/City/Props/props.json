@@ -2120,6 +2120,38 @@
       ],
       "anchor": "feet",
       "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "ew_butcher_shop",
+      "file": "ew_butcher_shop.png",
+      "size": [
+        176,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "meat_display",
+      "file": "meat_display.png",
+      "size": [
+        64,
+        48
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0833
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {

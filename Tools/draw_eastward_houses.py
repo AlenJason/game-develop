@@ -835,6 +835,83 @@ def clock_shop():
 
 
 # ===================================================================== lưng + hông (Docs/_specs/level09-houses.md)
+MEAT, FAT = (150, 52, 44), (196, 184, 156)
+
+
+def hanging_meat(hs, x, y, kind):
+    """Thịt treo móc dưới mái hiên: móc sắt, đùi heo hình giọt (đầu xương kem) hoặc chuỗi xúc xích."""
+    for Y in range(y, y + 4):
+        hs.put(x, Y, METAL)
+    if kind == "sausage":
+        for i in range(4):
+            hs.part({(X, Y) for X in range(x - 2, x + 3) for Y in range(y + 4 + i * 5, y + 8 + i * 5)},
+                    lambda X, Y: mul(MEAT, 1.15), lambda X, Y: 1.15 if X < x else 0.85)
+        return
+    hs.part({(x + dx, y + 4 + dy) for dy in range(0, 3) for dx in range(-1, 2)}, lambda X, Y: FAT, lambda X, Y: 1.1)
+    body = {(x + dx, y + 7 + dy) for dy in range(0, 12) for dx in range(-6, 7) if (dx / (2.5 + dy * 0.35)) ** 2 + ((dy - 6) / 6.5) ** 2 <= 1}
+    hs.part(body, lambda X, Y: MEAT if (X + Y) % 7 else FAT, lambda X, Y: 1.2 if X < x - 1 else 0.8 if X > x + 2 else 1.0)
+
+
+def butcher_shop():
+    """Tiệm thịt Màn 9 (miếng thịt nhặt ở quầy trưng trước cửa, Docs/_specs/level09-houses.md): mái hiên sọc đỏ-kem,
+    thịt treo dưới hiên, tủ kính bày thịt, biển dọc đỏ; tầng trên ở, phơi đồ."""
+    hs = House(176, 208)
+    base = hs.h - 5
+    tile_wall = tex(CONC, (168, 160, 144))
+
+    def ground(h, f):
+        x0, y0, x1, y1 = 22, f["top"] + 30, 92, f["bottom"] - 6           # tủ kính lạnh bày thịt
+        glow(h, (x0 + x1) // 2, (y0 + y1) // 2, (x1 - x0) // 2 + 4, (255, 210, 160), 0.3)
+        h.part(h.rect(x0 - 3, y0 - 3, x1 + 3, y1 + 2), lambda X, Y: WOOD.at(X, Y), lambda X, Y: 1.05)
+        h.part(h.rect(x0, y0, x1, y1 - 1), lambda X, Y: (176, 190, 192), lambda X, Y: 1.15 if (X - Y) % 11 in (0, 1) else 0.95, rim=False)
+        for row, Y0 in enumerate((y0 + 4, y0 + 14)):                     # hai tầng khay: tảng thịt, xúc xích, sườn
+            for X in range(x0 + 2, x1 - 1):
+                h.put(X, Y0 + 7, OUT)
+            for i, X in enumerate(range(x0 + 4, x1 - 8, 11)):
+                h.part(h.rect(X, Y0 + 2, X + 8, Y0 + 6), lambda XX, YY, k=i + row: MEAT if (XX + YY + k) % 4 else FAT, lambda XX, YY: 1.15 if YY < Y0 + 4 else 0.9)
+        plank_door(h, 112, f["top"] + 24, 132, f["bottom"] - 1, lit_gap=True)
+        awning(h, 16, 160, f["top"] + 6, 10, ((150, 52, 44), (196, 184, 156)))
+        for i, x in enumerate(range(28, 96, 13)):                     # thịt treo dưới hiên
+            hanging_meat(h, x, f["top"] + 17, "sausage" if i % 3 == 1 else "ham")
+        sign_board(h, 140, f["top"] + 20, 12, 40, (150, 52, 44))
+        buckets(h, 146, f["bottom"] - 1, 2)
+        meter_box(h, 100, f["top"] + 26)
+
+    def upper(h, f):
+        shuttered_window(h, 46, f["top"] + 14, 66, f["top"] + 30)
+        shuttered_window(h, 112, f["top"] + 14, 132, f["top"] + 30, lit=False)
+        laundry(h, 76, 104, f["top"] + 8, 81)
+        ac_unit(h, 142, f["top"] + 34)
+    fl = [dict(x0=16, x1=160, h=66, mat=tile_wall, items=[ground]), dict(x0=20, x1=156, h=50, mat=tex(CONC, (110, 104, 88), 4), items=[upper])]
+    top = floors_up(hs, fl, base)
+    hs.part(hs.rect(16, base - 10, 160, base), BRICKW, lambda X, Y: 0.85)
+    rt = roof_clay(hs, 20, 156, top, 40, (110, 60, 52), 82)
+    chimney(hs, 128, rt - 20, rt + 16, 12)
+    antenna(hs, 50, rt - 20, rt + 6)
+    lived_in(hs, 16, 160, top, base, 83)
+    wire(hs, 160, top + 6, 175, top + 18, 3)
+    return save(hs, "ew_butcher_shop")
+
+
+def meat_display():
+    """Quầy trưng thịt ngoài trời trước tiệm thịt: bàn gỗ, khay đá lạnh, các tảng thịt + cờ giá; miếng thịt nhặt được
+    (icon `meat`) đặt trên mặt bàn."""
+    hs = House(64, 48)
+    base = hs.h - 5
+    for x in (10, 52):                                                # chân bàn
+        hs.part(hs.rect(x, base - 14, x + 3, base), lambda X, Y: WOOD.at(X, Y), lambda X, Y: 0.8)
+    hs.part(hs.rect(6, base - 20, 58, base - 14), lambda X, Y: WOOD.at(X, Y + 2), lambda X, Y: 1.15 if Y < base - 18 else 0.9)
+    hs.part(hs.rect(8, base - 26, 56, base - 20), lambda X, Y: (150, 160, 166), lambda X, Y: 1.2 if (X + Y) % 5 else 1.4)   # đá lạnh
+    for i, x in enumerate((12, 24, 44)):                              # tảng thịt (chừa giữa bàn cho miếng nhặt được)
+        hs.part({(X, Y) for X in range(x, x + 9) for Y in range(base - 30, base - 23) if (X - x - 4) ** 2 / 20 + (Y - base + 26.5) ** 2 / 12 <= 1},
+                lambda X, Y: MEAT if (X * 3 + Y) % 6 else FAT, lambda X, Y: 1.2 if Y < base - 27 else 0.95)
+    for x in (16, 48):                                                # cờ giá
+        for Y in range(base - 38, base - 28):
+            hs.put(x, Y, OUT)
+        hs.part(hs.rect(x + 1, base - 38, x + 7, base - 34), lambda X, Y: FAT, lambda X, Y: 1.1)
+    return save(hs, "meat_display")
+
+
 def police_station():
     """Đồn cảnh sát Màn 9: khối bê tông xanh-xám 2 tầng, cửa kính đôi chính giữa (đúng pivot = ô cửa E trong
     Level09SceneBuilder), biển xanh + huy hiệu sao trên cửa, đèn hiệu xanh-đỏ trên mái."""
@@ -1010,7 +1087,7 @@ def preview(items, path, per_row=5, gap=12):
 
 
 if __name__ == "__main__":
-    only = {"--backs": BACKS, "--sides": SIDES, "--station": [police_station]}
+    only = {"--backs": BACKS, "--sides": SIDES, "--station": [police_station], "--butcher": [butcher_shop, meat_display]}
     picked = [only[a] for a in sys.argv[1:] if a in only]
     items = [f() for f in (sum(picked, []) if picked else HOUSES + BACKS + SIDES)]
     S.register(items)

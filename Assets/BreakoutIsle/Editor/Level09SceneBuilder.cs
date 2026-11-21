@@ -204,7 +204,7 @@ namespace BreakoutIsle.Editor
             houses.Row(-0.95f, 8f, "ew_ramen_machiya");  // R0 north, west of C1
             houses.Row(7.0f, 8f, "ew_narrow_tenement");  // R0 north, east of C1
             houses.Row(11.05f, 6f, "ew_izakaya_bar");  // C2 north
-            houses.Row(16.0f, 7f, "ew_family_house");  // R3 north, west of C4
+            houses.Row(16.0f, 7f, "ew_butcher_shop");  // R3 north, west of C4: the meat comes from its stall
             houses.Row(24.0f, 7f, "ew_clock_shop");  // R3 north, east of C4
             houses.Row(28.3f, 6f, "ew_narrow_tenement");  // C5 north
             houses.Row(33.6f, 8f, "ew_garage");  // R4 north, west of C7
@@ -381,7 +381,12 @@ namespace BreakoutIsle.Editor
             // R3 Power alley — breaker (placed with the cameras), a dumpster, shadow along the north wall, meat for the dog.
             Dumpster(kit, "city-09-dumpster-alley", new Vector2(25.2f, 5.0f), new Vector2(25.2f, 4.0f));
             kit.DarkZone(new Vector2(21.5f, 5.5f), new Vector2(11f, 2f), "Power alley north shadow");
-            kit.SupportPickup("Alley Meat", "meat", new Vector2(17.2f, 3.8f), "city-09-meat-alley");
+            // The meat for the dog lies on the butcher's outdoor stall, in front of the shop window.
+            Solid(kit, "Butcher Stall", "meat_display", new Vector2(17.4f, 6.15f), new Vector2(1.5f, 0.5f), new Vector2(0f, 0.25f));
+            var meat = kit.SupportPickup("Alley Meat", "meat", new Vector2(17.4f, 6.75f), "city-09-meat-alley");
+            var sort = new SerializedObject(meat.GetComponent<YSortRenderer>());
+            sort.FindProperty("orderOffset").intValue = 100;            // drawn on the stall top, in front of it
+            sort.ApplyModifiedPropertiesWithoutUndo();
             Lamp(kit, "Alley Lamp", new Vector2(26.8f, 3.6f));          // east end, outside the shadow
 
             // R4 Station yard — crates and drums by the back door, a dumpster.

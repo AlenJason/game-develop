@@ -104,6 +104,12 @@ nội thất nằm ngoài map và chỉ vào được bằng cửa (E, `DoorPort
 
 Hai đường vào đồn vẫn là hai lối tới sân trước (đông người qua quảng trường / vắng nhưng có chó qua sân sau), chung một cửa.
 
+## Tiệm thịt (góp ý duyệt)
+
+Miếng thịt (dụ chó) không nằm giữa Hẻm điện nữa: nhà phía tây dãy bắc R3 là **tiệm thịt** `ew_butcher_shop` (mái hiên
+sọc đỏ-kem, thịt treo dưới hiên, tủ kính lạnh bày thịt), trước cửa là **quầy trưng** `meat_display` (bàn gỗ, khay đá,
+tảng thịt, cờ giá) ở hàng ô trên cùng của R3; miếng thịt nhặt được nằm trên mặt quầy.
+
 ## Ngoài phạm vi
 
 Đổi đồ thị room, thêm/bớt lính hay camera, vẽ thêm mẫu mặt tiền hay prop trang trí (bồn hoa…), đổi ánh sáng ngày/đêm.

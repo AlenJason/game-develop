@@ -58,6 +58,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 6.3: Nền sau cổng cảng là xi măng + đá lát (rừng giữ đất). Files: `Editor/Level09SceneBuilder.cs`
   - [x] Task 6.4: Sau cổng chỉ còn xi măng, tile blend liền mạch (bỏ đá lát, bỏ ô vuông). Files: `Editor/Level09SceneBuilder.cs`
   - [x] Task 6.5: Camera an ninh gắn trên tường (mặt tiền nhà / tường bắc trong đồn), sprite nhỏ lại (×0.6). Files: `Editor/Level09SceneBuilder.cs`
+  - [x] Task 6.6: Tiệm thịt `ew_butcher_shop` + quầy trưng `meat_display` ở Hẻm điện; miếng thịt nằm trên quầy thay vì giữa đường. Files: `Tools/draw_eastward_houses.py`, `Art/Environment/City/Props/ew_butcher_shop.png`, `meat_display.png`, `props.json`, `Editor/HouseRows.cs`, `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 6: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro
