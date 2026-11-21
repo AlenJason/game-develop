@@ -36,8 +36,8 @@ namespace BreakoutIsle.Editor
             kit.Ambience("ambience.city");
             PlaceRoomContent(kit);
             PlaceSlumHouses(kit);
-            DressTinFence(kit);
-            CheckFenceClearOfHouses(kit);
+            DressTinFence(kit, HouseRects, HouseSprites);
+            CheckFenceClearOfHouses(kit, HouseSprites);
             PlaceDoors(kit);
             PlaceZoneLights(kit);
             PlaceGuards(kit);
@@ -119,7 +119,7 @@ namespace BreakoutIsle.Editor
             ["R4"] = Wood, ["C8"] = Wood, ["R5"] = StoreConcrete,
         };
 
-        private static Tile BlendTile(string name) =>
+        internal static Tile BlendTile(string name) =>
             LevelKit.TileFromSprite("City/Blend", name, LevelKit.Root + "/Art/Environment/City/Tiles/Blend/" + name + ".png", false);
 
         /// <summary>
@@ -130,12 +130,17 @@ namespace BreakoutIsle.Editor
         /// </summary>
         private static void PaintGround(LevelKit kit)
         {
-            var walk = new HashSet<Vector2Int>(Level07Layout.WalkableCells().Where(c => !Level07Layout.IsInterior(Level07Layout.AreaAt(c))));
-            int GroundAt(int x, int y)
-            {
-                var c = new Vector2Int(x, y);
-                return walk.Contains(c) ? GroundOf[Level07Layout.AreaAt(c)] : 0;
-            }
+            var walk = Level07Layout.WalkableCells().Where(c => !Level07Layout.IsInterior(Level07Layout.AreaAt(c))).ToList();
+            PaintBlendGround(kit, walk, c => GroundOf[Level07Layout.AreaAt(c)]);
+        }
+
+        /// <summary>Blend ground over <paramref name="cells"/>; <paramref name="groundOf"/> gives each cell's index in
+        /// <see cref="GroundNames"/> (1 concrete, 2 asphalt, 3 cobble, 4 dirt), every other cell is the lot (0).</summary>
+        internal static void PaintBlendGround(LevelKit kit, ICollection<Vector2Int> cells, Func<Vector2Int, int> groundOf)
+        {
+            var ground = cells.ToDictionary(c => c, groundOf);
+            var walk = ground.Keys;
+            int GroundAt(int x, int y) => ground.TryGetValue(new Vector2Int(x, y), out var g) ? g : 0;
 
             // Inside one ground only same-material variants (no puddle tile dropped into a dirt yard).
             var full = new Func<int, int, Tile>[]
@@ -174,11 +179,11 @@ namespace BreakoutIsle.Editor
         }
 
         /// <summary>Mostly the base tile, with sparse deterministic variants so floors do not look tiled.</summary>
-        internal static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB)
+        internal static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB) =>
+            Mix(BlendTile(baseTile), BlendTile(variantA), BlendTile(variantB));
+
+        internal static Func<int, int, Tile> Mix(Tile t0, Tile t1, Tile t2)
         {
-            var t0 = BlendTile(baseTile);
-            var t1 = BlendTile(variantA);
-            var t2 = BlendTile(variantB);
             return (x, y) =>
             {
                 var h = unchecked((uint)(x * 73856093) ^ (uint)(y * 19349663));
@@ -362,7 +367,7 @@ namespace BreakoutIsle.Editor
         ///   stops more than 0.4 tile short of the path, then the side run closes that gap. Cells touching no path keep
         ///   only the collider.
         /// </summary>
-        private static void DressTinFence(LevelKit kit)
+        internal static void DressTinFence(LevelKit kit, List<Rect> houseRects, List<(string Name, Rect Rect)> houseSprites)
         {
             var tin = LevelKit.Tile(Theme, "corrugated_wall", true);
             var hidden = LevelKit.InvisibleSolidTile();
@@ -395,7 +400,7 @@ namespace BreakoutIsle.Editor
             bool HouseGap(Vector3Int c, bool pathEast)
             {
                 var y = c.y + 0.5f;
-                var row = HouseRects.Where(r => r.yMin <= y && r.yMax >= y && r.xMax > c.x && r.xMin < c.x + 1).ToList();
+                var row = houseRects.Where(r => r.yMin <= y && r.yMax >= y && r.xMax > c.x && r.xMin < c.x + 1).ToList();
                 if (row.Count == 0) return true;
                 var gap = pathEast ? c.x + 1 - row.Max(r => r.xMax) : row.Min(r => r.xMin) - c.x;
                 return gap > 0.4f;
@@ -416,10 +421,11 @@ namespace BreakoutIsle.Editor
                 while (Face(end + Vector3Int.right)) end += Vector3Int.right;
                 var l = c + Vector3Int.left;
                 var r = end + Vector3Int.right;
-                bool InHouse(Vector3Int h) => HouseRects.Exists(q => q.Contains(new Vector2(h.x + 0.5f, h.y + 0.5f)));
+                bool InHouse(Vector3Int h) => houseRects.Exists(q => q.Contains(new Vector2(h.x + 0.5f, h.y + 0.5f)));
                 if (!InHouse(l) || !InHouse(r)) continue;                   // a back-row roof end is not a gap between two houses
-                var lr = HouseRects.First(h => h.Contains(new Vector2(l.x + 0.5f, l.y + 0.5f)));
-                var rr = HouseRects.First(h => h.Contains(new Vector2(r.x + 0.5f, r.y + 0.5f)));
+                var lr = houseRects.First(h => h.Contains(new Vector2(l.x + 0.5f, l.y + 0.5f)));
+                var rr = houseRects.First(h => h.Contains(new Vector2(r.x + 0.5f, r.y + 0.5f)));
+                if (Mathf.Abs(lr.yMin - rr.yMin) > 0.5f) continue;          // two rows meeting, not a gap within one row
                 var run = end.x - c.x + 1;
                 var map = kit.ExtraTilemap("Tin fence gap " + c.x + "," + c.y, "Vision", -500, false);
                 map.color = kit.Walls.color;
@@ -453,7 +459,7 @@ namespace BreakoutIsle.Editor
             // leave it out there — the tile below already reaches the top of this cell.
             void SetSide(Vector3Int c, Tile t)
             {
-                if (t != null && FenceOverHouse(t.sprite.name, new Vector2(c.x, c.y)) == null) overlay.SetTile(c, t);
+                if (t != null && FenceOverHouse(t.sprite.name, new Vector2(c.x, c.y), houseSprites) == null) overlay.SetTile(c, t);
             }
 
             // The side run's next strip tile, placed on the face cell it runs into (same column, one row up).
@@ -499,7 +505,7 @@ namespace BreakoutIsle.Editor
         /// sprite overlapping a house cuts straight across its roof or front. Opaque part of each fence sprite (32×64,
         /// pivot 16 px up): face rows 5–64 → 1.84 tiles tall from the cell bottom; side runs 1.5 tiles from y + 0.5.
         /// </summary>
-        private static void CheckFenceClearOfHouses(LevelKit kit)
+        internal static void CheckFenceClearOfHouses(LevelKit kit, List<(string Name, Rect Rect)> houseSprites)
         {
             var problems = new List<string>();
             var vision = LayerMask.NameToLayer("Vision");
@@ -511,7 +517,7 @@ namespace BreakoutIsle.Editor
                 {
                     var sprite = map.GetSprite(pos);
                     if (sprite == null || !sprite.name.StartsWith("tin_fence_")) continue;
-                    var hit = FenceOverHouse(sprite.name, new Vector2(pos.x, pos.y) + offset);
+                    var hit = FenceOverHouse(sprite.name, new Vector2(pos.x, pos.y) + offset, houseSprites);
                     if (hit != null) problems.Add(hit + " under " + sprite.name + " at " + pos);
                 }
             }
@@ -520,14 +526,14 @@ namespace BreakoutIsle.Editor
         }
 
         /// <summary>The house a fence sprite placed at cell origin <paramref name="at"/> would overlap, or null.</summary>
-        private static string FenceOverHouse(string sprite, Vector2 at)
+        private static string FenceOverHouse(string sprite, Vector2 at, List<(string Name, Rect Rect)> houseSprites)
         {
             var r = sprite.StartsWith("tin_fence_h") ? new Rect(0f, 0f, 1f, 1.84f)
                 : sprite.StartsWith("tin_fence_vl") ? new Rect(0f, 0.5f, 0.28f, 1.5f)
                 : sprite.StartsWith("tin_fence_vr") ? new Rect(0.66f, 0.5f, 0.28f, 1.5f)
                 : new Rect(0.34f, 0.5f, 0.29f, 1.5f);
             r.position += at;
-            foreach (var h in HouseSprites)
+            foreach (var h in houseSprites)
             {
                 var w = Mathf.Min(r.xMax, h.Rect.xMax) - Mathf.Max(r.xMin, h.Rect.xMin);
                 var t = Mathf.Min(r.yMax, h.Rect.yMax) - Mathf.Max(r.yMin, h.Rect.yMin);

@@ -174,6 +174,15 @@ namespace BreakoutIsle.Tests
             Assert.That(playerPrefab.GetComponent<YSortRenderer>(), Is.Not.Null);
         }
 
+        [Test]
+        public void Sneak_CtrlToggles_ShiftBreaksIntoARun()
+        {
+            Assert.That(PlayerInputReader.NextSneak(false, sneakPressed: true, sprintPressed: false), Is.True, "Ctrl turns sneak on");
+            Assert.That(PlayerInputReader.NextSneak(true, sneakPressed: true, sprintPressed: false), Is.False, "Ctrl again walks");
+            Assert.That(PlayerInputReader.NextSneak(true, sneakPressed: false, sprintPressed: true), Is.False, "Shift while sneaking runs");
+            Assert.That(PlayerInputReader.NextSneak(false, sneakPressed: false, sprintPressed: true), Is.False, "Shift never turns sneak on");
+        }
+
         private static void AssertBinding(InputActionMap map, string action, string path)
         {
             Assert.That(map.FindAction(action).bindings.Any(binding => binding.path == path), Is.True, $"{action} is missing {path}.");

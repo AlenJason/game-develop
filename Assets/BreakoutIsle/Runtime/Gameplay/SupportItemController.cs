@@ -244,7 +244,7 @@ namespace BreakoutIsle.Gameplay
                 "stone" => new SupportItemProfile { itemId = itemId, noisePolicy = SupportNoisePolicy.NearestGuard, noiseRadius = 6f },
                 "tin_can" => new SupportItemProfile { itemId = itemId, noisePolicy = SupportNoisePolicy.NearestGuard, noiseRadius = 6f },
                 "glass_bottle" => new SupportItemProfile { itemId = itemId, noisePolicy = SupportNoisePolicy.AllGuards, noiseRadius = 10f },
-                "firecracker" => new SupportItemProfile { itemId = itemId, noisePolicy = SupportNoisePolicy.AllGuards, noiseRadius = 12f, fuseSeconds = 3f },
+                "firecracker" => new SupportItemProfile { itemId = itemId, noisePolicy = SupportNoisePolicy.AllGuards, noiseRadius = 12f, fuseSeconds = 3f, landingSound = "throw.firecracker" },
                 "meat" => new SupportItemProfile { itemId = itemId, attractsDogs = true },
                 _ => null
             };
