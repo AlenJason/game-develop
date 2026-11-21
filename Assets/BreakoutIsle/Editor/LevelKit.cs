@@ -568,6 +568,33 @@ namespace BreakoutIsle.Editor
             return chest;
         }
 
+        /// <summary>
+        /// Dense, impassable woodland over the inclusive cell rectangle: the cells leave <see cref="Walkable"/> (so
+        /// <see cref="SurroundWithWalls"/> rings them with solid, sight-blocking tiles) and are planted with jittered,
+        /// non-solid tree props so the block reads as forest rather than a wall. Call after <see cref="Room"/>.
+        /// </summary>
+        public void Thicket(int left, int bottom, int right, int top, Tile ground, int seed, string[] sprites, string theme = "Forest", float spacing = 1.7f)
+        {
+            for (var y = bottom; y <= top; y++)
+            for (var x = left; x <= right; x++)
+            {
+                var cell = new Vector3Int(x, y, 0);
+                Walkable.Remove(cell);
+                Floor.SetTile(cell, ground);
+            }
+            var rnd = new System.Random(seed);
+            var row = 0;
+            // Trees stand on their feet and their canopies rise ~3 cells, so plant only up to two cells below the top
+            // edge: the canopy then fills the block without spilling over the walkable ground north of it.
+            var lastRow = Mathf.Max(bottom + 0.2f, top - 1.1f);
+            for (var y = bottom + 0.2f; y <= lastRow + 0.01f; y += spacing * 0.7f, row++)
+            for (var x = left + 0.5f + (row % 2) * spacing * 0.5f; x <= right + 0.6f; x += spacing)
+            {
+                var p = new Vector2(x + (float)(rnd.NextDouble() - 0.5) * 0.7f, y + (float)(rnd.NextDouble() - 0.5) * 0.5f);
+                Prop("Thicket Tree", theme, sprites[rnd.Next(sprites.Length)], p, false);
+            }
+        }
+
         /// <summary>Swaps a chest's closed sprite and open animation for a themed set (prefix_00..03).</summary>
         public static void ReskinChest(AnimatedQuestChest chest, string theme, string framePrefix)
         {
