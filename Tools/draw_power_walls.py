@@ -65,32 +65,59 @@ def rect(a, x0, y0, x1, y1, color):
     a[y0:y1 + 1, x0:x1 + 1, 3] = 255
 
 
+# Thép tủ điện: cùng sắc xanh xám với tấm tường (104,116,116), sáng hơn 1-2 bậc để hộp nổi khỏi tường.
+PANEL = [(30, 36, 38), (52, 60, 62), (70, 80, 80), (88, 100, 100), (110, 124, 122), (140, 152, 148)]
+RED, RED_DARK, GREEN, LED_OFF = (170, 54, 44), (96, 34, 32), (120, 220, 120), (70, 30, 30)
+
+
 def breakers():
-    on, off = load(PROPS / "market_breaker_00.png"), load(PROPS / "market_breaker_01.png")
-    off = np.roll(off, 16, axis=1)                               # 01 vẽ lệch trái 16 px so với 00 → căn cùng chỗ
-    for name, box in (("plant_breaker_on", on), ("plant_breaker_off", off)):
-        box = np.roll(box, -8, axis=1)                           # hộp (x 23..58) về giữa canvas
+    """Tủ cầu dao vẽ mới cùng chất liệu tường: vỏ thép xanh xám, cạnh phải/đáy dày 3 px (nhô khỏi tường), cửa tủ
+    viền ron, 4 đinh tán, nhãn sọc cảnh báo trên đỉnh, khe cần gạt tối, cần đỏ (bật: lên + đèn xanh; ngắt: xuống +
+    đèn tắt). Hai ống luồn dây cùng thép chạy lên gờ tường."""
+    x0, x1 = 17, 46                                              # mặt tủ
+    y1 = FOOT - LIFT - 3                                         # đáy mặt tủ (trên dải sơn cảnh báo)
+    y0 = y1 - 38
+    for name, on in (("plant_breaker_on", True), ("plant_breaker_off", False)):
         a = np.zeros((H, 64, 4))
-        ys = FOOT - 60 - LIFT                                    # chân hộp cao hơn chân object LIFT px: nằm hẳn trên tường
-        x0, y0, x1, y1 = 12, ys + 12, 53, ys + 59                # tấm đế thép, rộng hơn hộp 3 px mỗi bên
-        rect(a, x0, y0, x1, y1, OUT)
-        for y in range(y0 + 1, y1):
-            for x in range(x0 + 1, x1):
-                a[y, x, :3] = STEEL[4 if x < x0 + 3 or y < y0 + 3 else 1 if x > x1 - 3 else 2]
-        for x, y in ((x0 + 2, y0 + 2), (x1 - 2, y0 + 2), (x0 + 2, y1 - 2), (x1 - 2, y1 - 2)):
-            a[y, x, :3] = STEEL[5]
-        for cx in (24, 38):                                      # hai ống luồn dây lên gờ tường
+        for cx in (25, 38):                                      # ống luồn dây
             rect(a, cx - 3, WALL_TOP, cx + 3, y0, OUT)
             for y in range(WALL_TOP, y0):
-                a[y, cx - 2:cx + 3, :3] = [STEEL[3], STEEL[5], STEEL[4], STEEL[2], STEEL[1]]
-            for y in range(WALL_TOP + 8, y0, 14):                # kẹp ống bắt vào tường
-                rect(a, cx - 4, y, cx + 4, y + 2, OUT)
-                a[y + 1, cx - 3:cx + 4, :3] = STEEL[4]
-        rect(a, 26, y0 + 4, 36, y0 + 9, OUT)                     # nhãn cảnh báo trên tấm đế
-        for x in range(27, 36):
+                a[y, cx - 2:cx + 3, :3] = [PANEL[3], PANEL[5], PANEL[4], PANEL[2], PANEL[1]]
+            for y in range(WALL_TOP + 5, y0 - 2, 9):             # kẹp ống
+                rect(a, cx - 4, y, cx + 4, y + 1, OUT)
+                a[y, cx - 3:cx + 4, :3] = PANEL[4]
+        rect(a, x0 - 1, y0 - 1, x1 + 4, y1 + 3, OUT)             # viền + khối nhô (phải 3 px, đáy 2 px)
+        rect(a, x1 + 1, y0 + 1, x1 + 3, y1 + 2, PANEL[1])
+        rect(a, x0 + 1, y1 + 1, x1 + 3, y1 + 2, PANEL[0])
+        rect(a, x0, y0, x1, y1, PANEL[3])
+        a[y0, x0:x1 + 1, :3] = PANEL[5]; a[y0:y1 + 1, x0, :3] = PANEL[5]     # mép sáng trên-trái
+        a[y0 + 1, x0 + 1:x1, :3] = PANEL[4]; a[y0 + 1:y1, x0 + 1, :3] = PANEL[4]
+        a[y1, x0 + 1:x1 + 1, :3] = PANEL[2]; a[y0 + 1:y1 + 1, x1, :3] = PANEL[2]
+        a[y0 + 3, x0 + 3:x1 - 2, :3] = PANEL[1]; a[y1 - 3, x0 + 3:x1 - 2, :3] = PANEL[5]   # ron cửa tủ
+        a[y0 + 3:y1 - 2, x0 + 3, :3] = PANEL[1]; a[y0 + 3:y1 - 2, x1 - 3, :3] = PANEL[5]
+        for x, y in ((x0 + 2, y0 + 2), (x1 - 2, y0 + 2), (x0 + 2, y1 - 2), (x1 - 2, y1 - 2)):
+            a[y, x, :3] = PANEL[5]; a[y + 1, x, :3] = PANEL[0]
+        for x in range(x0 + 5, x1 - 4):                          # nhãn sọc cảnh báo
             a[y0 + 5:y0 + 9, x, :3] = HAZ if ((x + y0) // 2) % 2 else HAZ_DARK
-        mask = box[..., 3] > 127                                 # hộp đè lên tấm đế
-        a[ys:ys + 64][mask] = box[mask]
+        a[y0 + 4, x0 + 5:x1 - 4, :3] = OUT; a[y0 + 9, x0 + 5:x1 - 4, :3] = OUT
+        sx0, sx1, sy0, sy1 = 28, 35, y0 + 13, y1 - 10            # khe cần gạt
+        rect(a, sx0, sy0, sx1, sy1, OUT)
+        rect(a, sx0 + 1, sy0 + 1, sx1 - 1, sy1 - 1, PANEL[0])
+        a[sy1, sx0:sx1 + 1, :3] = PANEL[5]
+        mid = (sy0 + sy1) // 2
+        rect(a, 30, mid - 1, 33, mid + 1, PANEL[2])              # trục cần
+        hy = sy0 - 2 if on else sy1 - 3                          # tay cần đỏ: lên khi bật, xuống khi ngắt
+        stem = range(hy + 4, mid) if on else range(mid + 1, hy)
+        for y in stem:
+            a[y, 31:33, :3] = PANEL[4]
+        rect(a, 28, hy, 35, hy + 4, OUT)
+        rect(a, 29, hy + 1, 34, hy + 3, RED)
+        a[hy + 1, 29:33, :3] = (210, 96, 80); a[hy + 3, 29:35, :3] = RED_DARK
+        ly = y1 - 6                                              # đèn báo
+        rect(a, 30, ly - 1, 33, ly + 2, OUT)
+        rect(a, 31, ly, 32, ly + 1, GREEN if on else LED_OFF)
+        if on:
+            a[ly, 31, :3] = (200, 255, 200)
         save(a, PROPS / f"{name}.png")
 
 
