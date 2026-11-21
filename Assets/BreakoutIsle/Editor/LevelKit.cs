@@ -595,6 +595,24 @@ namespace BreakoutIsle.Editor
             }
         }
 
+        /// <summary>
+        /// Swaps every <paramref name="wallTile"/> cell on <see cref="Walls"/> for an invisible solid tile and paints
+        /// <paramref name="ground"/> under it. The walls tilemap sorts above y-sorted props, so visible boundary tiles
+        /// would cut tree canopies standing near a thicket or the map edge; invisible ones still block movement and sight.
+        /// </summary>
+        public void HideWalls(Tile wallTile, Tile ground)
+        {
+            var invisible = InvisibleSolidTile();
+            foreach (var pos in Walls.cellBounds.allPositionsWithin)
+            {
+                if (Walls.GetTile(pos) != wallTile) continue;
+                Walls.SetTile(pos, invisible);
+                if (Floor.GetTile(pos) == null) Floor.SetTile(pos, ground);
+            }
+            Walls.RefreshAllTiles();
+            Floor.RefreshAllTiles();
+        }
+
         /// <summary>Swaps a chest's closed sprite and open animation for a themed set (prefix_00..03).</summary>
         public static void ReskinChest(AnimatedQuestChest chest, string theme, string framePrefix)
         {

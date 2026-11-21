@@ -53,6 +53,7 @@ namespace BreakoutIsle.Editor
             kit.Thicket(46, 2, 54, 4, grassDark, 605, Woods);      // south-east corner
             kit.Thicket(2, 34, 8, 37, grassDark, 606, Woods);      // behind the shed
             kit.SurroundWithWalls(boundary, new Rect(0, 0, 57, 40));
+            kit.HideWalls(boundary, grassDark);
 
             for (var y = FenceS; y <= YardTop; y++) { kit.Walls.SetTile(new Vector3Int(FenceW, y, 0), fence); kit.Walls.SetTile(new Vector3Int(FenceE, y, 0), fence); }
             for (var x = FenceW; x <= FenceE; x++)
@@ -140,7 +141,7 @@ namespace BreakoutIsle.Editor
             kit.Tripwire("wire-east", new Vector2(42f, 7.5f), true);
             kit.Tripwire("wire-shed", new Vector2(12f, 26f), true);
             kit.Tripwire("wire-timber", new Vector2(47f, 24.5f), true);
-            foreach (var t in new[] { new Vector2(7f, 9.5f), new Vector2(23f, 21f), new Vector2(13f, 3.6f), new Vector2(28f, 4f), new Vector2(43f, 10.5f), new Vector2(52f, 9f), new Vector2(22.5f, 34f), new Vector2(48f, 36f) })
+            foreach (var t in new[] { new Vector2(7f, 9.5f), new Vector2(23f, 21f), new Vector2(13f, 3.6f), new Vector2(28f, 4f), new Vector2(43f, 9.2f), new Vector2(52f, 9f), new Vector2(22.5f, 34f), new Vector2(48f, 36f) })
                 Tree(kit, t);
             for (var x = 3; x <= 53; x += 3) kit.Prop("Edge Tree S", "Forest", x % 2 == 0 ? "pine_tree" : "broadleaf_tree", new Vector2(x, 1.6f), false);
             Bush(kit, "station-bush-w", new Vector2(12.4f, 20.6f));

@@ -58,6 +58,7 @@ namespace BreakoutIsle.Editor
             kit.Thicket(12, 36, 15, 38, grassDark, 409, ThicketTrees);   // far bank woods
             kit.Thicket(26, 36, 30, 38, grassDark, 410, ThicketTrees);
             kit.SurroundWithWalls(boundary, new Rect(0, 0, 57, 40));
+            kit.HideWalls(boundary, grassDark);
 
             kit.Begin("Level04_Objectives", "CampaignLevel04", new[]
             {

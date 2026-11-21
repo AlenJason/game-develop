@@ -54,6 +54,7 @@ namespace BreakoutIsle.Editor
             kit.Thicket(24, 33, 34, 37, grassDark, 505, Mangroves);           // north mangroves behind the dam
             kit.Thicket(50, 13, 54, 16, grassDark, 506, Mangroves);           // lake-side copse
             kit.SurroundWithWalls(boundary, new Rect(0, 0, 57, 40));
+            kit.HideWalls(boundary, grassDark);
 
             // Deep water over the bed until the dam is lowered.
             var highWater = kit.ExtraTilemap("Swamp High Water", "World", -94, true);
