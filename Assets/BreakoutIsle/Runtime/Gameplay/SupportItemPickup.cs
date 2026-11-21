@@ -24,11 +24,11 @@ namespace BreakoutIsle.Gameplay
 
         public bool CanInteract(PlayerInteractor player) => !_collected && player != null && player.Session != null;
 
-        public void Interact(PlayerInteractor player)
+        public bool Interact(PlayerInteractor player)
         {
-            if (player == null || player.Session == null) return;
-            if (!player.Session.TryAddSupportItem(itemId, out _)) return;
+            if (!CanInteract(player) || !player.Session.TryAddSupportItem(itemId, out _)) return false;
             SetCollected(true);
+            return true;
         }
 
         public WorldEntityRecord CaptureWorldState() => new WorldEntityRecord

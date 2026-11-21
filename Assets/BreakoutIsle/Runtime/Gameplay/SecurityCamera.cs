@@ -13,6 +13,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private LayerMask obstacleMask;
         [SerializeField, Min(0f)] private float guardReportRadius = 15f;
         [SerializeField, Min(0f)] private float reportCooldownSeconds = 2f;
+        [SerializeField] private Behaviour statusLight;
 
         private Quaternion _baselineRotation;
         private float _sweepEpoch;
@@ -32,6 +33,7 @@ namespace BreakoutIsle.Gameplay
             _initialized = true;
             if (player == null) player = FindObjectOfType<PlayerStealthState>();
             if (!IsPowered) transform.localRotation = _baselineRotation;
+            if (statusLight != null) statusLight.enabled = IsPowered;
         }
 
         private void Update()
@@ -50,6 +52,7 @@ namespace BreakoutIsle.Gameplay
         public void SetPowered(bool powered)
         {
             IsPowered = powered;
+            if (statusLight != null) statusLight.enabled = powered;
             if (!powered && _initialized) transform.localRotation = _baselineRotation;
         }
 

@@ -114,6 +114,76 @@
       ]
     },
     {
+      "id": "prison_cell_door_rail",
+      "file": "prison_cell_door_rail.png",
+      "size": [
+        12,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_00",
+      "file": "prison_exit_shutter_00.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_01",
+      "file": "prison_exit_shutter_01.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_02",
+      "file": "prison_exit_shutter_02.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_03",
+      "file": "prison_exit_shutter_03.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
       "id": "vent_00",
       "file": "vent_00.png",
       "size": [
@@ -527,6 +597,16 @@
         "gate_01",
         "gate_02",
         "gate_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "prison_exit_shutter": {
+      "frames": [
+        "prison_exit_shutter_00",
+        "prison_exit_shutter_01",
+        "prison_exit_shutter_02",
+        "prison_exit_shutter_03"
       ],
       "fps": 8,
       "loop": false

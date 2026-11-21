@@ -140,32 +140,33 @@ def spark():
 # ---------------------------------------------------------------- yard (Level 3)
 def chain_fence_frames():
     """Three-tile fence section (96x32) matching fence_tile, in four cut frames: intact -> hole cut through."""
-    for frame in range(4):
-        img = Image.new("RGBA", (96, 32), CLEAR)
-        for x0 in (0, 32, 64):
-            bevel_rect(img, (x0, 4, x0 + 31, 5), (110, 118, 122), seed=3 + x0)
-            bevel_rect(img, (x0, 28, x0 + 31, 29), (90, 98, 104), seed=4 + x0)
-            bevel_rect(img, (x0 + 14, 2, x0 + 17, 31), (96, 106, 112), seed=5 + x0)
-        hole = [0, 6, 10, 13][frame]
-        cx, cy = 40, 17
-        for y in range(6, 28):
-            for x in range(0, 96):
-                if (x % 32) in (14, 15, 16, 17):
-                    continue
-                if not ((x + y) % 6 == 0 or (x - y) % 6 == 0):
-                    continue
-                if hole and (x - cx) ** 2 + ((y - cy) * 1.4) ** 2 < hole ** 2:
-                    continue
-                img.putpixel((x, y), (120, 128, 132, 255))
-        if hole:
-            for a in range(0, 360, 24):
-                rx = cx + int(math.cos(math.radians(a)) * (hole + 1))
-                ry = cy + int(math.sin(math.radians(a)) * (hole + 1) / 1.4)
-                if 0 <= rx < 96 and 0 <= ry < 32:
-                    img.putpixel((rx, ry), (196, 202, 204, 255))
-        for x in range(0, 96, 3):
-            img.putpixel((x, 1 + (x // 3) % 2), (170, 176, 178, 255))
-        save(img, ROOT / f"Yard/Props/fence_cut_{frame:02d}.png")
+    folder = ROOT / "Yard/Props"
+    panel = Image.open(folder / "fence_tile.png").convert("RGBA")
+    intact = Image.new("RGBA", (96, 32), CLEAR)
+    for left in range(0, intact.width, panel.width):
+        intact.paste(panel, (left, 0))
+    save(intact, folder / "fence_cut_00.png")
+
+    started = intact.copy()
+    draw = ImageDraw.Draw(started)
+    draw.line([(47, 12), (49, 16), (54, 14), (51, 19)], (238, 179, 93, 255), 1)
+    draw.point([(46, 11), (53, 11), (56, 16), (49, 20)], (255, 226, 143, 255))
+    save(started, folder / "fence_cut_01.png")
+
+    opened = intact.copy()
+    opened.paste(CLEAR, (18, 0, 78, 32))
+    draw = ImageDraw.Draw(opened)
+    wire = (146, 156, 162, 255)
+    draw.line([(16, 4), (22, 5), (24, 10)], wire, 1)
+    draw.line([(16, 28), (21, 27), (23, 23)], wire, 1)
+    draw.line([(79, 4), (74, 5), (71, 9)], wire, 1)
+    draw.line([(79, 28), (74, 27), (70, 24)], wire, 1)
+
+    falling = opened.copy()
+    detached = intact.crop((18, 4, 78, 29)).transpose(Image.Transpose.ROTATE_180)
+    falling.alpha_composite(detached, (18, 6))
+    save(falling, folder / "fence_cut_02.png")
+    save(opened, folder / "fence_cut_03.png")
 
 
 def fence_tile():
@@ -396,8 +397,8 @@ if __name__ == "__main__":
     wooden_bridge_gate()
     electric_fence()
     spark()
-    chain_fence_frames()
     fence_tile()
+    chain_fence_frames()
     watchtower()
     spotlight_pool()
     crates()

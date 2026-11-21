@@ -28,6 +28,8 @@ namespace BreakoutIsle.Gameplay
         public bool IsSprinting { get; private set; }
         public bool IsSneaking => _input != null && _input.SneakHeld;
         public Vector2 MoveInput => _input == null ? Vector2.zero : _input.Move;
+        internal bool IsMoving { get; private set; }
+        internal bool HasMoveInput => MoveInput.sqrMagnitude > InputDeadZone * InputDeadZone;
 
         private void Awake()
         {
@@ -51,6 +53,8 @@ namespace BreakoutIsle.Gameplay
             var actualDelta = _body.position - _previousPhysicsPosition;
             _previousPhysicsPosition = _body.position;
             var actuallyMoving = actualDelta.sqrMagnitude > InputDeadZone * InputDeadZone;
+            IsMoving = actuallyMoving;
+            if (actuallyMoving) _facing = actualDelta.normalized;
             if (actuallyMoving)
                 ScentTrailSystem.RecordMovement(_body.position, Time.time);
             var staminaSprint = _stamina.Tick(_lastStepSprintRequested && actuallyMoving && !_lastStepFreeSprint, Time.fixedDeltaTime);
@@ -75,8 +79,6 @@ namespace BreakoutIsle.Gameplay
 
             if (_animator != null)
             {
-                if (actuallyMoving)
-                    _facing = actualDelta.normalized;
                 _animator.SetFloat("FacingX", _facing.x);
                 _animator.SetFloat("FacingY", _facing.y);
                 _animator.SetFloat("MoveMode", !actuallyMoving ? 0f : _lastStepSneaking ? 3f : sprintedThisStep ? 2f : 1f);
@@ -104,6 +106,27 @@ namespace BreakoutIsle.Gameplay
             _freeSprintTime = 5f;
         }
 
+        internal void SetFacing(Vector2 direction)
+        {
+            if (direction.sqrMagnitude <= InputDeadZone * InputDeadZone) return;
+            _facing = direction.normalized;
+            if (_animator == null) return;
+            _animator.SetFloat("FacingX", _facing.x);
+            _animator.SetFloat("FacingY", _facing.y);
+        }
+
+        internal void ResetMovementOrigin(Vector2 position)
+        {
+            _previousPhysicsPosition = position;
+            _footstepNoiseTimer = 0f;
+            _lastStepSneaking = false;
+            _lastStepSprintRequested = false;
+            _lastStepFreeSprint = false;
+            IsMoving = false;
+            IsSprinting = false;
+            if (_animator != null) _animator.SetFloat("MoveMode", 0f);
+        }
+
         public void RestoreAt(Vector3 position)
         {
             var stealthState = GetComponent<PlayerStealthState>();
@@ -117,20 +140,9 @@ namespace BreakoutIsle.Gameplay
                 _body.angularVelocity = 0f;
             }
             _stamina.RestoreFull();
-            _footstepNoiseTimer = 0f;
-            _previousPhysicsPosition = position;
-            _lastStepSneaking = false;
-            _lastStepSprintRequested = false;
-            _lastStepFreeSprint = false;
+            ResetMovementOrigin(position);
             _freeSprintTime = 0f;
-            IsSprinting = false;
-            _facing = Vector2.down;
-            if (_animator != null)
-            {
-                _animator.SetFloat("FacingX", _facing.x);
-                _animator.SetFloat("FacingY", _facing.y);
-                _animator.SetFloat("MoveMode", 0f);
-            }
+            SetFacing(Vector2.down);
             _input?.ResetGameplayInputUntilNeutral();
             _input?.SetGameplayBlocked(false);
             ForestGameplayResetter.ResetTransientState();

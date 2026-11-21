@@ -3,19 +3,28 @@ using UnityEngine;
 namespace BreakoutIsle.Gameplay
 {
     /// <summary>
-    /// Plays Rook's looping crawl animation while the player passes through an opened vent gate on the same object.
+    /// Keeps Rook low and slow between the hatch and outlet once the grille has opened.
     /// </summary>
     [RequireComponent(typeof(GateInteractable))]
     public sealed class VentCrawlTrigger : MonoBehaviour
     {
         private const float Padding = 0.25f;
+        private const float CrawlSpeedMultiplier = 0.65f;
+
+        [SerializeField] private BoxCollider2D crawlArea;
+        [SerializeField] private BoxCollider2D[] approaches = System.Array.Empty<BoxCollider2D>();
 
         private GateInteractable _gate;
         private PlayerActionAnimator _actions;
-        private Transform _player;
+        private PlayerMovementModifiers _movement;
+        private int _surfaceKey;
         private bool _crawling;
 
-        private void Awake() => _gate = GetComponent<GateInteractable>();
+        private void Awake()
+        {
+            _gate = GetComponent<GateInteractable>();
+            _surfaceKey = GetEntityId().GetHashCode();
+        }
 
         private void Update()
         {
@@ -23,27 +32,38 @@ namespace BreakoutIsle.Gameplay
             {
                 _actions = FindAnyObjectByType<PlayerActionAnimator>();
                 if (_actions == null) return;
-                _player = _actions.transform;
+                _movement = _actions.GetComponent<PlayerMovementModifiers>();
             }
-            var area = _gate.ClosedBounds;
-            area.Expand(Padding * 2f);
-            var position = (Vector2)_player.position;
-            var inside = _gate.IsOpen && area.size.sqrMagnitude > 0f &&
-                         position.x >= area.min.x && position.x <= area.max.x &&
-                         position.y >= area.min.y && position.y <= area.max.y;
-            if (inside && !_crawling)
-                _crawling = _actions.PlayLoop("crawl");
-            else if (!inside && _crawling)
+            var area = crawlArea != null ? crawlArea.bounds : _gate.ClosedBounds;
+            if (crawlArea == null) area.Expand(Padding * 2f);
+            var position = (Vector2)_actions.transform.position;
+            var inside = _gate.IsPassable && IsInCrawlArea(area, position);
+            if (!inside || !_actions.UpdateCrawl())
             {
-                _crawling = false;
-                if (_actions.CurrentAction == "crawl") _actions.StopAction();
+                EndCrawl();
+                return;
             }
+            if (_crawling) return;
+            _crawling = true;
+            if (_movement != null) _movement.SetSurface(_surfaceKey, CrawlSpeedMultiplier, water: false);
         }
 
-        private void OnDisable()
+        private void OnDisable() => EndCrawl();
+
+        private bool IsInCrawlArea(Bounds area, Vector2 position)
         {
-            if (_crawling && _actions != null && _actions.CurrentAction == "crawl") _actions.StopAction();
+            if (area.size.sqrMagnitude > 0f && area.Contains(position)) return true;
+            foreach (var approach in approaches)
+                if (approach != null && approach.bounds.Contains(position)) return true;
+            return false;
+        }
+
+        private void EndCrawl()
+        {
+            if (!_crawling) return;
             _crawling = false;
+            if (_movement != null) _movement.RemoveSurface(_surfaceKey);
+            if (_actions != null && _actions.CurrentAction == "crawl") _actions.StopAction();
         }
     }
 }

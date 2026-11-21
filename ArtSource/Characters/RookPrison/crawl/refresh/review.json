@@ -1,0 +1,122 @@
+{
+  "artSource": "host_image",
+  "tool": "OpenAI ImageGen",
+  "kind": "generated poses",
+  "rawSheet": "raw-sheet.png",
+  "sourceSha256": "cde2bcd71f6b477f201b073c118dc0cb5c9f9bc130641e128962d29de4d7d832",
+  "identityReference": "RookPrison/idle/idle.png and user Level 1 screenshot",
+  "runtimeSha256": "87b77f1600a9aac5a9e94ccd8dd3e85d21ee6a60fc6bc76c81f9bbf2b93655f3",
+  "review": "Reviewed all eight rows beside idle at 2x. Binary alpha, no clipped poses.",
+  "sourceToRuntimeScale": 0.155,
+  "mirroredDirections": {
+    "SW": "SE",
+    "W": "E",
+    "NW": "NE"
+  },
+  "poseSequence": [
+    0,
+    1,
+    1,
+    0,
+    2,
+    2
+  ],
+  "directionMeasurements": {
+    "S": {
+      "crawlWidthPx": [
+        26,
+        26
+      ],
+      "crawlHeightPx": [
+        29,
+        31
+      ],
+      "idleHeightPx": 49,
+      "uniquePoses": 3
+    },
+    "SW": {
+      "crawlWidthPx": [
+        30,
+        33
+      ],
+      "crawlHeightPx": [
+        28,
+        30
+      ],
+      "idleHeightPx": 52,
+      "uniquePoses": 3
+    },
+    "W": {
+      "crawlWidthPx": [
+        34,
+        35
+      ],
+      "crawlHeightPx": [
+        27,
+        28
+      ],
+      "idleHeightPx": 52,
+      "uniquePoses": 3
+    },
+    "NW": {
+      "crawlWidthPx": [
+        32,
+        34
+      ],
+      "crawlHeightPx": [
+        31,
+        32
+      ],
+      "idleHeightPx": 52,
+      "uniquePoses": 3
+    },
+    "N": {
+      "crawlWidthPx": [
+        23,
+        25
+      ],
+      "crawlHeightPx": [
+        35,
+        36
+      ],
+      "idleHeightPx": 51,
+      "uniquePoses": 3
+    },
+    "NE": {
+      "crawlWidthPx": [
+        32,
+        34
+      ],
+      "crawlHeightPx": [
+        31,
+        32
+      ],
+      "idleHeightPx": 51,
+      "uniquePoses": 3
+    },
+    "E": {
+      "crawlWidthPx": [
+        34,
+        35
+      ],
+      "crawlHeightPx": [
+        27,
+        28
+      ],
+      "idleHeightPx": 51,
+      "uniquePoses": 3
+    },
+    "SE": {
+      "crawlWidthPx": [
+        30,
+        33
+      ],
+      "crawlHeightPx": [
+        28,
+        30
+      ],
+      "idleHeightPx": 50,
+      "uniquePoses": 3
+    }
+  }
+}

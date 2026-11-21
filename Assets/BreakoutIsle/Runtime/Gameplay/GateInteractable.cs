@@ -15,8 +15,11 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private string persistentId;
         [SerializeField] private string objectiveId;
         [SerializeField] private string prompt = "Open gate";
+        [SerializeField] private string lockedMessage = "Lối này vẫn còn khóa.";
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Collider2D gateCollider;
+        [SerializeField] private SpriteRenderer linkedSpriteRenderer;
+        [SerializeField] private Collider2D linkedGateCollider;
         [SerializeField] private Sprite[] openFrames = Array.Empty<Sprite>();
         [SerializeField, Min(1)] private int framesPerSecond = 8;
         [SerializeField] private LevelSession session;
@@ -30,6 +33,8 @@ namespace BreakoutIsle.Gameplay
         public string Prompt => prompt;
         public string ObjectiveId => objectiveId;
         public bool IsOpen { get; private set; }
+        public bool IsPassable => IsOpen && (gateCollider == null || !gateCollider.enabled) &&
+                                  (linkedGateCollider == null || !linkedGateCollider.enabled);
         public Bounds ClosedBounds { get; private set; }
         public event Action<bool> OpenChanged;
 
@@ -42,7 +47,11 @@ namespace BreakoutIsle.Gameplay
         }
 
         private void OnEnable() => Subscribe();
-        private void OnDisable() => Unsubscribe();
+        private void OnDisable()
+        {
+            Unsubscribe();
+            if (_animation != null) ApplyVisual(IsOpen, false);
+        }
 
         private void Start()
         {
@@ -56,12 +65,17 @@ namespace BreakoutIsle.Gameplay
         public bool CanInteract(PlayerInteractor player) =>
             !openOnlyOnObjective && !IsOpen && player != null && player.Session != null;
 
-        public void Interact(PlayerInteractor player)
+        public bool Interact(PlayerInteractor player)
         {
-            if (!CanInteract(player)) return;
+            if (!CanInteract(player)) return false;
             // Completing the objective raises ObjectiveCompleted, which opens the gate via OnObjectiveCompleted.
-            if (player.Session.CompleteObjective(objectiveId) && !IsOpen)
-                SetOpen(true, true);
+            if (!player.Session.CompleteObjective(objectiveId))
+            {
+                player.Session.ShowMessage(lockedMessage);
+                return false;
+            }
+            if (!IsOpen) SetOpen(true, true);
+            return true;
         }
 
         public WorldEntityRecord CaptureWorldState() =>
@@ -113,17 +127,19 @@ namespace BreakoutIsle.Gameplay
 
         private void ApplyVisual(bool open, bool animate)
         {
-            if (gateCollider != null) gateCollider.enabled = !open;
             if (_animation != null)
             {
                 StopCoroutine(_animation);
                 _animation = null;
             }
-            if (spriteRenderer == null || openFrames == null || openFrames.Length == 0) return;
-            if (open && animate && isActiveAndEnabled && Application.isPlaying)
+            var hasFrames = spriteRenderer != null && openFrames != null && openFrames.Length > 0;
+            if (open && animate && hasFrames && openFrames.Length > 1 && isActiveAndEnabled && Application.isPlaying)
+            {
                 _animation = StartCoroutine(PlayOpen());
-            else
-                spriteRenderer.sprite = openFrames[open ? openFrames.Length - 1 : 0];
+                return;
+            }
+            if (hasFrames) ShowFrame(open ? openFrames.Length - 1 : 0);
+            SetBlockersEnabled(!open);
         }
 
         private IEnumerator PlayOpen()
@@ -131,10 +147,23 @@ namespace BreakoutIsle.Gameplay
             var wait = new WaitForSeconds(1f / Mathf.Max(1, framesPerSecond));
             for (var i = 0; i < openFrames.Length; i++)
             {
-                if (openFrames[i] != null) spriteRenderer.sprite = openFrames[i];
+                if (openFrames[i] != null) ShowFrame(i);
+                if (i == openFrames.Length - 1) SetBlockersEnabled(false);
                 yield return wait;
             }
             _animation = null;
+        }
+
+        private void ShowFrame(int index)
+        {
+            spriteRenderer.sprite = openFrames[index];
+            if (linkedSpriteRenderer != null) linkedSpriteRenderer.sprite = openFrames[index];
+        }
+
+        private void SetBlockersEnabled(bool blocked)
+        {
+            if (gateCollider != null) gateCollider.enabled = blocked;
+            if (linkedGateCollider != null) linkedGateCollider.enabled = blocked;
         }
     }
 }

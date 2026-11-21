@@ -16,6 +16,9 @@ namespace BreakoutIsle.Editor
         private const string TileRoot = Root + "/Tiles/Prison";
         private const string ObjectivePath = Root + "/Data/Level02_Objectives.asset";
         private const string CampaignPath = Root + "/Data/CampaignLevel02.asset";
+        private const string LevelProps = Root + "/Art/Environment/Prison/Props/Level02/";
+        private static readonly Vector2 YardGatePosition = new Vector2(37.5f, 13.5f);
+        private static readonly Vector2 YardExitPosition = new Vector2(39.4f, 13.5f);
         private static readonly Vector3Int[] Cardinal = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
 
         [MenuItem("Breakout Isle/Scenes/Build Level 02 Dining and Laundry")]
@@ -59,6 +62,7 @@ namespace BreakoutIsle.Editor
                 if (!walkable.Contains(neighbour) && neighbour.x >= 0 && neighbour.x <= 43 && neighbour.y >= 0 && neighbour.y <= 29)
                     wallMap.SetTile(neighbour, wall);
             }
+            PrisonMapEdges.Apply(wallMap, walkable.Contains, wall);
             floorMap.RefreshAllTiles();
             wallMap.RefreshAllTiles();
             EditorUtility.SetDirty(floorMap);
@@ -123,8 +127,8 @@ namespace BreakoutIsle.Editor
             camera.backgroundColor = new Color(0.07f, 0.08f, 0.10f);
             Set(cameraObject.GetComponent<PixelCameraFollow>(), "target", player.transform);
 
-            var guards = BuildCafeteriaAndLaundry(session, transition, guardController);
-            BuildPowerAndCameras(session, player);
+            var guards = BuildCafeteriaAndLaundry(session, transition, guardController, out var chestReveal);
+            BuildPowerAndCameras(session, player, chestReveal);
             var chaseRelay = sessionObject.AddComponent<GuardChaseSaveRelay>();
             Set(chaseRelay, "coordinator", coordinator);
             SetArray(chaseRelay, "guards", guards);
@@ -135,7 +139,7 @@ namespace BreakoutIsle.Editor
             actionAnimator.BindGameplayEvents(interactor, session, stealth, supportItems);
 
             BreakoutUiBuilder.BuildLevelHud(player, session, coordinator,
-                BreakoutUiBuilder.CreateLevel02MapLayout(new Vector2(39.4f, 13.5f)));
+                BreakoutUiBuilder.CreateLevel02MapLayout(YardExitPosition));
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
@@ -144,16 +148,27 @@ namespace BreakoutIsle.Editor
         }
 
         private static GuardBrain[] BuildCafeteriaAndLaundry(LevelSession session,
-            CampaignTransitionService transition, AnimatorController guardController)
+            CampaignTransitionService transition, AnimatorController guardController, out ChestPowerReveal chestReveal)
         {
-            MakeProp("Cafeteria Table A", "desk", new Vector2(7f, 9.5f), true);
-            MakeProp("Cafeteria Table B", "desk", new Vector2(11.5f, 9.5f), true);
-            MakeProp("Cafeteria Table C", "desk", new Vector2(16f, 9.5f), true);
-            var storageLocker = MakeProp("Cafeteria Storage Locker", "locker_closed", new Vector2(4f, 11f), true);
-            AddHidingSpot(storageLocker, "cafeteria-locker", new Vector2(5.2f, 10.6f));
+            var tableFootprint = new Vector2(2.65f, 0.9f);
+            MakeLevelProp("Cafeteria Table A", "dining_table", new Vector2(7f, 9.5f), tableFootprint);
+            MakeLevelProp("Cafeteria Table B", "dining_table", new Vector2(11.5f, 9.5f), tableFootprint);
+            MakeLevelProp("Cafeteria Table C", "dining_table", new Vector2(16f, 9.5f), tableFootprint);
+            var storageLocker = MakeProp("Cafeteria Storage Locker", "locker_closed", new Vector2(4f, 11.4f), true);
+            AddHidingSpot(storageLocker, "cafeteria-locker", new Vector2(4f, 10.55f),
+                new[] { SpriteAt(PropPath("locker_closed")), SpriteAt(PropPath("locker_open")) });
+
+            MakeLevelProp("Laundry Washer West", "washer", new Vector2(25.3f, 12.3f), new Vector2(1.1f, 0.6f));
+            MakeLevelProp("Folded Linen Shelf", "linen_shelf", new Vector2(27.85f, 12.3f), new Vector2(1.55f, 0.6f));
+            MakeLevelProp("Laundry Washer East", "washer", new Vector2(30.4f, 12.3f), new Vector2(1.1f, 0.6f));
+            LayThreshold("Engineering Hall Threshold", new Vector2(10.5f, 15.5f), 5);
+            LayThreshold("Laundry Threshold", new Vector2(22.25f, 8f), 4, vertical: true);
+            LayThreshold("Yard Gate Track", YardGatePosition, 3, vertical: true);
 
             var chestRoot = MakeProp("Power Revealed Chest", "chest_00", new Vector2(10.5f, 5.5f), false);
-            chestRoot.AddComponent<CircleCollider2D>().radius = 0.6f;
+            var chestCollider = chestRoot.AddComponent<CircleCollider2D>();
+            chestCollider.isTrigger = true;
+            chestCollider.radius = 0.6f;
             var chest = chestRoot.AddComponent<AnimatedQuestChest>();
             Set(chest, "persistentId", "laundry-yard-key-chest");
             Set(chest, "objectiveId", "yard_gate_key_found");
@@ -161,27 +176,39 @@ namespace BreakoutIsle.Editor
             Set(chest, "session", session);
             Set(chest, "spriteRenderer", chestRoot.GetComponent<SpriteRenderer>());
             SetArray(chest, "openFrames", LoadPropFrames("chest_"));
-            var chestReveal = chestRoot.AddComponent<ChestPowerReveal>();
+            var recess = MakeLevelProp("Cafeteria Storage Recess", "chest_recess", new Vector2(10.5f, 5.38f));
+            recess.GetComponent<YSortRenderer>().enabled = false;
+            var recessRenderer = recess.GetComponent<SpriteRenderer>();
+            recessRenderer.sortingLayerName = "Ground";
+            recessRenderer.sortingOrder = 24;
+            var lockedChest = MakeProp("Chest Behind Locked Recess", "chest_00", chestRoot.transform.position, false);
+            lockedChest.GetComponent<SpriteRenderer>().color = new Color(0.37f, 0.44f, 0.56f);
+            var recessLight = MakePracticalLight("Unlocked Recess Indicator", new Vector2(11.14f, 6.48f), 0.49f,
+                0.8f, new Color(0.43f, 0.94f, 0.77f));
+            recessLight.gameObject.SetActive(false);
+            chestReveal = recess.AddComponent<ChestPowerReveal>();
             SetArray(chestReveal, "objectsRevealedWhenUnpowered", new[] { chestRoot });
+            SetArray(chestReveal, "objectsHiddenWhenUnpowered", new[] { lockedChest });
+            Set(chestReveal, "revealIndicator", recessLight.gameObject);
 
             var laundryCart = MakeProp("Laundry Hiding Cart", "laundry_cart_00", new Vector2(29.5f, 8.7f), true);
-            AddHidingSpot(laundryCart, "laundry-cart-hide", new Vector2(30.8f, 9f));
+            laundryCart.GetComponent<BoxCollider2D>().size = new Vector2(1.65f, 0.7f);
+            AddHidingSpot(laundryCart, "laundry-cart-hide", new Vector2(29.5f, 7.72f), LoadPropFrames("laundry_cart_"));
             var laundryKey = MakeIconObject("Laundry Chest Key", SpriteAt(Root + "/Art/UI/Icons/brass_key.png"), new Vector2(27f, 5f));
             AddQuestPickup(laundryKey, "laundry-chest-key", "laundry_chest_key", "laundry_chest_key_found", "Nhặt chìa khóa hòm");
 
             AddSupportPickup(MakeIconObject("Cafeteria Stone", SpriteAt(Root + "/Art/UI/Icons/stone.png"), new Vector2(5f, 5f)), "cafeteria-stone", "stone");
             AddSupportPickup(MakeIconObject("Laundry Tin Can", SpriteAt(Root + "/Art/UI/Icons/tin_can.png"), new Vector2(34f, 4f)), "laundry-tin-can", "tin_can");
 
-            var gate = MakeGate("Yard Gate", new Vector2(37.7f, 13.5f), "yard_gate_opened", false, session);
+            MakeGate("Yard Gate - Key Required", YardGatePosition, session);
             var exit = new GameObject("Exit Passage - Level 03 Yard");
             exit.layer = LayerMask.NameToLayer("Interactable");
-            exit.transform.position = new Vector2(39.4f, 13.5f);
+            exit.transform.position = YardExitPosition;
             var exitCollider = exit.AddComponent<BoxCollider2D>();
             exitCollider.isTrigger = true;
             exitCollider.size = new Vector2(0.8f, 2.5f);
             var exitTrigger = exit.AddComponent<CampaignExitTrigger>();
             Set(exitTrigger, "transitionService", transition);
-            gate.name = "Yard Gate - Key Required";
 
             var obstacleMask = (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding"));
             var guards = new[]
@@ -190,16 +217,15 @@ namespace BreakoutIsle.Editor
                 CreateGuard("Laundry Guard", new Vector2(25f, 5.5f), new[] { new Vector2(24f, 5.5f), new Vector2(34f, 5.5f), new Vector2(34f, 11.5f), new Vector2(24f, 11.5f) }, obstacleMask, guardController),
                 CreateGuard("Yard Watch", new Vector2(40f, 16.6f), new[] { new Vector2(39.4f, 16.6f), new Vector2(42f, 16.6f) }, obstacleMask, guardController)
             };
-            var exitMarker = new GameObject("Yard Exit Marker");
-            exitMarker.transform.position = new Vector2(39.4f, 13.5f);
-            var marker = exitMarker.AddComponent<SpriteRenderer>();
-            marker.sprite = SpriteAt(Root + "/Art/UI/Icons/boat_key.png");
-            marker.sortingLayerName = "Actors";
-            marker.sortingOrder = 20;
+            var sign = MakeLevelProp("Yard Exit Sign", "yard_exit_sign", YardExitPosition + Vector2.up * 0.35f);
+            sign.GetComponent<YSortRenderer>().enabled = false;
+            var marker = sign.GetComponent<SpriteRenderer>();
+            marker.sortingLayerName = "Ground";
+            marker.sortingOrder = 28;
             return guards;
         }
 
-        private static void BuildPowerAndCameras(LevelSession session, GameObject player)
+        private static void BuildPowerAndCameras(LevelSession session, GameObject player, ChestPowerReveal chestReveal)
         {
             var obstacleMask = (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding"));
             var mainLightObject = new GameObject("Cafeteria Power Light", typeof(Light2D));
@@ -212,41 +238,78 @@ namespace BreakoutIsle.Editor
             var lightConsumer = mainLightObject.AddComponent<LightPowerConsumer>();
             Set(lightConsumer, "targetLight", roomLight);
 
+            var cabinet = MakeLevelProp("Engineering Power Cabinet", "power_cabinet", new Vector2(5.25f, 21.2f),
+                new Vector2(2.05f, 0.65f));
             var breaker = MakeProp("Engineering Main Breaker", "breaker_00", new Vector2(5f, 21f), false);
             breaker.layer = LayerMask.NameToLayer("Interactable");
-            breaker.AddComponent<CircleCollider2D>().radius = 0.6f;
+            var powerTrigger = breaker.AddComponent<CircleCollider2D>();
+            powerTrigger.isTrigger = true;
+            powerTrigger.radius = 0.58f;
+            var powerFace = breaker.GetComponent<SpriteRenderer>();
+            Set(breaker.GetComponent<YSortRenderer>(), "orderOffset", 100);
+            cabinet.GetComponent<SpriteRenderer>().color = new Color(0.83f, 0.91f, 1f);
             var breakerVisual = breaker.AddComponent<PowerSwitchVisual>();
-            Set(breakerVisual, "spriteRenderer", breaker.GetComponent<SpriteRenderer>());
+            Set(breakerVisual, "spriteRenderer", powerFace);
             Set(breakerVisual, "poweredSprite", SpriteAt(PropPath("breaker_00")));
             Set(breakerVisual, "unpoweredSprite", SpriteAt(PropPath("breaker_03")));
+            LevelKit.ConfigurePrisonBreakerFrames(breakerVisual);
             var powerSwitch = breaker.AddComponent<PowerSwitchInteractable>();
             Set(powerSwitch, "persistentId", "engineering-breaker");
             Set(powerSwitch, "objectiveId", "power_cut");
             Set(powerSwitch, "prompt", "Gạt cần điện");
             Set(powerSwitch, "session", session);
-            SetArray(powerSwitch, "linkedConsumers", new MonoBehaviour[] { breakerVisual, lightConsumer, Object.FindAnyObjectByType<ChestPowerReveal>() });
+            SetArray(powerSwitch, "linkedConsumers", new MonoBehaviour[] { breakerVisual, lightConsumer, chestReveal });
             Set(powerSwitch, "baselinePowered", true);
 
-            var cameraA = CreateSecurityCamera("Cafeteria Security Camera", new Vector2(12f, 12.4f), 180f, obstacleMask, player.GetComponent<PlayerStealthState>());
-            var cameraB = CreateSecurityCamera("Laundry Security Camera", new Vector2(33.5f, 10.5f), 180f, obstacleMask, player.GetComponent<PlayerStealthState>());
+            var stealth = player.GetComponent<PlayerStealthState>();
+            var cameraA = CreateSecurityCamera("Cafeteria Security Camera", new Vector2(12.5f, 12.6f), obstacleMask, stealth);
+            var cameraB = CreateSecurityCamera("Laundry Security Camera", new Vector2(33.5f, 12.55f), obstacleMask, stealth);
             var cameraBreaker = MakeProp("Security Camera Cutoff", "breaker_00", new Vector2(32f, 3.5f), false);
             cameraBreaker.layer = LayerMask.NameToLayer("Interactable");
-            cameraBreaker.AddComponent<CircleCollider2D>().radius = 0.55f;
+            var cameraTrigger = cameraBreaker.AddComponent<CircleCollider2D>();
+            cameraTrigger.isTrigger = true;
+            cameraTrigger.radius = 0.55f;
             var cameraBreakerVisual = cameraBreaker.AddComponent<PowerSwitchVisual>();
             Set(cameraBreakerVisual, "spriteRenderer", cameraBreaker.GetComponent<SpriteRenderer>());
             Set(cameraBreakerVisual, "poweredSprite", SpriteAt(PropPath("breaker_00")));
             Set(cameraBreakerVisual, "unpoweredSprite", SpriteAt(PropPath("breaker_03")));
+            LevelKit.ConfigurePrisonBreakerFrames(cameraBreakerVisual);
             var cameraSwitch = cameraBreaker.AddComponent<PowerSwitchInteractable>();
             Set(cameraSwitch, "persistentId", "camera-cutoff");
             Set(cameraSwitch, "prompt", "Ngắt camera an ninh");
             Set(cameraSwitch, "session", session);
+            var cameraPlate = MakeProp("Camera Cutoff Pictogram", "camera_00", new Vector2(31.42f, 3.88f), false);
+            cameraPlate.transform.localScale = Vector3.one * 0.5f;
             SetArray(cameraSwitch, "linkedConsumers", new MonoBehaviour[] { cameraBreakerVisual, cameraA, cameraB });
             Set(cameraSwitch, "baselinePowered", true);
         }
 
-        private static SecurityCamera CreateSecurityCamera(string name, Vector2 position, float zRotation,
-            LayerMask obstacleMask, PlayerStealthState player) =>
-            LevelKit.SecurityCameraAt(name, position, zRotation, obstacleMask, player);
+        private static SecurityCamera CreateSecurityCamera(string name, Vector2 position,
+            LayerMask obstacleMask, PlayerStealthState player)
+        {
+            var camera = LevelKit.SecurityCameraAt(name, position, 180f, obstacleMask, player);
+            var original = camera.GetComponent<SpriteRenderer>();
+            var headObject = new GameObject("Rotating Camera Head");
+            headObject.transform.SetParent(camera.transform, false);
+            // This frame's lens is above-left of its foot pivot. Register the head to the optical origin.
+            var headRotation = Quaternion.Euler(0f, 0f, -53f);
+            var lensOffset = new Vector3(-1.03f, 0.78f);
+            headObject.transform.localRotation = headRotation;
+            headObject.transform.localPosition = -(headRotation * lensOffset) * 0.72f;
+            headObject.transform.localScale = Vector3.one * 0.72f;
+            var head = headObject.AddComponent<SpriteRenderer>();
+            head.sprite = original.sprite;
+            head.sortingLayerName = "Actors";
+            head.sortingOrder = 100;
+            original.enabled = false;
+            var mount = MakeLevelProp(name + " Fixed Mount", "camera_mount", position + Vector2.up * 0.48f);
+            mount.GetComponent<SpriteRenderer>().sortingOrder = -15;
+            mount.GetComponent<YSortRenderer>().enabled = false;
+            var status = MakePracticalLight(name + " Status Light", position, 0.24f, 0.48f, new Color(0.9f, 0.44f, 0.18f));
+            status.transform.SetParent(camera.transform, true);
+            Set(camera, "statusLight", status);
+            return camera;
+        }
 
         private static LevelObjectiveSet PrepareObjectives()
         {
@@ -270,14 +333,16 @@ namespace BreakoutIsle.Editor
             AddRoom(22, 2, 36, 13);
             AddRoom(8, 13, 12, 16);
             AddRoom(2, 16, 12, 27);
-            AddRoom(36, 10, 38, 17);
+            // A three-tile opening in the dividing wall matches the sliding gate.
+            AddRoom(36, 12, 37, 14);
             AddRoom(38, 10, 42, 17);
             foreach (var cell in cells)
             {
                 var x = cell.x;
                 var y = cell.y;
                 var tile = ((x * 11 + y * 5) % 13 == 0) ? scuffed : clean;
-                if (x >= 22 && x <= 36 && y <= 6) tile = damp;
+                if (x >= 22 && x <= 36 && (y <= 6 || x <= 23 && y <= 9)) tile = damp;
+                if (x >= 8 && x <= 12 && y >= 13 && y <= 15) tile = scuffed;
                 if ((x == 25 || x == 34) && y == 7) tile = drain;
                 if (x == 5 && y == 20) tile = warning;
                 map.SetTile(cell, tile);
@@ -295,20 +360,68 @@ namespace BreakoutIsle.Editor
 
         private static GameObject MakeProp(string name, string spriteName, Vector2 position, bool collider)
         {
+            return MakeProp(name, SpriteAt(PropPath(spriteName)), position, collider ? new Vector2(0.8f, 0.65f) : Vector2.zero);
+        }
+
+        private static GameObject MakeLevelProp(string name, string spriteName, Vector2 position, Vector2 footprint = default)
+        {
+            return MakeProp(name, LevelSprite(spriteName), position, footprint);
+        }
+
+        private static Sprite LevelSprite(string name)
+        {
+            var sprite = SpriteAt(LevelProps + name + ".png");
+            if (sprite == null) throw new System.InvalidOperationException("Missing Level 02 prop: " + name);
+            return sprite;
+        }
+
+        private static GameObject MakeProp(string name, Sprite sprite, Vector2 position, Vector2 footprint)
+        {
             var go = new GameObject(name);
             go.transform.position = position;
-            if (collider) go.layer = LayerMask.NameToLayer("Vision");
             var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = SpriteAt(PropPath(spriteName));
+            renderer.sprite = sprite;
             renderer.sortingLayerName = "Actors";
             go.AddComponent<YSortRenderer>();
-            if (collider)
+            if (footprint != Vector2.zero)
             {
+                go.layer = LayerMask.NameToLayer("Vision");
                 var solid = go.AddComponent<BoxCollider2D>();
-                solid.size = new Vector2(0.8f, 0.65f);
-                solid.offset = new Vector2(0f, 0.32f);
+                solid.size = footprint;
+                solid.offset = Vector2.up * (footprint.y * 0.5f);
             }
             return go;
+        }
+
+        private static void LayThreshold(string name, Vector2 center, int tileCount, bool vertical = false)
+        {
+            var root = new GameObject(name);
+            root.transform.position = center;
+            var sprite = LevelSprite("lintel_strip");
+            for (var i = 0; i < tileCount; i++)
+            {
+                var strip = new GameObject("Metal threshold segment", typeof(SpriteRenderer));
+                strip.transform.SetParent(root.transform, false);
+                var offset = i - (tileCount - 1) * 0.5f;
+                strip.transform.localPosition = (vertical ? Vector3.up : Vector3.right) * offset;
+                if (vertical) strip.transform.localRotation = Quaternion.Euler(0f, 0f, 90f);
+                var renderer = strip.GetComponent<SpriteRenderer>();
+                renderer.sprite = sprite;
+                renderer.sortingLayerName = "Ground";
+                renderer.sortingOrder = 20;
+            }
+        }
+
+        private static Light2D MakePracticalLight(string name, Vector2 position, float range, float intensity, Color color)
+        {
+            var go = new GameObject(name, typeof(Light2D));
+            go.transform.position = position;
+            var light = go.GetComponent<Light2D>();
+            light.lightType = Light2D.LightType.Point;
+            light.pointLightOuterRadius = range;
+            light.intensity = intensity;
+            light.color = color;
+            return light;
         }
 
         private static GameObject MakeIconObject(string name, Sprite sprite, Vector2 position)
@@ -342,7 +455,7 @@ namespace BreakoutIsle.Editor
             Set(pickup, "prompt", "Nhặt " + (itemId == "stone" ? "hòn đá" : "lon rỗng"));
         }
 
-        private static void AddHidingSpot(GameObject go, string stableId, Vector2 exitPosition)
+        private static void AddHidingSpot(GameObject go, string stableId, Vector2 exitPosition, Sprite[] transitionFrames)
         {
             go.layer = LayerMask.NameToLayer("Hiding");
             var hiding = go.AddComponent<HidingSpot>();
@@ -350,30 +463,35 @@ namespace BreakoutIsle.Editor
             trigger.isTrigger = true;
             trigger.size = new Vector2(1f, 1f);
             var exit = new GameObject("Safe Hiding Exit");
+            exit.transform.SetParent(go.transform, false);
             exit.transform.position = exitPosition;
             var serialized = new SerializedObject(hiding);
             serialized.FindProperty("persistentId").stringValue = stableId;
             serialized.FindProperty("exitPoint").objectReferenceValue = exit.transform;
             serialized.ApplyModifiedPropertiesWithoutUndo();
+            SetArray(hiding, "transitionFrames", transitionFrames);
         }
 
-        private static GateInteractable MakeGate(string name, Vector2 position, string objectiveId, bool objectiveControlled, LevelSession session)
+        private static GateInteractable MakeGate(string name, Vector2 position, LevelSession session)
         {
-            var go = MakeProp(name, "gate_00", position, true);
+            var frames = new[]
+            {
+                LevelSprite("yard_gate_00"), LevelSprite("yard_gate_01"),
+                LevelSprite("yard_gate_02"), LevelSprite("yard_gate_03")
+            };
+            var go = MakeProp(name, frames[0], position, new Vector2(0.78f, 3.16f));
             var renderer = go.GetComponent<SpriteRenderer>();
-            var collider = go.GetComponent<Collider2D>();
-            var box = (BoxCollider2D)collider;
-            box.size = new Vector2(0.75f, 3.2f);
-            box.offset = new Vector2(0f, 0.35f);
+            var collider = go.GetComponent<BoxCollider2D>();
+            collider.offset = Vector2.zero;
             var gate = go.AddComponent<GateInteractable>();
             Set(gate, "persistentId", "prison-02-yard-gate");
-            Set(gate, "objectiveId", objectiveId);
+            Set(gate, "objectiveId", "yard_gate_opened");
             Set(gate, "prompt", "Dùng chìa khóa mở cổng sân");
+            Set(gate, "lockedMessage", "Cần chìa khóa cổng sân trong hòm nhà ăn.");
             Set(gate, "spriteRenderer", renderer);
             Set(gate, "gateCollider", collider);
             Set(gate, "session", session);
-            Set(gate, "openOnlyOnObjective", objectiveControlled);
-            SetArray(gate, "openFrames", LoadPropFrames("gate_"));
+            SetArray(gate, "openFrames", frames);
             return gate;
         }
 

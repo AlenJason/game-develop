@@ -95,5 +95,42 @@ namespace BreakoutIsle.Tests
                 Object.DestroyImmediate(player);
             }
         }
+
+        [Test]
+        public void HidingEntranceIgnoresPlayerStandingOnExitPointButHonorsOtherBlockers()
+        {
+            var player = new GameObject("Player on hiding exit", typeof(PlayerStealthState), typeof(PlayerInteractor));
+            var locker = new GameObject("Hiding spot", typeof(HidingSpot));
+            var blocker = new GameObject("Exit blocker", typeof(CircleCollider2D));
+            try
+            {
+                player.transform.position = new Vector2(100f, 100f);
+                player.AddComponent<CircleCollider2D>().radius = 0.22f;
+                var playerChild = new GameObject("Player child collider", typeof(CircleCollider2D));
+                playerChild.transform.SetParent(player.transform, false);
+                locker.transform.position = new Vector2(100f, 101f);
+                var exit = new GameObject("Exit point").transform;
+                exit.SetParent(locker.transform, false);
+                exit.position = player.transform.position;
+                blocker.transform.position = player.transform.position;
+                blocker.SetActive(false);
+                var spot = locker.GetComponent<HidingSpot>();
+                typeof(HidingSpot).GetField("exitPoint", BindingFlags.Instance | BindingFlags.NonPublic)
+                    .SetValue(spot, exit);
+                var interactor = player.GetComponent<PlayerInteractor>();
+                Physics2D.SyncTransforms();
+
+                Assert.That(spot.CanInteract(interactor), Is.True);
+                blocker.SetActive(true);
+                Physics2D.SyncTransforms();
+                Assert.That(spot.CanInteract(interactor), Is.False);
+            }
+            finally
+            {
+                Object.DestroyImmediate(blocker);
+                Object.DestroyImmediate(locker);
+                Object.DestroyImmediate(player);
+            }
+        }
     }
 }

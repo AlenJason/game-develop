@@ -25,7 +25,7 @@ MonoBehaviour:
     consumeRequiredItem: 0
     rewardQuestItemId: wire_cutters
   - id: tower_power_a_off
-    description: "G\u1EA1t c\u1EA7n \u0111i\u1EC7n t\u1EAFt \u0111\xE8n pha th\xE1p canh A"
+    description: "T\u1EAFt \u0111\xE8n pha A \u1EDF nh\xE0 m\xE1y \u0111i\u1EC7n"
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
@@ -35,7 +35,7 @@ MonoBehaviour:
     consumeRequiredItem: 0
     rewardQuestItemId: 
   - id: tower_power_b_off
-    description: "G\u1EA1t c\u1EA7n \u0111i\u1EC7n t\u1EAFt \u0111\xE8n pha th\xE1p canh B"
+    description: "T\u1EAFt \u0111\xE8n pha B \u1EDF x\u01B0\u1EDFng m\u1ED9c"
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1

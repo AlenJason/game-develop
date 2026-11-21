@@ -561,6 +561,8 @@ namespace BreakoutIsle.Editor
             Set(visual, "spriteRenderer", go.GetComponent<SpriteRenderer>());
             Set(visual, "poweredSprite", SpriteAt(PropPath(theme, poweredSprite)));
             Set(visual, "unpoweredSprite", SpriteAt(PropPath(theme, unpoweredSprite)));
+            if (theme == "Prison" && poweredSprite == "breaker_00" && unpoweredSprite == "breaker_03")
+                ConfigurePrisonBreakerFrames(visual);
             var power = go.AddComponent<PowerSwitchInteractable>();
             Set(power, "persistentId", stableId);
             Set(power, "objectiveId", objectiveId);
@@ -571,6 +573,12 @@ namespace BreakoutIsle.Editor
             SetArray(power, "linkedConsumers", all.ToArray());
             Set(power, "baselinePowered", true);
             return power;
+        }
+
+        public static void ConfigurePrisonBreakerFrames(PowerSwitchVisual visual)
+        {
+            Set(visual, "transitionEarly", SpriteAt(PropPath("Prison", "breaker_01")));
+            Set(visual, "transitionLate", SpriteAt(PropPath("Prison", "breaker_02")));
         }
 
         /// <summary>Wall-mounted security camera (Prison camera sprite) that sweeps and reports the player to guards.

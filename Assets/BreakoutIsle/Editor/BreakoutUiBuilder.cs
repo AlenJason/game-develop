@@ -78,6 +78,7 @@ namespace BreakoutIsle.Editor
 
         public static LevelMapLayout CreateLevel02MapLayout(Vector2 exitPosition)
         {
+            var corridor = new Color(0.48f, 0.52f, 0.57f);
             return new LevelMapLayout
             {
                 levelTitle = "NHÀ TÙ · MÀN 02/10",
@@ -90,10 +91,13 @@ namespace BreakoutIsle.Editor
                 fullMapContentSize = new Vector2(154f, 95.3f),
                 regions = new[]
                 {
-                    new LevelMapRegion("Cafeteria", new Rect(2f, 2f, 16f, 11f), new Color(0.88f, 0.58f, 0.28f), "NHÀ ĂN"),
-                    new LevelMapRegion("Laundry", new Rect(21f, 2f, 15f, 11f), new Color(0.46f, 0.64f, 0.69f), "GIẶT"),
-                    new LevelMapRegion("Engineering", new Rect(2f, 16f, 9f, 11f), new Color(0.54f, 0.63f, 0.48f), "CƠ KHÍ"),
-                    new LevelMapRegion("Yard approach", new Rect(30f, 8f, 13f, 10f), new Color(0.78f, 0.70f, 0.45f), "LỐI RA")
+                    new LevelMapRegion("Engineering hall", new Rect(8f, 13.5f, 5f, 3f), corridor),
+                    new LevelMapRegion("Laundry passage", new Rect(18.5f, 6f, 4f, 4f), corridor),
+                    new LevelMapRegion("Yard gate passage", new Rect(36.5f, 12f, 2f, 3f), corridor),
+                    new LevelMapRegion("Cafeteria", new Rect(2f, 2f, 17f, 12f), new Color(0.88f, 0.58f, 0.28f), "NHÀ ĂN"),
+                    new LevelMapRegion("Laundry", new Rect(22f, 2f, 15f, 12f), new Color(0.46f, 0.64f, 0.69f), "GIẶT"),
+                    new LevelMapRegion("Engineering", new Rect(2f, 16f, 11f, 12f), new Color(0.54f, 0.63f, 0.48f), "CƠ KHÍ"),
+                    new LevelMapRegion("Yard approach", new Rect(38f, 10f, 5f, 8f), new Color(0.78f, 0.70f, 0.45f))
                 },
                 markers = new[]
                 {
@@ -367,7 +371,7 @@ namespace BreakoutIsle.Editor
             system.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
         }
 
-        public static LevelMapLayout CreateLevel01MapLayout()
+        public static LevelMapLayout CreateLevel01MapLayout(Vector2? exitPosition = null)
         {
             var layout = new LevelMapLayout
             {
@@ -377,22 +381,21 @@ namespace BreakoutIsle.Editor
                 worldBounds = new Rect(2f, 2f, 36f, 20f),
                 regions = new[]
                 {
-                    new LevelMapRegion("Cell block", new Rect(2, 2, 6, 7), new Color(0.95f, 0.63f, 0.25f), "BUỒNG"),
-                    new LevelMapRegion("Vent route", new Rect(9, 2, 9, 5), new Color(0.42f, 0.57f, 0.67f), "ỐNG GIÓ"),
-                    new LevelMapRegion("Main corridor", new Rect(8, 7, 18, 2), new Color(0.63f, 0.70f, 0.72f), "HÀNH LANG"),
-                    new LevelMapRegion("West corridor", new Rect(20, 6, 4, 3), new Color(0.63f, 0.70f, 0.72f)),
-                    new LevelMapRegion("Guard office", new Rect(23, 10, 11, 7), new Color(0.48f, 0.58f, 0.63f), "VĂN PHÒNG"),
-                    new LevelMapRegion("Exit wing", new Rect(33, 12, 5, 2), new Color(0.84f, 0.68f, 0.37f), "CỬA RA")
+                    new LevelMapRegion("Cell block", new Rect(2, 2, 7, 8), new Color(0.95f, 0.63f, 0.25f), "BUỒNG"),
+                    new LevelMapRegion("Vent entry", new Rect(7, 10, 2, 1), new Color(0.62f, 0.78f, 0.83f)),
+                    new LevelMapRegion("Vent duct", new Rect(7, 11, 13, 1), new Color(0.62f, 0.78f, 0.83f)),
+                    new LevelMapRegion("Vent outlet", new Rect(18, 10, 2, 1), new Color(0.62f, 0.78f, 0.83f)),
+                    new LevelMapRegion("Dark route", new Rect(10, 2, 9, 5), new Color(0.42f, 0.57f, 0.67f), "LỐI TỐI"),
+                    new LevelMapRegion("Main corridor", new Rect(10, 7, 17, 3), new Color(0.63f, 0.70f, 0.72f), "HÀNH LANG"),
+                    new LevelMapRegion("West corridor", new Rect(20, 6, 4, 1), new Color(0.63f, 0.70f, 0.72f)),
+                    new LevelMapRegion("Guard office", new Rect(23, 10, 12, 8), new Color(0.48f, 0.58f, 0.63f), "VĂN PHÒNG"),
+                    new LevelMapRegion("Exit wing", new Rect(35, 12, 3, 3), new Color(0.84f, 0.68f, 0.37f), "CỬA RA")
+                },
+                markers = new[]
+                {
+                    new LevelMapMarker("Exit marker", exitPosition ?? new Vector2(37.8f, 13.5f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
                 }
             };
-
-            var gate = UnityEngine.Object.FindObjectOfType<GateInteractable>(true);
-            var exitObject = gate != null ? gate.gameObject : GameObject.Find("Prison Exit");
-            if (exitObject != null)
-                layout.markers = new[]
-                {
-                    new LevelMapMarker("Exit marker", exitObject.transform.position, new Color(1f, 0.48f, 0.27f), "RA", 10f)
-                };
             return layout;
         }
 

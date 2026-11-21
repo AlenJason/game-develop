@@ -52,19 +52,19 @@ namespace BreakoutIsle.Gameplay
             return string.IsNullOrWhiteSpace(objectiveId) || _powered;
         }
 
-        public void Interact(PlayerInteractor player)
+        public bool Interact(PlayerInteractor player)
         {
-            if (!CanInteract(player)) return;
+            if (!CanInteract(player)) return false;
             var nextPowered = !_powered;
             try
             {
-                ApplyTargets(nextPowered);
+                ApplyTargets(nextPowered, animate: true);
             }
             catch (Exception exception)
             {
                 Debug.LogException(exception, this);
                 player.Session.ShowMessage("Công tắc bị kẹt, hãy thử lại.");
-                return;
+                return false;
             }
 
             if (!nextPowered && !string.IsNullOrWhiteSpace(objectiveId) &&
@@ -72,10 +72,11 @@ namespace BreakoutIsle.Gameplay
             {
                 ApplyTargets(_powered);
                 player.Session.ShowMessage("Chưa đủ điều kiện thao tác công tắc.");
-                return;
+                return false;
             }
 
             _powered = nextPowered;
+            return true;
         }
 
         public WorldEntityRecord CaptureWorldState() => new WorldEntityRecord
@@ -114,13 +115,19 @@ namespace BreakoutIsle.Gameplay
             return true;
         }
 
-        private void ApplyTargets(bool powered)
+        private void ApplyTargets(bool powered, bool animate = false)
         {
             var previous = new bool[_consumers.Count];
             for (var i = 0; i < _consumers.Count; i++) previous[i] = _consumers[i].IsPowered;
             try
             {
-                foreach (var consumer in _consumers) consumer.SetPowered(powered);
+                foreach (var consumer in _consumers)
+                {
+                    if (animate && consumer is PowerSwitchVisual visual)
+                        visual.SetPowered(powered, animate: true);
+                    else
+                        consumer.SetPowered(powered);
+                }
             }
             catch
             {
