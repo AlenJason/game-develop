@@ -107,6 +107,7 @@ namespace BreakoutIsle.Gameplay
 
             _interact.performed += OnInteract;
             _sneak.performed += OnSneak;
+            _sprint.started += OnSprintStarted;
             _throw.started += OnThrowStarted;
             _throw.canceled += OnThrowCanceled;
             _pause.performed += OnPause;
@@ -129,6 +130,7 @@ namespace BreakoutIsle.Gameplay
 
             _interact.performed -= OnInteract;
             _sneak.performed -= OnSneak;
+            _sprint.started -= OnSprintStarted;
             _throw.started -= OnThrowStarted;
             _throw.canceled -= OnThrowCanceled;
             _pause.performed -= OnPause;
@@ -154,7 +156,13 @@ namespace BreakoutIsle.Gameplay
         }
 
         private void OnInteract(InputAction.CallbackContext _) { if (!GameplayInputBlocked) InteractPressed?.Invoke(); }
-        private void OnSneak(InputAction.CallbackContext _) { if (!GameplayInputBlocked) _sneakToggled = !_sneakToggled; }
+        private void OnSneak(InputAction.CallbackContext _) { if (!GameplayInputBlocked) _sneakToggled = NextSneak(_sneakToggled, sneakPressed: true, sprintPressed: false); }
+        private void OnSprintStarted(InputAction.CallbackContext _) { if (!GameplayInputBlocked) _sneakToggled = NextSneak(_sneakToggled, sneakPressed: false, sprintPressed: true); }
+
+        /// <summary>Ctrl toggles sneaking; Shift while sneaking breaks into a run, and letting go walks normally (sneak stays
+        /// off until Ctrl again).</summary>
+        public static bool NextSneak(bool sneaking, bool sneakPressed, bool sprintPressed) =>
+            !sprintPressed && (sneakPressed ? !sneaking : sneaking);
         private void OnPause(InputAction.CallbackContext _) => PausePressed?.Invoke();
         private void OnObjectives(InputAction.CallbackContext _) => ObjectivesPressed?.Invoke();
 

@@ -64,6 +64,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 6.9: Vẽ lại tủ cầu dao `plant_breaker_on/off` cùng chất liệu tường trạm điện (thép xanh xám, ron cửa tủ, nhãn sọc cảnh báo, cần đỏ lên/xuống, đèn xanh/tắt). Files: `Tools/draw_power_walls.py`, `Art/Environment/City/Props/plant_breaker_*.png`
   - [x] Task 6.10: Người bán thịt đứng trước tiệm; miếng thịt trên quầy chỉ lấy được khi đi nhẹ (ăn trộm), không thì báo; Ctrl bật/tắt đi nhẹ thay vì giữ. Files: `Runtime/Gameplay/PlayerInputReader.cs`, `Runtime/Gameplay/SupportItemPickup.cs`, `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [x] Task 6.11: Sửa không bấm được miếng thịt: quầy chắn tia tương tác → điểm bấm ở mép trước quầy, hình thịt vẫn trên mặt quầy; test không vật cản. Files: `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/Level09LayoutTests.cs`
+  - [x] Task 6.12: Đang đi nhẹ bấm Shift thì chạy, nhả Shift đi bộ thường (Shift tắt đi nhẹ). Files: `Runtime/Gameplay/PlayerInputReader.cs`, `Tests/EditMode/PlayerInputAssetTests.cs`
   - [ ] Checkpoint 6: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro

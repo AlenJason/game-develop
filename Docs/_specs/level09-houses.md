@@ -113,7 +113,8 @@ tảng thịt, cờ giá) ở hàng ô trên cùng của R3; miếng thịt nh�
 **Người bán thịt** (dân thường `Butcher`) đứng trước cửa tiệm cạnh quầy. Miếng thịt là **đồ ăn trộm**: chỉ lấy được
 khi đang **đi nhẹ**; bấm E khi đi thường thì không lấy được và hiện "Người bán đang để ý — bấm Ctrl đi nhẹ rồi mới lén
 lấy." (người bán phát hiện / hô hoán: làm sau). **Ctrl giờ là công tắc**: bấm một lần bật đi nhẹ, bấm lại đi thường
-(áp dụng cho mọi màn; HUD vẫn hiện "ĐI NHẸ").
+(áp dụng cho mọi màn; HUD vẫn hiện "ĐI NHẸ"). Đang đi nhẹ mà **bấm Shift thì tắt đi nhẹ và chạy**; nhả Shift là đi bộ
+thường (muốn đi nhẹ lại thì bấm Ctrl).
 
 ## Trạm điện (góp ý duyệt)
 
