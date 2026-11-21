@@ -149,6 +149,29 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void BuiltScene_HarborPassLiesOnTheRecordsDesk_TakenFromItsFrontEdge()
+        {
+            WithScene(scene =>
+            {
+                var all = scene.GetRootGameObjects();
+                var pass = all.FirstOrDefault(g => g.name == "Harbor Pass");
+                var desk = all.FirstOrDefault(g => g.name == "Records Desk");
+                Assert.That(pass != null && desk != null, Is.True, "pass or desk missing");
+                var look = new UnityEditor.SerializedObject(pass.GetComponent<Gameplay.QuestPickup>())
+                    .FindProperty("spriteRenderer").objectReferenceValue as SpriteRenderer;
+                Assert.That(look, Is.Not.Null);
+                var top = desk.GetComponent<SpriteRenderer>().bounds;
+                Assert.That(look.transform.position.y, Is.GreaterThan(desk.transform.position.y + 0.8f), "the pass is not on the desk top");
+                Assert.That(top.Contains(new Vector3(look.transform.position.x, look.transform.position.y, top.center.z)), Is.True);
+                Physics2D.SyncTransforms();
+                var from = (Vector2)pass.transform.position + Vector2.down;
+                var blocked = Physics2D.RaycastAll(from, Vector2.up, 1f)
+                    .Any(h => !h.collider.isTrigger && !h.collider.transform.IsChildOf(pass.transform));
+                Assert.That(blocked, Is.False, "the desk blocks the pass from the interactor");
+            });
+        }
+
+        [Test]
         public void BuiltScene_HasSixPoliceOneDogFiveCivilians_PatrollingRoomCells()
         {
             WithScene(scene =>

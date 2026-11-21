@@ -535,7 +535,7 @@ namespace BreakoutIsle.QA
             new Go(V(74.9f, 20.9f)),
             new Go(V(76.6f, 20.9f), label: "băng qua đồn"),
             new Go(V(78.6f, 20.9f), label: "vào phòng hồ sơ"),
-            new Go(V(80.5f, 20.8f), label: "tới bàn hồ sơ"),
+            new Go(V(79.75f, 21.7f), label: "tới bàn hồ sơ"),
             new Interact("port_pass_found", "lấy thẻ cảng"),
             new Mark("after-pass"),
             new Go(V(76.6f, 20.9f), label: "ra lại đồn"),

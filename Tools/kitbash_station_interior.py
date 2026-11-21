@@ -384,6 +384,28 @@ def holding_cell_bars():
     return h
 
 
+def holding_cell_side():
+    """Vách song sắt cạnh tây buồng tạm giam, nhìn nghiêng 32×160: chạy sâu 67 px (2.1 ô) từ góc trước lên tường bắc.
+    Mỗi song đặt lùi 7 px nên chồng thành một cột; đầu bịt từng song sáng lên thành nhịp, dầm trên + ray chân + 2 thanh
+    ngang chạy dọc theo chiều sâu; khớp chiều cao `holding_cell_bars` (song 72 px, dầm 7 px)."""
+    h, base = prop_canvas(32, 160)
+    depth = 67
+    st = tex(CONC, STEEL, 0.45)
+    for k in range(depth, -1, -7):                                  # sau ra trước: song gần đè song xa
+        foot = base - k
+        h.part(h.rect(13, foot - 66, 16, foot - 5), flat(STEEL), lambda x, y: (1.35, 1.08, 0.85, 0.58)[x - 13])
+        for x in range(13, 17):
+            h.put(x, foot - 66, lit(STEEL, 1.5))                    # đầu bịt
+            h.put(x, foot - 5, lit(STEEL, 0.45))                    # chân song chạm ray
+    for off in (46, 24):                                            # thanh ngang chạy theo chiều sâu
+        h.part(rbox(11, base - depth - off - 1, 18, base - off + 1, 1), st, lambda x, y: 1.05 if x < 15 else 0.75)
+    h.part(rbox(11, base - depth - 6, 18, base, 1), flat(mul(STEEL, 0.9)), lambda x, y: 1.0 if x < 15 else 0.7)   # ray chân
+    h.part(rbox(10, base - depth - 79, 19, base - 69, 1), st, lambda x, y: 1.15 if x < 15 else 0.72)            # dầm trên
+    for y in range(base - depth - 76, base - 70, 14):
+        h.put(12, y, lit(STEEL, 1.4))                               # bu lông dầm
+    return h
+
+
 def cell_cot():
     """Giường sắt 64×96 (đặt dọc): khung ống thép có trụ 4 góc, nệm mỏng bo tròn, chăn xám nhàu (nếp gợn), gối lõm."""
     h, base = prop_canvas(64, 96)
@@ -633,7 +655,7 @@ def paint_faces():
 
 
 FLOOR_PROPS = [station_counter, station_bench, water_cooler, filing_cabinet, staff_locker, pc_desk, office_chair,
-               holding_cell_bars, cell_cot, archive_shelf, evidence_cage, potted_plant, waste_bin]
+               holding_cell_bars, holding_cell_side, cell_cot, archive_shelf, evidence_cage, potted_plant, waste_bin]
 WALL_PROPS = [notice_board, wall_clock]
 
 
@@ -666,6 +688,7 @@ def preview(images):
                      ("holding_cell_bars", 478)):
         put(name, cx, 160)
     put("cell_cot", 478, 150)
+    put("holding_cell_side", 432, 160)
     put("holding_cell_bars", 478, 160)
     for name, cx in (("potted_plant", 22), ("water_cooler", 56), ("station_bench", 120), ("pc_desk", 214),
                      ("waste_bin", 262), ("office_chair", 300), ("station_counter", 394)):

@@ -411,18 +411,7 @@ namespace BreakoutIsle.Editor
             var meat = kit.SupportPickup("Alley Meat", "meat", new Vector2(17.4f, 6.05f), "city-09-meat-alley");
             LevelKit.Set(meat, "requiresSneak", true);                            // stolen from under the butcher's nose: sneak (Ctrl) to take it
             LevelKit.Set(meat, "prompt", "Lén lấy miếng thịt (đi nhẹ)");
-            var meatLook = meat.GetComponent<SpriteRenderer>();
-            var onStall = new GameObject("Meat on stall");
-            onStall.transform.SetParent(meat.transform, false);
-            onStall.transform.localPosition = new Vector3(0f, 0.7f, 0f);
-            var onStallSprite = onStall.AddComponent<SpriteRenderer>();
-            onStallSprite.sprite = meatLook.sprite;
-            onStallSprite.sortingLayerName = meatLook.sortingLayerName;
-            var sort = onStall.AddComponent<YSortRenderer>();
-            LevelKit.Set(sort, "orderOffset", 100);                     // drawn on the stall top, in front of it
-            UnityEngine.Object.DestroyImmediate(meat.GetComponent<YSortRenderer>());
-            UnityEngine.Object.DestroyImmediate(meatLook);
-            LevelKit.Set(meat, "spriteRenderer", onStallSprite);
+            ShowOnTop(meat, "Meat on stall", 0.7f);
             kit.Civilian("Butcher", new Vector2(19.6f, 6.5f), "Civilian02", new[] { Vector2.down, Vector2.left, Vector2.right });
             Lamp(kit, "Alley Lamp", new Vector2(26.8f, 3.6f));          // east end, outside the shadow
 
@@ -446,9 +435,8 @@ namespace BreakoutIsle.Editor
             Furnish(kit, "Station Files", "filing_cabinet", new Vector2(73.6f, 25.1f), new Vector2(1.0f, 0.4f));
             Furnish(kit, "Holding Cell Bars", "holding_cell_bars", new Vector2(75.55f, 23.0f), new Vector2(2.95f, 0.3f));
             Furnish(kit, "Holding Cell Cot", "cell_cot", new Vector2(76.0f, 23.45f));
-            var cellSide = new GameObject("Holding Cell Side");      // closes the cell between the bars and the cabinet
-            cellSide.transform.position = new Vector3(74.1f, 24.1f, 0f);
-            cellSide.AddComponent<BoxCollider2D>().size = new Vector2(0.2f, 2.1f);
+            // West side bars run from the front corner back to the north wall, so the cell is closed on every side.
+            Solid(kit, "Holding Cell Side", "holding_cell_side", new Vector2(74.15f, 23.0f), new Vector2(0.25f, 2.1f), new Vector2(0f, 1.05f));
             kit.Prop("Notice Board", Theme, "notice_board", new Vector2(70.6f, 25.9f), false);
             kit.Prop("Wall Clock", Theme, "wall_clock", new Vector2(75.5f, 25.9f), false);
             kit.PointLight("Station lights", In(42f, 21f), 6f, 0.8f, new Color(0.85f, 0.9f, 1f));
@@ -459,8 +447,10 @@ namespace BreakoutIsle.Editor
             Furnish(kit, "Archive Shelf West", "archive_shelf", new Vector2(79.0f, 24.9f), new Vector2(1.6f, 0.4f));
             Furnish(kit, "Archive Shelf East", "archive_shelf", new Vector2(81.0f, 24.9f), new Vector2(1.6f, 0.4f));
             Furnish(kit, "Evidence Cage", "evidence_cage", new Vector2(81.4f, 17.2f), new Vector2(2.6f, 0.4f));
-            kit.QuestPickup("Harbor Pass", "port_pass", In(50.5f, 21.6f), "city-09-port-pass", "port_pass", "port_pass_found",
-                "Lấy thẻ ra vào bến cảng");
+            // The pass lies on the desk top; it is taken (E) from the desk's front edge, where nothing blocks the reach.
+            var pass = kit.QuestPickup("Harbor Pass", "port_pass", new Vector2(79.75f, 22.55f), "city-09-port-pass", "port_pass",
+                "port_pass_found", "Lấy thẻ ra vào bến cảng");
+            ShowOnTop(pass, "Pass on desk", 1.45f, 0.6f);
             kit.Checkpoint("after-pass", In(49.5f, 19.5f), "port_pass_found");
             kit.PointLight("Records lamp", In(50.5f, 22f), 3.5f, 0.7f, LampColor);
 
@@ -528,6 +518,24 @@ namespace BreakoutIsle.Editor
             {
                 new Vector2(24.5f, 19f), new Vector2(28.5f, 19f), new Vector2(28.5f, 22f), new Vector2(24.5f, 22f)
             });
+        }
+
+        /// <summary>Moves a pickup's look onto the top of the furniture behind it (the meat on the stall, the pass on the desk):
+        /// the pickup stays at the furniture's front edge so the interaction reach is not blocked by its collider.</summary>
+        private static void ShowOnTop(Component pickup, string name, float lift, float scale = 1f)
+        {
+            var look = pickup.GetComponent<SpriteRenderer>();
+            var onTop = new GameObject(name);
+            onTop.transform.SetParent(pickup.transform, false);
+            onTop.transform.localPosition = new Vector3(0f, lift, 0f);
+            onTop.transform.localScale = Vector3.one * scale;
+            var sprite = onTop.AddComponent<SpriteRenderer>();
+            sprite.sprite = look.sprite;
+            sprite.sortingLayerName = look.sortingLayerName;
+            LevelKit.Set(onTop.AddComponent<YSortRenderer>(), "orderOffset", 100);   // drawn on the top, in front of it
+            UnityEngine.Object.DestroyImmediate(pickup.GetComponent<YSortRenderer>());
+            UnityEngine.Object.DestroyImmediate(look);
+            LevelKit.Set(pickup, "spriteRenderer", sprite);
         }
 
         /// <summary>A station furnishing on its foot, with a soft contact shadow offset to the lower right (as the houses);

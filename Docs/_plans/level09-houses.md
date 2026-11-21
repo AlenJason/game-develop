@@ -73,6 +73,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 7.3: Sàn gạch + tường sơn kem/chân xanh trong đồn; C8 thành khung cửa (tường trên ô cửa là gờ). Files: `Editor/Level09SceneBuilder.cs`
   - [x] Task 7.4: Bày nội thất R5 (quầy trước cửa, ghế chờ, bàn máy tính, tủ, buồng tạm giam) + R6 (kệ hồ sơ, lồng tang vật), bóng chân đồ. Files: `Editor/Level09SceneBuilder.cs`
   - [x] Task 7.5: Camera đồn lên giữa tường bắc, nhìn xuống cửa. Files: `Editor/Level09SceneBuilder.cs`
+  - [x] Task 7.6: Thẻ cảng nằm trên mặt bàn hồ sơ (bấm từ mép bàn); buồng tạm giam khép kín bằng vách song sắt cạnh tây `holding_cell_side`. Files: `Tools/kitbash_station_interior.py`, `Art/Environment/City/Props/holding_cell_side.png`, `props.json`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [ ] Checkpoint 7: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro

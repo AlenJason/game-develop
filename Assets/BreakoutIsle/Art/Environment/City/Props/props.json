@@ -2322,6 +2322,21 @@
       "source": "Tools/kitbash_station_interior.py"
     },
     {
+      "id": "holding_cell_side",
+      "file": "holding_cell_side.png",
+      "size": [
+        32,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
       "id": "cell_cot",
       "file": "cell_cot.png",
       "size": [
