@@ -28,12 +28,13 @@ namespace BreakoutIsle.Gameplay
         private Vector2 _scriptedMove;
         private bool _scriptedSprint;
         private bool _scriptedSneak;
+        private bool _sneakToggled;   // Ctrl toggles sneaking on/off (no longer held)
 
         private bool GameplayInputBlocked => _gameplayBlocked || (_ignoreGameplayUntilNeutral && !_scripted);
         public bool IsScripted => _scripted;
         public Vector2 Move => GameplayInputBlocked ? Vector2.zero : _scripted ? _scriptedMove : _move == null ? Vector2.zero : _move.ReadValue<Vector2>();
         public bool SprintHeld => !GameplayInputBlocked && (_scripted ? _scriptedSprint : _sprint != null && _sprint.IsPressed());
-        public bool SneakHeld => !GameplayInputBlocked && (_scripted ? _scriptedSneak : _sneak != null && _sneak.IsPressed());
+        public bool SneakHeld => !GameplayInputBlocked && (_scripted ? _scriptedSneak : _sneakToggled);
 
         /// <summary>QA autopilot and automated tests drive the player through this instead of devices.</summary>
         public void SetScriptedInput(Vector2 move, bool sprint = false, bool sneak = false)
@@ -105,6 +106,7 @@ namespace BreakoutIsle.Gameplay
                 return;
 
             _interact.performed += OnInteract;
+            _sneak.performed += OnSneak;
             _throw.started += OnThrowStarted;
             _throw.canceled += OnThrowCanceled;
             _pause.performed += OnPause;
@@ -126,6 +128,7 @@ namespace BreakoutIsle.Gameplay
                 return;
 
             _interact.performed -= OnInteract;
+            _sneak.performed -= OnSneak;
             _throw.started -= OnThrowStarted;
             _throw.canceled -= OnThrowCanceled;
             _pause.performed -= OnPause;
@@ -151,6 +154,7 @@ namespace BreakoutIsle.Gameplay
         }
 
         private void OnInteract(InputAction.CallbackContext _) { if (!GameplayInputBlocked) InteractPressed?.Invoke(); }
+        private void OnSneak(InputAction.CallbackContext _) { if (!GameplayInputBlocked) _sneakToggled = !_sneakToggled; }
         private void OnPause(InputAction.CallbackContext _) => PausePressed?.Invoke();
         private void OnObjectives(InputAction.CallbackContext _) => ObjectivesPressed?.Invoke();
 

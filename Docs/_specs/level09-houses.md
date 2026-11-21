@@ -110,6 +110,11 @@ Miếng thịt (dụ chó) không nằm giữa Hẻm điện nữa: nhà phía t
 sọc đỏ-kem, thịt treo dưới hiên, tủ kính lạnh bày thịt), trước cửa là **quầy trưng** `meat_display` (bàn gỗ, khay đá,
 tảng thịt, cờ giá) ở hàng ô trên cùng của R3; miếng thịt nhặt được nằm trên mặt quầy.
 
+**Người bán thịt** (dân thường `Butcher`) đứng trước cửa tiệm cạnh quầy. Miếng thịt là **đồ ăn trộm**: chỉ lấy được
+khi đang **đi nhẹ**; bấm E khi đi thường thì không lấy được và hiện "Người bán đang để ý — bấm Ctrl đi nhẹ rồi mới lén
+lấy." (người bán phát hiện / hô hoán: làm sau). **Ctrl giờ là công tắc**: bấm một lần bật đi nhẹ, bấm lại đi thường
+(áp dụng cho mọi màn; HUD vẫn hiện "ĐI NHẸ").
+
 ## Trạm điện (góp ý duyệt)
 
 Cầu dao camera không đứng giữa Hẻm điện nữa. Nhà phía đông C4 ở dãy bắc R3 là **trạm điện** `ew_power_plant`

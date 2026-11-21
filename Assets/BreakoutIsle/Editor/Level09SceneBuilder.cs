@@ -399,6 +399,9 @@ namespace BreakoutIsle.Editor
             // The meat for the dog lies on the butcher's outdoor stall, in front of the shop window.
             Solid(kit, "Butcher Stall", "meat_display", new Vector2(17.4f, 6.15f), new Vector2(1.5f, 0.5f), new Vector2(0f, 0.25f));
             var meat = kit.SupportPickup("Alley Meat", "meat", new Vector2(17.4f, 6.75f), "city-09-meat-alley");
+            LevelKit.Set(meat, "requiresSneak", true);                            // stolen from under the butcher's nose: sneak (Ctrl) to take it
+            LevelKit.Set(meat, "prompt", "Lén lấy miếng thịt (đi nhẹ)");
+            kit.Civilian("Butcher", new Vector2(19.6f, 6.5f), "Civilian02", new[] { Vector2.down, Vector2.left, Vector2.right });
             var sort = new SerializedObject(meat.GetComponent<YSortRenderer>());
             sort.FindProperty("orderOffset").intValue = 100;            // drawn on the stall top, in front of it
             sort.ApplyModifiedPropertiesWithoutUndo();

@@ -119,6 +119,26 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void BuiltScene_ButcherWatchesTheStall_MeatOnlyStolenWhileSneaking()
+        {
+            Assert.That(Gameplay.SupportItemPickup.CanTake(requiresSneak: true, sneaking: false), Is.False);
+            Assert.That(Gameplay.SupportItemPickup.CanTake(requiresSneak: true, sneaking: true), Is.True);
+            Assert.That(Gameplay.SupportItemPickup.CanTake(requiresSneak: false, sneaking: false), Is.True);
+            WithScene(scene =>
+            {
+                var all = scene.GetRootGameObjects();
+                var butcher = all.FirstOrDefault(g => g.name == "Butcher");
+                var meat = all.FirstOrDefault(g => g.name == "Alley Meat");
+                Assert.That(butcher != null && butcher.GetComponent<Gameplay.CivilianWitness>() != null, Is.True, "butcher missing");
+                Assert.That(meat, Is.Not.Null);
+                Assert.That(Level09Layout.AreaAt(Vector2Int.FloorToInt(butcher.transform.position)), Is.EqualTo("R3"));
+                Assert.That(Vector2.Distance(butcher.transform.position, meat.transform.position), Is.LessThan(2.5f));
+                var pickup = new UnityEditor.SerializedObject(meat.GetComponent<Gameplay.SupportItemPickup>());
+                Assert.That(pickup.FindProperty("requiresSneak").boolValue, Is.True);
+            });
+        }
+
+        [Test]
         public void BuiltScene_HasSixPoliceOneDogFiveCivilians_PatrollingRoomCells()
         {
             WithScene(scene =>

@@ -62,6 +62,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 6.7: Trạm điện `ew_power_plant` ở dãy bắc Hẻm điện (phía đông C4), bấm E ở cửa để vào phòng R11 ngoài map; cầu dao camera gắn trên tường bắc bên trong. Files: `Tools/draw_eastward_houses.py`, `Art/Environment/City/Props/ew_power_plant.png`, `props.json`, `Editor/HouseRows.cs`, `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [x] Task 6.8: Tường trong trạm điện là tấm bê tông đúc cùng màu tường ngoài + dải sơn cảnh báo; cầu dao `plant_breaker_on/off` bắt trên tấm đế thép, ống luồn dây lên gờ tường. Files: `Tools/draw_power_walls.py`, `Art/Environment/City/Tiles/Sewer/face_plant_*.png`, `Art/Environment/City/Props/plant_breaker_*.png`, `props.json`, `Editor/Level09SceneBuilder.cs`
   - [x] Task 6.9: Vẽ lại tủ cầu dao `plant_breaker_on/off` cùng chất liệu tường trạm điện (thép xanh xám, ron cửa tủ, nhãn sọc cảnh báo, cần đỏ lên/xuống, đèn xanh/tắt). Files: `Tools/draw_power_walls.py`, `Art/Environment/City/Props/plant_breaker_*.png`
+  - [x] Task 6.10: Người bán thịt đứng trước tiệm; miếng thịt trên quầy chỉ lấy được khi đi nhẹ (ăn trộm), không thì báo; Ctrl bật/tắt đi nhẹ thay vì giữ. Files: `Runtime/Gameplay/PlayerInputReader.cs`, `Runtime/Gameplay/SupportItemPickup.cs`, `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [ ] Checkpoint 6: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro
