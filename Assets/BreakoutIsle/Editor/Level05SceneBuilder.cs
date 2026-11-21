@@ -30,13 +30,17 @@ namespace BreakoutIsle.Editor
 
             kit.Room(2, 2, 44, 28, (x, y) =>
             {
-                var h = ((x * 92821) ^ (y * 68917)) >> 2 & 31;
                 if (x >= 31 && x <= 33) return shallow;                    // stream that washes scent away
                 if (y >= 24 && x <= 16) return moss;                         // dam embankment
-                return h < 1 ? grassDark : h < 3 ? leaf : h < 5 ? mud : grass;
+                var n = LevelKit.Patch(x, y, 5, 4.5f);
+                var m = LevelKit.Patch(x, y, 55, 3f);
+                if (m > 0.74f) return mud;
+                if (n < 0.3f) return grassDark;
+                if (n > 0.72f) return leaf;
+                return LevelKit.Hash01(x, y, 51) < 0.05f ? mud : grass;
             });
             // Swamp bed (mud) that is under deep water until the dam is lowered.
-            kit.PaintFloor(14, 6, 28, 20, (x, y) => (x + y) % 5 == 0 ? leaf : mud);
+            kit.PaintFloor(14, 6, 28, 20, (x, y) => LevelKit.Patch(x, y, 57, 3f) > 0.68f ? leaf : mud);
             // East lake with the skiff mooring.
             kit.WaterRect(38, 2, 44, 9, deep);
             kit.SurroundWithWalls(boundary, new Rect(0, 0, 46, 30));
@@ -60,15 +64,20 @@ namespace BreakoutIsle.Editor
             kit.Prop("Dam Wall", "Forest", "dam_wall", new Vector2(9f, 25.2f), true, new Vector2(3f, 1f), new Vector2(0f, 0.6f));
             var waterLevel = new GameObject("Swamp Water Level").AddComponent<WaterLevelController>();
             var sunkenChest = kit.Chest("Sunken Chest", new Vector2(21.5f, 13f), "sunken-chest", "skiff_key_found", "Mở hòm lấy chìa khóa xuồng");
+            LevelKit.ReskinChest(sunkenChest, "Forest", "forest_chest_");
             var bedMud = kit.Surface("Drained bed mud", new Vector2(21.5f, 13.5f), new Vector2(15f, 15f), false, 0.6f).gameObject;
-            LevelKit.SetArray(waterLevel, "highWater", new[] { highWater.gameObject });
+            // Lily pads float on the flooded bed and vanish with the water.
+            var floating = new System.Collections.Generic.List<GameObject> { highWater.gameObject };
+            foreach (var lily in new[] { new Vector2(16.5f, 8f), new Vector2(25.5f, 9.5f), new Vector2(18f, 17.5f), new Vector2(26f, 18.5f), new Vector2(21f, 15.5f) })
+                floating.Add(kit.Prop("Swamp Lily Pads", "Forest", "lily_pads", lily, false));
+            LevelKit.SetArray(waterLevel, "highWater", floating.ToArray());
             LevelKit.SetArray(waterLevel, "lowWater", new[] { sunkenChest.gameObject, bedMud });
-            kit.PowerSwitch("Dam Valve", "City", "valve_00", "valve_03", new Vector2(12.5f, 24.2f), "dam-valve", "dam_gate_lowered",
+            kit.PowerSwitch("Dam Valve", "Forest", "dam_valve_00", "dam_valve_03", new Vector2(12.5f, 24.2f), "dam-valve", "dam_gate_lowered",
                 "Gạt cần cửa đập", waterLevel);
             kit.PointLight("Dam lamp", new Vector2(10f, 23f), 4f, 0.7f, new Color(1f, 0.82f, 0.5f));
 
             // Watchtower hut with the chest key (east), guarded by a dog and a guard.
-            kit.Prop("Swamp Watchtower", "Yard", "watchtower", new Vector2(37f, 21.5f), true, new Vector2(1.8f, 0.6f), new Vector2(0f, 0.3f));
+            kit.Prop("Swamp Watchtower", "Forest", "swamp_watchtower", new Vector2(37f, 21.5f), true, new Vector2(1.8f, 0.6f), new Vector2(0f, 0.3f));
             kit.PointLight("Watchtower lamp", new Vector2(37f, 23.5f), 5f, 0.8f, new Color(1f, 0.85f, 0.6f));
             var key = kit.QuestPickup("Watchtower Chest Key", "brass_key", new Vector2(38.6f, 20.6f), "watchtower-key", "swamp_chest_key",
                 "watchtower_chest_key_found", "Lấy chìa khóa hòm");
@@ -89,8 +98,16 @@ namespace BreakoutIsle.Editor
             Bush(kit, "swamp-bush-s", new Vector2(18f, 3.6f));
             Bush(kit, "swamp-bush-e", new Vector2(35.5f, 14f));
             Bush(kit, "swamp-bush-n", new Vector2(24f, 25f));
-            foreach (var t in new[] { new Vector2(5f, 10f), new Vector2(10f, 7f), new Vector2(11f, 16f), new Vector2(36f, 6f), new Vector2(42f, 18f), new Vector2(42f, 25f), new Vector2(30f, 25.5f), new Vector2(19f, 25.5f) })
-                kit.Prop("Swamp Tree", "Forest", "broadleaf_tree", t, true, new Vector2(0.7f, 0.5f), new Vector2(0f, 0.25f));
+            var trees = new[] { new Vector2(5f, 10f), new Vector2(10f, 7f), new Vector2(11f, 16f), new Vector2(36f, 6f), new Vector2(42f, 18f), new Vector2(42f, 25f), new Vector2(30f, 25.5f), new Vector2(19f, 25.5f) };
+            for (var i = 0; i < trees.Length; i++)
+                kit.Prop("Swamp Tree", "Forest", i % 3 == 2 ? "dead_tree" : "swamp_tree", trees[i], true, new Vector2(0.7f, 0.5f), new Vector2(0f, 0.25f));
+            // Non-solid atmosphere: dead trees on the rim, rotting logs, lily pads on the lake.
+            foreach (var t in new[] { new Vector2(2.8f, 26.2f), new Vector2(27.5f, 26.4f), new Vector2(44.4f, 26.2f), new Vector2(44.5f, 13.5f) })
+                kit.Prop("Swamp Dead Tree", "Forest", "dead_tree", t, false);
+            kit.Prop("Rotting Log W", "Forest", "swamp_log", new Vector2(6.5f, 8.6f), false);
+            kit.Prop("Rotting Log S", "Forest", "swamp_log", new Vector2(37.5f, 2.6f), false);
+            foreach (var lily in new[] { new Vector2(40.5f, 4.5f), new Vector2(43.2f, 7.4f), new Vector2(39f, 7.8f) })
+                kit.Prop("Lake Lily Pads", "Forest", "lily_pads", lily, false);
             kit.DarkZone(new Vector2(8f, 14f), new Vector2(6f, 10f), "Swamp fog west");
             kit.DarkZone(new Vector2(36f, 13f), new Vector2(5f, 8f), "Swamp fog east");
 

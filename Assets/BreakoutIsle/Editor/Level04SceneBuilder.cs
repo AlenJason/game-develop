@@ -24,18 +24,23 @@ namespace BreakoutIsle.Editor
             var moss = LevelKit.Tile("Forest", "moss_paving");
             var water = LevelKit.Tile("Forest", "water_deep", true);
             var shore = LevelKit.Tile("Forest", "shore_bottom");
+            var bridgeL = LevelKit.Tile("Forest", "bridge_planks_l");
+            var bridgeM = LevelKit.Tile("Forest", "bridge_planks_m");
+            var bridgeR = LevelKit.Tile("Forest", "bridge_planks_r");
             var boundary = LevelKit.Tile("Forest", "grass_dark", true);
 
             kit.Room(2, 2, 46, 25, (x, y) =>
             {
                 if (y == 4 && x < 30 || x == 16 && y >= 4 && y <= 25 || y == 15 && x >= 16 && x <= 34) return path;
-                var h = ((x * 73856093) ^ (y * 19349663)) >> 3 & 31;
-                return h < 1 ? grassDark : h < 4 ? leaf : grass;
+                var n = LevelKit.Patch(x, y, 4, 5f);
+                if (n < 0.3f) return grassDark;
+                if (n > 0.7f) return leaf;
+                return LevelKit.Hash01(x, y, 41) < 0.06f ? leaf : grass;
             });
             for (var x = 2; x <= 46; x++) kit.Floor.SetTile(new Vector3Int(x, 25, 0), shore);
             kit.WaterRect(2, 26, 12, 28, water);
             kit.WaterRect(16, 26, 46, 28, water);
-            kit.Room(13, 26, 15, 28, (x, y) => moss);
+            kit.Room(13, 26, 15, 28, (x, y) => x == 13 ? bridgeL : x == 15 ? bridgeR : bridgeM);
             kit.Room(8, 29, 20, 31, (x, y) => (((x * 7919) ^ (y * 104729)) & 15) < 2 ? leaf : grass);
             kit.SurroundWithWalls(boundary, new Rect(0, 0, 48, 33));
 
@@ -53,8 +58,12 @@ namespace BreakoutIsle.Editor
             kit.Ambience("ambience.forest");
 
             // Tree walls along the edge and clusters that shape the paths.
-            for (var x = 3; x <= 45; x += 3) { kit.Prop("Edge Tree S", "Forest", "broadleaf_tree", new Vector2(x, 1.6f), false); }
-            for (var y = 5; y <= 23; y += 3) { kit.Prop("Edge Tree W", "Forest", "broadleaf_tree", new Vector2(1.6f, y), false); kit.Prop("Edge Tree E", "Forest", "broadleaf_tree", new Vector2(47.4f, y), false); }
+            for (var x = 3; x <= 45; x += 3) { kit.Prop("Edge Tree S", "Forest", x % 2 == 0 ? "pine_tree" : "broadleaf_tree", new Vector2(x, 1.6f), false); }
+            for (var y = 5; y <= 23; y += 3)
+            {
+                kit.Prop("Edge Tree W", "Forest", y % 2 == 0 ? "broadleaf_tree" : "pine_tree", new Vector2(1.6f, y), false);
+                kit.Prop("Edge Tree E", "Forest", y % 2 == 0 ? "pine_tree" : "broadleaf_tree", new Vector2(47.4f, y), false);
+            }
             var clusters = new[]
             {
                 new Vector2(8f, 8.6f), new Vector2(6f, 10.5f), new Vector2(7f, 13.8f), new Vector2(11f, 20f), new Vector2(9f, 17f),
@@ -65,7 +74,7 @@ namespace BreakoutIsle.Editor
             foreach (var c in clusters) Tree(kit, c);
             var dressing = new[] { "fern", "mushrooms", "woodland_flowers", "pebbles", "fallen_branch", "stump", "moss_rock" };
             var rnd = new System.Random(4);
-            for (var i = 0; i < 60; i++)
+            for (var i = 0; i < 80; i++)
             {
                 var p = new Vector2(3 + (float)rnd.NextDouble() * 42, 3 + (float)rnd.NextDouble() * 21);
                 kit.Dressing("Dressing", "Forest", dressing[rnd.Next(dressing.Length)], p);
@@ -91,20 +100,34 @@ namespace BreakoutIsle.Editor
             // Police camp with the shovel (shown once the map reveals where to dig).
             kit.Prop("Police Tent", "Forest", "tent", new Vector2(30f, 18.2f), true, new Vector2(2.4f, 0.8f), new Vector2(0f, 0.4f));
             kit.PointLight("Camp lantern", new Vector2(31.5f, 17f), 4.5f, 0.9f, new Color(1f, 0.78f, 0.45f));
+            // Camp dressing (non-solid so the camp patrol loop and the shovel approach stay open).
+            kit.Prop("Campfire", "Forest", "campfire", new Vector2(33.2f, 19.4f), false);
+            kit.PointLight("Campfire glow", new Vector2(33.2f, 19.8f), 3.2f, 1.1f, new Color(1f, 0.6f, 0.3f));
+            kit.Prop("Camp Supply Crates", "Forest", "supply_crates", new Vector2(28.2f, 16.6f), false);
+            kit.Prop("Camp Log Pile", "Forest", "log_pile", new Vector2(33.8f, 16.4f), false);
+            kit.Prop("Camp Lantern Post", "Forest", "lantern_post", new Vector2(31.9f, 16.2f), false);
             var shovel = kit.QuestPickup("Shovel", "shovel", new Vector2(32f, 17.4f), "camp-shovel", "shovel", "shovel_found", "Lấy xẻng").gameObject;
 
             // Burial site: marked after the map is assembled, the chest appears after digging.
             var dig = kit.Prop("Burial Site", "Forest", "dig_marked", new Vector2(16.5f, 13f), false);
             kit.QuestAction(dig, "burial-dig", "buried_chest_dug", "Đào hòm lên", "interact", 0.8f);
             var chest = kit.Chest("Buried Chest", new Vector2(16.5f, 13f), "buried-chest", "bridge_key_found", "Mở hòm lấy chìa khóa cầu");
+            LevelKit.ReskinChest(chest, "Forest", "forest_chest_");
             kit.Reveal("burial_site_revealed", new[] { shovel }, null, "shovel_found");
             kit.Reveal("burial_site_revealed", new[] { dig }, null, "buried_chest_dug");
             kit.Reveal("buried_chest_dug", new[] { chest.gameObject });
 
             // Rope bridge gate and the far bank.
-            kit.Gate("Rope Bridge Gate", "Forest", "bridge_gate_", new Vector2(14.5f, 25f), "rope-bridge-gate", "bridge_exit_opened",
+            kit.Gate("Rope Bridge Gate", "Forest", "rope_bridge_gate_", new Vector2(14.5f, 25f), "rope-bridge-gate", "bridge_exit_opened",
                 "Mở khóa cổng cầu treo", false, new Vector2(3f, 0.9f), new Vector2(0f, 0.45f));
             kit.ExitTrigger(new Vector2(14.5f, 30.5f), new Vector2(6f, 1.2f));
+            kit.PointLight("Bridge lantern", new Vector2(17.4f, 24.6f), 3.5f, 0.8f, new Color(1f, 0.8f, 0.5f));
+            kit.Prop("Bridge Lantern Post", "Forest", "lantern_post", new Vector2(17.4f, 24.2f), false);
+            kit.Prop("Far Bank Pine W", "Forest", "pine_tree", new Vector2(9f, 30.6f), false);
+            kit.Prop("Far Bank Pine E", "Forest", "pine_tree", new Vector2(19.6f, 30.4f), false);
+            kit.Prop("Far Bank Sign", "Forest", "path_sign_up", new Vector2(11.4f, 29.4f), false);
+            foreach (var lily in new[] { new Vector2(5.5f, 27f), new Vector2(24f, 27.4f), new Vector2(31f, 26.6f), new Vector2(38.5f, 27.2f), new Vector2(44f, 26.8f) })
+                kit.Prop("Lily Pads", "Forest", "lily_pads", lily, false);
 
             // Hazards and threats.
             var traps = new[] { new Vector2(10f, 4f), new Vector2(16f, 7f), new Vector2(19f, 15f), new Vector2(29f, 13f), new Vector2(34f, 11f), new Vector2(38f, 15f), new Vector2(27f, 22f), new Vector2(16f, 20f) };
@@ -135,7 +158,9 @@ namespace BreakoutIsle.Editor
 
         private static void Tree(LevelKit kit, Vector2 at)
         {
-            kit.Prop("Forest Tree", "Forest", "broadleaf_tree", at, true, new Vector2(0.7f, 0.5f), new Vector2(0f, 0.25f));
+            var pick = LevelKit.Hash01(Mathf.RoundToInt(at.x * 10f), Mathf.RoundToInt(at.y * 10f), 7);
+            var sprite = pick < 0.45f ? "pine_tree" : pick < 0.9f ? "broadleaf_tree" : "dead_tree";
+            kit.Prop("Forest Tree", "Forest", sprite, at, true, new Vector2(0.7f, 0.5f), new Vector2(0f, 0.25f));
         }
 
         private static void Bush(LevelKit kit, string id, Vector2 at)
