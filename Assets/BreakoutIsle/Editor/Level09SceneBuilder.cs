@@ -433,14 +433,32 @@ namespace BreakoutIsle.Editor
             kit.SupportPickup("Yard Stone", "stone", new Vector2(41.6f, 3.6f), "city-09-stone-yard");
             Lamp(kit, "Yard Lamp", new Vector2(42.6f, 4.6f));
 
-            // R5 Police station — desks and a filing stack; no hiding.
-            Solid(kit, "Station Desk A", "police_desk", In(41.5f, 22.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            Solid(kit, "Station Desk B", "police_desk", In(44.8f, 24.2f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            Solid(kit, "Station Files", "crate_stack", In(45.8f, 16.4f));
+            // R5 Police station (Docs/_specs/level09-houses.md, Nội thất đồn; sprites Tools/kitbash_station_interior.py), no
+            // hiding. The front counter stands before the south door (walk round either side); bench, plant and water
+            // cooler flank the door; along the north wall: lockers, the duty desk, a filing cabinet and the holding cell.
+            Furnish(kit, "Station Counter", "station_counter", new Vector2(72.5f, 18.6f), new Vector2(3.5f, 0.5f));
+            Furnish(kit, "Station Bench", "station_bench", new Vector2(70.3f, 16.3f), new Vector2(2.5f, 0.4f));
+            Furnish(kit, "Station Plant", "potted_plant", new Vector2(68.5f, 16.3f), new Vector2(0.6f, 0.3f));
+            Furnish(kit, "Water Cooler", "water_cooler", new Vector2(76.4f, 16.3f), new Vector2(0.7f, 0.3f));
+            Furnish(kit, "Staff Lockers", "staff_locker", new Vector2(69.1f, 25.1f), new Vector2(1.4f, 0.4f));
+            Furnish(kit, "Duty Desk", "pc_desk", new Vector2(71.4f, 25.05f), new Vector2(2.7f, 0.45f));
+            Furnish(kit, "Duty Bin", "waste_bin", new Vector2(73.0f, 24.5f));
+            Furnish(kit, "Station Files", "filing_cabinet", new Vector2(73.6f, 25.1f), new Vector2(1.0f, 0.4f));
+            Furnish(kit, "Holding Cell Bars", "holding_cell_bars", new Vector2(75.55f, 23.0f), new Vector2(2.95f, 0.3f));
+            Furnish(kit, "Holding Cell Cot", "cell_cot", new Vector2(76.0f, 23.45f));
+            var cellSide = new GameObject("Holding Cell Side");      // closes the cell between the bars and the cabinet
+            cellSide.transform.position = new Vector3(74.1f, 24.1f, 0f);
+            cellSide.AddComponent<BoxCollider2D>().size = new Vector2(0.2f, 2.1f);
+            kit.Prop("Notice Board", Theme, "notice_board", new Vector2(70.6f, 25.9f), false);
+            kit.Prop("Wall Clock", Theme, "wall_clock", new Vector2(75.5f, 25.9f), false);
             kit.PointLight("Station lights", In(42f, 21f), 6f, 0.8f, new Color(0.85f, 0.9f, 1f));
 
             // R6 Records room — the harbor pass on the desk (objective 2) and the level's checkpoint.
-            Solid(kit, "Records Desk", "police_desk", In(50.5f, 22.8f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Furnish(kit, "Records Desk", "pc_desk", In(50.5f, 22.8f), new Vector2(2.7f, 0.45f));
+            Furnish(kit, "Records Chair", "office_chair", new Vector2(79.0f, 22.3f));
+            Furnish(kit, "Archive Shelf West", "archive_shelf", new Vector2(79.0f, 24.9f), new Vector2(1.6f, 0.4f));
+            Furnish(kit, "Archive Shelf East", "archive_shelf", new Vector2(81.0f, 24.9f), new Vector2(1.6f, 0.4f));
+            Furnish(kit, "Evidence Cage", "evidence_cage", new Vector2(81.4f, 17.2f), new Vector2(2.6f, 0.4f));
             kit.QuestPickup("Harbor Pass", "port_pass", In(50.5f, 21.6f), "city-09-port-pass", "port_pass", "port_pass_found",
                 "Lấy thẻ ra vào bến cảng");
             kit.Checkpoint("after-pass", In(49.5f, 19.5f), "port_pass_found");
@@ -510,6 +528,19 @@ namespace BreakoutIsle.Editor
             {
                 new Vector2(24.5f, 19f), new Vector2(28.5f, 19f), new Vector2(28.5f, 22f), new Vector2(24.5f, 22f)
             });
+        }
+
+        /// <summary>A station furnishing on its foot, with a soft contact shadow offset to the lower right (as the houses);
+        /// solid when given a collider size (its box sits on the foot line).</summary>
+        private static void Furnish(LevelKit kit, string name, string sprite, Vector2 at, Vector2? size = null)
+        {
+            var go = size is Vector2 sz
+                ? Solid(kit, name, sprite, at, sz, new Vector2(0f, sz.y / 2f))
+                : kit.Prop(name, Theme, sprite, at, false);
+            var width = go.GetComponent<SpriteRenderer>().sprite.bounds.size.x * 0.8f;
+            var shadow = kit.Dressing("Shadow", Theme, "shadow_blob", at + new Vector2(0.12f, 0.02f), -5);
+            shadow.transform.localScale = new Vector3(width / 2f, 1f, 1f);
+            shadow.transform.SetParent(go.transform, true);
         }
 
         /// <summary>A point inside the police station, given in its old on-map coordinates (the inside lies off the map).</summary>
