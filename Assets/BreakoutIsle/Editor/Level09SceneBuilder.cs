@@ -160,6 +160,7 @@ namespace BreakoutIsle.Editor
             int GroundOf(Vector2Int c)
             {
                 var id = Level09Layout.AreaAt(c);
+                if (c.y > GateFoot) return c.y == GateFoot + 1 ? Sidewalk : Plaza;   // past the gate: harbor concrete, then paving stones
                 if (id == null) return Dirt;                         // forest floor along the harbor road
                 if (id[0] == 'C' || id == "R10") return Road;
                 return Edge(c) ? Sidewalk : id == "R2" || id == "R9" ? Plaza : Road;
