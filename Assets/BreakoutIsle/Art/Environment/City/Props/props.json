@@ -2045,6 +2045,81 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "harbor_fence_0",
+      "file": "harbor_fence_0.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_1",
+      "file": "harbor_fence_1.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_post",
+      "file": "harbor_fence_post.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_gate_l",
+      "file": "harbor_fence_gate_l.png",
+      "size": [
+        37,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_gate_r",
+      "file": "harbor_fence_gate_r.png",
+      "size": [
+        37,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5676,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
     }
   ],
   "animations": {
