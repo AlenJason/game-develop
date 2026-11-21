@@ -297,7 +297,7 @@ namespace BreakoutIsle.Editor
                 }
         }
 
-        /// <summary>The house doors (E), as Level 7's pawnshop: station house on R9 ↔ the west wall of R5, power plant on R3 ↔
+        /// <summary>The house doors (E), as Level 7's pawnshop: station house on R9 ↔ the middle of R5's south wall, power plant on R3 ↔
         /// the south wall of R11. Both insides lie off the map, each its own camera view area; the inner door cell shows the
         /// floor as a doorway.</summary>
         private static void PlaceDoors(LevelKit kit)
@@ -479,9 +479,9 @@ namespace BreakoutIsle.Editor
             });
             // R4: flashlight patrol across the station yard, under the back door.
             kit.Guard("Yard Patrol", new Vector2(36f, 6.5f), new[] { new Vector2(36f, 6.5f), new Vector2(41.5f, 6.5f) }, flashlight: true);
-            // R5: the desk officer turns between the desk and the wall; the patrol walks the south band past the back door.
+            // R5: the desk officer turns between the desk and the wall; the patrol walks the west side, clear of the door.
             kit.Guard("Desk Officer", In(41.5f, 24f), new[] { In(41.5f, 24f), In(41.5f, 24.5f) }, patrolSpeed: 0.5f);
-            kit.Guard("Station Patrol", In(39.5f, 17f), new[] { In(39.5f, 17f), In(45.5f, 17f) });
+            kit.Guard("Station Patrol", In(39.5f, 17.5f), new[] { In(39.5f, 17.5f), In(39.5f, 23f) });
             // R7: paces the yard in front of the gate.
             kit.Guard("Gate Watch", new Vector2(40f, 34f), new[] { new Vector2(40f, 34f), new Vector2(48f, 34f) }, patrolSpeed: 1.2f);
             // R3 ↔ R4: the dog sniffs the east end of the power alley and the yard through C5, clear of the breaker.

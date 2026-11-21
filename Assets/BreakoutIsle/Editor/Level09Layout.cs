@@ -57,11 +57,11 @@ namespace BreakoutIsle.Editor
             new Corridor("C12", "R7", "R10", new Cells(43, 40, 45, 41)),                     // between the two houses north of R7
         };
 
-        /// <summary>Station door: house foot above R9 ↔ west wall of R5 (the old front door). Power plant door: house foot above
+        /// <summary>Station door: house foot above R9 ↔ middle of R5's south wall, in line with the facade door. Power plant door: house foot above
         /// R3 ↔ south wall of R11.</summary>
         public static readonly Door[] Doors =
         {
-            new Door("station", "R9", new Vector2Int(42, 20), new Vector2Int(42, 21), "R5", new Vector2Int(68, 19), new Vector2Int(67, 19)),
+            new Door("station", "R9", new Vector2Int(42, 20), new Vector2Int(42, 21), "R5", new Vector2Int(72, 16), new Vector2Int(72, 15)),
             new Door("power", "R3", new Vector2Int(26, 6), new Vector2Int(26, 7), "R11", new Vector2Int(93, 3), new Vector2Int(93, 2)),
         };
 
