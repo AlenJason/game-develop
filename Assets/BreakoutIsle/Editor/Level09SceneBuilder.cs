@@ -160,7 +160,7 @@ namespace BreakoutIsle.Editor
             int GroundOf(Vector2Int c)
             {
                 var id = Level09Layout.AreaAt(c);
-                if (c.y > GateFoot) return c.y == GateFoot + 1 ? Sidewalk : Plaza;   // past the gate: harbor concrete, then paving stones
+                if (c.y > GateFoot) return Sidewalk;                 // past the gate: one seamless harbor concrete (blend, no slabs)
                 if (id == null) return Dirt;                         // forest floor along the harbor road
                 if (id[0] == 'C' || id == "R10") return Road;
                 return Edge(c) ? Sidewalk : id == "R2" || id == "R9" ? Plaza : Road;
@@ -175,7 +175,7 @@ namespace BreakoutIsle.Editor
             var slab = Level07SceneBuilder.Mix("ground_concrete", "ground_concrete", "ground_concrete_cracked");
             var sides = new[] { ("n", Vector2Int.up), ("s", Vector2Int.down), ("e", Vector2Int.right), ("w", Vector2Int.left) };
             var curbs = sides.Select(d => (d.Item2, LevelKit.Tile(Theme, "curb_edge_" + d.Item1), kit.ExtraTilemap("Curb " + d.Item1, "World", -98, false))).ToArray();
-            foreach (var c in outdoor.Where(c => GroundOf(c) == Sidewalk))
+            foreach (var c in outdoor.Where(c => GroundOf(c) == Sidewalk && c.y <= GateFoot))
             {
                 var cell = new Vector3Int(c.x, c.y, 0);
                 kit.Floor.SetTile(cell, slab(c.x, c.y));

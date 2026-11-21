@@ -56,6 +56,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 6.1: Vẽ 5 sprite rào thép gai theo style cổng; mockup đã duyệt. Files: `Tools/draw_harbor_fence.py`, `Art/Environment/City/Props/harbor_fence_*.png`, `props.json`
   - [x] Task 6.2: R10 đường cảng + C12, cổng dời cuối đường, rào hai bên, rừng trên nền đất; dời route/test theo. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [x] Task 6.3: Nền sau cổng cảng là xi măng + đá lát (rừng giữ đất). Files: `Editor/Level09SceneBuilder.cs`
+  - [x] Task 6.4: Sau cổng chỉ còn xi măng, tile blend liền mạch (bỏ đá lát, bỏ ô vuông). Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 6: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro

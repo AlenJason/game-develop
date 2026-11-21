@@ -32,7 +32,7 @@ Theo `harbor_gate_00..03` (Tools/kitbash_city_props.py) để rào và cổng l�
 | Cổng | Dời tới cuối R10, chân y 54, tâm x 44.5; đèn báo động + 2 đèn hai bên cổng; dải cảnh báo trước cổng |
 | Rào | Cùng chân y 54, mỗi ô một sprite từ mép tây (x 0) tới mép đông (x 55); ô sát cổng là `gate_l/_r` |
 | Rừng | Cây kín từ mép map tới mép đường, y 40.6..53, bỏ cây đè lên nhà; tường dọc đường + sau cổng là tường vô hình |
-| Nền | Đất (blend `dirt`) dưới toàn bộ rừng y 40..54 ngoài ô đi được; sau cổng (y ≥ 55) là xi măng (hàng sát rào) rồi đá lát |
+| Nền | Đất (blend `dirt`) dưới toàn bộ rừng y 40..54 ngoài ô đi được; sau cổng (y ≥ 55) là xi măng blend liền mạch (không ô vuông, không bó vỉa) |
 | Biên | `Bounds` lên y 57; camera bounds lên y 58 |
 
 ## Acceptance criteria
