@@ -2168,6 +2168,38 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "plant_breaker_on",
+      "file": "plant_breaker_on.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_power_walls.py"
+    },
+    {
+      "id": "plant_breaker_off",
+      "file": "plant_breaker_off.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_power_walls.py"
     }
   ],
   "animations": {

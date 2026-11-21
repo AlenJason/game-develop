@@ -121,6 +121,9 @@ namespace BreakoutIsle.Editor
                         if (!open.Contains(n) && !faces.ContainsKey(n) && !doors.Contains(n)) tops.Add(n);
                     }
 
+            // The power plant (R11) gets cast concrete panels with a hazard strip (Tools/draw_power_walls.py), the station brick.
+            bool Plant(Vector2Int c) => c.x >= Level09Layout.PowerView.Left;
+            string Kind(Vector2Int c) => Plant(c) ? "plant" : "brick";
             var look = kit.ExtraTilemap("Station walls", "World", -90, false);
             var solid = LevelKit.InvisibleSolidTile();
             void Paint(Vector2Int c, string name)
@@ -132,13 +135,13 @@ namespace BreakoutIsle.Editor
             foreach (var f in faces)
             {
                 var edge = (open.Contains(f.Key + Vector2Int.left) ? 1 : 0) | (open.Contains(f.Key + Vector2Int.right) ? 2 : 0);
-                Paint(f.Key, $"face_brick_{(f.Value == 1 ? "lower" : "upper")}_{edge}");
+                Paint(f.Key, $"face_{Kind(f.Key)}_{(f.Value == 1 ? "lower" : "upper")}_{edge}");
             }
             foreach (var t in tops)
             {
                 var mask = (tops.Contains(t + Vector2Int.up) ? 0 : 1) | (tops.Contains(t + Vector2Int.right) ? 0 : 2) |
                            (tops.Contains(t + Vector2Int.down) ? 0 : 4) | (tops.Contains(t + Vector2Int.left) ? 0 : 8);
-                Paint(t, $"walltop_brick_{mask:00}");
+                Paint(t, $"walltop_{(Plant(t) ? "sewer" : "brick")}_{mask:00}");
             }
         }
 
@@ -325,9 +328,12 @@ namespace BreakoutIsle.Editor
                 WallCamera(kit, "Camera Square North-East", new Vector2(33.4f, 25.9f), 135f, 27.2f),
                 WallCamera(kit, "Camera Station Door", In(38.6f, 25.9f), 180f, 26.4f),
             };
-            // The breaker box hangs on the power plant's tall north wall: its foot on R11's top row, the box on the brick face.
-            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(93.5f, 8.9f),
+            // The breaker box hangs on the power plant's tall north wall: its foot on R11's top row, the box drawn on the
+            // panel face on a steel backplate with conduits up to the wall top (Tools/draw_power_walls.py).
+            var breaker = kit.PowerSwitch("Market Breaker", Theme, "plant_breaker_on", "plant_breaker_off", new Vector2(93.5f, 8.9f),
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
+            // The trigger auto-centres on the tall wall sprite (up in the wall); keep it at the box foot, in reach from the floor.
+            breaker.GetComponent<CircleCollider2D>().offset = new Vector2(0f, 0.5f);
         }
 
         /// <summary>

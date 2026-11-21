@@ -116,6 +116,8 @@ Cầu dao camera không đứng giữa Hẻm điện nữa. Nhà phía đông C4
 (bê tông xanh xám, cửa thép đôi, biển điện cao thế, máy biến áp + sứ cách điện trên mái). Cửa (26, 7) bấm E sang
 phòng **R11 "TRẠM ĐIỆN"** (90..96, 3..8) ngoài map (cửa trong ở tường nam (93, 2)); tường bắc cao 2 hàng gạch như đồn,
 **cầu dao gắn trên tường** đó (chân ở hàng trên cùng của R11). Trong phòng: thùng phuy, thùng gỗ, đèn trần.
+Tường trong là **tấm bê tông đúc** cùng màu tường ngoài (ron dọc, bu lông, dải sơn vàng-đen ở chân, gờ xám lạnh),
+`Tools/draw_power_walls.py`; cầu dao `plant_breaker_on/off` bắt trên **tấm đế thép**, hai **ống luồn dây** chạy lên gờ tường.
 Tiệm đồng hồ ở chỗ đó bỏ; nhà ống C5 lùi sang x 28.5; thùng rác hẻm dời về (20.6, 3.4).
 
 ## Ngoài phạm vi
