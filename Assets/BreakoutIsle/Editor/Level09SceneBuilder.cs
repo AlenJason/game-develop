@@ -23,7 +23,7 @@ namespace BreakoutIsle.Editor
         public static void Build()
         {
             var kit = new LevelKit("city-09", "Level09_NightMarket");
-            kit.BeginScene(0.34f, new Color(0.56f, 0.6f, 0.86f), new Color(0.03f, 0.03f, 0.06f));
+            kit.BeginScene(1f, new Color(1f, 0.98f, 0.96f), new Color(0.03f, 0.03f, 0.06f));
             PaintTiles(kit);
 
             kit.Begin("Level09_Objectives", "CampaignLevel09", new[]
@@ -225,9 +225,14 @@ namespace BreakoutIsle.Editor
             // R0 Sewer exit — Rook climbs out of the open manhole; a dumpster to hide in.
             kit.Dressing("Manhole below (open)", Theme, "manhole_03", new Vector2(5.5f, 5.1f), -8);
             Lamp(kit, "Exit Lamp", new Vector2(2.8f, 6.6f));
+            Lamp(kit, "Exit Lamp South", new Vector2(2.6f, 3.8f));
             Dumpster(kit, "city-09-dumpster-exit", new Vector2(7.6f, 6.0f), new Vector2(7.6f, 5.0f));
 
-            // R1 West street — crowd A stands in the road, throwables.
+            // R1 West street — crowd A stands in the road, throwables, lamps on the four sidewalks.
+            Lamp(kit, "Street Lamp SW", new Vector2(2.6f, 15.6f));
+            Lamp(kit, "Street Lamp SE", new Vector2(13.4f, 15.6f));
+            Lamp(kit, "Street Lamp N", new Vector2(8.2f, 25.4f));
+            Lamp(kit, "Street Lamp NW", new Vector2(2.4f, 24.6f));
             kit.SupportPickup("Stalls Firecracker", "firecracker", new Vector2(12.5f, 19.5f), "city-09-firecracker-stalls");
             kit.SupportPickup("Stalls Can", "tin_can", new Vector2(2.8f, 19.5f), "city-09-can-stalls");
 
@@ -236,6 +241,9 @@ namespace BreakoutIsle.Editor
             Lamp(kit, "Square Lamp NE", new Vector2(33.2f, 24.6f));
             Lamp(kit, "Square Lamp SW", new Vector2(19.8f, 14.4f));
             Lamp(kit, "Square Lamp SE", new Vector2(31.6f, 14.4f));
+            Lamp(kit, "Square Lamp N1", new Vector2(23f, 25.4f));
+            Lamp(kit, "Square Lamp N2", new Vector2(29.5f, 25.4f));
+            Lamp(kit, "Square Lamp S", new Vector2(26.5f, 14.4f));
             Bollard(kit, "Square Bollard A", new Vector2(25f, 15.4f));
             Bollard(kit, "Square Bollard B", new Vector2(28f, 15.4f));
             kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(32.6f, 16f), "city-09-bottle-square");
@@ -244,12 +252,14 @@ namespace BreakoutIsle.Editor
             Dumpster(kit, "city-09-dumpster-alley", new Vector2(25.2f, 5.0f), new Vector2(25.2f, 4.0f));
             kit.DarkZone(new Vector2(21.5f, 5.5f), new Vector2(11f, 2f), "Power alley north shadow");
             kit.SupportPickup("Alley Meat", "meat", new Vector2(17.2f, 3.8f), "city-09-meat-alley");
+            Lamp(kit, "Alley Lamp", new Vector2(26.8f, 3.6f));          // east end, outside the shadow
 
             // R4 Station yard — crates and drums by the back door, a dumpster.
             Solid(kit, "Yard Crates", "crate_stack", new Vector2(34f, 6.4f));
             Solid(kit, "Yard Drum", "oil_drum_00", new Vector2(35.2f, 6.4f), new Vector2(0.6f, 0.5f));
             Dumpster(kit, "city-09-dumpster-yard", new Vector2(37.6f, 3.4f), new Vector2(37.6f, 5.2f));
             kit.SupportPickup("Yard Stone", "stone", new Vector2(41.6f, 3.6f), "city-09-stone-yard");
+            Lamp(kit, "Yard Lamp", new Vector2(42.6f, 4.6f));
 
             // R5 Police station — desks and a filing stack; no hiding.
             Solid(kit, "Station Desk A", "police_desk", new Vector2(41.5f, 22.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
@@ -271,6 +281,8 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Gate Alarm West", "alarm_light_00", new Vector2(40.4f, 38.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             Solid(kit, "Gate Alarm East", "alarm_light_01", new Vector2(46.6f, 38.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
             Lamp(kit, "Gate Lamp", new Vector2(38.8f, 33.6f));
+            Lamp(kit, "Gate Lamp West", new Vector2(38.6f, 38.6f));
+            Lamp(kit, "Gate Lamp East", new Vector2(48.4f, 38.6f));
 
             // R8 Car park — the safe way round to the gate: bollards, a drum, a large shadow, an energy drink.
             Bollard(kit, "Car Park Bollard A", new Vector2(22f, 35.4f));
@@ -278,6 +290,7 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Car Park Drum", "oil_drum_01", new Vector2(29.6f, 38.6f), new Vector2(0.6f, 0.5f));
             kit.DarkZone(new Vector2(25f, 36f), new Vector2(12f, 7f), "Car park darkness");
             kit.SupportPickup("Car Park Energy", "energy_drink", new Vector2(20.5f, 38.2f), "city-09-energy-carpark");
+            Lamp(kit, "Car Park Lamp", new Vector2(19.6f, 33.6f));      // at the entrance; the bays stay dark
         }
 
         /// <summary>Six police and one dog; every waypoint sits on a room cell, on the 0.5 m guard pathfinding grid.</summary>

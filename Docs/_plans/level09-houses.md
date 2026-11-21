@@ -42,7 +42,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
 
 - [ ] Phase 4: Đường rõ ràng, map sáng hơn (góp ý duyệt nền)
   - [x] Task 4.1: Lề đi bộ thành ô vuông bê tông sáng + viền bó vỉa giáp lòng đường / quảng trường; lô đất tối hơn. Files: `Tools/draw_curb_edges.py`, `Art/Environment/City/Tiles/curb_edge_*.png`, `Editor/Level09SceneBuilder.cs`
-  - [ ] Task 4.2: Ánh sáng chung 0.34 → 0.8; thêm đèn đường dọc lề các room ngoài trời. Files: `Editor/Level09SceneBuilder.cs`
+  - [x] Task 4.2: Ánh sáng chung 0.34 → 0.8; thêm đèn đường dọc lề các room ngoài trời. Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 4: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro
