@@ -492,7 +492,7 @@ namespace BreakoutIsle.Editor
             Lamp(kit, "Car Park Lamp", new Vector2(19.6f, 33.6f));      // at the entrance; the bays stay dark
         }
 
-        /// <summary>Six police and one dog; every waypoint sits on a room cell, on the 0.5 m guard pathfinding grid.</summary>
+        /// <summary>Six police (plus two station reserves) and one dog; every waypoint sits on a room cell, on the 0.5 m guard pathfinding grid.</summary>
         private static void PlaceGuards(LevelKit kit)
         {
             // R1: slow beat at the west head of the stall aisle, looking down it.
@@ -507,6 +507,20 @@ namespace BreakoutIsle.Editor
             // R5: the desk officer turns between the desk and the wall; the patrol walks the west side, clear of the door.
             kit.Guard("Desk Officer", In(41.5f, 24f), new[] { In(41.5f, 24f), In(41.5f, 24.5f) }, patrolSpeed: 0.5f);
             kit.Guard("Station Patrol", In(39.5f, 17.5f), new[] { In(39.5f, 17.5f), In(39.5f, 23f) });
+            // R5 / R6 reserves: unless a firecracker goes off outside, two more police hold the station — one paces behind
+            // the counter, one crosses the records room before the pass desk (Docs/_specs/level09-houses.md, Lính dự bị).
+            var reserves = new[]
+            {
+                kit.Guard("Station Reserve Counter", new Vector2(71.5f, 20f), new[] { new Vector2(71.5f, 20f), new Vector2(73.5f, 20f) }, patrolSpeed: 0.8f).gameObject,
+                kit.Guard("Station Reserve Records", new Vector2(78.5f, 20.5f), new[] { new Vector2(78.5f, 20.5f), new Vector2(82f, 20.5f) }, patrolSpeed: 1.2f).gameObject,
+            };
+            var callOut = new GameObject("Station Reserves Call-Out").AddComponent<FirecrackerCallOut>();
+            LevelKit.Set(callOut, "persistentId", "city-09-station-reserves");
+            LevelKit.SetArray(callOut, "reserves", reserves);
+            var ib = Level09Layout.InteriorBounds;
+            var so = new SerializedObject(callOut);
+            so.FindProperty("ignoredArea").rectValue = new Rect(ib.Left, ib.Bottom, ib.Right - ib.Left + 1, ib.Top - ib.Bottom + 1);
+            so.ApplyModifiedPropertiesWithoutUndo();
             // R7: paces the yard in front of the gate.
             kit.Guard("Gate Watch", new Vector2(40f, 34f), new[] { new Vector2(40f, 34f), new Vector2(48f, 34f) }, patrolSpeed: 1.2f);
             // R3 ↔ R4: the dog sniffs the east end of the power alley and the yard through C5, clear of the breaker.

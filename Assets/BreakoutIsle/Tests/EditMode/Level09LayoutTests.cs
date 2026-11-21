@@ -173,6 +173,31 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void BuiltScene_StationReserves_LeaveOnlyForAFirecrackerOutside()
+        {
+            var station = new Rect(67, 2, 32, 27);
+            Assert.That(Gameplay.FirecrackerCallOut.Answers(new Vector2(20.5f, 22f), 12f, station), Is.True, "firecracker in the square");
+            Assert.That(Gameplay.FirecrackerCallOut.Answers(new Vector2(20.5f, 22f), 10f, station), Is.False, "a bottle is not enough");
+            Assert.That(Gameplay.FirecrackerCallOut.Answers(new Vector2(72f, 20f), 12f, station), Is.False, "a bang inside the station");
+            WithScene(scene =>
+            {
+                var callOut = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.FirecrackerCallOut>(true)).Single();
+                var so = new UnityEditor.SerializedObject(callOut);
+                var reserves = so.FindProperty("reserves");
+                Assert.That(reserves.arraySize, Is.EqualTo(2));
+                for (var i = 0; i < reserves.arraySize; i++)
+                {
+                    var guard = (GameObject)reserves.GetArrayElementAtIndex(i).objectReferenceValue;
+                    Assert.That(guard.GetComponent<Gameplay.GuardBrain>(), Is.Not.Null);
+                    var area = Level09Layout.AreaAt(Vector2Int.FloorToInt(guard.transform.position));
+                    Assert.That(area == "R5" || area == "R6", Is.True, guard.name + " is not inside the station");
+                    Assert.That(so.FindProperty("ignoredArea").rectValue.Contains(guard.transform.position), Is.True);
+                }
+                Assert.That(so.FindProperty("persistentId").stringValue, Is.Not.Empty);
+            });
+        }
+
+        [Test]
         public void Firecracker_GoesOffWithABangAndABurst()
         {
             var firecracker = SupportItemSceneBuilder.DefaultProfiles().Single(p => p.itemId == "firecracker");
@@ -220,7 +245,7 @@ namespace BreakoutIsle.Tests
                 var all = scene.GetRootGameObjects();
                 var guards = all.SelectMany(r => r.GetComponentsInChildren<Gameplay.GuardBrain>(true)).ToList();
                 var dogs = all.SelectMany(r => r.GetComponentsInChildren<Gameplay.PoliceDogBrain>(true)).ToList();
-                Assert.That(guards.Count, Is.EqualTo(6));
+                Assert.That(guards.Count, Is.EqualTo(8), "six police plus the two station reserves");
                 Assert.That(dogs.Count, Is.EqualTo(1));
                 Assert.That(all.SelectMany(r => r.GetComponentsInChildren<Gameplay.CivilianWitness>(true)).Count(), Is.GreaterThanOrEqualTo(5));
                 foreach (var brain in guards.Cast<Component>().Concat(dogs))
