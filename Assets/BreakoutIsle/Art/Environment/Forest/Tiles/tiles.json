@@ -275,6 +275,69 @@
       ],
       "collider": "none",
       "terrain": "shore_bottom"
+    },
+    {
+      "id": "log_wall",
+      "file": "log_wall.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
+    },
+    {
+      "id": "plank_floor",
+      "file": "plank_floor.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
+    },
+    {
+      "id": "plank_floor_worn",
+      "file": "plank_floor_worn.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
+    },
+    {
+      "id": "gravel",
+      "file": "gravel.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
+    },
+    {
+      "id": "bridge_planks_l",
+      "file": "bridge_planks_l.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
+    },
+    {
+      "id": "bridge_planks_m",
+      "file": "bridge_planks_m.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
+    },
+    {
+      "id": "bridge_planks_r",
+      "file": "bridge_planks_r.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
     }
   ],
   "postprocess": "fixed cell crop, 3px separator trim, nearest-neighbor downsample"

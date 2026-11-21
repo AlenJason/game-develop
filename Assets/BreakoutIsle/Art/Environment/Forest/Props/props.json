@@ -572,6 +572,598 @@
       "anchor": "bottom_left",
       "role": "ground_decal",
       "occlusionPolicy": "none"
+    },
+    {
+      "id": "rope_bridge_gate_00",
+      "file": "rope_bridge_gate_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "rope_bridge_gate_01",
+      "file": "rope_bridge_gate_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "rope_bridge_gate_02",
+      "file": "rope_bridge_gate_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "rope_bridge_gate_03",
+      "file": "rope_bridge_gate_03.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_gate_00",
+      "file": "ranger_gate_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_gate_01",
+      "file": "ranger_gate_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_gate_02",
+      "file": "ranger_gate_02.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_gate_03",
+      "file": "ranger_gate_03.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "forest_chest_00",
+      "file": "forest_chest_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "forest_chest_01",
+      "file": "forest_chest_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "forest_chest_02",
+      "file": "forest_chest_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "forest_chest_03",
+      "file": "forest_chest_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "pine_tree",
+      "file": "pine_tree.png",
+      "size": [
+        96,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dead_tree",
+      "file": "dead_tree.png",
+      "size": [
+        96,
+        112
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0179
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "swamp_tree",
+      "file": "swamp_tree.png",
+      "size": [
+        96,
+        112
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0179
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "campfire",
+      "file": "campfire.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "log_pile",
+      "file": "log_pile.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "supply_crates",
+      "file": "supply_crates.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "lantern_post",
+      "file": "lantern_post.png",
+      "size": [
+        32,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "swamp_watchtower",
+      "file": "swamp_watchtower.png",
+      "size": [
+        96,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dam_valve_00",
+      "file": "dam_valve_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dam_valve_01",
+      "file": "dam_valve_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dam_valve_02",
+      "file": "dam_valve_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "dam_valve_03",
+      "file": "dam_valve_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "lily_pads",
+      "file": "lily_pads.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "swamp_log",
+      "file": "swamp_log.png",
+      "size": [
+        96,
+        48
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "generator_shed",
+      "file": "generator_shed.png",
+      "size": [
+        128,
+        112
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0179
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_breaker_00",
+      "file": "fence_breaker_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_breaker_01",
+      "file": "fence_breaker_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_breaker_02",
+      "file": "fence_breaker_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fence_breaker_03",
+      "file": "fence_breaker_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_desk",
+      "file": "ranger_desk.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_cabinet_closed",
+      "file": "ranger_cabinet_closed.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_cabinet_open",
+      "file": "ranger_cabinet_open.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "flag_pole",
+      "file": "flag_pole.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "water_barrels",
+      "file": "water_barrels.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "wire_fence_tile",
+      "file": "wire_fence_tile.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
     }
   ],
   "animations": {
