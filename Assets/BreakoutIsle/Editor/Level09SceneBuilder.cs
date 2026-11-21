@@ -315,14 +315,38 @@ namespace BreakoutIsle.Editor
             // zRotation: 0 looks north, 90 west, 180 south, 270 east.
             var cameras = new MonoBehaviour[]
             {
-                kit.SecurityCameraAt("Camera Stalls North", new Vector2(4.5f, 25.6f), 180f),
-                kit.SecurityCameraAt("Camera Stalls East", new Vector2(13.4f, 24.6f), 135f),
-                kit.SecurityCameraAt("Camera Square North-West", new Vector2(19.6f, 25.6f), 225f),
-                kit.SecurityCameraAt("Camera Square South-East", new Vector2(33.4f, 14.4f), 45f),
-                kit.SecurityCameraAt("Camera Station Door", In(38.6f, 23.6f), 180f),
+                // Each on the house front (or the station's tall north wall) above the room's top row.
+                WallCamera(kit, "Camera Stalls North", new Vector2(4.5f, 25.9f), 180f, 27.2f),
+                WallCamera(kit, "Camera Stalls East", new Vector2(13.4f, 25.9f), 135f, 27.2f),
+                WallCamera(kit, "Camera Square North-West", new Vector2(19.6f, 25.9f), 225f, 27.2f),
+                WallCamera(kit, "Camera Square North-East", new Vector2(33.4f, 25.9f), 135f, 27.2f),
+                WallCamera(kit, "Camera Station Door", In(38.6f, 25.9f), 180f, 26.4f),
             };
             kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(19.5f, 5.4f),
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
+        }
+
+        /// <summary>
+        /// A security camera mounted on a wall: the camera itself (vision origin, sweep pivot, view cone) stands on the floor
+        /// cell under the wall, so its sight never starts inside the wall collider; its sprite becomes a static, smaller
+        /// bracket camera on the wall at <paramref name="mountY"/>, lens turned towards the view (the sprite looks west).
+        /// </summary>
+        private static SecurityCamera WallCamera(LevelKit kit, string name, Vector2 origin, float zRotation, float mountY)
+        {
+            var camera = kit.SecurityCameraAt(name, origin, zRotation);
+            var source = camera.GetComponent<SpriteRenderer>();
+            var mount = new GameObject(name + " (wall mount)");
+            mount.transform.position = new Vector3(origin.x, mountY, 0f);
+            mount.transform.localScale = Vector3.one * 0.6f;
+            var sprite = mount.AddComponent<SpriteRenderer>();
+            sprite.sprite = source.sprite;
+            sprite.sharedMaterial = source.sharedMaterial;
+            sprite.sortingLayerName = source.sortingLayerName;
+            sprite.flipX = zRotation > 180f;
+            mount.AddComponent<YSortRenderer>();
+            UnityEngine.Object.DestroyImmediate(camera.GetComponent<YSortRenderer>());
+            UnityEngine.Object.DestroyImmediate(source);
+            return camera;
         }
 
         // ------------------------------------------------------------------ room content (spec "Nội dung từng room")

@@ -57,6 +57,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 6.2: R10 đường cảng + C12, cổng dời cuối đường, rào hai bên, rừng trên nền đất; dời route/test theo. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [x] Task 6.3: Nền sau cổng cảng là xi măng + đá lát (rừng giữ đất). Files: `Editor/Level09SceneBuilder.cs`
   - [x] Task 6.4: Sau cổng chỉ còn xi măng, tile blend liền mạch (bỏ đá lát, bỏ ô vuông). Files: `Editor/Level09SceneBuilder.cs`
+  - [x] Task 6.5: Camera an ninh gắn trên tường (mặt tiền nhà / tường bắc trong đồn), sprite nhỏ lại (×0.6). Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 6: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro
