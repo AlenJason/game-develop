@@ -75,11 +75,22 @@ namespace BreakoutIsle.Gameplay
             yield return FinishAtLanding();
         }
 
+        private const float BurstFps = 14f;
+        private const float FuseBlinkSeconds = 0.12f;
+
         private IEnumerator FinishAtLanding()
         {
-            var fuseRemaining = _profile.fuseSeconds - (Time.time - _launchTime);
-            if (fuseRemaining > 0f)
-                yield return new WaitForSeconds(fuseRemaining);
+            // A lit fuse blinks on the ground until it goes off, so the player sees it is about to blow.
+            while (Time.time - _launchTime < _profile.fuseSeconds)
+            {
+                if (spriteRenderer != null)
+                    spriteRenderer.color = Mathf.FloorToInt((Time.time - _launchTime) / FuseBlinkSeconds) % 2 == 0
+                        ? Color.white : new Color(1f, 0.7f, 0.45f);
+                yield return null;
+            }
+            if (spriteRenderer != null) spriteRenderer.color = Color.white;
+            if (!string.IsNullOrEmpty(_profile.landingSound) && Audio.AudioService.Instance != null)
+                Audio.AudioService.Instance.PlayAt(_profile.landingSound, _groundPosition);
             if (_profile.attractsDogs)
             {
                 var source = GetComponent<MeatDistractionSource>();
@@ -98,6 +109,12 @@ namespace BreakoutIsle.Gameplay
             }
             if (_profile.noisePolicy != SupportNoisePolicy.None)
                 NoiseSystem.Land(_groundPosition, _profile.noiseRadius);
+            if (spriteRenderer != null && _profile.burstFrames != null)
+                foreach (var frame in _profile.burstFrames)
+                {
+                    spriteRenderer.sprite = frame;
+                    yield return new WaitForSeconds(1f / BurstFps);
+                }
             Destroy(gameObject);
         }
     }

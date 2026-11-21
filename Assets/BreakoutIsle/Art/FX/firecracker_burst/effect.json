@@ -1,0 +1,22 @@
+{
+  "effect": "firecracker_burst",
+  "frames": [
+    "firecracker_burst_00.png",
+    "firecracker_burst_01.png",
+    "firecracker_burst_02.png",
+    "firecracker_burst_03.png",
+    "firecracker_burst_04.png",
+    "firecracker_burst_05.png"
+  ],
+  "fps": 14,
+  "loop": false,
+  "pixelsPerUnit": 32,
+  "pivot": [
+    0.5,
+    0.25
+  ],
+  "filter": "Point",
+  "mipmaps": false,
+  "compression": "None",
+  "artSource": "Tools/draw_firecracker_burst.py"
+}

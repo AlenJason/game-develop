@@ -149,6 +149,22 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void Firecracker_GoesOffWithABangAndABurst()
+        {
+            var firecracker = SupportItemSceneBuilder.DefaultProfiles().Single(p => p.itemId == "firecracker");
+            Assert.That(firecracker.fuseSeconds, Is.EqualTo(3f));
+            Assert.That(firecracker.landingSound, Is.EqualTo("throw.firecracker"));
+            Assert.That(firecracker.burstFrames, Has.Length.EqualTo(6));
+            foreach (var frame in firecracker.burstFrames)
+            {
+                Assert.That(frame, Is.Not.Null);
+                Assert.That(frame.pixelsPerUnit, Is.EqualTo(32f), frame.name);
+                Assert.That(frame.pivot.y / frame.rect.height, Is.EqualTo(0.25f).Within(0.01f), "burst rises from the ground");
+                Assert.That(frame.texture.filterMode, Is.EqualTo(FilterMode.Point), frame.name);
+            }
+        }
+
+        [Test]
         public void BuiltScene_HarborPassLiesOnTheRecordsDesk_TakenFromItsFrontEdge()
         {
             WithScene(scene =>

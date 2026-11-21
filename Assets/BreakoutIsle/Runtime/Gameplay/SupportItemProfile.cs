@@ -19,5 +19,9 @@ namespace BreakoutIsle.Gameplay
         [Min(0f)] public float noiseRadius;
         [Min(0f)] public float fuseSeconds;
         public bool attractsDogs;
+        /// <summary>AudioService event played where the item lands or goes off (the firecracker's bang).</summary>
+        public string landingSound;
+        /// <summary>Frames played on the landing spot once the fuse is out (the firecracker's burst); empty = none.</summary>
+        public Sprite[] burstFrames;
     }
 }

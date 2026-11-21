@@ -75,6 +75,19 @@ namespace BreakoutIsle.Editor
                 return;
             }
 
+            // Gameplay effect frames: single sprites, pixel size and pivot from the folder's effect.json.
+            const string fxPath = "Assets/BreakoutIsle/Art/FX/";
+            var effectManifest = Path.Combine(Path.GetDirectoryName(normalizedPath) ?? string.Empty, "effect.json");
+            if (normalizedPath.StartsWith(fxPath, StringComparison.Ordinal) && Path.GetExtension(normalizedPath) == ".png" &&
+                File.Exists(effectManifest))
+            {
+                var fx = JsonUtility.FromJson<EffectImport>(File.ReadAllText(effectManifest));
+                ApplyIconSettings(importer);
+                importer.spritePixelsPerUnit = fx.pixelsPerUnit > 0 ? fx.pixelsPerUnit : 32;
+                if (fx.pivot != null && fx.pivot.Length == 2) SetSpritePivot(importer, fx.pivot[0], fx.pivot[1]);
+                return;
+            }
+
             const string inventoryIconsPath = "Assets/BreakoutIsle/Art/UI/Icons/";
             if (normalizedPath.StartsWith(inventoryIconsPath, StringComparison.Ordinal) && Path.GetExtension(normalizedPath) == ".png")
             {
@@ -240,6 +253,13 @@ namespace BreakoutIsle.Editor
             importer.textureCompression = TextureImporterCompression.Uncompressed;
             importer.alphaIsTransparency = true;
             importer.wrapMode = TextureWrapMode.Clamp;
+        }
+
+        [Serializable]
+        private sealed class EffectImport
+        {
+            public int pixelsPerUnit;
+            public float[] pivot;
         }
 
         private static void SetSpritePivot(TextureImporter importer, float x, float y, Vector4? border = null)
