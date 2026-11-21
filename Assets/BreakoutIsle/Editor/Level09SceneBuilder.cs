@@ -11,8 +11,9 @@ namespace BreakoutIsle.Editor
 {
     /// <summary>
     /// Level 9 — Night market and centre (Map 3). Nine rooms joined by corridors (see <see cref="Level09Layout"/>): cut
-    /// the market cameras at the breaker in the power alley, take the harbor pass from the police records room (front
-    /// door through the square crowd, or back door past the dog), then badge out through the harbor gate.
+    /// the market cameras at the breaker in the power alley, take the harbor pass from the police records room (reach the
+    /// station house through the square crowd, or round the back past the dog; its door (E) leads inside, laid out off
+    /// the map), then badge out through the harbor gate.
     /// Spec: Docs/_specs/level09-night-market.md.
     /// </summary>
     public static class Level09SceneBuilder
@@ -39,7 +40,7 @@ namespace BreakoutIsle.Editor
             PlaceGuards(kit);
             PlaceCivilians(kit);
 
-            kit.Finish(MapLayout(), "9 rooms + 11 corridors: breaker, records room pass, harbor gate.");
+            kit.Finish(MapLayout(), "10 rooms + 11 corridors: breaker, records room pass, harbor gate.");
         }
 
         // ------------------------------------------------------------------ tiles
@@ -82,6 +83,8 @@ namespace BreakoutIsle.Editor
             var warehouse = LevelKit.Tile(Theme, "warehouse_wall", true);
             var b = Level09Layout.Bounds;
             kit.SurroundWithWalls(tin, new Rect(b.Left, b.Bottom, b.Right - b.Left, b.Top - b.Bottom));
+            var ib = Level09Layout.InteriorBounds;
+            kit.SurroundWithWalls(tin, new Rect(ib.Left, ib.Bottom, ib.Right - ib.Left, ib.Top - ib.Bottom));
             foreach (var cell in kit.Walkable)
             foreach (var d in new[] { new Vector3Int(1, 1, 0), new Vector3Int(-1, 1, 0), new Vector3Int(1, -1, 0), new Vector3Int(-1, -1, 0) })
                 if (!kit.Walkable.Contains(cell + d) && !kit.Walls.HasTile(cell + d)) kit.Walls.SetTile(cell + d, tin);
@@ -113,15 +116,14 @@ namespace BreakoutIsle.Editor
         private static void PaintGround(LevelKit kit)
         {
             var walk = Level09Layout.WalkableCells();
-            var indoor = new[] { "R5", "R6", "C8" };
-            var outdoor = walk.Where(c => !indoor.Contains(Level09Layout.AreaAt(c))).ToList();
+            var outdoor = walk.Where(c => !Level09Layout.IsInterior(Level09Layout.AreaAt(c))).ToList();
             bool Edge(Vector2Int c) => !walk.Contains(c + Vector2Int.up) || !walk.Contains(c + Vector2Int.down) ||
                                        !walk.Contains(c + Vector2Int.left) || !walk.Contains(c + Vector2Int.right);
             int GroundOf(Vector2Int c)
             {
                 var id = Level09Layout.AreaAt(c);
                 if (id[0] == 'C') return Road;
-                return Edge(c) ? Sidewalk : id == "R2" ? Plaza : Road;
+                return Edge(c) ? Sidewalk : id == "R2" || id == "R9" ? Plaza : Road;
             }
             PaintBlendGround(kit, outdoor, GroundOf);
 
@@ -140,7 +142,8 @@ namespace BreakoutIsle.Editor
         // ------------------------------------------------------------------ houses (Docs/_specs/level09-houses.md)
         // Houses are the walls of the outdoor rooms. Each gap between room bands holds one front row facing the room
         // south of it (the room north of it sees the roofs); the map's south edge shows house backs whose roofs reach a
-        // tile over the street; side houses (gable to the camera) close the east / west gaps. R5 / R6 keep their walls.
+        // tile over the street; side houses (gable to the camera) close the east / west gaps. The police station is a house
+        // on R9 whose door (E) leads to its inside off the map (R5 / R6 keep their walls there).
         private static void PlaceHouses(LevelKit kit)
         {
             var houses = new HouseRows(kit, Theme);
@@ -170,8 +173,9 @@ namespace BreakoutIsle.Editor
             houses.Row(14.06f, 21f, "ew_side_wood_l");  // above C3, faces R1
             houses.Row(17.03f, 26f, "ew_cinema");  // R2 north, landmark on the left third
             houses.Row(27.0f, 26f, "ew_clock_shop", "ew_corner_grocery", "ew_narrow_tenement");  // R2 north, east of C10
-            houses.Row(44.0f, 26f, "ew_corner_grocery");  // behind the station
-            houses.Row(49.97f, 25f, "ew_ramen_machiya");  // behind the records room
+            houses.Row(38.406f, 21f, "ew_police_station");  // R9 north, door cell (42, 21) on the pivot
+            houses.Row(49.0f, 16f, "ew_side_plaster_l");  // R9 east
+            houses.Row(49.0f, 22f, "ew_side_wood_l");  // C9 east
             houses.BackRow(31.6f, 35f, 0.5f, "ew_back_flat");  // under C11
             houses.Row(15.875f, 33f, "ew_side_plaster_r");  // R8 west
             houses.Row(49.0f, 33f, "ew_side_wood_l");  // R7 east
@@ -201,6 +205,23 @@ namespace BreakoutIsle.Editor
                     for (var x = Mathf.FloorToInt(r.xMin) - 1; x <= Mathf.CeilToInt(r.xMax); x++)
                         Lot(x, y);
             kit.CameraBounds(new Rect(0f, 0f, 56f, 46f));
+            PlaceDoors(kit);
+        }
+
+        /// <summary>The station door (E), as Level 7's pawnshop: house foot on R9 ↔ the west wall of R5 off the map, which the
+        /// camera gets as a separate view area; the inner door cell shows the station floor as a doorway.</summary>
+        private static void PlaceDoors(LevelKit kit)
+        {
+            var ib = Level09Layout.InteriorBounds;
+            kit.CameraRoom(new Rect(ib.Left, ib.Bottom, ib.Right - ib.Left + 1, ib.Top - ib.Bottom + 1));
+            foreach (var d in Level09Layout.Doors)
+            {
+                Vector2 Stand(Vector2Int cell, Vector2Int wall) => new Vector2(cell.x + 0.5f, cell.y + 0.5f) - 0.2f * (Vector2)(wall - cell);
+                kit.Door("Door " + d.Id + " (outside)", d.OutsideWall, Stand(d.Inside, d.InsideWall), "city-09-door-" + d.Id + "-in", "Vào đồn");
+                kit.Door("Door " + d.Id + " (inside)", d.InsideWall, Stand(d.Outside, d.OutsideWall), "city-09-door-" + d.Id + "-out", "Ra phố");
+                kit.Floor.SetTile(new Vector3Int(d.InsideWall.x, d.InsideWall.y, 0), LevelKit.Tile(Theme, "concrete"));
+            }
+            kit.Walls.RefreshAllTiles();
         }
 
         // ------------------------------------------------------------------ cameras (objective 1)
@@ -213,7 +234,7 @@ namespace BreakoutIsle.Editor
                 kit.SecurityCameraAt("Camera Stalls East", new Vector2(13.4f, 24.6f), 135f),
                 kit.SecurityCameraAt("Camera Square North-West", new Vector2(19.6f, 25.6f), 225f),
                 kit.SecurityCameraAt("Camera Square South-East", new Vector2(33.4f, 14.4f), 45f),
-                kit.SecurityCameraAt("Camera Station Door", new Vector2(38.6f, 23.6f), 180f),
+                kit.SecurityCameraAt("Camera Station Door", In(38.6f, 23.6f), 180f),
             };
             kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(19.5f, 5.4f),
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
@@ -262,17 +283,21 @@ namespace BreakoutIsle.Editor
             Lamp(kit, "Yard Lamp", new Vector2(42.6f, 4.6f));
 
             // R5 Police station — desks and a filing stack; no hiding.
-            Solid(kit, "Station Desk A", "police_desk", new Vector2(41.5f, 22.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            Solid(kit, "Station Desk B", "police_desk", new Vector2(44.8f, 24.2f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            Solid(kit, "Station Files", "crate_stack", new Vector2(45.8f, 16.4f));
-            kit.PointLight("Station lights", new Vector2(42f, 21f), 6f, 0.8f, new Color(0.85f, 0.9f, 1f));
+            Solid(kit, "Station Desk A", "police_desk", In(41.5f, 22.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Solid(kit, "Station Desk B", "police_desk", In(44.8f, 24.2f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            Solid(kit, "Station Files", "crate_stack", In(45.8f, 16.4f));
+            kit.PointLight("Station lights", In(42f, 21f), 6f, 0.8f, new Color(0.85f, 0.9f, 1f));
 
             // R6 Records room — the harbor pass on the desk (objective 2) and the level's checkpoint.
-            Solid(kit, "Records Desk", "police_desk", new Vector2(51.5f, 22.8f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            kit.QuestPickup("Harbor Pass", "port_pass", new Vector2(51.5f, 21.6f), "city-09-port-pass", "port_pass", "port_pass_found",
+            Solid(kit, "Records Desk", "police_desk", In(51.5f, 22.8f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            kit.QuestPickup("Harbor Pass", "port_pass", In(51.5f, 21.6f), "city-09-port-pass", "port_pass", "port_pass_found",
                 "Lấy thẻ ra vào bến cảng");
-            kit.Checkpoint("after-pass", new Vector2(50.5f, 19.5f), "port_pass_found");
-            kit.PointLight("Records lamp", new Vector2(51.5f, 22f), 3.5f, 0.7f, LampColor);
+            kit.Checkpoint("after-pass", In(50.5f, 19.5f), "port_pass_found");
+            kit.PointLight("Records lamp", In(51.5f, 22f), 3.5f, 0.7f, LampColor);
+
+            // R9 Station front — the forecourt before the station house; lamps either side of the door.
+            Lamp(kit, "Station Lamp West", new Vector2(38.6f, 16.4f));
+            Lamp(kit, "Station Lamp East", new Vector2(47.6f, 16.4f));
 
             // R7 Harbor gate — badge out with the pass (objective 3, not consumed) and leave for the harbor.
             kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2(43.5f, 38f), "city-09-harbor-gate", "harbor_gate_opened",
@@ -306,8 +331,8 @@ namespace BreakoutIsle.Editor
             // R4: flashlight patrol across the station yard, under the back door.
             kit.Guard("Yard Patrol", new Vector2(36f, 6.5f), new[] { new Vector2(36f, 6.5f), new Vector2(41.5f, 6.5f) }, flashlight: true);
             // R5: the desk officer turns between the desk and the wall; the patrol walks the south band past the back door.
-            kit.Guard("Desk Officer", new Vector2(41.5f, 24f), new[] { new Vector2(41.5f, 24f), new Vector2(41.5f, 24.5f) }, patrolSpeed: 0.5f);
-            kit.Guard("Station Patrol", new Vector2(39.5f, 17f), new[] { new Vector2(39.5f, 17f), new Vector2(45.5f, 17f) });
+            kit.Guard("Desk Officer", In(41.5f, 24f), new[] { In(41.5f, 24f), In(41.5f, 24.5f) }, patrolSpeed: 0.5f);
+            kit.Guard("Station Patrol", In(39.5f, 17f), new[] { In(39.5f, 17f), In(45.5f, 17f) });
             // R7: paces the yard in front of the gate.
             kit.Guard("Gate Watch", new Vector2(40f, 34f), new[] { new Vector2(40f, 34f), new Vector2(48f, 34f) }, patrolSpeed: 1.2f);
             // R3 ↔ R4: the dog sniffs the east end of the power alley and the yard through C5, clear of the breaker.
@@ -330,6 +355,9 @@ namespace BreakoutIsle.Editor
             });
         }
 
+        /// <summary>A point inside the police station, given in its old on-map coordinates (the inside lies off the map).</summary>
+        private static Vector2 In(float x, float y) => new Vector2(x + Level09Layout.InteriorShift, y);
+
         private static void Bollard(LevelKit kit, string name, Vector2 at) =>
             Solid(kit, name, "bollard", at, new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
 
@@ -340,17 +368,18 @@ namespace BreakoutIsle.Editor
             {
                 ["R0"] = new Color(0.42f, 0.44f, 0.48f), ["R1"] = new Color(0.62f, 0.5f, 0.38f), ["R2"] = new Color(0.6f, 0.56f, 0.48f),
                 ["R3"] = new Color(0.46f, 0.42f, 0.34f), ["R4"] = new Color(0.48f, 0.48f, 0.5f), ["R5"] = new Color(0.36f, 0.42f, 0.6f),
-                ["R6"] = new Color(0.66f, 0.52f, 0.36f), ["R7"] = new Color(0.36f, 0.5f, 0.58f), ["R8"] = new Color(0.4f, 0.42f, 0.44f),
+                ["R6"] = new Color(0.66f, 0.52f, 0.36f), ["R7"] = new Color(0.36f, 0.5f, 0.58f), ["R8"] = new Color(0.4f, 0.42f, 0.44f), ["R9"] = new Color(0.5f, 0.52f, 0.56f),
             };
             var regions = new List<LevelMapRegion>();
-            foreach (var room in Level09Layout.Rooms)
+            foreach (var room in Level09Layout.Rooms.Where(r => !Level09Layout.IsInterior(r.Id)))     // the inside is off the map
                 regions.Add(new LevelMapRegion(room.Name, room.Area.WorldRect, tints[room.Id], room.MapLabel));
+            regions.Add(new LevelMapRegion("Police station", Rect.MinMaxRect(38.4f, 21f, 47f, 27.2f), tints["R5"], "ĐỒN"));
             var b = Level09Layout.Bounds;
             return LevelKit.Layout("CHỢ ĐÊM · MÀN 09/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
                 {
                     new LevelMapMarker("Breaker marker", new Vector2(19.5f, 5.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
-                    new LevelMapMarker("Pass marker", new Vector2(51.5f, 22.5f), new Color(1f, 0.7f, 0.3f), "THẺ", 8f),
+                    new LevelMapMarker("Pass marker", new Vector2(42.5f, 24.5f), new Color(1f, 0.7f, 0.3f), "THẺ", 8f),
                     new LevelMapMarker("Gate marker", new Vector2(43.5f, 38.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
                 });
         }

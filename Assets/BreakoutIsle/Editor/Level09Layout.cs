@@ -3,6 +3,7 @@ using UnityEngine;
 using Cells = BreakoutIsle.Editor.Level07Layout.Cells;
 using Room = BreakoutIsle.Editor.Level07Layout.Room;
 using Corridor = BreakoutIsle.Editor.Level07Layout.Corridor;
+using Door = BreakoutIsle.Editor.Level07Layout.Door;
 
 namespace BreakoutIsle.Editor
 {
@@ -14,6 +15,14 @@ namespace BreakoutIsle.Editor
     {
         public static readonly Cells Bounds = new Cells(0, 0, 55, 41);
 
+        /// <summary>
+        /// The police station inside (R5, C8, R6) lies off the map, <see cref="InteriorShift"/> tiles east, in its own wall
+        /// ring <see cref="InteriorBounds"/>. Outside, the station is a house on R9; its door (E) joins them (Docs/_specs/level09-houses.md).
+        /// </summary>
+        public const int InteriorShift = 30;
+        public static readonly Cells InteriorBounds = new Cells(67, 15, 84, 26);
+        public static bool IsInterior(string id) => id == "R5" || id == "R6" || id == "C8";
+
         public static readonly Room[] Rooms =
         {
             new Room("R0", "Sewer exit", "LỐI LÊN", new Cells(2, 2, 9, 7)),
@@ -21,10 +30,11 @@ namespace BreakoutIsle.Editor
             new Room("R2", "Central square", "QUẢNG TRƯỜNG", new Cells(19, 14, 33, 25)),
             new Room("R3", "Power alley", "HẺM ĐIỆN", new Cells(16, 2, 27, 6)),
             new Room("R4", "Station yard", "SÂN SAU", new Cells(33, 2, 42, 7)),
-            new Room("R5", "Police station", "ĐỒN", new Cells(38, 16, 46, 25)),
-            new Room("R6", "Records room", "HỒ SƠ", new Cells(49, 17, 53, 24)),
+            new Room("R5", "Police station", "ĐỒN", new Cells(68, 16, 76, 25)),                // interior
+            new Room("R6", "Records room", "HỒ SƠ", new Cells(79, 17, 83, 24)),                // interior
             new Room("R7", "Harbor gate", "CỔNG CẢNG", new Cells(38, 33, 48, 39)),
             new Room("R8", "Car park", "BÃI ĐỖ XE", new Cells(19, 33, 30, 39)),
+            new Room("R9", "Station front", "TRƯỚC ĐỒN", new Cells(38, 16, 48, 20)),          // street before the station house
         };
 
         public static readonly Corridor[] Corridors =
@@ -34,12 +44,18 @@ namespace BreakoutIsle.Editor
             new Corridor("C3", "R1", "R2", new Cells(14, 19, 18, 20)),
             new Corridor("C4", "R2", "R3", new Cells(22, 7, 23, 13)),
             new Corridor("C5", "R3", "R4", new Cells(28, 4, 32, 5)),
-            new Corridor("C6", "R2", "R5", new Cells(34, 19, 37, 20)),
-            new Corridor("C7", "R4", "R5", new Cells(40, 8, 41, 15)),
-            new Corridor("C8", "R5", "R6", new Cells(47, 20, 48, 21)),
-            new Corridor("C9", "R5", "R7", new Cells(42, 26, 43, 32)),
+            new Corridor("C6", "R2", "R9", new Cells(34, 19, 37, 20)),
+            new Corridor("C7", "R4", "R9", new Cells(40, 8, 41, 15)),
+            new Corridor("C8", "R5", "R6", new Cells(77, 20, 78, 21)),                       // interior
+            new Corridor("C9", "R9", "R7", new Cells(47, 21, 48, 32)),                       // east of the station house
             new Corridor("C10", "R2", "R8", new Cells(25, 26, 26, 32)),
             new Corridor("C11", "R8", "R7", new Cells(31, 35, 37, 36)),
+        };
+
+        /// <summary>Station door: outside on the house foot above R9, inside on the west wall of R5 (the old front door).</summary>
+        public static readonly Door[] Doors =
+        {
+            new Door("station", "R9", new Vector2Int(42, 20), new Vector2Int(42, 21), "R5", new Vector2Int(68, 19), new Vector2Int(67, 19)),
         };
 
         public static Room RoomById(string id)

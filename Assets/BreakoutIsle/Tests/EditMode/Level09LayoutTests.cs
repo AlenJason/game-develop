@@ -12,9 +12,9 @@ namespace BreakoutIsle.Tests
         private static readonly Vector2Int[] Cardinal = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
         [Test]
-        public void Layout_HasNineRoomsAndElevenCorridors()
+        public void Layout_HasTenRoomsAndElevenCorridors()
         {
-            Assert.That(Level09Layout.Rooms.Length, Is.EqualTo(9));
+            Assert.That(Level09Layout.Rooms.Length, Is.EqualTo(10));
             Assert.That(Level09Layout.Corridors.Length, Is.EqualTo(11));
         }
 
@@ -22,12 +22,12 @@ namespace BreakoutIsle.Tests
         public void Areas_DoNotOverlap_AndStayInsideBoundaryRing()
         {
             var owner = new Dictionary<Vector2Int, string>();
-            var b = Level09Layout.Bounds;
             foreach (var (id, cells) in AllAreas())
             foreach (var c in cells)
             {
                 Assert.That(owner.ContainsKey(c), Is.False, $"{id} overlaps {(owner.TryGetValue(c, out var o) ? o : "")} at {c}");
                 owner[c] = id;
+                var b = Level09Layout.IsInterior(id) ? Level09Layout.InteriorBounds : Level09Layout.Bounds;
                 Assert.That(c.x > b.Left && c.x < b.Right && c.y > b.Bottom && c.y < b.Top, Is.True, $"{id} touches the boundary at {c}");
             }
         }
@@ -53,6 +53,14 @@ namespace BreakoutIsle.Tests
                 touching.Add((a, n));
             }
 
+            // The station door counts as touching (its inside lies away from the map).
+            foreach (var d in Level09Layout.Doors)
+            {
+                Assert.That(Level09Layout.AreaAt(d.Outside), Is.EqualTo(d.OutsideArea), $"door {d.Id} outside cell");
+                Assert.That(Level09Layout.AreaAt(d.Inside), Is.EqualTo(d.InsideArea), $"door {d.Id} inside cell");
+                Assert.That(Level09Layout.AreaAt(d.OutsideWall), Is.Null, $"door {d.Id} outside wall is walkable");
+                Assert.That(Level09Layout.AreaAt(d.InsideWall), Is.Null, $"door {d.Id} inside wall is walkable");
+            }
             foreach (var k in Level09Layout.Corridors)
             {
                 Assert.That(touching.Contains((k.Id, k.From)), Is.True, $"{k.Id} does not reach {k.From}");
@@ -175,6 +183,11 @@ namespace BreakoutIsle.Tests
                 var c = queue.Dequeue();
                 foreach (var d in Cardinal)
                     if (walkable.Contains(c + d) && seen.Add(c + d)) queue.Enqueue(c + d);
+                foreach (var door in Level09Layout.Doors)
+                {
+                    if (c == door.Outside && seen.Add(door.Inside)) queue.Enqueue(door.Inside);
+                    if (c == door.Inside && seen.Add(door.Outside)) queue.Enqueue(door.Outside);
+                }
             }
             return seen;
         }

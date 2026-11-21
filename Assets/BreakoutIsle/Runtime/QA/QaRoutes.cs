@@ -496,7 +496,7 @@ namespace BreakoutIsle.QA
         }
 
         /// <summary>Level 9 front door: breaker in the power alley (clear of the dog), a firecracker from the stalls pulls the
-        /// square patrol and crowd B to the far corner, in through the station's front door to the records room, then the
+        /// square patrol and crowd B to the far corner, in through the station house door (E) to the records room, then the
         /// long way out past the car park to the harbor gate.</summary>
         public static List<Step> Level09() => new List<Step>
         {
@@ -518,15 +518,23 @@ namespace BreakoutIsle.QA
             new Go(V(19.6f, 16.2f), label: "xuống góc tây nam quảng trường"),
             ThrowItem("firecracker", V(20.5f, 22f), "ném pháo về góc tây bắc, kéo lính và đám đông"),
             new Go(V(32.8f, 16.2f)),
-            new Go(V(33.6f, 19.7f), label: "tới cửa trước đồn"),
-            new Go(V(38.4f, 19.9f), label: "vào cửa trước đồn"),
-            new Go(V(46.6f, 20.9f), label: "băng qua đồn"),
-            new Go(V(49.6f, 20.9f), label: "vào phòng hồ sơ"),
-            new Go(V(51.5f, 20.8f), label: "tới bàn hồ sơ"),
+            new Go(V(33.6f, 19.7f), label: "vào hẻm sang sân trước đồn"),
+            new Go(V(38.6f, 19.4f)),
+            new Go(V(42.5f, 19.4f), label: "tới cửa đồn"),
+            new Go(V(42.5f, 20.3f)),
+            new Interact(label: "vào đồn (E)"),
+            new Go(V(69.2f, 19.9f)),
+            new Go(V(76.6f, 20.9f), label: "băng qua đồn"),
+            new Go(V(79.6f, 20.9f), label: "vào phòng hồ sơ"),
+            new Go(V(81.5f, 20.8f), label: "tới bàn hồ sơ"),
             new Interact("port_pass_found", "lấy thẻ cảng"),
             new Mark("after-pass"),
-            new Go(V(46.6f, 20.9f), label: "ra lại đồn"),
-            new Go(V(38.4f, 19.9f), label: "ra cửa trước"),
+            new Go(V(76.6f, 20.9f), label: "ra lại đồn"),
+            new Go(V(69.2f, 19.6f)),
+            new Go(V(68.3f, 19.5f), label: "tới cửa đồn"),
+            new Interact(label: "ra phố (E)"),
+            new Go(V(42.5f, 19.4f), label: "ra sân trước đồn"),
+            new Go(V(38.6f, 19.6f)),
             new Go(V(37f, 19.9f), label: "nấp trong hẻm cửa trước"),
             new WaitFor(() => Heading("Square Patrol", 0f, -1f, maxX: 23.5f, minY: 18.5f), "chờ lính quảng trường đi xuống mép tây", 40f),
             new Go(V(34.2f, 19.9f)),
