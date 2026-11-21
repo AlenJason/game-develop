@@ -2200,6 +2200,231 @@
       "anchor": "feet",
       "role": "interactable",
       "source": "Tools/draw_power_walls.py"
+    },
+    {
+      "id": "station_counter",
+      "file": "station_counter.png",
+      "size": [
+        128,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "station_bench",
+      "file": "station_bench.png",
+      "size": [
+        96,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "water_cooler",
+      "file": "water_cooler.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "filing_cabinet",
+      "file": "filing_cabinet.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "staff_locker",
+      "file": "staff_locker.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "pc_desk",
+      "file": "pc_desk.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "office_chair",
+      "file": "office_chair.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "holding_cell_bars",
+      "file": "holding_cell_bars.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "cell_cot",
+      "file": "cell_cot.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "archive_shelf",
+      "file": "archive_shelf.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "evidence_cage",
+      "file": "evidence_cage.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "potted_plant",
+      "file": "potted_plant.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "waste_bin",
+      "file": "waste_bin.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "notice_board",
+      "file": "notice_board.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "wall_clock",
+      "file": "wall_clock.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
     }
   ],
   "animations": {

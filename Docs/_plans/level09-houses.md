@@ -67,6 +67,14 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 6.12: Đang đi nhẹ bấm Shift thì chạy, nhả Shift đi bộ thường (Shift tắt đi nhẹ). Files: `Runtime/Gameplay/PlayerInputReader.cs`, `Tests/EditMode/PlayerInputAssetTests.cs`
   - [ ] Checkpoint 6: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
+- [ ] Phase 7: Nội thất đồn cảnh sát (spec mục "Nội thất đồn")
+  - [x] Task 7.1: Vẽ 15 đồ nội thất đồn theo art style (khối có mặt trên/hông, bo góc, móp, chi tiết cụm) + sàn gạch + tường sơn; preview đã duyệt. Files: `Tools/kitbash_station_interior.py`, `Art/Environment/City/Props/*.png`, `Art/Environment/City/Tiles/Sewer/station_floor*.png`, `face_paint_*.png`, `props.json`
+  - [ ] Task 7.2: Cửa đồn ra giữa tường nam R5 (thẳng cửa mặt tiền); route/test theo. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`
+  - [ ] Task 7.3: Sàn gạch + tường sơn kem/chân xanh trong đồn; C8 thành khung cửa (tường trên ô cửa là gờ). Files: `Editor/Level09SceneBuilder.cs`
+  - [ ] Task 7.4: Bày nội thất R5 (quầy trước cửa, ghế chờ, bàn máy tính, tủ, buồng tạm giam) + R6 (kệ hồ sơ, lồng tang vật), bóng chân đồ; dời lính. Files: `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`
+  - [ ] Task 7.5: Camera đồn lên giữa tường bắc, nhìn xuống cửa. Files: `Editor/Level09SceneBuilder.cs`
+  - [ ] Checkpoint 7: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
+
 ## Rủi ro
 
 | Rủi ro | Mức | Giảm thiểu |

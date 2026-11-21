@@ -127,6 +127,21 @@ Tường trong là **tấm bê tông đúc** cùng màu tường ngoài (ron d�
 cảnh báo, cần đỏ lên + đèn xanh khi bật, xuống + đèn tắt khi ngắt), hai **ống luồn dây** chạy lên gờ tường.
 Tiệm đồng hồ ở chỗ đó bỏ; nhà ống C5 lùi sang x 28.5; thùng rác hẻm dời về (20.6, 3.4).
 
+## Nội thất đồn (góp ý duyệt)
+
+Đồ vẽ theo `Docs/Phân tích art style dựng city – Eastward.md` (`Tools/kitbash_station_interior.py`, preview
+`Docs/_specs/art-style/station_interior_preview.png`): khối có mặt trên sáng, mặt trước tối dần, hông phải khuất sáng,
+bo góc + móp 1 px, ô lõm/tay nắm có bóng, bóng mềm dưới chân.
+
+| Thay đổi | Chi tiết |
+|---|---|
+| Cửa | Trong đồn ở giữa tường nam R5: ô (72, 16) ↔ tường (72, 15), thẳng cửa mặt tiền |
+| Sàn / tường | R5 lát gạch `station_floor(_worn)`; tường bắc sơn kem trên, chân tường xanh rêu, nẹp gỗ (`face_paint_*`); C8 là khung cửa: cột tường trên ô cửa là gờ, không mặt tường |
+| R5 | Quầy tiếp dân ngay trước cửa (đi vòng hai bên); ghế chờ + chậu cây bên trái cửa, cây nước góc phải; tường bắc: tủ đồ, bàn máy tính (lính trực đứng trước), tủ hồ sơ, buồng tạm giam góc đông bắc (song sắt + giường); bảng tin + đồng hồ trên tường |
+| R6 | Hai kệ hồ sơ sát tường bắc, lồng tang vật sát tường nam; bàn hồ sơ + thẻ cảng giữ chỗ |
+| Lính | Lính trực đứng trước bàn máy tính; lính tuần đi dọc phía tây đồn (không cắt ngang cửa) |
+| Camera | Giữa tường bắc R5, nhìn xuống cửa và quầy; tắt bằng cầu dao trạm điện như cũ |
+
 ## Ngoài phạm vi
 
 Đổi đồ thị room, thêm/bớt lính hay camera, vẽ thêm mẫu mặt tiền hay prop trang trí (bồn hoa…), đổi ánh sáng ngày/đêm.
