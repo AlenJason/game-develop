@@ -334,7 +334,7 @@ namespace BreakoutIsle.Editor
                 WallCamera(kit, "Camera Stalls East", new Vector2(13.4f, 25.9f), 135f, 27.2f),
                 WallCamera(kit, "Camera Square North-West", new Vector2(19.6f, 25.9f), 225f, 27.2f),
                 WallCamera(kit, "Camera Square North-East", new Vector2(33.4f, 25.9f), 135f, 27.2f),
-                WallCamera(kit, "Camera Station Door", In(38.6f, 25.9f), 180f, 26.4f),
+                WallCamera(kit, "Camera Station Door", new Vector2(72.9f, 25.9f), 180f, 26.4f),   // mid north wall, on the door + counter
             };
             // The breaker box hangs on the power plant's tall north wall: its foot on R11's top row, the box drawn on the
             // panel face on a steel backplate with conduits up to the wall top (Tools/draw_power_walls.py).
