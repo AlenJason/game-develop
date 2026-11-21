@@ -149,6 +149,26 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void BuiltScene_WallCameras_DrawInFrontOfTheWallTheyHangOn()
+        {
+            WithScene(scene =>
+            {
+                var all = scene.GetRootGameObjects();
+                var mounts = all.Where(g => g.name.EndsWith(" (wall mount)")).ToList();
+                Assert.That(mounts.Count, Is.EqualTo(6));
+                foreach (var mount in mounts)
+                {
+                    var camera = all.Single(g => g.name == mount.name.Replace(" (wall mount)", ""));
+                    var sort = new UnityEditor.SerializedObject(mount.GetComponent<Gameplay.YSortRenderer>());
+                    var order = Gameplay.YSortRenderer.SortingOrderForY(mount.transform.position.y, sort.FindProperty("precision").intValue,
+                        sort.FindProperty("orderOffset").intValue);
+                    var wallFoot = Gameplay.YSortRenderer.SortingOrderForY(camera.transform.position.y + 0.1f, sort.FindProperty("precision").intValue);
+                    Assert.That(order, Is.GreaterThan(wallFoot), mount.name + " sorts behind its wall");
+                }
+            });
+        }
+
+        [Test]
         public void BuiltScene_TwoCamerasFlankTheStationDoor_ItsStepAlwaysInView()
         {
             WithScene(scene =>

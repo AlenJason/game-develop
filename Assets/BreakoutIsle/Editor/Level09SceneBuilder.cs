@@ -358,6 +358,8 @@ namespace BreakoutIsle.Editor
         /// cell under the wall, so its sight never starts inside the wall collider; its sprite becomes a static, smaller
         /// bracket camera on the wall at <paramref name="mountY"/>, lens turned towards the view (the sprite looks west).
         /// </summary>
+        private const int WallSortPrecision = 100;   // YSortRenderer's default precision
+
         private static SecurityCamera WallCamera(LevelKit kit, string name, Vector2 origin, float zRotation, float mountY)
         {
             var camera = kit.SecurityCameraAt(name, origin, zRotation);
@@ -370,7 +372,9 @@ namespace BreakoutIsle.Editor
             sprite.sharedMaterial = source.sharedMaterial;
             sprite.sortingLayerName = source.sortingLayerName;
             sprite.flipX = zRotation > 180f;
-            mount.AddComponent<YSortRenderer>();
+            // Sort as if it stood just in front of the wall's foot (origin is 0.1 below it), not up at mountY behind the
+            // house: otherwise the facade it hangs on draws over it once play starts and only the view cone shows.
+            LevelKit.Set(mount.AddComponent<YSortRenderer>(), "orderOffset", Mathf.RoundToInt((mountY - origin.y) * WallSortPrecision) - 5);
             UnityEngine.Object.DestroyImmediate(camera.GetComponent<YSortRenderer>());
             UnityEngine.Object.DestroyImmediate(source);
             return camera;
