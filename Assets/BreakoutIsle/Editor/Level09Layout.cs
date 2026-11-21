@@ -20,8 +20,10 @@ namespace BreakoutIsle.Editor
         /// ring <see cref="InteriorBounds"/>. Outside, the station is a house on R9; its door (E) joins them (Docs/_specs/level09-houses.md).
         /// </summary>
         public const int InteriorShift = 30;
-        public static readonly Cells InteriorBounds = new Cells(67, 15, 83, 28);   // up to the tall north walls' tops
-        public static bool IsInterior(string id) => id == "R5" || id == "R6" || id == "C8";
+        public static readonly Cells InteriorBounds = new Cells(67, 2, 98, 28);    // both insides, up to the tall north walls' tops
+        /// <summary>Camera view areas of the two insides: the station (R5, C8, R6) and the power plant (R11).</summary>
+        public static readonly Cells StationView = new Cells(67, 15, 83, 28), PowerView = new Cells(89, 2, 97, 11);
+        public static bool IsInterior(string id) => id == "R5" || id == "R6" || id == "C8" || id == "R11";
 
         public static readonly Room[] Rooms =
         {
@@ -36,6 +38,7 @@ namespace BreakoutIsle.Editor
             new Room("R8", "Car park", "BÃI ĐỖ XE", new Cells(19, 33, 30, 39)),
             new Room("R9", "Station front", "TRƯỚC ĐỒN", new Cells(38, 16, 48, 20)),          // street before the station house
             new Room("R10", "Harbor road", "CỔNG CẢNG", new Cells(43, 42, 45, 55)),          // straight road through the trees to the gate
+            new Room("R11", "Power plant", "TRẠM ĐIỆN", new Cells(90, 3, 96, 8)),             // interior: the camera breaker on its north wall
         };
 
         public static readonly Corridor[] Corridors =
@@ -54,10 +57,12 @@ namespace BreakoutIsle.Editor
             new Corridor("C12", "R7", "R10", new Cells(43, 40, 45, 41)),                     // between the two houses north of R7
         };
 
-        /// <summary>Station door: outside on the house foot above R9, inside on the west wall of R5 (the old front door).</summary>
+        /// <summary>Station door: house foot above R9 ↔ west wall of R5 (the old front door). Power plant door: house foot above
+        /// R3 ↔ south wall of R11.</summary>
         public static readonly Door[] Doors =
         {
             new Door("station", "R9", new Vector2Int(42, 20), new Vector2Int(42, 21), "R5", new Vector2Int(68, 19), new Vector2Int(67, 19)),
+            new Door("power", "R3", new Vector2Int(26, 6), new Vector2Int(26, 7), "R11", new Vector2Int(93, 3), new Vector2Int(93, 2)),
         };
 
         public static Room RoomById(string id)

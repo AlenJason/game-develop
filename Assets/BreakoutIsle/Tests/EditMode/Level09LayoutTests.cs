@@ -12,9 +12,9 @@ namespace BreakoutIsle.Tests
         private static readonly Vector2Int[] Cardinal = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
         [Test]
-        public void Layout_HasElevenRoomsAndTwelveCorridors()
+        public void Layout_HasTwelveRoomsAndTwelveCorridors()
         {
-            Assert.That(Level09Layout.Rooms.Length, Is.EqualTo(11));
+            Assert.That(Level09Layout.Rooms.Length, Is.EqualTo(12));
             Assert.That(Level09Layout.Corridors.Length, Is.EqualTo(12));
         }
 
@@ -109,7 +109,7 @@ namespace BreakoutIsle.Tests
                     Assert.That(go, Is.Not.Null, name + " is missing");
                     return Level09Layout.AreaAt(Vector2Int.FloorToInt(go.transform.position));
                 }
-                Assert.That(RoomOf("Market Breaker"), Is.EqualTo("R3"));
+                Assert.That(RoomOf("Market Breaker"), Is.EqualTo("R11"));
                 Assert.That(RoomOf("Harbor Pass"), Is.EqualTo("R6"));
                 Assert.That(RoomOf("Harbor Gate"), Is.EqualTo("R10"));
                 var hiding = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true))

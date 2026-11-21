@@ -2152,6 +2152,22 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_power_plant",
+      "file": "ew_power_plant.png",
+      "size": [
+        144,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {

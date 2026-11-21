@@ -27,6 +27,7 @@ namespace BreakoutIsle.Editor
             ["ew_side_plaster_r"] = (1.375f, 1.500f, 5.625f), ["ew_side_plaster_l"] = (1.500f, 1.375f, 5.625f),
             ["ew_side_wood_r"] = (1.375f, 1.500f, 5.625f), ["ew_side_wood_l"] = (1.500f, 1.375f, 5.625f),
             ["ew_police_station"] = (4.094f, 4.500f, 6.219f), ["ew_butcher_shop"] = (2.375f, 2.750f, 6.250f),
+            ["ew_power_plant"] = (2.250f, 2.250f, 5.656f),
         };
 
         /// <summary>Subtle warm / cool / neutral tints so a repeated model never matches its twin exactly.</summary>

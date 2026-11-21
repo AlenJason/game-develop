@@ -912,6 +912,68 @@ def meat_display():
     return save(hs, "meat_display")
 
 
+def hv_sign(hs, cx, y):
+    """Biển cảnh báo điện cao thế: tam giác vàng viền tối, tia sét đen ở giữa."""
+    tri = {(cx + dx, y + dy) for dy in range(0, 13) for dx in range(-dy // 2 - 1, dy // 2 + 2)}
+    hs.part(tri, lambda X, Y: HAZ_YELLOW, lambda X, Y: 1.15 if X < cx else 0.95)
+    for i, (dx, dy) in enumerate(((1, 3), (0, 4), (0, 5), (-1, 6), (0, 6), (1, 6), (0, 7), (-1, 8), (-1, 9))):
+        hs.put(cx + dx, y + dy, OUT)
+
+
+HAZ_YELLOW = (190, 150, 60)
+
+
+def insulator(hs, x, y):
+    """Sứ cách điện: chồng đĩa sứ kem trên chân sắt, dây điện nối ra."""
+    for Y in range(y + 8, y + 14):
+        hs.put(x, Y, METAL)
+    for i in range(3):
+        hs.part(hs.rect(x - 3, y + i * 3, x + 3, y + i * 3 + 1), lambda X, Y: FAT, lambda X, Y: 1.15 if X < x else 0.85)
+
+
+def power_plant():
+    """Trạm điện Hẻm điện Màn 9: khối bê tông xanh xám, cửa thép đôi chính giữa (đúng pivot = ô cửa E), biển điện
+    cao thế, lưới thông gió, ống cáp chạy dọc tường; mái bằng có 2 máy biến áp + sứ cách điện, dây điện vắt ra hẻm.
+    Cầu dao camera gắn trên tường bên trong (Docs/_specs/level09-houses.md)."""
+    hs = House(144, 208)
+    base = hs.h - 5
+    wall = tex(CONC, (104, 116, 116))
+
+    def ground(h, f):
+        cx = h.w // 2
+        h.part(h.rect(cx - 14, f["top"] + 24, cx + 14, f["bottom"] - 1), lambda X, Y: (92, 100, 108),
+               lambda X, Y: 1.2 if X < cx - 11 else 0.8 if X > cx + 11 else 1.0 - 0.15 * ((Y - f["top"]) % 9 == 0))
+        for Y in range(f["top"] + 24, f["bottom"]):
+            h.put(cx, Y, OUT)
+        h.put(cx - 3, f["top"] + 44, LIT[3]); h.put(cx + 3, f["top"] + 44, LIT[3])        # tay nắm
+        h.part(h.rect(cx - 18, f["bottom"] - 3, cx + 18, f["bottom"]), lambda X, Y: CONC.at(X, Y), lambda X, Y: 1.15)
+        hv_sign(h, cx, f["top"] + 8)
+        for x0 in (18, 106):                                           # lưới thông gió
+            h.part(h.rect(x0, f["top"] + 20, x0 + 20, f["top"] + 36), lambda X, Y: (70, 78, 86) if (Y % 3) else (40, 46, 54),
+                   lambda X, Y: 1.0)
+        wall_lamp(h, cx - 22, f["top"] + 22)
+        meter_box(h, 110, f["top"] + 44)
+        cable_run(h, 44, f["top"] + 2, f["bottom"] - 4); cable_run(h, 100, f["top"] + 2, f["bottom"] - 4)
+        drum(h, 24, f["bottom"])
+
+    def upper(h, f):
+        for x0 in (26, 62, 98):
+            window(h, x0, f["top"] + 12, x0 + 18, f["top"] + 24, bars=True, lit=x0 == 62)
+        h.part(h.rect(16, f["top"] + 34, 128, f["top"] + 38), lambda X, Y: HAZ_YELLOW if (X // 6) % 2 else (40, 40, 46), lambda X, Y: 1.0)
+    fl = [dict(x0=12, x1=132, h=70, mat=wall, items=[ground]), dict(x0=16, x1=128, h=46, mat=wall, items=[upper])]
+    top = floors_up(hs, fl, base)
+    hs.part(hs.rect(12, base - 10, 132, base), BRICKW, lambda X, Y: 0.85)
+    rt = roof_flat(hs, 16, 128, top, 30)
+    for x0 in (28, 84):                                                # máy biến áp
+        hs.part(hs.rect(x0, rt - 14, x0 + 28, rt + 8), lambda X, Y: (78, 92, 96) if (X - x0) % 5 else (56, 66, 72),
+                lambda X, Y: 1.2 if X < x0 + 4 else 0.85 if X > x0 + 24 else 1.0)
+        for i in range(3):
+            insulator(hs, x0 + 5 + i * 9, rt - 30)
+    wire(hs, 37, rt - 30, 0, rt - 12, 5); wire(hs, 111, rt - 30, 143, rt - 12, 5)
+    lived_in(hs, 12, 132, top, base, 91)
+    return save(hs, "ew_power_plant")
+
+
 def police_station():
     """Đồn cảnh sát Màn 9: khối bê tông xanh-xám 2 tầng, cửa kính đôi chính giữa (đúng pivot = ô cửa E trong
     Level09SceneBuilder), biển xanh + huy hiệu sao trên cửa, đèn hiệu xanh-đỏ trên mái."""
@@ -1087,7 +1149,7 @@ def preview(items, path, per_row=5, gap=12):
 
 
 if __name__ == "__main__":
-    only = {"--backs": BACKS, "--sides": SIDES, "--station": [police_station], "--butcher": [butcher_shop, meat_display]}
+    only = {"--backs": BACKS, "--sides": SIDES, "--station": [police_station], "--butcher": [butcher_shop, meat_display], "--power": [power_plant]}
     picked = [only[a] for a in sys.argv[1:] if a in only]
     items = [f() for f in (sum(picked, []) if picked else HOUSES + BACKS + SIDES)]
     S.register(items)

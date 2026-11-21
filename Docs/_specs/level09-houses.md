@@ -110,6 +110,14 @@ Miếng thịt (dụ chó) không nằm giữa Hẻm điện nữa: nhà phía t
 sọc đỏ-kem, thịt treo dưới hiên, tủ kính lạnh bày thịt), trước cửa là **quầy trưng** `meat_display` (bàn gỗ, khay đá,
 tảng thịt, cờ giá) ở hàng ô trên cùng của R3; miếng thịt nhặt được nằm trên mặt quầy.
 
+## Trạm điện (góp ý duyệt)
+
+Cầu dao camera không đứng giữa Hẻm điện nữa. Nhà phía đông C4 ở dãy bắc R3 là **trạm điện** `ew_power_plant`
+(bê tông xanh xám, cửa thép đôi, biển điện cao thế, máy biến áp + sứ cách điện trên mái). Cửa (26, 7) bấm E sang
+phòng **R11 "TRẠM ĐIỆN"** (90..96, 3..8) ngoài map (cửa trong ở tường nam (93, 2)); tường bắc cao 2 hàng gạch như đồn,
+**cầu dao gắn trên tường** đó (chân ở hàng trên cùng của R11). Trong phòng: thùng phuy, thùng gỗ, đèn trần.
+Tiệm đồng hồ ở chỗ đó bỏ; nhà ống C5 lùi sang x 28.5; thùng rác hẻm dời về (20.6, 3.4).
+
 ## Ngoài phạm vi
 
 Đổi đồ thị room, thêm/bớt lính hay camera, vẽ thêm mẫu mặt tiền hay prop trang trí (bồn hoa…), đổi ánh sáng ngày/đêm.

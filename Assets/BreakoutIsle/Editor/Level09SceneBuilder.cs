@@ -40,7 +40,7 @@ namespace BreakoutIsle.Editor
             PlaceGuards(kit);
             PlaceCivilians(kit);
 
-            kit.Finish(MapLayout(), "11 rooms + 12 corridors: breaker, records room pass, harbor gate at the end of the road.");
+            kit.Finish(MapLayout(), "12 rooms + 12 corridors: power plant breaker, records room pass, harbor gate at the end of the road.");
         }
 
         // ------------------------------------------------------------------ tiles
@@ -54,7 +54,8 @@ namespace BreakoutIsle.Editor
             // surface is blend ground (PaintGround) and leaves Floor empty for the painted markings.
             var station = Mix("concrete", "concrete", "concrete_bay_line");
             var wood = LevelKit.Tile(Theme, "wood_planks");
-            Tile Indoor(string id, int x, int y) => id == "R5" ? station(x, y) : id == "R6" || id == "C8" ? wood : null;
+            var plant = Mix("concrete", "concrete_oil_stain", "concrete");
+            Tile Indoor(string id, int x, int y) => id == "R5" ? station(x, y) : id == "R11" ? plant(x, y) : id == "R6" || id == "C8" ? wood : null;
             foreach (var room in Level09Layout.Rooms)
             {
                 var a = room.Area;
@@ -205,8 +206,8 @@ namespace BreakoutIsle.Editor
             houses.Row(7.0f, 8f, "ew_narrow_tenement");  // R0 north, east of C1
             houses.Row(11.05f, 6f, "ew_izakaya_bar");  // C2 north
             houses.Row(16.0f, 7f, "ew_butcher_shop");  // R3 north, west of C4: the meat comes from its stall
-            houses.Row(24.0f, 7f, "ew_clock_shop");  // R3 north, east of C4
-            houses.Row(28.3f, 6f, "ew_narrow_tenement");  // C5 north
+            houses.Row(24.0f, 7f, "ew_power_plant");  // R3 north, east of C4: door (26, 7) on the pivot, the breaker inside
+            houses.Row(28.5f, 6f, "ew_narrow_tenement");  // C5 north
             houses.Row(33.6f, 8f, "ew_garage");  // R4 north, west of C7
             houses.Row(42.0f, 8f, "ew_izakaya_bar");  // R4 north, east of C7
             houses.Row(14.0f, 13.37f, "ew_side_plaster_l");  // below C3, faces R1
@@ -293,17 +294,19 @@ namespace BreakoutIsle.Editor
                 }
         }
 
-        /// <summary>The station door (E), as Level 7's pawnshop: house foot on R9 ↔ the west wall of R5 off the map, which the
-        /// camera gets as a separate view area; the inner door cell shows the station floor as a doorway.</summary>
+        /// <summary>The house doors (E), as Level 7's pawnshop: station house on R9 ↔ the west wall of R5, power plant on R3 ↔
+        /// the south wall of R11. Both insides lie off the map, each its own camera view area; the inner door cell shows the
+        /// floor as a doorway.</summary>
         private static void PlaceDoors(LevelKit kit)
         {
-            var ib = Level09Layout.InteriorBounds;
-            kit.CameraRoom(new Rect(ib.Left, ib.Bottom, ib.Right - ib.Left + 1, ib.Top - ib.Bottom + 1));
+            foreach (var v in new[] { Level09Layout.StationView, Level09Layout.PowerView })
+                kit.CameraRoom(new Rect(v.Left, v.Bottom, v.Right - v.Left + 1, v.Top - v.Bottom + 1));
+            var prompts = new Dictionary<string, (string In, string Out)> { ["station"] = ("Vào đồn", "Ra phố"), ["power"] = ("Vào trạm điện", "Ra hẻm") };
             foreach (var d in Level09Layout.Doors)
             {
                 Vector2 Stand(Vector2Int cell, Vector2Int wall) => new Vector2(cell.x + 0.5f, cell.y + 0.5f) - 0.2f * (Vector2)(wall - cell);
-                kit.Door("Door " + d.Id + " (outside)", d.OutsideWall, Stand(d.Inside, d.InsideWall), "city-09-door-" + d.Id + "-in", "Vào đồn");
-                kit.Door("Door " + d.Id + " (inside)", d.InsideWall, Stand(d.Outside, d.OutsideWall), "city-09-door-" + d.Id + "-out", "Ra phố");
+                kit.Door("Door " + d.Id + " (outside)", d.OutsideWall, Stand(d.Inside, d.InsideWall), "city-09-door-" + d.Id + "-in", prompts[d.Id].In);
+                kit.Door("Door " + d.Id + " (inside)", d.InsideWall, Stand(d.Outside, d.OutsideWall), "city-09-door-" + d.Id + "-out", prompts[d.Id].Out);
                 kit.Floor.SetTile(new Vector3Int(d.InsideWall.x, d.InsideWall.y, 0), LevelKit.Tile(Theme, "concrete"));
             }
             kit.Walls.RefreshAllTiles();
@@ -322,7 +325,8 @@ namespace BreakoutIsle.Editor
                 WallCamera(kit, "Camera Square North-East", new Vector2(33.4f, 25.9f), 135f, 27.2f),
                 WallCamera(kit, "Camera Station Door", In(38.6f, 25.9f), 180f, 26.4f),
             };
-            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(19.5f, 5.4f),
+            // The breaker box hangs on the power plant's tall north wall: its foot on R11's top row, the box on the brick face.
+            kit.PowerSwitch("Market Breaker", Theme, "market_breaker_00", "market_breaker_03", new Vector2(93.5f, 8.9f),
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
         }
 
@@ -379,7 +383,12 @@ namespace BreakoutIsle.Editor
             kit.SupportPickup("Square Bottle", "glass_bottle", new Vector2(32.6f, 16f), "city-09-bottle-square");
 
             // R3 Power alley — breaker (placed with the cameras), a dumpster, shadow along the north wall, meat for the dog.
-            Dumpster(kit, "city-09-dumpster-alley", new Vector2(25.2f, 5.0f), new Vector2(25.2f, 4.0f));
+            Dumpster(kit, "city-09-dumpster-alley", new Vector2(20.6f, 3.4f), new Vector2(20.6f, 2.5f));
+            // R11 Power plant (inside, off the map) — the breaker (placed with the cameras), drums and crates, a work light.
+            Solid(kit, "Plant Crates", "crate_stack", new Vector2(90.9f, 3.4f));
+            Solid(kit, "Plant Drum A", "oil_drum_00", new Vector2(95.4f, 3.4f), new Vector2(0.6f, 0.5f));
+            Solid(kit, "Plant Drum B", "oil_drum_01", new Vector2(96.1f, 4.6f), new Vector2(0.6f, 0.5f));
+            kit.PointLight("Power plant light", new Vector2(93.5f, 6.5f), 4.5f, 0.8f, new Color(0.85f, 0.9f, 1f));
             kit.DarkZone(new Vector2(21.5f, 5.5f), new Vector2(11f, 2f), "Power alley north shadow");
             // The meat for the dog lies on the butcher's outdoor stall, in front of the shop window.
             Solid(kit, "Butcher Stall", "meat_display", new Vector2(17.4f, 6.15f), new Vector2(1.5f, 0.5f), new Vector2(0f, 0.25f));
@@ -498,7 +507,7 @@ namespace BreakoutIsle.Editor
             return LevelKit.Layout("CHỢ ĐÊM · MÀN 09/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
                 {
-                    new LevelMapMarker("Breaker marker", new Vector2(19.5f, 5.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
+                    new LevelMapMarker("Breaker marker", new Vector2(26.5f, 8.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
                     new LevelMapMarker("Pass marker", new Vector2(42.5f, 24.5f), new Color(1f, 0.7f, 0.3f), "THẺ", 8f),
                     new LevelMapMarker("Gate marker", new Vector2(44.5f, GateFoot + 0.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
                 });
