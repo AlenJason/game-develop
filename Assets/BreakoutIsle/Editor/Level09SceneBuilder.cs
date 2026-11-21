@@ -48,11 +48,16 @@ namespace BreakoutIsle.Editor
         private static Func<int, int, Tile> Mix(string baseTile, string variantA, string variantB) =>
             Level07SceneBuilder.Mix(LevelKit.Tile(Theme, baseTile), LevelKit.Tile(Theme, variantA), LevelKit.Tile(Theme, variantB));
 
+        /// <summary>The station's square floor tiles (Tools/kitbash_station_interior.py).</summary>
+        private static Tile StationFloor(string name) =>
+            LevelKit.TileFromSprite("City/Sewer", name, LevelKit.Root + "/Art/Environment/City/Tiles/Sewer/" + name + ".png", false);
+
         private static void PaintTiles(LevelKit kit)
         {
             // Only the police station (concrete) and its records room + door (wood) keep square floors; every outdoor
             // surface is blend ground (PaintGround) and leaves Floor empty for the painted markings.
-            var station = Mix("concrete", "concrete", "concrete_bay_line");
+            var tiled = StationFloor("station_floor");
+            var station = Level07SceneBuilder.Mix(tiled, tiled, StationFloor("station_floor_worn"));
             var wood = LevelKit.Tile(Theme, "wood_planks");
             var plant = Mix("concrete", "concrete_oil_stain", "concrete");
             Tile Indoor(string id, int x, int y) => id == "R5" ? station(x, y) : id == "R11" ? plant(x, y) : id == "R6" || id == "C8" ? wood : null;
@@ -109,7 +114,8 @@ namespace BreakoutIsle.Editor
             var open = new HashSet<Vector2Int>(Level09Layout.WalkableCells().Where(c => Level09Layout.IsInterior(Level09Layout.AreaAt(c))));
             var doors = new HashSet<Vector2Int>(Level09Layout.Doors.Select(d => d.InsideWall));
             var faces = new Dictionary<Vector2Int, int>();
-            foreach (var c in open.Where(c => !open.Contains(c + Vector2Int.up)))
+            // C8 is a doorway frame: the wall over it stays a top slab, so faces rise only above room cells.
+            foreach (var c in open.Where(c => !open.Contains(c + Vector2Int.up) && Level09Layout.AreaAt(c) != "C8"))
                 for (var d = 1; d <= faceHeight && !open.Contains(c + Vector2Int.up * d); d++)
                     faces[c + Vector2Int.up * d] = d;
             var tops = new HashSet<Vector2Int>();
@@ -121,9 +127,10 @@ namespace BreakoutIsle.Editor
                         if (!open.Contains(n) && !faces.ContainsKey(n) && !doors.Contains(n)) tops.Add(n);
                     }
 
-            // The power plant (R11) gets cast concrete panels with a hazard strip (Tools/draw_power_walls.py), the station brick.
+            // The power plant (R11) gets cast concrete panels with a hazard strip (Tools/draw_power_walls.py); the station
+            // cream paint over a teal wainscot with a wood rail (Tools/kitbash_station_interior.py), brick-capped.
             bool Plant(Vector2Int c) => c.x >= Level09Layout.PowerView.Left;
-            string Kind(Vector2Int c) => Plant(c) ? "plant" : "brick";
+            string Kind(Vector2Int c) => Plant(c) ? "plant" : "paint";
             var look = kit.ExtraTilemap("Station walls", "World", -90, false);
             var solid = LevelKit.InvisibleSolidTile();
             void Paint(Vector2Int c, string name)
@@ -310,7 +317,8 @@ namespace BreakoutIsle.Editor
                 Vector2 Stand(Vector2Int cell, Vector2Int wall) => new Vector2(cell.x + 0.5f, cell.y + 0.5f) - 0.2f * (Vector2)(wall - cell);
                 kit.Door("Door " + d.Id + " (outside)", d.OutsideWall, Stand(d.Inside, d.InsideWall), "city-09-door-" + d.Id + "-in", prompts[d.Id].In);
                 kit.Door("Door " + d.Id + " (inside)", d.InsideWall, Stand(d.Outside, d.OutsideWall), "city-09-door-" + d.Id + "-out", prompts[d.Id].Out);
-                kit.Floor.SetTile(new Vector3Int(d.InsideWall.x, d.InsideWall.y, 0), LevelKit.Tile(Theme, "concrete"));
+                kit.Floor.SetTile(new Vector3Int(d.InsideWall.x, d.InsideWall.y, 0),
+                    d.Id == "station" ? StationFloor("station_floor") : LevelKit.Tile(Theme, "concrete"));
             }
             kit.Walls.RefreshAllTiles();
         }
