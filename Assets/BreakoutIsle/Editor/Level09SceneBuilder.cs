@@ -329,11 +329,11 @@ namespace BreakoutIsle.Editor
             kit.PointLight("Station lights", In(42f, 21f), 6f, 0.8f, new Color(0.85f, 0.9f, 1f));
 
             // R6 Records room — the harbor pass on the desk (objective 2) and the level's checkpoint.
-            Solid(kit, "Records Desk", "police_desk", In(51.5f, 22.8f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            kit.QuestPickup("Harbor Pass", "port_pass", In(51.5f, 21.6f), "city-09-port-pass", "port_pass", "port_pass_found",
+            Solid(kit, "Records Desk", "police_desk", In(50.5f, 22.8f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            kit.QuestPickup("Harbor Pass", "port_pass", In(50.5f, 21.6f), "city-09-port-pass", "port_pass", "port_pass_found",
                 "Lấy thẻ ra vào bến cảng");
-            kit.Checkpoint("after-pass", In(50.5f, 19.5f), "port_pass_found");
-            kit.PointLight("Records lamp", In(51.5f, 22f), 3.5f, 0.7f, LampColor);
+            kit.Checkpoint("after-pass", In(49.5f, 19.5f), "port_pass_found");
+            kit.PointLight("Records lamp", In(50.5f, 22f), 3.5f, 0.7f, LampColor);
 
             // R9 Station front — the forecourt before the station house; lamps either side of the door.
             Lamp(kit, "Station Lamp West", new Vector2(38.6f, 16.4f));

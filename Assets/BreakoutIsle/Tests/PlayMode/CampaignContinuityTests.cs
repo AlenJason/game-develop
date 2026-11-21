@@ -283,7 +283,7 @@ namespace BreakoutIsle.Tests
             Assert.That(session.Progress.IsCompleted("market_cameras_disabled"), Is.True);
             foreach (var camera in Object.FindObjectsByType<SecurityCamera>())
                 Assert.That(camera.IsPowered, Is.False, camera.name + " should stay off after the retry");
-            Assert.That(Vector2.Distance(player.position, new Vector2(80.5f, 19.5f)), Is.LessThan(0.6f), "Player should respawn at the after-pass anchor.");
+            Assert.That(Vector2.Distance(player.position, new Vector2(79.5f, 19.5f)), Is.LessThan(0.6f), "Player should respawn at the after-pass anchor.");
             Time.captureFramerate = 0;
         }
     }

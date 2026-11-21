@@ -49,6 +49,7 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 5.1: Vẽ `ew_police_station` (mặt tiền 2 tầng, cửa giữa = pivot). Files: `Tools/draw_eastward_houses.py`, `Art/Environment/City/Props/ew_police_station.png`, `props.json`
   - [x] Task 5.2: Nội thất R5/C8/R6 ra ngoài map + R9 sân trước đồn + cửa `DoorPortal`; dời đồ/lính/route/test theo. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Editor/HouseRows.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/EditMode/Level09LayoutTests.cs`, `Tests/PlayMode/CampaignContinuityTests.cs`
   - [x] Task 5.3: Tường trong đồn cao lên: mặt tường bắc gạch cao 2 ô + gờ tường tự nối góc (tile Màn 8). Files: `Editor/Level09SceneBuilder.cs`, `Editor/Level09Layout.cs`
+  - [x] Task 5.4: Tường giữa đồn và phòng hồ sơ mỏng còn 1 ô (R6 sát vào, C8 thành ô cửa). Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/PlayMode/CampaignContinuityTests.cs`
   - [ ] Checkpoint 5: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro

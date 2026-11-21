@@ -20,7 +20,7 @@ namespace BreakoutIsle.Editor
         /// ring <see cref="InteriorBounds"/>. Outside, the station is a house on R9; its door (E) joins them (Docs/_specs/level09-houses.md).
         /// </summary>
         public const int InteriorShift = 30;
-        public static readonly Cells InteriorBounds = new Cells(67, 15, 84, 28);   // up to the tall north walls' tops
+        public static readonly Cells InteriorBounds = new Cells(67, 15, 83, 28);   // up to the tall north walls' tops
         public static bool IsInterior(string id) => id == "R5" || id == "R6" || id == "C8";
 
         public static readonly Room[] Rooms =
@@ -31,7 +31,7 @@ namespace BreakoutIsle.Editor
             new Room("R3", "Power alley", "HẺM ĐIỆN", new Cells(16, 2, 27, 6)),
             new Room("R4", "Station yard", "SÂN SAU", new Cells(33, 2, 42, 7)),
             new Room("R5", "Police station", "ĐỒN", new Cells(68, 16, 76, 25)),                // interior
-            new Room("R6", "Records room", "HỒ SƠ", new Cells(79, 17, 83, 24)),                // interior
+            new Room("R6", "Records room", "HỒ SƠ", new Cells(78, 17, 82, 24)),                // interior
             new Room("R7", "Harbor gate", "CỔNG CẢNG", new Cells(38, 33, 48, 39)),
             new Room("R8", "Car park", "BÃI ĐỖ XE", new Cells(19, 33, 30, 39)),
             new Room("R9", "Station front", "TRƯỚC ĐỒN", new Cells(38, 16, 48, 20)),          // street before the station house
@@ -46,7 +46,7 @@ namespace BreakoutIsle.Editor
             new Corridor("C5", "R3", "R4", new Cells(28, 4, 32, 5)),
             new Corridor("C6", "R2", "R9", new Cells(34, 19, 37, 20)),
             new Corridor("C7", "R4", "R9", new Cells(40, 8, 41, 15)),
-            new Corridor("C8", "R5", "R6", new Cells(77, 20, 78, 21)),                       // interior
+            new Corridor("C8", "R5", "R6", new Cells(77, 20, 77, 21)),                       // interior: doorway through a 1-tile wall
             new Corridor("C9", "R9", "R7", new Cells(47, 21, 48, 32)),                       // east of the station house
             new Corridor("C10", "R2", "R8", new Cells(25, 26, 26, 32)),
             new Corridor("C11", "R8", "R7", new Cells(31, 35, 37, 36)),

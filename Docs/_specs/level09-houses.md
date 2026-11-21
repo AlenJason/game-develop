@@ -95,7 +95,7 @@ nội thất nằm ngoài map và chỉ vào được bằng cửa (E, `DoorPort
 
 | Thay đổi | Chi tiết |
 |---|---|
-| Nội thất | R5 (68..76, 16..25), C8 (77..78, 20..21), R6 (79..83, 17..24) = vị trí cũ dời đông 30 ô, vòng tường riêng `InteriorBounds` (67..84, 15..26), camera có vùng nhìn riêng |
+| Nội thất | R5 (68..76, 16..25), C8 (77, 20..21, cửa xuyên tường dày 1 ô), R6 (78..82, 17..24) = vị trí cũ dời đông 30 ô (R6 sát vào 1 ô), vòng tường riêng `InteriorBounds` (67..83, 15..28), camera có vùng nhìn riêng |
 | Sân trước đồn | Room mới **R9 "TRƯỚC ĐỒN"** (38..48, 16..20), nền quảng trường đá lát + lề; C6 (quảng trường) và C7 (sân sau) cùng đổ vào R9 |
 | Nhà đồn | Chân nhà y 21, x 38.4..47; cửa ở ô (42, 21) ↔ trong đồn ở tường tây (67, 19) (đúng chỗ cửa trước cũ, nên lính, camera, route trong đồn giữ nguyên) |
 | C9 | Dời sang phía đông nhà đồn: (47..48, 21..32), nối R9 ↔ R7 |
