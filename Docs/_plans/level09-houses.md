@@ -75,6 +75,8 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 7.4: Bày nội thất R5 (quầy trước cửa, ghế chờ, bàn máy tính, tủ, buồng tạm giam) + R6 (kệ hồ sơ, lồng tang vật), bóng chân đồ. Files: `Editor/Level09SceneBuilder.cs`
   - [x] Task 7.5: Camera đồn lên giữa tường bắc, nhìn xuống cửa. Files: `Editor/Level09SceneBuilder.cs`
   - [x] Task 7.6: Thẻ cảng nằm trên mặt bàn hồ sơ (bấm từ mép bàn); buồng tạm giam khép kín bằng vách song sắt cạnh tây `holding_cell_side`. Files: `Tools/kitbash_station_interior.py`, `Art/Environment/City/Props/holding_cell_side.png`, `props.json`, `Editor/Level09SceneBuilder.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/EditMode/Level09LayoutTests.cs`
+  - [x] Task 7.7: Bỏ camera trong đồn; 2 camera trên mặt tiền hai bên cửa đồn, quét hẹp nên bậc cửa luôn trong tầm nhìn (chưa tắt cầu dao thì không vào được). Files: `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/Level09LayoutTests.cs`, `Tests/EditMode/SecurityFeatureTests.cs`
+  - [ ] Task 7.8: 2 lính dự bị trong đồn (sau quầy, phòng hồ sơ) rời đồn khi pháo nổ bên ngoài; trạng thái lưu theo checkpoint. Files: `Runtime/Gameplay/FirecrackerCallOut.cs`, `Editor/Level09SceneBuilder.cs`, `Tests/EditMode/Level09LayoutTests.cs`
   - [ ] Checkpoint 7: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
 ## Rủi ro

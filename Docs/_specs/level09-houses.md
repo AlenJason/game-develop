@@ -140,7 +140,8 @@ bo góc + móp 1 px, ô lõm/tay nắm có bóng, bóng mềm dưới chân.
 | R5 | Quầy tiếp dân ngay trước cửa (đi vòng hai bên); ghế chờ + chậu cây bên trái cửa, cây nước góc phải; tường bắc: tủ đồ, bàn máy tính (lính trực đứng trước), tủ hồ sơ, buồng tạm giam góc đông bắc (song sắt + giường); bảng tin + đồng hồ trên tường |
 | R6 | Hai kệ hồ sơ sát tường bắc, lồng tang vật sát tường nam; bàn hồ sơ + thẻ cảng giữ chỗ |
 | Lính | Lính trực đứng trước bàn máy tính; lính tuần đi dọc phía tây đồn (không cắt ngang cửa) |
-| Camera | Giữa tường bắc R5, nhìn xuống cửa và quầy; tắt bằng cầu dao trạm điện như cũ |
+| Camera | Không còn camera trong đồn. Hai camera trên mặt tiền nhà đồn hai bên cửa (x 40.4 / 44.6), quét hẹp 20° nên bậc cửa luôn bị thấy: chưa tắt cầu dao thì không vào được. Tổng 6 camera, cùng nối cầu dao trạm điện |
+| Lính dự bị | Không ném pháo thì đồn đông: thêm 2 lính (đi lại sau quầy; tuần ngang phòng hồ sơ trước bàn để thẻ). Pháo nổ bất kỳ đâu ngoài đồn → hai lính rời đồn (tắt), lưu theo checkpoint |
 
 ## Ngoài phạm vi
 

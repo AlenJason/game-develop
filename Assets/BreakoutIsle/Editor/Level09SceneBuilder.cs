@@ -334,7 +334,9 @@ namespace BreakoutIsle.Editor
                 WallCamera(kit, "Camera Stalls East", new Vector2(13.4f, 25.9f), 135f, 27.2f),
                 WallCamera(kit, "Camera Square North-West", new Vector2(19.6f, 25.9f), 225f, 27.2f),
                 WallCamera(kit, "Camera Square North-East", new Vector2(33.4f, 25.9f), 135f, 27.2f),
-                WallCamera(kit, "Camera Station Door", new Vector2(72.9f, 25.9f), 180f, 26.4f),   // mid north wall, on the door + counter
+                // Either side of the station house door, both aimed at its step: no way in while they are powered.
+                DoorCamera(WallCamera(kit, "Camera Station Door West", new Vector2(40.4f, 20.9f), 250f, 22.4f)),
+                DoorCamera(WallCamera(kit, "Camera Station Door East", new Vector2(44.6f, 20.9f), 110f, 22.4f)),
             };
             // The breaker box hangs on the power plant's tall north wall: its foot on R11's top row, the box drawn on the
             // panel face on a steel backplate with conduits up to the wall top (Tools/draw_power_walls.py).
@@ -342,6 +344,13 @@ namespace BreakoutIsle.Editor
                 "city-09-breaker", "market_cameras_disabled", "Ngắt cầu dao camera khu chợ", cameras);
             // The trigger auto-centres on the tall wall sprite (up in the wall); keep it at the box foot, in reach from the floor.
             breaker.GetComponent<CircleCollider2D>().offset = new Vector2(0f, 0.5f);
+        }
+
+        /// <summary>A door camera sweeps only a little, so the door step never leaves its view.</summary>
+        private static SecurityCamera DoorCamera(SecurityCamera camera)
+        {
+            LevelKit.Set(camera, "sweepArcDegrees", 20f);
+            return camera;
         }
 
         /// <summary>

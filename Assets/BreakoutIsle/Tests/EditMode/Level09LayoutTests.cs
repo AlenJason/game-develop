@@ -149,6 +149,30 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void BuiltScene_TwoCamerasFlankTheStationDoor_ItsStepAlwaysInView()
+        {
+            WithScene(scene =>
+            {
+                var door = Level09Layout.Doors.Single(d => d.Id == "station");
+                var step = new Vector2(door.Outside.x + 0.5f, door.Outside.y + 0.8f);       // where the player stands to press E
+                var all = scene.GetRootGameObjects();
+                foreach (var name in new[] { "Camera Station Door West", "Camera Station Door East" })
+                {
+                    var camera = all.FirstOrDefault(g => g.name == name);
+                    Assert.That(camera, Is.Not.Null, name);
+                    var so = new UnityEditor.SerializedObject(camera.GetComponent<Gameplay.SecurityCamera>());
+                    var fov = so.FindProperty("fieldOfViewDegrees").floatValue;
+                    var sweep = so.FindProperty("sweepArcDegrees").floatValue;
+                    var range = so.FindProperty("detectionRange").floatValue;
+                    var forward = (Vector2)(camera.transform.rotation * (Vector3)so.FindProperty("localForward").vector2Value);
+                    var toStep = step - (Vector2)camera.transform.position;
+                    Assert.That(toStep.magnitude, Is.LessThan(range), name + " cannot reach the door step");
+                    Assert.That(Vector2.Angle(forward, toStep) + sweep / 2f, Is.LessThan(fov / 2f), name + " sweeps off the door step");
+                }
+            });
+        }
+
+        [Test]
         public void Firecracker_GoesOffWithABangAndABurst()
         {
             var firecracker = SupportItemSceneBuilder.DefaultProfiles().Single(p => p.itemId == "firecracker");
