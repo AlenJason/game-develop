@@ -38,7 +38,7 @@ Theo `harbor_gate_00..03` (Tools/kitbash_city_props.py) để rào và cổng l�
 ## Acceptance criteria
 
 - [x] 5 sprite rào trong `props.json`, đúng pivot, mockup đã duyệt
-- [ ] Đường R10 thẳng 3 ô, cổng ở cuối, rào nối liền hai bên cổng tới mép map, rừng phủ kín hai bên trên nền đất
-- [ ] Layout 11 room / 12 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
-- [ ] EditMode + PlayMode Màn 9 pass (Stealth/Ghost đi hết đường mở cổng)
+- [x] Đường R10 thẳng 3 ô, cổng ở cuối, rào nối liền hai bên cổng tới mép map, rừng phủ kín hai bên trên nền đất
+- [x] Layout 11 room / 12 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
+- [x] EditMode + PlayMode Màn 9 pass (Stealth/Ghost đi hết đường mở cổng)
 - [ ] Ảnh overview Màn 9 đã duyệt

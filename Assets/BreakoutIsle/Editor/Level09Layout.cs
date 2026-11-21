@@ -13,7 +13,7 @@ namespace BreakoutIsle.Editor
     /// </summary>
     public static class Level09Layout
     {
-        public static readonly Cells Bounds = new Cells(0, 0, 55, 41);
+        public static readonly Cells Bounds = new Cells(0, 0, 55, 57);
 
         /// <summary>
         /// The police station inside (R5, C8, R6) lies off the map, <see cref="InteriorShift"/> tiles east, in its own wall
@@ -32,9 +32,10 @@ namespace BreakoutIsle.Editor
             new Room("R4", "Station yard", "SÂN SAU", new Cells(33, 2, 42, 7)),
             new Room("R5", "Police station", "ĐỒN", new Cells(68, 16, 76, 25)),                // interior
             new Room("R6", "Records room", "HỒ SƠ", new Cells(78, 17, 82, 24)),                // interior
-            new Room("R7", "Harbor gate", "CỔNG CẢNG", new Cells(38, 33, 48, 39)),
+            new Room("R7", "Harbor yard", "BÃI CẢNG", new Cells(38, 33, 48, 39)),
             new Room("R8", "Car park", "BÃI ĐỖ XE", new Cells(19, 33, 30, 39)),
             new Room("R9", "Station front", "TRƯỚC ĐỒN", new Cells(38, 16, 48, 20)),          // street before the station house
+            new Room("R10", "Harbor road", "CỔNG CẢNG", new Cells(43, 42, 45, 55)),          // straight road through the trees to the gate
         };
 
         public static readonly Corridor[] Corridors =
@@ -50,6 +51,7 @@ namespace BreakoutIsle.Editor
             new Corridor("C9", "R9", "R7", new Cells(47, 21, 48, 32)),                       // east of the station house
             new Corridor("C10", "R2", "R8", new Cells(25, 26, 26, 32)),
             new Corridor("C11", "R8", "R7", new Cells(31, 35, 37, 36)),
+            new Corridor("C12", "R7", "R10", new Cells(43, 40, 45, 41)),                     // between the two houses north of R7
         };
 
         /// <summary>Station door: outside on the house foot above R9, inside on the west wall of R5 (the old front door).</summary>

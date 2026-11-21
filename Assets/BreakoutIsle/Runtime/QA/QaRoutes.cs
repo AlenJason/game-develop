@@ -547,7 +547,9 @@ namespace BreakoutIsle.QA
             new Go(V(33.5f, 35.5f), label: "vào hẻm sang cổng cảng"),
             new WaitFor(() => Heading("Gate Watch", 1f, 0f, minX: 40.5f, maxX: 42.5f), "chờ lính gác cổng đi về phía đông", 40f),
             new Go(V(40f, 36.6f)),
-            new Go(V(43.5f, 37.3f), label: "tới cổng"),
+            new Go(V(44.5f, 38.6f), label: "tới đường ra cảng"),
+            new Go(V(44.5f, 46f), label: "theo đường thẳng giữa rừng"),
+            new Go(V(44.5f, 53.3f), label: "tới cổng"),
             new Interact("harbor_gate_opened", "quẹt thẻ mở cổng")
         };
         /// <summary>Level 10: swipe the pass at the gate, the courier locker, the crane, the accomplice's container, then the

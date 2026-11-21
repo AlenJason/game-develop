@@ -40,7 +40,7 @@ namespace BreakoutIsle.Editor
             PlaceGuards(kit);
             PlaceCivilians(kit);
 
-            kit.Finish(MapLayout(), "10 rooms + 11 corridors: breaker, records room pass, harbor gate.");
+            kit.Finish(MapLayout(), "11 rooms + 12 corridors: breaker, records room pass, harbor gate at the end of the road.");
         }
 
         // ------------------------------------------------------------------ tiles
@@ -75,7 +75,9 @@ namespace BreakoutIsle.Editor
             var road = LevelKit.Tile(Theme, "road_line_h");
             kit.PaintFloor(39, 36, 47, 36, (x, y) => road);
             var hazard = LevelKit.Tile(Theme, "concrete_hazard");
-            kit.PaintFloor(41, 37, 45, 37, (x, y) => hazard);
+            kit.PaintFloor(43, 53, 45, 53, (x, y) => hazard);
+            var roadLine = LevelKit.Tile(Theme, "road_line_v");
+            kit.PaintFloor(44, 41, 44, 52, (x, y) => roadLine);
 
             // Outdoors the houses are the walls (PlaceHouses); what is left becomes the low tin fence. Only the police
             // station and its records room keep real walls.
@@ -139,7 +141,9 @@ namespace BreakoutIsle.Editor
             }
         }
 
-        private const int Sidewalk = 1, Road = 2, Plaza = 3;   // Level07SceneBuilder.GroundNames: concrete, asphalt, cobble
+        private const int Sidewalk = 1, Road = 2, Plaza = 3, Dirt = 4;   // Level07SceneBuilder.GroundNames: concrete, asphalt, cobble, dirt
+        private const int ForestBottom = 40;                              // the trees fill every row from here up to the fence
+        private const float GateFoot = 54f;                               // harbor gate and fence feet, at the end of R10
 
         /// <summary>
         /// Outdoor ground (Docs/_specs/level09-houses.md): a one-tile sidewalk along every room edge that meets a house or
@@ -156,10 +160,16 @@ namespace BreakoutIsle.Editor
             int GroundOf(Vector2Int c)
             {
                 var id = Level09Layout.AreaAt(c);
-                if (id[0] == 'C') return Road;
+                if (id == null) return Dirt;                         // forest floor along the harbor road
+                if (id[0] == 'C' || id == "R10") return Road;
                 return Edge(c) ? Sidewalk : id == "R2" || id == "R9" ? Plaza : Road;
             }
-            PaintBlendGround(kit, outdoor, GroundOf);
+            var b = Level09Layout.Bounds;
+            var forest = new List<Vector2Int>();
+            for (var y = ForestBottom; y <= b.Top; y++)
+                for (var x = b.Left; x <= b.Right; x++)
+                    if (!walk.Contains(new Vector2Int(x, y))) forest.Add(new Vector2Int(x, y));
+            PaintBlendGround(kit, outdoor.Concat(forest).ToList(), GroundOf);
 
             var slab = Level07SceneBuilder.Mix("ground_concrete", "ground_concrete", "ground_concrete_cracked");
             var sides = new[] { ("n", Vector2Int.up), ("s", Vector2Int.down), ("e", Vector2Int.right), ("w", Vector2Int.left) };
@@ -218,13 +228,17 @@ namespace BreakoutIsle.Editor
             houses.Row(31.1f, 37f, "ew_family_house");  // C11 north
             houses.Row(37.6f, 40f, "ew_stacked_patchwork", "4.2", "ew_garage");  // R7 north, gap for the harbor gate road
             houses.Finish(Level09Layout.WalkableCells());
+            // The harbor road runs between trees, not a fence: its wall cells (and those behind the gate) stay solid but unseen.
+            var hidden = LevelKit.InvisibleSolidTile();
+            foreach (var pos in kit.Walls.cellBounds.allPositionsWithin)
+                if (kit.Walls.HasTile(pos) && pos.y >= ForestBottom) kit.Walls.SetTile(pos, hidden);
             DressTinFence(kit, houses.Rects, houses.Sprites);
-            // The fence takes the station's invisible wall cells for house walls and runs side fences along them: clear those.
+            PlaceHarborRoad(kit);
+            // The fence takes the invisible wall cells of the station and the harbor road for house walls and runs side
+            // fences along them: clear those.
             var sideRuns = kit.Floor.transform.parent.Find("Tin fence side runs").GetComponent<Tilemap>();
-            var ib = Level09Layout.InteriorBounds;
-            for (var x = ib.Left; x <= ib.Right; x++)
-                for (var y = ib.Bottom; y <= ib.Top; y++)
-                    sideRuns.SetTile(new Vector3Int(x, y, 0), null);
+            foreach (var pos in sideRuns.cellBounds.allPositionsWithin)
+                if (pos.y >= ForestBottom || pos.x >= Level09Layout.InteriorBounds.Left) sideRuns.SetTile(pos, null);
             CheckFenceClearOfHouses(kit, houses.Sprites);
 
             // Pale concrete lots 4 tiles around every path and under every house, darker than the walkable floor, so no
@@ -234,7 +248,7 @@ namespace BreakoutIsle.Editor
             var concrete = BlendTile("ground_concrete");
             void Lot(int x, int y)
             {
-                if (y >= 0) lots.SetTile(new Vector3Int(x, y, 0), concrete);
+                if (y >= 0 && y <= Level09Layout.Bounds.Top) lots.SetTile(new Vector3Int(x, y, 0), concrete);
             }
             foreach (var w in kit.Walkable)
                 for (var dx = -4; dx <= 4; dx++)
@@ -244,8 +258,38 @@ namespace BreakoutIsle.Editor
                 for (var y = Mathf.FloorToInt(r.yMin) - 1; y <= Mathf.CeilToInt(r.yMax); y++)
                     for (var x = Mathf.FloorToInt(r.xMin) - 1; x <= Mathf.CeilToInt(r.xMax); x++)
                         Lot(x, y);
-            kit.CameraBounds(new Rect(0f, 0f, 56f, 46f));
+            kit.CameraBounds(new Rect(0f, 0f, 56f, 58f));
             PlaceDoors(kit);
+        }
+
+        /// <summary>
+        /// The harbor road (Docs/_specs/level09-harbor-road.md): the steel fence with barbed wire runs the whole width of
+        /// the map on the gate's foot line, its two gate pieces clamped to the gate posts (Tools/draw_harbor_fence.py);
+        /// below it the switch scene's forest (staggered rows, Switch0607SceneBuilder.PlaceTrees) fills both sides of the
+        /// road. Trees stand behind the houses north of R7 / R8 (their feet are higher), so none is skipped for them.
+        /// </summary>
+        private static void PlaceHarborRoad(LevelKit kit)
+        {
+            var road = Level09Layout.RoomById("R10").Area;
+            var b = Level09Layout.Bounds;
+            var gateX = (road.Left + road.Right) / 2;
+            for (var x = b.Left; x <= b.Right; x++)
+            {
+                if (x >= road.Left && x <= road.Right) continue;
+                var name = x == road.Left - 1 ? "harbor_fence_gate_l" : x == road.Right + 1 ? "harbor_fence_gate_r" :
+                    x == b.Left || x == b.Right || Mathf.Abs(x - gateX) % 5 == 0 ? "harbor_fence_post" : "harbor_fence_" + (x % 2);
+                kit.Prop("Harbor Fence", Theme, name, new Vector2(x + 0.5f, GateFoot), false);
+            }
+            const float stepX = 1.5f, stepY = 1.15f;
+            var row = 0;
+            for (var fy = ForestBottom + 0.6f; fy <= GateFoot - 0.8f; fy += stepY, row++)
+                for (var fx = b.Left - 0.5f + (row % 2) * stepX * 0.5f; fx <= b.Right + 1.5f; fx += stepX)
+                {
+                    var h = (int)(((uint)Mathf.RoundToInt(fx * 10) * 73856093u ^ (uint)Mathf.RoundToInt(fy * 10) * 19349663u) % 10007u);
+                    var at = new Vector2(fx + (h % 7 - 3) * 0.05f, fy + (h / 7 % 5 - 2) * 0.04f);
+                    if (at.x > road.Left - 0.55f && at.x < road.Right + 1.55f) continue;     // trunk keeps off the road
+                    kit.Prop("Road Tree", "Forest", "broadleaf_tree", at, false);
+                }
         }
 
         /// <summary>The station door (E), as Level 7's pawnshop: house foot on R9 ↔ the west wall of R5 off the map, which the
@@ -339,15 +383,21 @@ namespace BreakoutIsle.Editor
             Lamp(kit, "Station Lamp West", new Vector2(38.6f, 16.4f));
             Lamp(kit, "Station Lamp East", new Vector2(47.6f, 16.4f));
 
-            // R7 Harbor gate — badge out with the pass (objective 3, not consumed) and leave for the harbor.
-            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2(43.5f, 38f), "city-09-harbor-gate", "harbor_gate_opened",
+            // R10 Harbor road — at the end of the straight road: badge out with the pass (objective 3, not consumed).
+            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2(44.5f, GateFoot), "city-09-harbor-gate", "harbor_gate_opened",
                 "Quẹt thẻ mở cổng cảng", false, new Vector2(3f, 0.9f), new Vector2(0f, 0.45f));
             kit.AutoAdvance("harbor_gate_opened", 1.4f, "Rook ra tới bến cảng…");
-            Solid(kit, "Gate Alarm West", "alarm_light_00", new Vector2(40.4f, 38.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
-            Solid(kit, "Gate Alarm East", "alarm_light_01", new Vector2(46.6f, 38.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
-            Lamp(kit, "Gate Lamp", new Vector2(38.8f, 33.6f));
-            Lamp(kit, "Gate Lamp West", new Vector2(38.6f, 38.6f));
-            Lamp(kit, "Gate Lamp East", new Vector2(48.4f, 38.6f));
+            Solid(kit, "Gate Alarm West", "alarm_light_00", new Vector2(43.3f, 55.2f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Solid(kit, "Gate Alarm East", "alarm_light_01", new Vector2(45.7f, 55.2f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            Lamp(kit, "Gate Lamp West", new Vector2(42.4f, 53.2f));
+            Lamp(kit, "Gate Lamp East", new Vector2(46.6f, 53.2f));
+            Lamp(kit, "Road Lamp 1", new Vector2(42.4f, 45.2f));
+            Lamp(kit, "Road Lamp 2", new Vector2(46.6f, 49.2f));
+
+            // R7 Harbor yard — before the road: lamps at the corners.
+            Lamp(kit, "Yard Lamp SW", new Vector2(38.8f, 33.6f));
+            Lamp(kit, "Yard Lamp NW", new Vector2(38.6f, 38.6f));
+            Lamp(kit, "Yard Lamp NE", new Vector2(48.4f, 38.6f));
 
             // R8 Car park — the safe way round to the gate: bollards, a drum, a large shadow, an energy drink.
             Bollard(kit, "Car Park Bollard A", new Vector2(22f, 35.4f));
@@ -408,7 +458,7 @@ namespace BreakoutIsle.Editor
             {
                 ["R0"] = new Color(0.42f, 0.44f, 0.48f), ["R1"] = new Color(0.62f, 0.5f, 0.38f), ["R2"] = new Color(0.6f, 0.56f, 0.48f),
                 ["R3"] = new Color(0.46f, 0.42f, 0.34f), ["R4"] = new Color(0.48f, 0.48f, 0.5f), ["R5"] = new Color(0.36f, 0.42f, 0.6f),
-                ["R6"] = new Color(0.66f, 0.52f, 0.36f), ["R7"] = new Color(0.36f, 0.5f, 0.58f), ["R8"] = new Color(0.4f, 0.42f, 0.44f), ["R9"] = new Color(0.5f, 0.52f, 0.56f),
+                ["R6"] = new Color(0.66f, 0.52f, 0.36f), ["R7"] = new Color(0.36f, 0.5f, 0.58f), ["R8"] = new Color(0.4f, 0.42f, 0.44f), ["R9"] = new Color(0.5f, 0.52f, 0.56f), ["R10"] = new Color(0.32f, 0.42f, 0.34f),
             };
             var regions = new List<LevelMapRegion>();
             foreach (var room in Level09Layout.Rooms.Where(r => !Level09Layout.IsInterior(r.Id)))     // the inside is off the map
@@ -420,7 +470,7 @@ namespace BreakoutIsle.Editor
                 {
                     new LevelMapMarker("Breaker marker", new Vector2(19.5f, 5.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
                     new LevelMapMarker("Pass marker", new Vector2(42.5f, 24.5f), new Color(1f, 0.7f, 0.3f), "THẺ", 8f),
-                    new LevelMapMarker("Gate marker", new Vector2(43.5f, 38.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
+                    new LevelMapMarker("Gate marker", new Vector2(44.5f, GateFoot + 0.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
                 });
         }
     }
