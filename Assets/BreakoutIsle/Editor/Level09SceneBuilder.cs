@@ -105,9 +105,10 @@ namespace BreakoutIsle.Editor
         private const int Sidewalk = 1, Road = 2, Plaza = 3;   // Level07SceneBuilder.GroundNames: concrete, asphalt, cobble
 
         /// <summary>
-        /// Outdoor ground (Docs/_specs/level09-houses.md): a one-tile concrete sidewalk along every room edge that meets a
-        /// house or fence (it breaks at alley mouths so the road runs in), asphalt road in the rest of the rooms and in the
-        /// alleys, and the central square paved with stone inside its sidewalk.
+        /// Outdoor ground (Docs/_specs/level09-houses.md): a one-tile sidewalk along every room edge that meets a house or
+        /// fence (it breaks at alley mouths so the road runs in), asphalt road in the rest of the rooms and in the alleys,
+        /// and the central square paved with stone inside its sidewalk. Road and plaza blend softly; the sidewalk is square
+        /// pale concrete on Floor with a curb (Tools/draw_curb_edges.py) wherever it meets them, so streets read clearly.
         /// </summary>
         private static void PaintGround(LevelKit kit)
         {
@@ -116,12 +117,24 @@ namespace BreakoutIsle.Editor
             var outdoor = walk.Where(c => !indoor.Contains(Level09Layout.AreaAt(c))).ToList();
             bool Edge(Vector2Int c) => !walk.Contains(c + Vector2Int.up) || !walk.Contains(c + Vector2Int.down) ||
                                        !walk.Contains(c + Vector2Int.left) || !walk.Contains(c + Vector2Int.right);
-            PaintBlendGround(kit, outdoor, c =>
+            int GroundOf(Vector2Int c)
             {
                 var id = Level09Layout.AreaAt(c);
                 if (id[0] == 'C') return Road;
                 return Edge(c) ? Sidewalk : id == "R2" ? Plaza : Road;
-            });
+            }
+            PaintBlendGround(kit, outdoor, GroundOf);
+
+            var slab = Level07SceneBuilder.Mix("ground_concrete", "ground_concrete", "ground_concrete_cracked");
+            var sides = new[] { ("n", Vector2Int.up), ("s", Vector2Int.down), ("e", Vector2Int.right), ("w", Vector2Int.left) };
+            var curbs = sides.Select(d => (d.Item2, LevelKit.Tile(Theme, "curb_edge_" + d.Item1), kit.ExtraTilemap("Curb " + d.Item1, "World", -98, false))).ToArray();
+            foreach (var c in outdoor.Where(c => GroundOf(c) == Sidewalk))
+            {
+                var cell = new Vector3Int(c.x, c.y, 0);
+                kit.Floor.SetTile(cell, slab(c.x, c.y));
+                foreach (var (dir, tile, map) in curbs)
+                    if (outdoor.Contains(c + dir) && GroundOf(c + dir) != Sidewalk) map.SetTile(cell, tile);
+            }
         }
 
         // ------------------------------------------------------------------ houses (Docs/_specs/level09-houses.md)
@@ -173,7 +186,7 @@ namespace BreakoutIsle.Editor
             // Pale concrete lots 4 tiles around every path and under every house, darker than the walkable floor, so no
             // roof stands on the void; the camera keeps inside them.
             var lots = kit.ExtraTilemap("Lots (not walkable)", "World", -106, false);
-            lots.color = new Color(0.72f, 0.72f, 0.76f);
+            lots.color = new Color(0.55f, 0.55f, 0.6f);
             var concrete = BlendTile("ground_concrete");
             void Lot(int x, int y)
             {
