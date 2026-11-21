@@ -45,6 +45,11 @@ Không stage `.vscode/settings.json`, `Breakout-Isle.slnx`, các file đang dở
   - [x] Task 4.2: Ánh sáng chung 0.34 → 0.8; thêm đèn đường dọc lề các room ngoài trời. Files: `Editor/Level09SceneBuilder.cs`
   - [ ] Checkpoint 4: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
 
+- [ ] Phase 5: Đồn cảnh sát thành nhà, vào bằng cửa E
+  - [x] Task 5.1: Vẽ `ew_police_station` (mặt tiền 2 tầng, cửa giữa = pivot). Files: `Tools/draw_eastward_houses.py`, `Art/Environment/City/Props/ew_police_station.png`, `props.json`
+  - [ ] Task 5.2: Nội thất R5/C8/R6 ra ngoài map + R9 sân trước đồn + cửa `DoorPortal`; dời đồ/lính/route/test theo. Files: `Editor/Level09Layout.cs`, `Editor/Level09SceneBuilder.cs`, `Editor/HouseRows.cs`, `Runtime/QA/QaRoutes.cs`, `Tests/EditMode/Level09LayoutTests.cs`, `Tests/PlayMode/CampaignContinuityTests.cs`
+  - [ ] Checkpoint 5: EditMode + PlayMode Màn 9 pass; ảnh overview đã duyệt.
+
 ## Rủi ro
 
 | Rủi ro | Mức | Giảm thiểu |

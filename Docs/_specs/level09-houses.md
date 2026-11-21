@@ -88,6 +88,21 @@ dual-grid như Màn 7 (`level07-ground-blend.md`), dùng bộ tile blend có s�
 (y 36), ô đỗ xe R8 (y 36–38), dải cảnh báo trước cổng, vạch qua đường ở các miệng hẻm của quảng trường.
 `PaintGround` của Màn 7 tách thành hàm dùng chung nhận ô + nền của từng ô; Màn 7 build lại không đổi.
 
+## Đồn cảnh sát thành nhà, vào bằng cửa E (góp ý duyệt)
+
+Làm như tiệm cầm đồ Màn 7: ngoài phố đồn là **một ngôi nhà** `ew_police_station` (9 ô ngang, cửa kính đôi đúng pivot),
+nội thất nằm ngoài map và chỉ vào được bằng cửa (E, `DoorPortal`).
+
+| Thay đổi | Chi tiết |
+|---|---|
+| Nội thất | R5 (68..76, 16..25), C8 (77..78, 20..21), R6 (79..83, 17..24) = vị trí cũ dời đông 30 ô, vòng tường riêng `InteriorBounds` (67..84, 15..26), camera có vùng nhìn riêng |
+| Sân trước đồn | Room mới **R9 "TRƯỚC ĐỒN"** (38..48, 16..20), nền quảng trường đá lát + lề; C6 (quảng trường) và C7 (sân sau) cùng đổ vào R9 |
+| Nhà đồn | Chân nhà y 21, x 38.4..47; cửa ở ô (42, 21) ↔ trong đồn ở tường tây (67, 19) (đúng chỗ cửa trước cũ, nên lính, camera, route trong đồn giữ nguyên) |
+| C9 | Dời sang phía đông nhà đồn: (47..48, 21..32), nối R9 ↔ R7 |
+| Nhà quanh | Bỏ tạp hoá + ramen sau đồn cũ; thêm 2 nhà hông phía đông R9/C9 |
+
+Hai đường vào đồn vẫn là hai lối tới sân trước (đông người qua quảng trường / vắng nhưng có chó qua sân sau), chung một cửa.
+
 ## Ngoài phạm vi
 
 Đổi đồ thị room, thêm/bớt lính hay camera, vẽ thêm mẫu mặt tiền hay prop trang trí (bồn hoa…), đổi ánh sáng ngày/đêm.
@@ -95,10 +110,11 @@ dual-grid như Màn 7 (`level07-ground-blend.md`), dùng bộ tile blend có s�
 ## Acceptance criteria
 
 - [x] 17 sprite nhà (`ew_*` 10 mặt tiền + 3 lưng + 4 hông) trong `props.json`, preview đã duyệt
-- [x] Layout mới: 9 room / 11 hành lang, không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
+- [x] Layout mới: 10 room / 11 hành lang (R9 sân trước đồn), không chồng lấn, chỉ vùng nối mới kề nhau, đi được hết từ R0
 - [x] Không còn tường gạch quây room ngoài trời; ô tường dưới nhà là tường vô hình
 - [x] Build kiểm tra: không mái nào che ô đi được, mọi nhà chạm đường đi
 - [x] Không còn gian hàng; lòng đường + lề đi bộ + quảng trường đá lát, chỗ đổi nền mềm, không khoảng đen dưới mái
 - [x] EditMode + PlayMode Màn 9 pass (`Level09LayoutTests`, `Level09CrowdTests`, `Ghost_Level09`, `Stealth_Level09`,
       `Level09_AfterPassCheckpoint`, `Level08To09`); Màn 7 build lại không đổi
+- [ ] Đồn là ngôi nhà ngoài phố; bấm E ở cửa mới vào được, nội thất ngoài map; route stealth đi qua cửa pass
 - [ ] Ảnh overview Màn 9 đã duyệt

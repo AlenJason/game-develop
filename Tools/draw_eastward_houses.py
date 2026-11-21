@@ -835,6 +835,47 @@ def clock_shop():
 
 
 # ===================================================================== lưng + hông (Docs/_specs/level09-houses.md)
+def police_station():
+    """Đồn cảnh sát Màn 9: khối bê tông xanh-xám 2 tầng, cửa kính đôi chính giữa (đúng pivot = ô cửa E trong
+    Level09SceneBuilder), biển xanh + huy hiệu sao trên cửa, đèn hiệu xanh-đỏ trên mái."""
+    hs = House(288, 240)
+    base = hs.h - 5
+    wall = tex(CONC, (120, 132, 146))
+    navy = (40, 64, 112)
+
+    def ground(h, f):
+        glass_door(h, 128, f["top"] + 30, 160, f["bottom"] - 1)
+        h.part(h.rect(118, f["bottom"] - 3, 170, f["bottom"]), lambda X, Y: CONC.at(X, Y), lambda X, Y: 1.15)   # bậc cửa
+        h.part(h.rect(112, f["top"] + 6, 176, f["top"] + 22), lambda X, Y: navy, lambda X, Y: 1.1 - 0.25 * (Y - f["top"] - 6) / 16)
+        star = {(144 + dx, f["top"] + 14 + dy) for dx in range(-5, 6) for dy in range(-5, 6) if abs(dx) + abs(dy) <= 5 and (abs(dx) <= 1 or abs(dy) <= 1 or abs(dx) == abs(dy))}
+        h.part(star, lambda X, Y: (226, 196, 96), lambda X, Y: 1.0, rim=False)
+        for x0 in (34, 74, 194, 234):
+            window(h, x0, f["top"] + 24, x0 + 20, f["top"] + 44, bars=True, lit=x0 in (74, 194))
+        wall_lamp(h, 110, f["top"] + 30); wall_lamp(h, 174, f["top"] + 30)
+        poster(h, 60, f["top"] + 48, 10, 14, (70, 100, 140), 71)
+        meter_box(h, 216, f["top"] + 50)
+        bike(h, 22, f["bottom"]); a_board(h, 186, f["bottom"], 72)
+
+    def upper(h, f):
+        for x0 in (34, 74, 114, 154, 194, 234):
+            window(h, x0, f["top"] + 14, x0 + 20, f["top"] + 34, lit=x0 not in (114, 234))
+        ac_unit(h, 98, f["top"] + 38); ac_unit(h, 218, f["top"] + 38)
+        cable_run(h, 264, f["top"] + 2, f["bottom"] - 2)
+    fl = [dict(x0=16, x1=272, h=84, mat=wall, items=[ground]), dict(x0=20, x1=268, h=58, mat=wall, items=[upper])]
+    top = floors_up(hs, fl, base)
+    hs.part(hs.rect(16, base - 12, 272, base), BRICKW, lambda X, Y: 0.85)      # chân gạch
+    rt = roof_flat(hs, 20, 268, top, 30)
+    for i, c in enumerate(((52, 86, 160), (170, 54, 44))):                    # đèn hiệu trên mái
+        glow(hs, 136 + 16 * i, rt + 2, 12, c, 0.5)
+        hs.part(hs.rect(130 + 16 * i, rt - 4, 142 + 16 * i, rt + 4), lambda X, Y, c=c: c if Y > rt - 2 else mul(c, 1.3), lambda X, Y: 1.0, rim=False)
+    tank(hs, 214, rt - 10, 22, 22, (90, 96, 100))
+    antenna(hs, 60, rt - 22, rt + 8)
+    roof_vent(hs, 90, rt + 8); roof_vent(hs, 180, rt + 10)
+    lived_in(hs, 16, 272, top, base, 73)
+    wire(hs, 272, top + 8, 287, top + 20, 3)
+    return save(hs, "ew_police_station")
+
+
 def ew_back(name, w, mat, roof, roof_color, seed):
     """LƯNG nhà cho dãy phía nam một room: tường hậu trơn (không cửa chính), ô thoáng cao, ống nước, cục nóng, hộp
     điện, đồ chất chân tường. Mái là mặt trên sáng nhất như mặt tiền; mép mái nằm trên mép room."""
@@ -969,7 +1010,7 @@ def preview(items, path, per_row=5, gap=12):
 
 
 if __name__ == "__main__":
-    only = {"--backs": BACKS, "--sides": SIDES}
+    only = {"--backs": BACKS, "--sides": SIDES, "--station": [police_station]}
     picked = [only[a] for a in sys.argv[1:] if a in only]
     items = [f() for f in (sum(picked, []) if picked else HOUSES + BACKS + SIDES)]
     S.register(items)

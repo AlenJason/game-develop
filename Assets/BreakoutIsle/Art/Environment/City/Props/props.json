@@ -2029,6 +2029,22 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_police_station",
+      "file": "ew_police_station.png",
+      "size": [
+        288,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {
