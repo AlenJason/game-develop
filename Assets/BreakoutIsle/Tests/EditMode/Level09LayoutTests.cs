@@ -135,6 +135,16 @@ namespace BreakoutIsle.Tests
                 Assert.That(Vector2.Distance(butcher.transform.position, meat.transform.position), Is.LessThan(2.5f));
                 var pickup = new UnityEditor.SerializedObject(meat.GetComponent<Gameplay.SupportItemPickup>());
                 Assert.That(pickup.FindProperty("requiresSneak").boolValue, Is.True);
+                // The interactor rays from the player to the pickup's transform: no solid collider (the stall) may block it.
+                Physics2D.SyncTransforms();
+                bool Blocked(Vector2 target)
+                {
+                    var from = new Vector2(target.x, 5.4f);
+                    return Physics2D.RaycastAll(from, Vector2.up, target.y - from.y)
+                        .Any(h => !h.collider.isTrigger && !h.collider.transform.IsChildOf(meat.transform));
+                }
+                Assert.That(Blocked(new Vector2(17.4f, 6.75f)), Is.True, "sanity: the stall top is behind its collider");
+                Assert.That(Blocked(meat.transform.position), Is.False, "the stall blocks the meat from the interactor");
             });
         }
 

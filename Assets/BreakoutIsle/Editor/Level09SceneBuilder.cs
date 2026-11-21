@@ -398,13 +398,24 @@ namespace BreakoutIsle.Editor
             kit.DarkZone(new Vector2(21.5f, 5.5f), new Vector2(11f, 2f), "Power alley north shadow");
             // The meat for the dog lies on the butcher's outdoor stall, in front of the shop window.
             Solid(kit, "Butcher Stall", "meat_display", new Vector2(17.4f, 6.15f), new Vector2(1.5f, 0.5f), new Vector2(0f, 0.25f));
-            var meat = kit.SupportPickup("Alley Meat", "meat", new Vector2(17.4f, 6.75f), "city-09-meat-alley");
+            // The pickup stands at the stall's front edge (the stall's collider would hide it from the interactor's line of
+            // sight); its sprite sits up on the stall top.
+            var meat = kit.SupportPickup("Alley Meat", "meat", new Vector2(17.4f, 6.05f), "city-09-meat-alley");
             LevelKit.Set(meat, "requiresSneak", true);                            // stolen from under the butcher's nose: sneak (Ctrl) to take it
             LevelKit.Set(meat, "prompt", "Lén lấy miếng thịt (đi nhẹ)");
+            var meatLook = meat.GetComponent<SpriteRenderer>();
+            var onStall = new GameObject("Meat on stall");
+            onStall.transform.SetParent(meat.transform, false);
+            onStall.transform.localPosition = new Vector3(0f, 0.7f, 0f);
+            var onStallSprite = onStall.AddComponent<SpriteRenderer>();
+            onStallSprite.sprite = meatLook.sprite;
+            onStallSprite.sortingLayerName = meatLook.sortingLayerName;
+            var sort = onStall.AddComponent<YSortRenderer>();
+            LevelKit.Set(sort, "orderOffset", 100);                     // drawn on the stall top, in front of it
+            UnityEngine.Object.DestroyImmediate(meat.GetComponent<YSortRenderer>());
+            UnityEngine.Object.DestroyImmediate(meatLook);
+            LevelKit.Set(meat, "spriteRenderer", onStallSprite);
             kit.Civilian("Butcher", new Vector2(19.6f, 6.5f), "Civilian02", new[] { Vector2.down, Vector2.left, Vector2.right });
-            var sort = new SerializedObject(meat.GetComponent<YSortRenderer>());
-            sort.FindProperty("orderOffset").intValue = 100;            // drawn on the stall top, in front of it
-            sort.ApplyModifiedPropertiesWithoutUndo();
             Lamp(kit, "Alley Lamp", new Vector2(26.8f, 3.6f));          // east end, outside the shadow
 
             // R4 Station yard — crates and drums by the back door, a dumpster.
