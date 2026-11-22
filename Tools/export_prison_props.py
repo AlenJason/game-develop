@@ -8,6 +8,14 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'ArtSource/Environment/Prison/Props'
 DESTINATION = ROOT / 'Assets/BreakoutIsle/Art/Environment/Prison/Props'
 
+# Match the cabinet's position in breaker_00 across the four padded source frames.
+BREAKER_PIVOTS = {
+    'breaker_00': [0.5, 0.5],
+    'breaker_01': [0.25, 0.5],
+    'breaker_02': [0.5, 0.671875],
+    'breaker_03': [0.25, 0.671875],
+}
+
 def main():
     DESTINATION.mkdir(parents=True, exist_ok=True)
     exports = [('bed', 'prop-1.png', 'bed', 'feet'), ('desk', 'prop-1.png', 'desk', 'feet'),
@@ -21,7 +29,7 @@ def main():
                     for i in range(4)]
     for kind in ('camera', 'breaker'):
         exports += [(kind, kind + '_' + str(i).zfill(2) + '.png', kind + '_' + str(i).zfill(2),
-                     'mount' if kind == 'camera' else 'center') for i in range(4)]
+                     'mount') for i in range(4)]
     dressing_source = ROOT / 'ArtSource/Environment/Prison/Compact/processed'
     dressing_names = ['pillow', 'blanket_roll', 'mess_tray', 'tin_mug', 'bucket',
                       'soap', 'laundry_bundle', 'paper_ball', 'rag']
@@ -33,6 +41,7 @@ def main():
         assert image.getextrema()[3][0] == 0, name + ' must have transparent padding'
         shutil.copyfile(source, DESTINATION / (name + '.png'))
         pivot = [0.72, 0.16] if anchor == 'mount' else [0.5, 0.5] if anchor == 'center' else [0.5, 0.0625]
+        pivot = BREAKER_PIVOTS.get(name, pivot)
         props.append(dict(id=name, file=name + '.png', size=list(image.size), pixelsPerUnit=32,
                           anchor=anchor, pivot=pivot))
     dressing_destination = DESTINATION / 'Dressing'

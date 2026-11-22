@@ -7,6 +7,8 @@ namespace BreakoutIsle.Editor
 {
     public sealed class GeneratedSpritePostprocessor : AssetPostprocessor
     {
+        public override uint GetVersion() => 1;
+
         [Serializable]
         private sealed class ImportManifest
         {
@@ -167,9 +169,10 @@ namespace BreakoutIsle.Editor
             importer.alphaIsTransparency = true;
         }
 
-        private static void ApplyPropSettings(TextureImporter importer, string normalizedPath, string propsRoot)
+        private void ApplyPropSettings(TextureImporter importer, string normalizedPath, string propsRoot)
         {
-            var manifestPath = Path.Combine(propsRoot, "props.json");
+            var manifestPath = propsRoot + "props.json";
+            context.DependsOnSourceAsset(manifestPath);
             if (!File.Exists(manifestPath))
             {
                 Debug.LogError($"Prop texture '{normalizedPath}' has no manifest at '{manifestPath}'.");

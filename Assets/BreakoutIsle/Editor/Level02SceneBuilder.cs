@@ -240,13 +240,19 @@ namespace BreakoutIsle.Editor
 
             var cabinet = MakeLevelProp("Engineering Power Cabinet", "power_cabinet", new Vector2(5.25f, 21.2f),
                 new Vector2(2.05f, 0.65f));
-            var breaker = MakeProp("Engineering Main Breaker", "breaker_00", new Vector2(5f, 21f), false);
+            var breaker = new GameObject("Engineering Main Breaker");
+            breaker.transform.position = new Vector2(5f, 21f);
             breaker.layer = LayerMask.NameToLayer("Interactable");
             var powerTrigger = breaker.AddComponent<CircleCollider2D>();
             powerTrigger.isTrigger = true;
             powerTrigger.radius = 0.58f;
-            var powerFace = breaker.GetComponent<SpriteRenderer>();
-            Set(breaker.GetComponent<YSortRenderer>(), "orderOffset", 100);
+            var face = MakeProp("Breaker Face", "breaker_00", new Vector2(4.84f, 22.68f), false);
+            face.transform.SetParent(breaker.transform, true);
+            face.transform.localScale = Vector3.one * 0.875f;
+            var powerFace = face.GetComponent<SpriteRenderer>();
+            powerFace.sortingOrder = 2;
+            // Account for the face's higher pivot so it sorts just ahead of the cabinet.
+            Set(face.GetComponent<YSortRenderer>(), "orderOffset", 150);
             cabinet.GetComponent<SpriteRenderer>().color = new Color(0.83f, 0.91f, 1f);
             var breakerVisual = breaker.AddComponent<PowerSwitchVisual>();
             Set(breakerVisual, "spriteRenderer", powerFace);
