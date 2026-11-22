@@ -5,7 +5,7 @@
   "rawSheet": "raw-sheet.png",
   "sourceSha256": "cde2bcd71f6b477f201b073c118dc0cb5c9f9bc130641e128962d29de4d7d832",
   "identityReference": "RookPrison/idle/idle.png and user Level 1 screenshot",
-  "runtimeSha256": "87b77f1600a9aac5a9e94ccd8dd3e85d21ee6a60fc6bc76c81f9bbf2b93655f3",
+  "runtimeSha256": "3da9781a938865ddee16e8c6b8c6abd18a0f52cfaecedbf25e292f8dba9024f5",
   "review": "Reviewed all eight rows beside idle at 2x. Binary alpha, no clipped poses.",
   "sourceToRuntimeScale": 0.155,
   "mirroredDirections": {
@@ -24,99 +24,100 @@
   "directionMeasurements": {
     "S": {
       "crawlWidthPx": [
-        26,
-        26
+        30,
+        30
       ],
       "crawlHeightPx": [
-        29,
-        31
+        34,
+        36
       ],
       "idleHeightPx": 49,
       "uniquePoses": 3
     },
     "SW": {
       "crawlWidthPx": [
-        30,
-        33
+        34,
+        39
       ],
       "crawlHeightPx": [
-        28,
-        30
+        33,
+        35
       ],
       "idleHeightPx": 52,
       "uniquePoses": 3
     },
     "W": {
       "crawlWidthPx": [
-        34,
-        35
+        40,
+        41
       ],
       "crawlHeightPx": [
-        27,
-        28
+        32,
+        33
       ],
       "idleHeightPx": 52,
       "uniquePoses": 3
     },
     "NW": {
       "crawlWidthPx": [
-        32,
-        34
+        38,
+        40
       ],
       "crawlHeightPx": [
-        31,
-        32
+        36,
+        37
       ],
       "idleHeightPx": 52,
       "uniquePoses": 3
     },
     "N": {
       "crawlWidthPx": [
-        23,
-        25
+        27,
+        29
       ],
       "crawlHeightPx": [
-        35,
-        36
+        41,
+        42
       ],
       "idleHeightPx": 51,
       "uniquePoses": 3
     },
     "NE": {
       "crawlWidthPx": [
-        32,
-        34
+        38,
+        40
       ],
       "crawlHeightPx": [
-        31,
-        32
+        36,
+        37
       ],
       "idleHeightPx": 51,
       "uniquePoses": 3
     },
     "E": {
       "crawlWidthPx": [
-        34,
-        35
+        40,
+        41
       ],
       "crawlHeightPx": [
-        27,
-        28
+        32,
+        33
       ],
       "idleHeightPx": 51,
       "uniquePoses": 3
     },
     "SE": {
       "crawlWidthPx": [
-        30,
-        33
+        34,
+        39
       ],
       "crawlHeightPx": [
-        28,
-        30
+        33,
+        35
       ],
       "idleHeightPx": 50,
       "uniquePoses": 3
     }
-  }
+  },
+  "runtimeScaleAroundFeet": 1.16
 }
