@@ -14,11 +14,15 @@ namespace BreakoutIsle.Gameplay
         [SerializeField, Min(0f)] private float guardReportRadius = 15f;
         [SerializeField, Min(0f)] private float reportCooldownSeconds = 2f;
         [SerializeField] private Behaviour statusLight;
+        [SerializeField] private Transform rotatingHead;
+        [SerializeField] private Vector2 lensOffset;
+        [SerializeField] private float headRotationOffset;
 
         private Quaternion _baselineRotation;
         private float _sweepEpoch;
         private float _nextReportTime;
         private bool _initialized;
+        private float _poweredSweepTime;
 
         public bool IsPowered { get; private set; }
         public float DetectionRange => detectionRange;
@@ -32,16 +36,16 @@ namespace BreakoutIsle.Gameplay
             _sweepEpoch = Time.time;
             _initialized = true;
             if (player == null) player = FindObjectOfType<PlayerStealthState>();
-            if (!IsPowered) transform.localRotation = _baselineRotation;
+            UpdateSweep(0f);
             if (statusLight != null) statusLight.enabled = IsPowered;
         }
 
         private void Update()
         {
             if (!IsPowered) return;
-            var halfArc = sweepArcDegrees * 0.5f;
-            var phase = Mathf.Sin((Time.time - _sweepEpoch) * Mathf.PI * 2f / sweepPeriodSeconds);
-            transform.localRotation = _baselineRotation * Quaternion.Euler(0f, 0f, phase * halfArc);
+            _poweredSweepTime += Time.deltaTime;
+            var elapsed = rotatingHead != null ? _poweredSweepTime : Time.time - _sweepEpoch;
+            UpdateSweep(Mathf.Sin(elapsed * Mathf.PI * 2f / sweepPeriodSeconds));
 
             if (Time.time < _nextReportTime || !CanObserve(player)) return;
             // Direct guard-system report: do not emit an audio/noise event for a camera sighting.
@@ -49,11 +53,33 @@ namespace BreakoutIsle.Gameplay
                 _nextReportTime = Time.time + reportCooldownSeconds;
         }
 
+        public void ConfigureSweepVisual(Transform head, Vector2 lens, float rotationOffset)
+        {
+            rotatingHead = head;
+            lensOffset = lens;
+            headRotationOffset = rotationOffset;
+            UpdateSweep(0f);
+        }
+
+        private void UpdateSweep(float phase)
+        {
+            var sweepAngle = phase * sweepArcDegrees * 0.5f;
+            if (rotatingHead == null)
+            {
+                transform.localRotation = _baselineRotation * Quaternion.Euler(0f, 0f, sweepAngle);
+                return;
+            }
+
+            rotatingHead.localRotation = Quaternion.Euler(0f, 0f, headRotationOffset + sweepAngle);
+            transform.localRotation = Quaternion.Euler(0f, 0f, 180f + sweepAngle);
+            transform.position = rotatingHead.TransformPoint(lensOffset);
+        }
+
         public void SetPowered(bool powered)
         {
             IsPowered = powered;
             if (statusLight != null) statusLight.enabled = powered;
-            if (!powered && _initialized) transform.localRotation = _baselineRotation;
+            if (!powered && _initialized && rotatingHead == null) transform.localRotation = _baselineRotation;
         }
 
         public bool CanObserve(PlayerStealthState candidate)

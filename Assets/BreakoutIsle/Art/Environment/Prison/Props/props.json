@@ -2,6 +2,13 @@
   "version": 1,
   "props": [
     {
+      "id": "level02_camera_head",
+      "file": "Level02/camera_head.png",
+      "size": [32, 28],
+      "pixelsPerUnit": 32,
+      "pivot": [0.75, 0.25]
+    },
+    {
       "id": "bed",
       "file": "bed.png",
       "size": [

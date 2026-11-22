@@ -268,8 +268,8 @@ namespace BreakoutIsle.Editor
             Set(powerSwitch, "baselinePowered", true);
 
             var stealth = player.GetComponent<PlayerStealthState>();
-            var cameraA = CreateSecurityCamera("Cafeteria Security Camera", new Vector2(12.5f, 12.6f), obstacleMask, stealth);
-            var cameraB = CreateSecurityCamera("Laundry Security Camera", new Vector2(33.5f, 12.55f), obstacleMask, stealth);
+            var cameraA = CreateSecurityCamera("Cafeteria Security Camera", new Vector2(13.5f, 14.03f), obstacleMask, stealth);
+            var cameraB = CreateSecurityCamera("Laundry Security Camera", new Vector2(33.5f, 14.03f), obstacleMask, stealth);
             var cameraBreaker = MakeProp("Security Camera Cutoff", "breaker_00", new Vector2(32f, 3.5f), false);
             cameraBreaker.layer = LayerMask.NameToLayer("Interactable");
             var cameraTrigger = cameraBreaker.AddComponent<CircleCollider2D>();
@@ -284,8 +284,6 @@ namespace BreakoutIsle.Editor
             Set(cameraSwitch, "persistentId", "camera-cutoff");
             Set(cameraSwitch, "prompt", "Ngắt camera an ninh");
             Set(cameraSwitch, "session", session);
-            var cameraPlate = MakeProp("Camera Cutoff Pictogram", "camera_00", new Vector2(31.42f, 3.88f), false);
-            cameraPlate.transform.localScale = Vector3.one * 0.5f;
             SetArray(cameraSwitch, "linkedConsumers", new MonoBehaviour[] { cameraBreakerVisual, cameraA, cameraB });
             Set(cameraSwitch, "baselinePowered", true);
         }
@@ -294,27 +292,36 @@ namespace BreakoutIsle.Editor
             LayerMask obstacleMask, PlayerStealthState player)
         {
             var camera = LevelKit.SecurityCameraAt(name, position, 180f, obstacleMask, player);
-            var original = camera.GetComponent<SpriteRenderer>();
-            var headObject = new GameObject("Rotating Camera Head");
-            headObject.transform.SetParent(camera.transform, false);
-            // This frame's lens is above-left of its foot pivot. Register the head to the optical origin.
-            var headRotation = Quaternion.Euler(0f, 0f, -53f);
-            var lensOffset = new Vector3(-1.03f, 0.78f);
-            headObject.transform.localRotation = headRotation;
-            headObject.transform.localPosition = -(headRotation * lensOffset) * 0.72f;
-            headObject.transform.localScale = Vector3.one * 0.72f;
-            var head = headObject.AddComponent<SpriteRenderer>();
-            head.sprite = original.sprite;
-            head.sortingLayerName = "Actors";
-            head.sortingOrder = 100;
-            original.enabled = false;
-            var mount = MakeLevelProp(name + " Fixed Mount", "camera_mount", position + Vector2.up * 0.48f);
-            mount.GetComponent<SpriteRenderer>().sortingOrder = -15;
+            camera.GetComponent<SpriteRenderer>().enabled = false;
+            var mount = MakeLevelProp(name + " Fixed Mount", "camera_mount", position);
+            var mountRenderer = mount.GetComponent<SpriteRenderer>();
+            mountRenderer.sortingOrder = -15;
+            mountRenderer.flipY = true;
             mount.GetComponent<YSortRenderer>().enabled = false;
+            var head = new GameObject("Camera Head").AddComponent<SpriteRenderer>();
+            ConfigureSecurityCameraRig(camera, mount.transform, head);
             var status = MakePracticalLight(name + " Status Light", position, 0.24f, 0.48f, new Color(0.9f, 0.44f, 0.18f));
-            status.transform.SetParent(camera.transform, true);
+            status.transform.SetParent(camera.transform, false);
+            status.transform.localPosition = Vector3.zero;
             Set(camera, "statusLight", status);
             return camera;
+        }
+
+        internal static void ConfigureSecurityCameraRig(SecurityCamera camera, Transform mount, SpriteRenderer head)
+        {
+            camera.transform.SetParent(mount, true);
+            head.gameObject.name = "Camera Head";
+            head.transform.SetParent(mount, false);
+            head.transform.localPosition = new Vector3(-0.15f, -0.47f, 0f);
+            head.transform.localRotation = Quaternion.identity;
+            head.transform.localScale = Vector3.one * 0.72f;
+            head.sortingLayerName = "Actors";
+            head.sortingOrder = 100;
+
+            head.sprite = LevelSprite("camera_head");
+            Set(camera, "sweepArcDegrees", 90f);
+            // The lens center is 13.5 pixels left and 2 pixels above the head pivot.
+            camera.ConfigureSweepVisual(head.transform, new Vector2(-13.5f, 2f) / 32f, 33f);
         }
 
         private static LevelObjectiveSet PrepareObjectives()

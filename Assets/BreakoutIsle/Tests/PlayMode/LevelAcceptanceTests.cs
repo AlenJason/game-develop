@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using BreakoutIsle.Gameplay;
 using BreakoutIsle.QA;
 using NUnit.Framework;
@@ -85,7 +86,76 @@ namespace BreakoutIsle.Tests
         [UnityTest, Timeout(600000)]
         public IEnumerator Stealth_Level07_BackDoor() => RunLevel(7, ghost: false, QaRoutes.Level07BackDoor());
 
-        private static IEnumerator RunLevel(int index, bool ghost, System.Collections.Generic.List<QaAutopilot.Step> routeOverride = null)
+        [UnityTest]
+        public IEnumerator Level02CamerasSweepOnFixedMountsAndStopAtCutoff()
+        {
+            SceneManager.LoadScene("Level02_DiningLaundry");
+            yield return null;
+            yield return null;
+
+            var coordinator = Object.FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (!coordinator.StartNewGame(QaRoutes.InitialCheckpoints[1]))
+                Assert.That(coordinator.ConfirmRestartAndStartNewGame(QaRoutes.InitialCheckpoints[1]), Is.True);
+
+            var cameras = Object.FindObjectsByType<SecurityCamera>();
+            Assert.That(cameras, Has.Length.EqualTo(2));
+            Assert.That(GameObject.Find("Camera Cutoff Pictogram"), Is.Null);
+            foreach (var camera in cameras)
+            {
+                var mount = camera.transform.parent;
+                var head = mount.Find("Camera Head").GetComponent<SpriteRenderer>();
+                var cone = camera.GetComponentInChildren<SecurityCameraCone>();
+                var mesh = cone.GetComponent<MeshFilter>().sharedMesh;
+                var renderer = cone.GetComponent<MeshRenderer>();
+                var mountPosition = mount.position;
+                var previousHeading = Vector2.SignedAngle(Vector2.down, camera.ForwardDirection);
+                var minHeading = previousHeading;
+                var maxHeading = previousHeading;
+                for (var frame = 0; frame < 125; frame++)
+                {
+                    yield return null;
+                    var heading = Vector2.SignedAngle(Vector2.down, camera.ForwardDirection);
+                    var headHeading = Mathf.DeltaAngle(33f, head.transform.localEulerAngles.z);
+                    Assert.That(heading, Is.EqualTo(headHeading).Within(0.1f));
+                    Assert.That(Mathf.Abs(heading - previousHeading), Is.LessThan(3.5f),
+                        "The cone must turn continuously between rendered frames.");
+                    previousHeading = heading;
+                    minHeading = Mathf.Min(minHeading, heading);
+                    maxHeading = Mathf.Max(maxHeading, heading);
+                    var lensPosition = head.transform.TransformPoint(new Vector2(-13.5f, 2f) / 32f);
+                    Assert.That(Vector3.Distance(camera.transform.position, lensPosition), Is.LessThan(0.001f));
+                    Assert.That(mount.position, Is.EqualTo(mountPosition));
+                    Assert.That(cone.transform.position, Is.EqualTo(camera.transform.position));
+                    Assert.That(renderer.enabled, Is.True);
+                    Assert.That(mesh.bounds.size.sqrMagnitude, Is.GreaterThan(1f), "The cone starts inside a wall.");
+                }
+
+                Assert.That(mountPosition.y, Is.EqualTo(14.03f).Within(0.01f));
+                Assert.That(maxHeading - minHeading, Is.GreaterThan(85f));
+            }
+
+            var cutoff = GameObject.Find("Security Camera Cutoff").GetComponent<PowerSwitchInteractable>();
+            var player = Object.FindAnyObjectByType<PlayerInteractor>();
+            player.GetComponent<PlayerMotor>().RestoreAt(cutoff.transform.position + Vector3.down * 0.9f);
+            Physics2D.SyncTransforms();
+            player.TryInteract();
+            Assert.That(cutoff.IsPowered, Is.False);
+            Assert.That(player.GetComponent<PlayerActionAnimator>().CurrentAction, Is.EqualTo("interact"));
+            foreach (var camera in cameras)
+            {
+                var stoppedRotation = camera.transform.rotation;
+                var stoppedPosition = camera.transform.position;
+                yield return new WaitForSeconds(0.35f);
+                Assert.That(camera.IsPowered, Is.False);
+                Assert.That(camera.transform.rotation, Is.EqualTo(stoppedRotation));
+                Assert.That(camera.transform.position, Is.EqualTo(stoppedPosition));
+                Assert.That(camera.GetComponentInChildren<SecurityCameraCone>().GetComponent<MeshRenderer>().enabled, Is.False);
+                Assert.That(camera.transform.Find(camera.name + " Status Light").GetComponent<Behaviour>().enabled, Is.False);
+            }
+            Assert.That(cutoff.GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("breaker_03"));
+        }
+
+        private static IEnumerator RunLevel(int index, bool ghost, List<QaAutopilot.Step> routeOverride = null)
         {
             var sceneName = QaRoutes.SceneOrder[index];
             if (!Application.CanStreamedLevelBeLoaded(sceneName))
