@@ -7,16 +7,18 @@ namespace BreakoutIsle.Tests
     public sealed class LevelMapLayoutTests
     {
         [Test]
-        public void DefaultMapLayoutPreservesLevel01Bounds()
+        public void DefaultMapLayoutIncludesLevel01ExitTunnel()
         {
             var layout = BreakoutUiBuilder.CreateLevel01MapLayout();
 
             Assert.That(layout.levelTitle, Is.EqualTo("NHÀ TÙ · MÀN 01/10"));
-            Assert.That(layout.worldBounds, Is.EqualTo(new Rect(2f, 2f, 36f, 20f)));
+            Assert.That(layout.worldBounds, Is.EqualTo(new Rect(2f, 2f, 47f, 20f)));
             Assert.That(layout.regions, Has.Length.EqualTo(9));
             Assert.That(layout.regions, Has.Some.Matches<LevelMapRegion>(
                 region => region.name == "Vent duct" && region.worldRect == new Rect(7, 11, 13, 1)));
-            Assert.That(layout.markers[0].worldPosition, Is.EqualTo(new Vector2(37.8f, 13.5f)));
+            Assert.That(layout.markers[0].worldPosition, Is.EqualTo(new Vector2(48f, 13.5f)));
+            Assert.That(layout.regions, Has.Some.Matches<LevelMapRegion>(
+                region => region.name == "Exit wing" && region.worldRect == new Rect(35, 12, 14, 3)));
         }
 
         [Test]

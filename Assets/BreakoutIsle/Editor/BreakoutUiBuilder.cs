@@ -378,7 +378,7 @@ namespace BreakoutIsle.Editor
                 levelTitle = "NHÀ TÙ · MÀN 01/10",
                 miniMapTitle = "SƠ ĐỒ KHU VỰC",
                 mapTitle = "SƠ ĐỒ NHÀ TÙ",
-                worldBounds = new Rect(2f, 2f, 36f, 20f),
+                worldBounds = Rect.MinMaxRect(2f, 2f, Level01SceneBuilder.ExitTunnelEndX, 22f),
                 regions = new[]
                 {
                     new LevelMapRegion("Cell block", new Rect(2, 2, 7, 8), new Color(0.95f, 0.63f, 0.25f), "BUỒNG"),
@@ -389,11 +389,12 @@ namespace BreakoutIsle.Editor
                     new LevelMapRegion("Main corridor", new Rect(10, 7, 17, 3), new Color(0.63f, 0.70f, 0.72f), "HÀNH LANG"),
                     new LevelMapRegion("West corridor", new Rect(20, 6, 4, 1), new Color(0.63f, 0.70f, 0.72f)),
                     new LevelMapRegion("Guard office", new Rect(23, 10, 12, 8), new Color(0.48f, 0.58f, 0.63f), "VĂN PHÒNG"),
-                    new LevelMapRegion("Exit wing", new Rect(35, 12, 3, 3), new Color(0.84f, 0.68f, 0.37f), "CỬA RA")
+                    new LevelMapRegion("Exit wing", Rect.MinMaxRect(35, 12, Level01SceneBuilder.ExitTunnelEndX, 15),
+                        new Color(0.84f, 0.68f, 0.37f), "ĐƯỜNG HẦM")
                 },
                 markers = new[]
                 {
-                    new LevelMapMarker("Exit marker", exitPosition ?? new Vector2(37.8f, 13.5f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
+                    new LevelMapMarker("Exit marker", exitPosition ?? Level01SceneBuilder.ExitTriggerPosition, new Color(1f, 0.48f, 0.27f), "RA", 10f)
                 }
             };
             return layout;

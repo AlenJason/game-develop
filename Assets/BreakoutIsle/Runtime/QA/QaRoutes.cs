@@ -93,7 +93,7 @@ namespace BreakoutIsle.QA
             new WaitClear(new[] { V(33f, 13.5f), V(35.5f, 13.5f), V(31f, 14.5f) }, 6f, label: "chờ lính văn phòng quay đi"),
             new Go(V(36.2f, 13.5f), label: "tới cổng khu giam"),
             new Interact("escape", "quẹt thẻ mở cổng"),
-            new Go(V(38.2f, 13.5f), label: "ra khỏi khu giam")
+            new Go(V(48.2f, 13.5f), label: "đi hết đường hầm ra khỏi khu giam")
         };
 
         public static List<Step> Level02() => new List<Step>

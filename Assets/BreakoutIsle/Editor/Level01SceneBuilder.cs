@@ -23,6 +23,9 @@ namespace BreakoutIsle.Editor
         private const int VentBendY = 11;
         private const int VentPortalTiles = 2;
         private const float VentClearWidth = 1.5f;
+        private const int ExitGateX = 37;
+        internal const int ExitTunnelEndX = 49;
+        internal static readonly Vector2 ExitTriggerPosition = new Vector2(48f, 13.5f);
 
         [MenuItem("Breakout Isle/Scenes/Build Level 01 Prison")]
         public static void Build()
@@ -67,7 +70,7 @@ namespace BreakoutIsle.Editor
             wallMap.GetComponent<TilemapRenderer>().sortingLayerName = "Props";
             var walkable = new HashSet<Vector3Int>();
             for (var y = 1; y <= 22; y++)
-            for (var x = 1; x <= 38; x++)
+            for (var x = 1; x < ExitTunnelEndX; x++)
             {
                 if (!IsFloor(x, y) || IsCellDivider(x, y)) continue;
                 var p = new Vector3Int(x, y, 0);
@@ -87,6 +90,12 @@ namespace BreakoutIsle.Editor
                     floorMap.SetTileFlags(p, TileFlags.None);
                     floorMap.SetColor(p, new Color(0.39f, 0.52f, 0.64f));
                 }
+                else if (x >= ExitGateX)
+                {
+                    var depth = Mathf.InverseLerp(ExitGateX, ExitTunnelEndX - 1, x);
+                    floorMap.SetTileFlags(p, TileFlags.None);
+                    floorMap.SetColor(p, Color.Lerp(Color.white, new Color(0.59f, 0.65f, 0.73f), depth));
+                }
             }
 
             LastTileReport = $"cells={walkable.Count}, renderedCells={floorMap.GetUsedTilesCount()}, tilePresent={floorClean != null}, spritePresent={(floorClean != null && floorClean.sprite != null)}";
@@ -96,7 +105,7 @@ namespace BreakoutIsle.Editor
             foreach (var offset in Cardinal)
             {
                 var neighbour = p + offset;
-                if (!walkable.Contains(neighbour) && neighbour.x >= 0 && neighbour.x <= 39 && neighbour.y >= 0 && neighbour.y <= 23)
+                if (!walkable.Contains(neighbour) && neighbour.x >= 0 && neighbour.x <= ExitTunnelEndX && neighbour.y >= 0 && neighbour.y <= 23)
                     wallMap.SetTile(neighbour, wall);
             }
             for (var y = 2; y <= 9; y++)
@@ -212,7 +221,7 @@ namespace BreakoutIsle.Editor
             AddHidingSpot(officeLocker, "office-locker", new Vector2(32f, 15.3f));
             MakeExitGate(session);
             var campaignExit = new GameObject("Exit Passage - Continue Campaign");
-            campaignExit.transform.position = new Vector2(37.8f, 13.5f);
+            campaignExit.transform.position = ExitTriggerPosition;
             campaignExit.layer = LayerMask.NameToLayer("Interactable");
             var campaignExitCollider = campaignExit.AddComponent<BoxCollider2D>();
             campaignExitCollider.isTrigger = true;
@@ -262,7 +271,7 @@ namespace BreakoutIsle.Editor
             (x >= 9 && x <= 18 && y >= 2 && y <= 7) ||
             (x >= 20 && x <= 23 && y >= 6 && y <= 9) ||
             (x >= 23 && x <= 34 && y >= 10 && y <= 17) ||
-            (x >= 33 && x <= 38 && y >= 12 && y <= 14);
+            (x >= 33 && x < ExitTunnelEndX && y >= 12 && y <= 14);
 
         private static Tile GetTile(string name, bool wall = false)
         {
@@ -509,7 +518,7 @@ namespace BreakoutIsle.Editor
         private static void MakeExitGate(LevelSession session)
         {
             var gateObject = new GameObject("Prison Exit Gate") { layer = LayerMask.NameToLayer("Vision") };
-            gateObject.transform.position = new Vector2(37f, 13.5f);
+            gateObject.transform.position = new Vector2(ExitGateX, ExitTriggerPosition.y);
             var box = gateObject.AddComponent<BoxCollider2D>();
             box.size = new Vector2(0.75f, 2.9f);
             box.offset = new Vector2(0f, 0.35f);

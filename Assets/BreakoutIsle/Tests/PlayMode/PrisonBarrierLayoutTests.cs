@@ -24,7 +24,9 @@ namespace BreakoutIsle.Tests
         {
             yield return LoadScene("Level01_Prison");
             AssertBarrier("vent-route-gate", new Vector2(4.4f, 4.4f), new Vector2(11.4f, 8.4f));
-            AssertBarrier("prison-exit-gate", new Vector2(35.4f, 13.4f), new Vector2(38.2f, 13.4f));
+            var exit = Object.FindAnyObjectByType<CampaignExitTrigger>();
+            Assert.That((Vector2)exit.transform.position, Is.EqualTo(new Vector2(48f, 13.5f)));
+            AssertBarrier("prison-exit-gate", new Vector2(35.4f, 13.4f), exit.transform.position);
         }
 
         [UnityTest]
