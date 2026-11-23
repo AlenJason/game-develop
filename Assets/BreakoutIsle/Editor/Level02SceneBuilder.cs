@@ -18,7 +18,7 @@ namespace BreakoutIsle.Editor
         private const string CampaignPath = Root + "/Data/CampaignLevel02.asset";
         private const string LevelProps = Root + "/Art/Environment/Prison/Props/Level02/";
         private static readonly Vector2 YardGatePosition = new Vector2(37.5f, 13.5f);
-        private static readonly Vector2 YardExitPosition = new Vector2(39.4f, 13.5f);
+        private static readonly Vector2 YardExitPosition = new Vector2(42.5f, 13.5f);
         private static readonly Vector3Int[] Cardinal = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
 
         [MenuItem("Breakout Isle/Scenes/Build Level 02 Dining and Laundry")]
@@ -51,16 +51,17 @@ namespace BreakoutIsle.Editor
             wallObject.transform.SetParent(gridObject.transform, false);
             wallObject.layer = LayerMask.NameToLayer("Vision");
             var wallMap = wallObject.GetComponent<Tilemap>();
-            wallMap.GetComponent<TilemapRenderer>().sortingLayerName = "Actors";
+            wallMap.GetComponent<TilemapRenderer>().sortingLayerName = "Props";
             wallMap.GetComponent<TilemapRenderer>().sortingOrder = -500;
 
+            var yardFence = AssetDatabase.LoadAssetAtPath<Tile>(Root + "/Tiles/Yard/fence_tile.asset");
             var walkable = BuildFloor(floorMap, floorClean, floorScuffed, floorDamp, floorDrain, floorWarning);
             foreach (var cell in walkable)
             foreach (var offset in Cardinal)
             {
                 var neighbour = cell + offset;
-                if (!walkable.Contains(neighbour) && neighbour.x >= 0 && neighbour.x <= 43 && neighbour.y >= 0 && neighbour.y <= 29)
-                    wallMap.SetTile(neighbour, wall);
+                if (!walkable.Contains(neighbour) && neighbour.x >= 0 && neighbour.x <= 48 && neighbour.y >= 0 && neighbour.y <= 29)
+                    wallMap.SetTile(neighbour, neighbour.x >= 38 ? yardFence : wall);
             }
             PrisonMapEdges.Apply(wallMap, walkable.Contains, wall);
             floorMap.RefreshAllTiles();
@@ -206,7 +207,7 @@ namespace BreakoutIsle.Editor
             exit.transform.position = YardExitPosition;
             var exitCollider = exit.AddComponent<BoxCollider2D>();
             exitCollider.isTrigger = true;
-            exitCollider.size = new Vector2(0.8f, 2.5f);
+            exitCollider.size = new Vector2(0.8f, 3.2f);
             var exitTrigger = exit.AddComponent<CampaignExitTrigger>();
             Set(exitTrigger, "transitionService", transition);
 
@@ -215,9 +216,9 @@ namespace BreakoutIsle.Editor
             {
                 CreateGuard("Cafeteria Guard", new Vector2(14f, 8f), new[] { new Vector2(14f, 4.2f), new Vector2(14f, 11.2f) }, obstacleMask, guardController),
                 CreateGuard("Laundry Guard", new Vector2(25f, 5.5f), new[] { new Vector2(24f, 5.5f), new Vector2(34f, 5.5f), new Vector2(34f, 11.5f), new Vector2(24f, 11.5f) }, obstacleMask, guardController),
-                CreateGuard("Yard Watch", new Vector2(40f, 16.6f), new[] { new Vector2(39.4f, 16.6f), new Vector2(42f, 16.6f) }, obstacleMask, guardController)
+                CreateGuard("Yard Watch", new Vector2(34.5f, 9.5f), new[] { new Vector2(34.5f, 9.5f), new Vector2(34.5f, 12.5f) }, obstacleMask, guardController)
             };
-            var sign = MakeLevelProp("Yard Exit Sign", "yard_exit_sign", YardExitPosition + Vector2.up * 0.35f);
+            var sign = MakeLevelProp("Yard Exit Sign", "yard_exit_sign", new Vector2(36.25f, 14.35f));
             sign.GetComponent<YSortRenderer>().enabled = false;
             var marker = sign.GetComponent<SpriteRenderer>();
             marker.sortingLayerName = "Ground";
@@ -348,7 +349,11 @@ namespace BreakoutIsle.Editor
             AddRoom(2, 16, 12, 27);
             // A three-tile opening in the dividing wall matches the sliding gate.
             AddRoom(36, 12, 37, 14);
-            AddRoom(38, 10, 42, 17);
+            AddRoom(38, 12, 43, 14);
+            // Beyond the transition line the lane opens into the next yard.
+            AddRoom(44, 10, 47, 17);
+            var concrete = AssetDatabase.LoadAssetAtPath<Tile>(Root + "/Tiles/City/concrete.asset");
+            var wornConcrete = AssetDatabase.LoadAssetAtPath<Tile>(Root + "/Tiles/City/concrete_cracked.asset");
             foreach (var cell in cells)
             {
                 var x = cell.x;
@@ -358,6 +363,7 @@ namespace BreakoutIsle.Editor
                 if (x >= 8 && x <= 12 && y >= 13 && y <= 15) tile = scuffed;
                 if ((x == 25 || x == 34) && y == 7) tile = drain;
                 if (x == 5 && y == 20) tile = warning;
+                if (x >= 38) tile = (x + y * 3) % 11 == 0 ? wornConcrete : concrete;
                 map.SetTile(cell, tile);
             }
             map.CompressBounds();

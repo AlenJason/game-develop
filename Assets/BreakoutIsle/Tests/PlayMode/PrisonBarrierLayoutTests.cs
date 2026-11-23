@@ -158,7 +158,7 @@ namespace BreakoutIsle.Tests
         public IEnumerator Level02YardCannotBeReachedAroundTheLockedGate()
         {
             yield return LoadScene("Level02_DiningLaundry");
-            AssertBarrier("prison-02-yard-gate", new Vector2(35.6f, 11.2f), new Vector2(39.4f, 13.4f));
+            AssertBarrier("prison-02-yard-gate", new Vector2(35.6f, 11.2f), new Vector2(42.5f, 13.5f));
         }
 
         [UnityTest]

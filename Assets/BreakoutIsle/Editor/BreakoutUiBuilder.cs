@@ -97,7 +97,7 @@ namespace BreakoutIsle.Editor
                     new LevelMapRegion("Cafeteria", new Rect(2f, 2f, 17f, 12f), new Color(0.88f, 0.58f, 0.28f), "NHÀ ĂN"),
                     new LevelMapRegion("Laundry", new Rect(22f, 2f, 15f, 12f), new Color(0.46f, 0.64f, 0.69f), "GIẶT"),
                     new LevelMapRegion("Engineering", new Rect(2f, 16f, 11f, 12f), new Color(0.54f, 0.63f, 0.48f), "CƠ KHÍ"),
-                    new LevelMapRegion("Yard approach", new Rect(38f, 10f, 5f, 8f), new Color(0.78f, 0.70f, 0.45f))
+                    new LevelMapRegion("Yard approach", new Rect(38f, 12f, 6f, 3f), new Color(0.78f, 0.70f, 0.45f))
                 },
                 markers = new[]
                 {
