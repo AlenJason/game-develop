@@ -43,44 +43,43 @@ namespace BreakoutIsle.Editor
         }
 
         // ------------------------------------------------------------------ tiles
-        /// <summary>Mix of City tiles (Level07SceneBuilder.Mix by name now reads the blend set).</summary>
-        private static Func<int, int, Tile> Floor(string a, string b, string c) =>
-            Mix(LevelKit.Tile(Theme, a), LevelKit.Tile(Theme, b), LevelKit.Tile(Theme, c));
+        private const int Concrete = 1, Asphalt = 2;   // Level07SceneBuilder.GroundNames
+
+        /// <summary>
+        /// One seamless blended ground over the whole map (like the harbor concrete past the level 9 gate): asphalt on the
+        /// vehicle lanes — the street, the gate post, the crane cabin and the lanes that carry the corridors on through the
+        /// yards to the pier — concrete on the rest of the walkable cells; off the paths it stays dark, so an unwalled gap never reads as floor.
+        /// </summary>
+        private static void PaintGround(LevelKit kit)
+        {
+            bool Lane(Vector2Int c) =>
+                c.x >= 22 && c.x <= 23 && c.y >= 4 && c.y <= 34 ||   // gate → C2 → yard A → C6 → warehouse
+                c.y >= 4 && c.y <= 5 && c.x <= 23 ||                 // street → C1 → gate post
+                c.y >= 19 && c.y <= 20 && c.x >= 16 && c.x <= 52 ||  // yard A → C4 → yard B
+                c.x >= 30 && c.x <= 31 && c.y >= 2 && c.y <= 20 ||   // crane cabin → C5 → yard A
+                c.y >= 33 && c.y <= 34 && c.x >= 22 && c.x <= 52;    // warehouse → C7 → pier
+            var walk = Level10Layout.WalkableCells();
+            int GroundOf(Vector2Int c)
+            {
+                var id = Level10Layout.AreaAt(c);
+                return id == "R0" || id == "C1" || id == "C2" || id == "C4" || id == "C5" || id == "C6" || id == "C7" || Lane(c)
+                    ? Asphalt : Concrete;
+            }
+            PaintBlendGround(kit, walk, GroundOf);
+        }
 
         private static void PaintTiles(LevelKit kit)
         {
-            var floors = new Dictionary<string, Func<int, int, Tile>>
-            {
-                ["R0"] = Floor("asphalt", "asphalt_cracked", "asphalt"),
-                ["R1"] = Floor("concrete", "concrete", "concrete_cracked"),
-                ["R2"] = Floor("concrete", "concrete_bay_line", "concrete_oil_stain"),
-                ["R3"] = Floor("wood_planks", "wood_planks", "wood_planks"),
-                ["R4"] = Floor("concrete", "concrete_cracked", "concrete"),
-                ["R5"] = Floor("concrete", "concrete", "concrete_bay_line"),
-                ["R6"] = Floor("concrete_cracked", "concrete_cracked", "concrete_oil_stain"),
-                ["R7"] = Floor("concrete", "concrete", "concrete_cracked"),
-                ["R8"] = Floor("wood_planks", "wood_planks", "concrete"),
-            };
+            // Walkable cells only: the ground is one blended layer painted after, no per-room floor tiles.
             foreach (var room in Level10Layout.Rooms)
             {
                 var a = room.Area;
-                kit.Room(a.Left, a.Bottom, a.Right, a.Top, floors[room.Id]);
+                kit.Room(a.Left, a.Bottom, a.Right, a.Top, (x, y) => null);
             }
-            var concrete = LevelKit.Tile(Theme, "concrete");
-            var asphalt = LevelKit.Tile(Theme, "asphalt");
-            var planks = LevelKit.Tile(Theme, "wood_planks");
             foreach (var c in Level10Layout.Corridors)
-            {
-                var tile = c.Id == "C1" ? asphalt : c.Id == "C9" ? planks : concrete;
-                foreach (var p in c.Parts) kit.Room(p.Left, p.Bottom, p.Right, p.Top, (x, y) => tile);
-            }
+                foreach (var p in c.Parts) kit.Room(p.Left, p.Bottom, p.Right, p.Top, (x, y) => null);
+            PaintGround(kit);
 
-            // Markings: road line on the harbor road, hazard strips before the gate and the crane, the quay edge.
-            var road = LevelKit.Tile(Theme, "road_line_h");
-            kit.PaintFloor(2, 5, 12, 5, (x, y) => road);
-            var hazard = LevelKit.Tile(Theme, "concrete_hazard");
-            kit.PaintFloor(21, 7, 24, 7, (x, y) => hazard);
-            kit.PaintFloor(32, 2, 36, 3, (x, y) => hazard);
             var quay = LevelKit.Tile(Theme, "quay_edge_top");
             var w = Level10Layout.Water;
             kit.PaintFloor(w.Left, w.Bottom - 1, w.Right, w.Bottom - 1, (x, y) => quay);
