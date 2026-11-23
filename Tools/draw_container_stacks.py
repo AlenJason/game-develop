@@ -1,0 +1,300 @@
+"""Màn 10 – container chồng làm tường bãi cảng (Docs/_specs/level10-container-walls.md).
+
+Cùng cách vẽ với container_00..02 (Tools/kitbash_city_props.py: gân dọc chu kỳ 4 sáng|vừa|vừa|khuất, ray nóc/đáy,
+cột góc + khối đúc góc có lỗ oval, sọc sơn hãng, vệt gỉ, bẩn nhiễu, viền đậm 2 px) nhưng có mặt nóc 3/4 để chồng
+lên nhau đọc ra khối. Mỗi tầng cao 40 px (1.25 ô), nóc 20 px; chân ở hàng FOOT tính từ đáy (pivot như nhà).
+
+  cstack_f20_* / cstack_f40_*  mặt dài quay về camera, 20 ft (3 ô) / 40 ft (5 ô), 1–3 tầng
+  cstack_e_*                   đầu container (cửa) quay về camera, rộng 1.5 ô, nóc kéo về phía bắc 2 ô
+  cbox_*                       container đơn có nóc (mê cung bãi A, container chặn / hạ / đồng bọn)
+
+python3 Tools/draw_container_stacks.py            # chỉ preview (Docs/_specs/art-style/container_stacks_preview.png)
+python3 Tools/draw_container_stacks.py --export   # xuất City/Props + props.json, in kích thước cho HouseRows.Extent
+"""
+import colorsys
+import random
+import sys
+from pathlib import Path
+
+from PIL import Image
+
+sys.path.insert(0, str(Path(__file__).parent))
+from kitbash_city_props import finish, mix, shade  # noqa: E402
+import draw_slum_houses  # noqa: E402
+
+PROPS = Path("Assets/BreakoutIsle/Art/Environment/City/Props")
+TILES = Path("Assets/BreakoutIsle/Art/Environment/City/Tiles")
+PREVIEW = Path("Docs/_specs/art-style/container_stacks_preview.png")
+FOOT = draw_slum_houses.FOOT          # 4 px dưới chân (pivot = FOOT / cao), giống nhà
+LH, TH, ED = 40, 20, 64               # cao mỗi tầng, nóc mặt dài, nóc đầu container (sâu)
+M = 3                                 # lề canvas cho lệch tầng + viền
+
+RED, TEAL, BLUE, YELLOW, GREY, ORANGE = (150, 52, 44), (52, 100, 106), (50, 78, 128), (176, 138, 50), (108, 112, 116), (176, 92, 46)
+ST = [(28, 34, 44), (44, 52, 62), (66, 76, 86), (98, 110, 120)]   # thép khung góc
+STRIPE = (184, 178, 160)
+
+
+def ramp(color):
+    """5 bậc khuất -> sáng, giảm bão hoà như container gốc."""
+    h, l, s = colorsys.rgb_to_hls(*[v / 255 for v in color])
+    return [tuple(int(v * 255) for v in colorsys.hls_to_rgb(h, max(0, min(1, l * k)), s * 0.62))
+            for k in (0.42, 0.62, 0.8, 0.98, 1.22)]
+
+
+class Canvas:
+    def __init__(self, w, h, seed):
+        self.im = Image.new("RGBA", (w, h))
+        self.px = self.im.load()
+        self.rnd = random.Random(seed)
+        self.g = [[self.rnd.random() for _ in range(w // 8 + 3)] for _ in range(h // 8 + 3)]
+
+    def put(self, x, y, c):
+        if 0 <= x < self.im.width and 0 <= y < self.im.height:
+            self.px[x, y] = c[:3] + (255,)
+
+    def get(self, x, y):
+        return self.px[x, y][:3]
+
+    def rect(self, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                self.put(x, y, c)
+
+    def hline(self, x0, x1, y, c):
+        self.rect(x0, y, x1, y, c)
+
+    def vline(self, x, y0, y1, c):
+        self.rect(x, y0, x, y1, c)
+
+    def noise(self, x, y):
+        fx, fy = x / 8, y / 8
+        ix, iy = int(fx), int(fy)
+        tx, ty = fx - ix, fy - iy
+        g = self.g
+        a = g[iy][ix] * (1 - tx) + g[iy][ix + 1] * tx
+        b = g[iy + 1][ix] * (1 - tx) + g[iy + 1][ix + 1] * tx
+        return a * (1 - ty) + b * ty
+
+    def dirt(self, x0, y0, x1, y1, lighten=True):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                if self.px[x, y][3] == 0:
+                    continue
+                n = self.noise(x, y)
+                if n > 0.76:
+                    self.put(x, y, shade(self.get(x, y), 0.9))
+                elif lighten and n < 0.1:
+                    self.put(x, y, shade(self.get(x, y), 1.07))
+
+
+def casting(c, x, y):
+    c.rect(x, y, x + 4, y + 4, ST[2])
+    c.hline(x, x + 4, y, ST[3])
+    c.rect(x + 1, y + 2, x + 3, y + 3, ST[0])            # lỗ oval
+
+
+def roof(c, x0, x1, yt, yb, R, ribs_vertical):
+    """Nóc nhìn từ trên: sáng nhất, gân ngang hoặc dọc chu kỳ 4, mép xa sáng, mép gần tối dần."""
+    for y in range(yt, yb + 1):
+        for x in range(x0, x1 + 1):
+            k = (x - x0) if ribs_vertical else (y - yt)
+            c.put(x, y, R[4] if k % 4 == 0 else R[3])
+    c.hline(x0, x1, yb, R[2])
+    c.hline(x0, x1, yb - 1, mix(R[3], R[2], 0.5))
+    c.hline(x0, x1, yt, shade(R[4], 1.08))
+    c.dirt(x0, yt, x1, yb)
+    for cx, cy in ((x0, yt), (x1 - 4, yt)):
+        casting(c, cx, cy)
+    # vệt nước đọng / gỉ loang trên nóc
+    for _ in range(max(1, (x1 - x0) // 40)):
+        rx, ry = c.rnd.randrange(x0 + 6, x1 - 10), c.rnd.randrange(yt + 3, max(yt + 4, yb - 4))
+        for i in range(c.rnd.randrange(4, 9)):
+            c.put(rx + i, ry + (i % 3 == 0), mix(c.get(rx + i, ry), (120, 74, 50), 0.45))
+
+
+def long_side(c, x0, x1, yt, yb, R, stripe=True, doors=False):
+    """Mặt dài: gân dọc, ray nóc/đáy, cột góc, sọc sơn hãng + biển số trống, gỉ chảy dưới ray."""
+    rib = [R[3], R[2], R[2], R[0]]
+    for x in range(x0, x1 + 1):
+        for y in range(yt, yb + 1):
+            col = rib[(x - x0) % 4]
+            if y > yb - 7:
+                col = shade(col, 0.86)                    # chân tối hơn (AO)
+            c.put(x, y, col)
+    c.dirt(x0, yt, x1, yb)
+    if stripe and x1 - x0 > 40:
+        sx = x0 + 10 + c.rnd.randrange(0, 8)
+        for x in range(sx, sx + 26):
+            for y in range(yt + 7, yt + 12):
+                c.put(x, y, mix(STRIPE, c.get(x, y), 0.35 if (x - x0) % 4 != 3 else 0.6))
+        c.hline(sx, sx + 25, yt + 12, R[0])
+        c.rect(sx, yt + 15, sx + 11, yt + 19, mix(R[1], (170, 166, 150), 0.4))
+        c.hline(sx, sx + 11, yt + 15, R[0]); c.hline(sx, sx + 11, yt + 19, R[0])
+    c.rect(x0, yt, x1, yt + 2, R[1]); c.hline(x0, x1, yt, R[4])             # ray nóc
+    c.rect(x0, yb - 3, x1, yb, R[1]); c.hline(x0, x1, yb - 3, R[3]); c.hline(x0, x1, yb, R[0])
+    posts = [x0, x1 - 3]
+    if doors:
+        posts.append(x1 - 30)
+    for px_ in posts:
+        c.rect(px_, yt, px_ + 3, yb, R[2]); c.vline(px_, yt, yb, R[4]); c.vline(px_ + 3, yt, yb, R[0])
+    for cx, cy in ((x0, yt), (x1 - 4, yt), (x0, yb - 4), (x1 - 4, yb - 4)):
+        casting(c, cx, cy)
+    if doors:
+        door_bars(c, x1 - 26, x1 - 4, yt + 3, yb - 4, R)
+    rust = mix(R[1], (120, 70, 46), 0.55)
+    for _ in range((x1 - x0) // 10):
+        x = c.rnd.randrange(x0 + 5, x1 - 5)
+        for y in range(yt + 3, yt + 3 + c.rnd.randrange(3, 11)):
+            c.put(x, y, mix(c.get(x, y), rust, 0.6))
+    for x in range(x0, x1 + 1):
+        if c.rnd.random() < 0.3:
+            y = yb - 4 - c.rnd.randrange(0, 3)
+            c.put(x, y, mix(c.get(x, y), rust, 0.6))
+
+
+def door_bars(c, x0, x1, yt, yb, R):
+    """Hai cánh cửa + 4 thanh khoá, tay gạt, chốt cam, niêm phong."""
+    mid = (x0 + x1) // 2
+    c.vline(mid, yt, yb, R[0])
+    for bx in (x0 + 3, mid - 4, mid + 3, x1 - 5):
+        c.vline(bx, yt, yb, ST[2]); c.vline(bx + 1, yt, yb, ST[0])
+        for ky in (yt + 1, yb - 2):
+            c.rect(bx - 1, ky, bx + 2, ky + 1, ST[1]); c.put(bx - 1, ky, ST[3])
+        hy = (yt + yb) // 2 + (2 if bx > mid else 0)
+        c.rect(bx - 1, hy - 1, bx + 2, hy + 1, ST[1])
+        c.vline(bx + 1, hy, hy + 5, ST[3]); c.put(bx + 1, hy + 6, ST[0])
+    c.put(mid - 2, (yt + yb) // 2 + 2, (176, 140, 74)); c.put(mid - 2, (yt + yb) // 2 + 3, (130, 100, 60))
+
+
+def end_face(c, x0, x1, yt, yb, R):
+    """Đầu container: khung dày, 2 cánh cửa có gân dọc, 4 thanh khoá."""
+    rib = [R[3], R[2], R[2], R[1]]
+    for x in range(x0, x1 + 1):
+        for y in range(yt, yb + 1):
+            col = rib[(x - x0) % 4]
+            c.put(x, y, shade(col, 0.86) if y > yb - 7 else col)
+    c.dirt(x0, yt, x1, yb)
+    c.rect(x0, yt, x1, yt + 3, R[1]); c.hline(x0, x1, yt, R[4])
+    c.rect(x0, yb - 3, x1, yb, R[1]); c.hline(x0, x1, yb - 3, R[3]); c.hline(x0, x1, yb, R[0])
+    for px_ in (x0, x1 - 3):
+        c.rect(px_, yt, px_ + 3, yb, R[2]); c.vline(px_, yt, yb, R[4]); c.vline(px_ + 3, yt, yb, R[0])
+    for cx, cy in ((x0, yt), (x1 - 4, yt), (x0, yb - 4), (x1 - 4, yb - 4)):
+        casting(c, cx, cy)
+    door_bars(c, x0 + 4, x1 - 4, yt + 4, yb - 4, R)
+
+
+def seam_shadow(c, x0, x1, y):
+    """Bóng tầng trên đè lên ray nóc tầng dưới."""
+    for x in range(x0, x1 + 1):
+        for dy, k in ((0, 0.55), (1, 0.75), (2, 0.9)):
+            if 0 <= y + dy < c.im.height and c.px[x, y + dy][3]:
+                c.put(x, y + dy, shade(c.get(x, y + dy), k))
+
+
+def front_stack(levels, seed, doors_on_top=False):
+    """levels: từ dưới lên, mỗi tầng (màu, dài px, lệch x). Tầng ngắn hơn để lộ nóc tầng dưới (chồng bậc)."""
+    width = max(w + abs(dx) for _, w, dx in levels) + 2 * M
+    h = FOOT + LH * len(levels) + TH + M
+    c = Canvas(width, h, seed)
+    base = (width - levels[0][1]) // 2
+    for i, (color, w, dx) in enumerate(levels):
+        R = ramp(color)
+        x0 = base + dx
+        if i and w < levels[i - 1][1] and dx > 0:
+            x0 = base + levels[i - 1][1] - w + dx - 2 * dx    # bậc lệch phải
+        x1 = x0 + w - 1
+        yb = h - 1 - FOOT - LH * i
+        yt = yb - LH + 1
+        roof(c, x0, x1, yt - TH, yt - 1, R, ribs_vertical=True)
+        long_side(c, x0, x1, yt, yb, R, stripe=c.rnd.random() < 0.7,
+                  doors=doors_on_top and i == len(levels) - 1)
+        if i:
+            seam_shadow(c, x0, x1, yb + 1)
+    return finish(c.im, rim=True)
+
+
+def end_stack(colors, seed):
+    """Đầu container chồng, nhìn từ đầu cửa; nóc tầng trên cùng kéo về phía bắc ED px."""
+    w = 48
+    width = w + 2 * M
+    h = FOOT + LH * len(colors) + ED + M
+    c = Canvas(width, h, seed)
+    for i, color in enumerate(colors):
+        R = ramp(color)
+        dx = (0, 1, -1)[i % 3]
+        x0, x1 = M + dx, M + dx + w - 1
+        yb = h - 1 - FOOT - LH * i
+        yt = yb - LH + 1
+        if i == len(colors) - 1:
+            roof(c, x0, x1, yt - ED, yt - 1, R, ribs_vertical=False)
+        else:
+            roof(c, x0, x1, yt - 6, yt - 1, R, ribs_vertical=False)
+        end_face(c, x0, x1, yt, yb, R)
+        if i:
+            seam_shadow(c, x0, x1, yb + 1)
+    return finish(c.im, rim=True)
+
+
+F20, F40 = 90, 154
+
+SPRITES = {
+    "cstack_f20_1a": lambda: front_stack([(TEAL, F20, 0)], 1),
+    "cstack_f20_2a": lambda: front_stack([(RED, F20, 0), (BLUE, F20, 1)], 2),
+    "cstack_f20_2b": lambda: front_stack([(GREY, F20, 0), (YELLOW, F20, -1)], 3),
+    "cstack_f20_3a": lambda: front_stack([(BLUE, F20, 0), (RED, F20, -1), (TEAL, F20, 1)], 4),
+    "cstack_f20_3b": lambda: front_stack([(YELLOW, F20, 0), (GREY, F20, 1), (ORANGE, F20, 0)], 5),
+    "cstack_f40_1a": lambda: front_stack([(RED, F40, 0)], 6),
+    "cstack_f40_2a": lambda: front_stack([(TEAL, F40, 0), (ORANGE, F40, 1)], 7),
+    "cstack_f40_2b": lambda: front_stack([(BLUE, F40, 0), (GREY, F40, -1)], 8),
+    "cstack_f40_3a": lambda: front_stack([(GREY, F40, 0), (BLUE, F40, 1), (RED, F40, -1)], 9),
+    "cstack_f40_3b": lambda: front_stack([(RED, F40, 0), (TEAL, F40, -1), (YELLOW, F40, 1)], 10),
+    "cstack_f40_step": lambda: front_stack([(ORANGE, F40, 0), (TEAL, F40, 1), (BLUE, F20, 0)], 11),
+    "cstack_e_1a": lambda: end_stack([ORANGE], 12),
+    "cstack_e_2a": lambda: end_stack([BLUE, RED], 13),
+    "cstack_e_2b": lambda: end_stack([TEAL, GREY], 14),
+    "cstack_e_3a": lambda: end_stack([RED, YELLOW, TEAL], 15),
+    "cstack_e_3b": lambda: end_stack([GREY, BLUE, ORANGE], 16),
+    "cbox_red": lambda: front_stack([(RED, F20, 0)], 17, doors_on_top=True),
+    "cbox_teal": lambda: front_stack([(TEAL, F20, 0)], 18, doors_on_top=True),
+    "cbox_blue": lambda: front_stack([(BLUE, F20, 0)], 19, doors_on_top=True),
+}
+
+
+def preview(items):
+    """Trên nền nhựa đường cạnh Rook + container_00 cũ để so tỉ lệ, phóng 3×."""
+    tile = Image.open(TILES / "asphalt.png").convert("RGBA")
+    W = sum(im.width for _, im in items) + 6 * len(items) + 120
+    H = max(im.height for _, im in items) + 40
+    bg = Image.new("RGBA", (W, H))
+    for y in range(0, H, 32):
+        for x in range(0, W, 32):
+            bg.paste(tile, (x, y))
+    foot, x = H - 8, 6
+    for _, im in items:
+        bg.alpha_composite(im, (x, foot - im.height + FOOT))
+        x += im.width + 6
+    rook = Image.open("Assets/BreakoutIsle/Art/Characters/RookCivilian/idle/idle.png").convert("RGBA").crop((0, 0, 64, 64))
+    bg.alpha_composite(rook, (x, foot - 58))
+    old = Image.open(PROPS / "container_00.png").convert("RGBA")
+    bg.alpha_composite(old, (W - 100, foot - 90))
+    bg = bg.resize((W * 3, H * 3), Image.NEAREST)
+    PREVIEW.parent.mkdir(parents=True, exist_ok=True)
+    bg.save(PREVIEW)
+
+
+def main():
+    items = [(n, f()) for n, f in SPRITES.items()]
+    preview(items)
+    if "--export" in sys.argv:
+        for n, im in items:
+            im.save(PROPS / f"{n}.png")
+        draw_slum_houses.register(items)
+        for n, im in items:
+            # (trái, phải pivot, cao trên pivot) theo ô — chép vào HouseRows.Extent
+            half = im.width / 2 / 32
+            print(f'["{n}"] = ({half:.3f}f, {half:.3f}f, {(im.height - FOOT) / 32:.3f}f),')
+    print(len(items), "sprites; preview ->", PREVIEW)
+
+
+if __name__ == "__main__":
+    main()
