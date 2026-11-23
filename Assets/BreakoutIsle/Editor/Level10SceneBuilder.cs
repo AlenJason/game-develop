@@ -86,26 +86,13 @@ namespace BreakoutIsle.Editor
             kit.PaintFloor(w.Left, w.Bottom - 1, w.Right, w.Bottom - 1, (x, y) => quay);
             kit.WaterRect(w.Left, w.Bottom, w.Right, w.Top, LevelKit.Tile(Theme, "harbor_water"));
 
-            var brick = LevelKit.Tile(Theme, "brick_wall", true);
-            var corrugated = LevelKit.Tile(Theme, "corrugated_wall", true);
-            var warehouse = LevelKit.Tile(Theme, "warehouse_wall", true);
+            // Every wall is invisible: the stacked containers (PlaceContainerWalls) are what the player sees.
+            var wall = LevelKit.InvisibleSolidTile();
             var b = Level10Layout.Bounds;
-            kit.SurroundWithWalls(warehouse, new Rect(b.Left, b.Bottom, b.Right - b.Left, b.Top - b.Bottom));
+            kit.SurroundWithWalls(wall, new Rect(b.Left, b.Bottom, b.Right - b.Left, b.Top - b.Bottom));
             foreach (var cell in kit.Walkable)
             foreach (var d in new[] { new Vector3Int(1, 1, 0), new Vector3Int(-1, 1, 0), new Vector3Int(1, -1, 0), new Vector3Int(-1, -1, 0) })
-                if (!kit.Walkable.Contains(cell + d) && !kit.Walls.HasTile(cell + d) && !kit.Water.HasTile(cell + d)) kit.Walls.SetTile(cell + d, warehouse);
-
-            var themed = new Dictionary<string, Tile> { ["R0"] = brick, ["R7"] = brick, ["R8"] = corrugated };
-            foreach (var pos in kit.Walls.cellBounds.allPositionsWithin)
-            {
-                if (!kit.Walls.HasTile(pos)) continue;
-                foreach (var pair in themed)
-                {
-                    var a = Level10Layout.RoomById(pair.Key).Area;
-                    if (pos.x >= a.Left - 1 && pos.x <= a.Right + 1 && pos.y >= a.Bottom - 1 && pos.y <= a.Top + 1)
-                        kit.Walls.SetTile(pos, pair.Value);
-                }
-            }
+                if (!kit.Walkable.Contains(cell + d) && !kit.Walls.HasTile(cell + d) && !kit.Water.HasTile(cell + d)) kit.Walls.SetTile(cell + d, wall);
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
         }
@@ -119,92 +106,85 @@ namespace BreakoutIsle.Editor
             { null, new[] { "cstack_e_1a" }, new[] { "cstack_e_2a", "cstack_e_2b" }, new[] { "cstack_e_3a", "cstack_e_3b" } };
 
         /// <summary>
-        /// Stacked containers are the walls of the open yard (Docs/_specs/level10-container-walls.md): long sides on the
+        /// Stacked containers are the walls of the whole map (Docs/_specs/level10-container-walls.md): long sides on the
         /// foot lines between the room bands (faces for the room below, roofs for the room above), end-on columns on the
-        /// east / west edges, filler rows in the void east of the crane cabin. The office, warehouse, shed and the street
-        /// keep their walls; the street gets a steel fence on the harbor side.
+        /// east / west edges, filler rows in the void east of the crane cabin and across the pier water. Every room is walled
+        /// this way (the walls themselves are invisible).
         /// </summary>
         private static void PlaceContainerWalls(LevelKit kit)
         {
             var rows = new HouseRows(kit, Theme);
-            var fill = new HouseRows(kit, Theme);
+            var fill = new HouseRows(kit, Theme);   // behind a row or across the water: touches no path
             var col = 0;
-            void Column(float centre, float foot, int tier)
+            void Column(float centre, float foot, int tier, HouseRows to = null)
             {
                 var set = Ends[tier];
                 var name = set[col++ % set.Length];
-                (centre > 55f ? fill : rows).Row(centre - (HouseRows.Width(name) + 0.03f) / 2f, foot, name);
+                (to ?? (centre > 55f ? fill : rows)).Row(centre - (HouseRows.Width(name) + 0.03f) / 2f, foot, name);
             }
 
-            // y 9–13: faces for R1 / R4, roofs for R2 / R5; gaps for C2 and C5; the stack between them stays low.
-            ContainerRow(rows, 13.6f, 22f, 9f, new[] { 3, 2, 3, 1 }, 0);
-            ContainerRow(rows, 24f, 29.95f, 9f, new[] { 2 }, 1);
-            ContainerRow(rows, 32f, 39.9f, 9f, new[] { 3, 1, 2 }, 2);
-            ContainerRow(rows, 39.9f, 56f, 9f, new[] { 3 }, 8);   // nothing below: only full stacks reach R5's edge
-            // West of R1, above and below C1.
-            foreach (var c in new[] { 17.15f, 15.55f, 13.95f })
+            // ---- bottom band: R0, R1, R4 (y 2–8)
+            ContainerRow(rows, 1f, 13f, 0f, new[] { 2, 1, 2 }, 13, edge: 2f);      // map's south edge: roofs
+            ContainerRow(rows, 18f, 39f, 0f, new[] { 2, 1, 2 }, 3, edge: 2f);
+            Column(1f, 2f, 3);                                                      // R0 west
+            Column(1f, 5f, 2);
+            foreach (var c in new[] { 17.15f, 15.55f, 13.95f })                     // either side of C1
             {
                 Column(c, 6f, 1);
                 Column(c, 0.7f, 1);
             }
-            // South edge of the map: R1 / R4 see roofs.
-            ContainerRow(rows, 18f, 39f, 0f, new[] { 2, 1, 2 }, 3, edge: 2f);
-            // The void east of the crane cabin is container yard too.
-            ContainerRow(fill, 39.05f, 56f, 4.55f, new[] { 3, 2, 3 }, 4);
+            Column(29f, 2f, 3);                                                     // between R1 and R4
+            Column(29f, 5.5f, 1);
+            ContainerRow(fill, 39.05f, 56f, 4.55f, new[] { 3, 2, 3 }, 4);           // the void east of R4
             ContainerRow(fill, 39.05f, 56f, 0.1f, new[] { 2, 3, 1 }, 5);
 
-            // East / west edges of R2 and R5, broken by C3 and C4.
-            foreach (var c in new[] { 15.2f, 13.6f, 33.8f, 35.4f, 37f })
+            // ---- y 9–13: faces for the bottom band, roofs for R2 / R5; gaps for C2 and C5
+            ContainerRow(rows, 1f, 22f, 9f, new[] { 3, 2, 3, 1 }, 0);
+            ContainerRow(rows, 24f, 27.95f, 9f, new[] { 2 }, 1);
+            ContainerRow(rows, 32f, 39.9f, 9f, new[] { 3, 1, 2 }, 2);
+            ContainerRow(rows, 39.9f, 56f, 9f, new[] { 3 }, 8);                     // nothing below: full stacks reach R5
+            ContainerRow(rows, 1f, 11.9f, 12.8f, new[] { 2 }, 9);                   // second row: roofs for R3
+
+            // ---- middle band: R3, R2, R5 (y 14–26); columns broken by C3 and C4
+            Column(1f, 16f, 3);                                                     // R3 west
+            Column(1f, 20.5f, 2);
+            foreach (var c in new[] { 15.2f, 13.6f, 12f, 33.8f, 35.4f, 37f })
             {
                 Column(c, 14f, 2);
                 Column(c, 21f, 3);
             }
-            foreach (var c in new[] { 53.8f, 55.4f })
+            foreach (var c in new[] { 53.8f, 55.4f })                                // R5 east
             {
                 Column(c, 14f, 3);
                 Column(c, 18.5f, 3);
                 Column(c, 23f, 2);
             }
 
-            // y 27–30: only two tiers fit under the warehouse and the pier; gap for C6.
-            ContainerRow(rows, 12.8f, 22f, 27f, new[] { 2, 1, 2 }, 6);
+            // ---- y 25–30: R3 / R8 gap (columns either side of C9); two tiers under R6 / R7; gap for C6
+            foreach (var c in new[] { 1f, 2.6f, 4.2f, 7.8f, 9.4f, 11f })
+                Column(c, 25f, c < 3f || c > 10f ? 3 : 2);
+            ContainerRow(rows, 11.05f, 22f, 27f, new[] { 2, 1, 2 }, 6);
             ContainerRow(rows, 24f, 56f, 27f, new[] { 2, 2, 1, 2 }, 7);
-            // West of the pier: a low stack under C7, a tall one above it; columns on the east edge.
-            rows.Row(32f, 31.05f, "cstack_f20_1a");
+
+            // ---- top band: R8, R6, R7 (y 31–37)
+            Column(1f, 31f, 3);                                                     // R8 west
+            Column(1f, 35.5f, 2);
+            rows.Row(11.05f, 31.05f, "cstack_f40_1a");                              // C8: low south of it, tall north
+            rows.Row(11.05f, 35f, "cstack_f40_3b");
+            rows.Row(32f, 31.05f, "cstack_f20_1a");                                 // C7 likewise
             rows.Row(31.05f, 35f, "cstack_f40_3a");
-            foreach (var c in new[] { 53.8f, 55.4f })
+            foreach (var c in new[] { 53.8f, 55.4f })                                // R7 east
             {
                 Column(c, 31f, 3);
                 Column(c, 35.5f, 2);
             }
+            ContainerRow(rows, 1f, 11.9f, 38f, new[] { 3, 2 }, 10);                 // map's north edge: faces
+            ContainerRow(rows, 15.05f, 30.95f, 38f, new[] { 3, 2, 3 }, 11);
+            ContainerRow(fill, 36f, 56f, 38f, new[] { 3, 2, 3, 1 }, 12);            // across the pier water
 
-            // Rooms that are real buildings (and the street) keep their walls even where a roof reaches over them.
-            var kept = new Dictionary<Vector3Int, TileBase>();
-            foreach (var id in new[] { "R0", "R3", "R6", "R8" })
-            {
-                var a = Level10Layout.RoomById(id).Area;
-                for (var x = a.Left - 1; x <= a.Right + 1; x++)
-                for (var y = a.Bottom - 1; y <= a.Top + 1; y++)
-                {
-                    var pos = new Vector3Int(x, y, 0);
-                    if (kit.Walls.HasTile(pos)) kept[pos] = kit.Walls.GetTile(pos);
-                }
-            }
             var walkable = Level10Layout.WalkableCells();
             rows.Finish(walkable);
             fill.Finish(walkable, requireTouch: false);
-            foreach (var pair in kept) kit.Walls.SetTile(pair.Key, pair.Value);
-
-            // Steel fence along the street's harbor side (north of R0) instead of its brick wall.
-            var street = Level10Layout.RoomById("R0").Area;
-            var hidden = LevelKit.InvisibleSolidTile();
-            for (var x = street.Left - 1; x <= street.Right + 1; x++)
-            {
-                kit.Walls.SetTile(new Vector3Int(x, street.Top + 1, 0), hidden);
-                var name = x == street.Left - 1 || x == street.Right + 1 || x % 5 == 0 ? "harbor_fence_post" : "harbor_fence_" + (x % 2);
-                kit.Prop("Harbor Fence", Theme, name, new Vector2(x + 0.5f, street.Top + 1), false);
-            }
-            kit.Walls.RefreshAllTiles();
         }
 
         /// <summary>

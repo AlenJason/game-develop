@@ -18,7 +18,7 @@ namespace BreakoutIsle.Editor
         public static readonly Room[] Rooms =
         {
             new Room("R0", "Harbor road", "ĐƯỜNG VÀO", new Cells(2, 2, 12, 8)),
-            new Room("R1", "Gate post", "TRẠM CỔNG", new Cells(18, 2, 28, 8)),
+            new Room("R1", "Gate post", "TRẠM CỔNG", new Cells(18, 2, 27, 8)),
             new Room("R2", "Container yard A", "BÃI A", new Cells(16, 14, 32, 26)),
             new Room("R3", "Courier office", "KÝ GỬI", new Cells(2, 16, 10, 24)),
             new Room("R4", "Crane cabin", "CẦN CẨU", new Cells(30, 2, 38, 8)),
