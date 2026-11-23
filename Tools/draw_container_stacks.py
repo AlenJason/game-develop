@@ -235,6 +235,51 @@ def end_stack(colors, seed):
     return finish(c.im, rim=True)
 
 
+def crane_panel(frame):
+    """Hộp điều khiển cần cẩu gắn trên mặt container (như tủ cầu dao Màn 9 gắn tường): vỏ thép sơn vàng, cạnh phải/đáy
+    nhô 3 px, mặt điều khiển thép tối có màn hình, 2 cần lái, hàng 4 đèn; ống luồn dây chạy lên nóc container.
+    frame 0 tắt; 1–3 màn hình xanh và đèn sáng dần, khung 3 hai cần đẩy lên (cần cẩu đang nhấc)."""
+    c = Canvas(48, 64, 40 + frame)
+    Y = ramp(YELLOW)
+    x0, x1, y0, y1 = 7, 38, 26, 58
+    for cx in (16, 30):                                   # ống luồn dây
+        c.rect(cx - 2, 0, cx + 2, y0, ST[0])
+        for y in range(0, y0):
+            for i, col in enumerate((ST[3], ST[2], ST[1])):
+                c.put(cx - 1 + i, y, col)
+        for y in range(4, y0 - 2, 8):                     # kẹp ống
+            c.rect(cx - 3, y, cx + 3, y + 1, ST[1]); c.hline(cx - 3, cx + 3, y, ST[3])
+    c.rect(x1 + 1, y0 + 2, x1 + 3, y1 + 2, Y[0])          # khối nhô phải / đáy
+    c.rect(x0 + 2, y1 + 1, x1 + 3, y1 + 2, shade(Y[0], 0.8))
+    c.rect(x0, y0, x1, y1, Y[3])                          # vỏ vàng
+    c.hline(x0, x1, y0, Y[4]); c.vline(x0, y0, y1, Y[4]); c.hline(x0, x1, y1, Y[1]); c.vline(x1, y0, y1, Y[1])
+    for x, y in ((x0 + 2, y0 + 2), (x1 - 2, y0 + 2), (x0 + 2, y1 - 2), (x1 - 2, y1 - 2)):
+        c.put(x, y, Y[4]); c.put(x, y + 1, Y[0])           # đinh tán
+    fx0, fx1, fy0, fy1 = x0 + 4, x1 - 4, y0 + 4, y1 - 4  # mặt điều khiển
+    c.rect(fx0, fy0, fx1, fy1, ST[1])
+    c.hline(fx0, fx1, fy0, ST[0]); c.vline(fx0, fy0, fy1, ST[0]); c.hline(fx0, fx1, fy1, ST[3])
+    on = frame > 0
+    c.rect(fx0 + 3, fy0 + 3, fx1 - 3, fy0 + 9, (20, 26, 30))          # màn hình
+    if on:
+        c.rect(fx0 + 4, fy0 + 4, fx1 - 4, fy0 + 8, (40, 92, 70))
+        for x in range(fx0 + 5, fx1 - 4, 3):
+            c.put(x, fy0 + 6 - (x // 3 + frame) % 2, (120, 220, 150))
+    for i in range(4):                                    # hàng đèn
+        lx = fx0 + 4 + i * 5
+        c.rect(lx - 1, fy0 + 12, lx + 2, fy0 + 15, (14, 16, 22))
+        lit = i < frame + (1 if frame == 3 else 0)
+        col = (120, 220, 120) if lit else (90, 66, 34)
+        c.rect(lx, fy0 + 13, lx + 1, fy0 + 14, col)
+        if lit:
+            c.put(lx, fy0 + 13, (210, 255, 210))
+    for jx in (fx0 + 6, fx1 - 6):                         # 2 cần lái: đế + cần + núm
+        c.rect(jx - 2, fy1 - 4, jx + 2, fy1 - 2, ST[0]); c.hline(jx - 2, jx + 2, fy1 - 4, ST[2])
+        top = fy1 - 11 if frame == 3 else fy1 - 9
+        c.vline(jx, top + 2, fy1 - 4, ST[3])
+        c.rect(jx - 1, top, jx + 1, top + 2, (30, 30, 36)); c.put(jx - 1, top, (90, 90, 100))
+    return finish(c.im, rim=False)
+
+
 F20, F40 = 90, 154
 
 SPRITES = {
@@ -257,6 +302,7 @@ SPRITES = {
     "cbox_red": lambda: front_stack([(RED, F20, 0)], 17, doors_on_top=True),
     "cbox_teal": lambda: front_stack([(TEAL, F20, 0)], 18, doors_on_top=True),
     "cbox_blue": lambda: front_stack([(BLUE, F20, 0)], 19, doors_on_top=True),
+    **{f"crane_panel_{i:02}": (lambda i=i: crane_panel(i)) for i in range(4)},
 }
 
 

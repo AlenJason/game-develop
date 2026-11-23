@@ -137,6 +137,11 @@ namespace BreakoutIsle.Tests
                 Assert.That(RoomOfNamed("Harbor Gate"), Is.EqualTo("R1"));
                 Assert.That(RoomOfNamed("Courier Locker"), Is.EqualTo("R3"));
                 Assert.That(RoomOfNamed("Crane Console"), Is.EqualTo("R4"));
+                // The crane control box hangs on the container wall: foot on R4's top row, nothing solid in the room.
+                var console = roots.First(g => g.name == "Crane Console");
+                Assert.That(Mathf.FloorToInt(console.transform.position.y), Is.EqualTo(Level10Layout.RoomById("R4").Area.Top));
+                Assert.That(console.GetComponent<SpriteRenderer>().sprite.name, Does.StartWith("crane_panel"));
+                Assert.That(console.GetComponent<BoxCollider2D>(), Is.Null);
                 Assert.That(RoomOfNamed("Blocking Container"), Is.EqualTo("R5"));
                 Assert.That(RoomOfNamed("Accomplice Container"), Is.EqualTo("R5"));
                 Assert.That(RoomOfNamed("Escape Boat"), Is.EqualTo("R7"));

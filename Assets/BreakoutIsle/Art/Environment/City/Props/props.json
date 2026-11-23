@@ -2744,6 +2744,70 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_00",
+      "file": "crane_panel_00.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_01",
+      "file": "crane_panel_01.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_02",
+      "file": "crane_panel_02.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_03",
+      "file": "crane_panel_03.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {

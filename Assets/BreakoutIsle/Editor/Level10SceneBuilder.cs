@@ -225,7 +225,7 @@ namespace BreakoutIsle.Editor
             kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2((g.Left + g.Right + 1) * 0.5f, g.Bottom), "city-10-harbor-gate",
                 "harbor_access_opened", "Quẹt thẻ mở cổng cảng", false, new Vector2(g.Right - g.Left + 1, 0.9f), new Vector2(0f, 0.45f));
             Solid(kit, "Gate Post Desk", "police_desk", new Vector2(26.6f, 3.2f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
-            Solid(kit, "Gate Post Alarm", "alarm_light_00", new Vector2(26.4f, 8.4f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            WallMounted(kit, "Gate Post Alarm", "alarm_wall_00", 26.4f, 9f, 9.4f);
             kit.PointLight("Gate post light", new Vector2(23f, 5.5f), 5f, 0.8f, LampColor);
 
             // R2 Container yard A — the hub: a container maze with shadow lanes between the rows.
@@ -252,11 +252,13 @@ namespace BreakoutIsle.Editor
             kit.SecurityCameraAt("Camera Courier Office", new Vector2(9.6f, 24.6f), 135f);
             kit.PointLight("Office lamp", new Vector2(5f, 21f), 4.5f, 0.8f, LampColor);
 
-            // R4 Crane cabin — the console lifts the blocking container off the mouth of C4 (objective 3).
-            var consoleIdle = kit.Prop("Crane Console", Theme, "crane_console_00", new Vector2(34f, 6.4f), true, new Vector2(1.2f, 0.6f), new Vector2(0f, 0.3f));
-            var consoleRun = kit.Prop("Crane Console (running)", Theme, "crane_console_03", new Vector2(34f, 6.4f), true, new Vector2(1.2f, 0.6f), new Vector2(0f, 0.3f));
+            // R4 Crane cabin — the control box hangs on the container face over R4's top row (like the level 9 breaker):
+            // its foot stands on that row, so it sorts in front of the stack and the E ray never meets the wall.
+            var consoleIdle = kit.Prop("Crane Console", Theme, "crane_panel_00", new Vector2(34.5f, 8.9f), false);
+            var consoleRun = kit.Prop("Crane Console (running)", Theme, "crane_panel_03", new Vector2(34.5f, 8.9f), false);
             consoleRun.SetActive(false);
             kit.QuestAction(consoleIdle, "city-10-crane-console", "container_route_opened", "Điều khiển cần cẩu", "interact", 1f);
+            consoleIdle.GetComponent<CircleCollider2D>().offset = new Vector2(0f, 0.3f);   // at the box, in reach from the floor
 
             // R5 Container yard B — blocking container at the mouth of C4, the accomplice's container with the boat key.
             var k = Level10Layout.Blocker;
@@ -282,8 +284,8 @@ namespace BreakoutIsle.Editor
             var boat = kit.Prop("Escape Boat", Theme, "boat", new Vector2(50f, 36.6f), false);
             kit.QuestAction(boat, "city-10-boat", "boat_escape_started", "Mở khoá ca nô", "interact", 1.5f);
             kit.AutoAdvance("boat_escape_started", 1.4f, "Rook nổ máy ca nô, rời đảo…");
-            Solid(kit, "Pier Alarm West", "alarm_light_00", new Vector2(38.6f, 34.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
-            Solid(kit, "Pier Alarm East", "alarm_light_00", new Vector2(46f, 34.6f), new Vector2(0.4f, 0.3f), new Vector2(0f, 0.15f));
+            WallMounted(kit, "Pier Alarm West", "alarm_wall_00", 40f, 38f, 38.5f);   // on the stacks across the water
+            WallMounted(kit, "Pier Alarm East", "alarm_wall_00", 47f, 38f, 38.5f);
             Lamp(kit, "Pier Lamp", new Vector2(43f, 31.6f));
 
             // R8 Workers' shed — crates, a dumpster, the second energy drink for the long way round.
@@ -323,8 +325,19 @@ namespace BreakoutIsle.Editor
             foreach (var name in new[] { "Gate Post Alarm", "Pier Alarm West", "Pier Alarm East" })
                 lamps.Add(GameObject.Find(name).GetComponent<SpriteRenderer>());
             LevelKit.SetArray(finale, "alarmLights", lamps.ToArray());
-            LevelKit.Set(finale, "lightOff", LevelKit.SpriteAt(LevelKit.PropPath(Theme, "alarm_light_00")));
-            LevelKit.Set(finale, "lightOn", LevelKit.SpriteAt(LevelKit.PropPath(Theme, "alarm_light_01")));
+            LevelKit.Set(finale, "lightOff", LevelKit.SpriteAt(LevelKit.PropPath(Theme, "alarm_wall_00")));
+            LevelKit.Set(finale, "lightOn", LevelKit.SpriteAt(LevelKit.PropPath(Theme, "alarm_wall_01")));
+        }
+
+        /// <summary>A sprite hung on a container face at <paramref name="mountY"/>, sorted as if it stood just in front of the
+        /// stack's foot <paramref name="wallFoot"/> so the stack never draws over it.</summary>
+        private static GameObject WallMounted(LevelKit kit, string name, string sprite, float x, float wallFoot, float mountY)
+        {
+            var go = kit.Prop(name, Theme, sprite, new Vector2(x, mountY), false);
+            var offset = Mathf.RoundToInt((mountY - wallFoot) * 100f) + 5;
+            LevelKit.Set(go.GetComponent<YSortRenderer>(), "orderOffset", offset);
+            go.GetComponent<SpriteRenderer>().sortingOrder = YSortRenderer.SortingOrderForY(mountY, 100, offset);
+            return go;
         }
 
         private static GameObject Container(LevelKit kit, string name, string sprite, Vector2 at) =>
@@ -348,7 +361,7 @@ namespace BreakoutIsle.Editor
                 {
                     new LevelMapMarker("Gate marker", new Vector2(22.5f, 8.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 8f),
                     new LevelMapMarker("Locker marker", new Vector2(4.5f, 22.5f), new Color(1f, 0.7f, 0.3f), "TỦ", 8f),
-                    new LevelMapMarker("Crane marker", new Vector2(34.5f, 6.5f), new Color(1f, 0.85f, 0.3f), "CẦN CẨU", 8f),
+                    new LevelMapMarker("Crane marker", new Vector2(34.5f, 8.5f), new Color(1f, 0.85f, 0.3f), "CẦN CẨU", 8f),
                     new LevelMapMarker("Boat marker", new Vector2(50.5f, 36.5f), new Color(0.4f, 0.9f, 1f), "CA NÔ", 10f)
                 });
         }
