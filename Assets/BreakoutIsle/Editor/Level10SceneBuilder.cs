@@ -237,7 +237,7 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Yard A Crates", "crate_stack", new Vector2(31f, 25.2f));
             kit.DarkZone(new Vector2(23f, 17.4f), new Vector2(7f, 2f), "Yard A south lane shadow");
             kit.DarkZone(new Vector2(23f, 23.4f), new Vector2(7f, 2f), "Yard A north lane shadow");
-            kit.DarkZone(new Vector2(16.9f, 19.6f), new Vector2(1.8f, 3.2f), "Yard A west corner shadow");
+            kit.DarkZone(new Vector2(16.8f, 19.3f), new Vector2(5.6f, 3.8f), "Yard A west corner shadow");   // C3 mouth to the south lane shadow
             kit.SupportPickup("Yard A Stone", "stone", new Vector2(17f, 25.4f), "city-10-stone-yard");
             kit.SupportPickup("Yard A Bottle", "glass_bottle", new Vector2(31.6f, 14.8f), "city-10-bottle-yard");
 
@@ -277,7 +277,7 @@ namespace BreakoutIsle.Editor
             Solid(kit, "Warehouse Crates East", "crate_stack", new Vector2(28.6f, 36.4f));
             Solid(kit, "Warehouse Drum", "oil_drum_00", new Vector2(25.4f, 32f), new Vector2(0.6f, 0.5f));
             Dumpster(kit, "city-10-dumpster-warehouse", new Vector2(18.6f, 36.2f), new Vector2(18.6f, 35f));
-            kit.DarkZone(new Vector2(23f, 34f), new Vector2(14f, 6f), "Warehouse darkness");
+            kit.DarkZone(new Vector2(24f, 34f), new Vector2(16f, 6f), "Warehouse darkness");   // on into the mouth of C7
             kit.SupportPickup("Warehouse Can", "tin_can", new Vector2(21.4f, 32.4f), "city-10-can-warehouse");
 
             // R7 Pier — the boat on the water (objective 5) ends the game.
@@ -287,6 +287,8 @@ namespace BreakoutIsle.Editor
             WallMounted(kit, "Pier Alarm West", "alarm_wall_00", 40f, 38f, 38.5f);   // on the stacks across the water
             WallMounted(kit, "Pier Alarm East", "alarm_wall_00", 47f, 38f, 38.5f);
             Lamp(kit, "Pier Lamp", new Vector2(43f, 31.6f));
+            // Moored hulls shade the quay edge: a strip along the water the pier patrol (on the south side) cannot see into.
+            kit.DarkZone(new Vector2(44f, 35f), new Vector2(16f, 2f), "Pier quay shadow");
 
             // R8 Workers' shed — crates, a dumpster, the second energy drink for the long way round.
             Solid(kit, "Shed Crates", "crate_stack", new Vector2(3f, 36.4f));
@@ -301,13 +303,17 @@ namespace BreakoutIsle.Editor
             // R1: the gate post guard turns at his desk in the east booth.
             kit.Guard("Gate Post Guard", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(27f, 5.5f) }, patrolSpeed: 0.5f);
             // R2: two flashlight patrols — the west column and the north band.
-            kit.Guard("Yard West Patrol", new Vector2(16.5f, 15f), new[] { new Vector2(16.5f, 15f), new Vector2(16.5f, 25f) }, flashlight: true);
+            // The west patrol keeps to the north half of the column: the courier office mouth (C3) stays in his sight from
+            // above, but a sneak along the shadows can time his back instead of facing him every four seconds.
+            kit.Guard("Yard West Patrol", new Vector2(16.5f, 21.5f), new[] { new Vector2(16.5f, 21.5f), new Vector2(16.5f, 25f) }, flashlight: true);
             kit.Guard("Yard North Patrol", new Vector2(20f, 25f), new[] { new Vector2(20f, 25f), new Vector2(31f, 25f) }, flashlight: true);
             // R4: walks the east side of the crane cabin.
             kit.Guard("Crane Patrol", new Vector2(37.5f, 3f), new[] { new Vector2(37.5f, 3f), new Vector2(37.5f, 8f) }, patrolSpeed: 1.6f);
             // R6: one patrols the dark west aisle, one is posted at the door to the pier.
             kit.Guard("Warehouse Patrol", new Vector2(19f, 33f), new[] { new Vector2(19f, 33f), new Vector2(19f, 36.5f) }, patrolSpeed: 1.2f);
-            kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 33.5f), new[] { new Vector2(29.5f, 33.5f), new Vector2(29.5f, 34f) }, patrolSpeed: 0.5f);
+            // Posted just north of the door to the pier, watching the warehouse: three tiles off the doorway, so a sneak along
+            // the dark south wall gets past him.
+            kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 36.5f), new[] { new Vector2(29.5f, 36.5f), new Vector2(29.5f, 37f) }, patrolSpeed: 0.5f);
             // R7: the pier patrol appears with the alarm (objective 4).
             var pier = kit.Guard("Pier Patrol", new Vector2(38f, 32f), new[] { new Vector2(38f, 32f), new Vector2(51f, 32f) }, flashlight: true, patrolSpeed: 1.6f);
             pier.gameObject.SetActive(false);
