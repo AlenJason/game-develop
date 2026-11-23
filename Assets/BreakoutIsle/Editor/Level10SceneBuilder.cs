@@ -42,19 +42,23 @@ namespace BreakoutIsle.Editor
         }
 
         // ------------------------------------------------------------------ tiles
+        /// <summary>Mix of City tiles (Level07SceneBuilder.Mix by name now reads the blend set).</summary>
+        private static Func<int, int, Tile> Floor(string a, string b, string c) =>
+            Mix(LevelKit.Tile(Theme, a), LevelKit.Tile(Theme, b), LevelKit.Tile(Theme, c));
+
         private static void PaintTiles(LevelKit kit)
         {
             var floors = new Dictionary<string, Func<int, int, Tile>>
             {
-                ["R0"] = Mix("asphalt", "asphalt_cracked", "asphalt"),
-                ["R1"] = Mix("concrete", "concrete", "concrete_cracked"),
-                ["R2"] = Mix("concrete", "concrete_bay_line", "concrete_oil_stain"),
-                ["R3"] = Mix("wood_planks", "wood_planks", "wood_planks"),
-                ["R4"] = Mix("concrete", "concrete_cracked", "concrete"),
-                ["R5"] = Mix("concrete", "concrete", "concrete_bay_line"),
-                ["R6"] = Mix("concrete_cracked", "concrete_cracked", "concrete_oil_stain"),
-                ["R7"] = Mix("concrete", "concrete", "concrete_cracked"),
-                ["R8"] = Mix("wood_planks", "wood_planks", "concrete"),
+                ["R0"] = Floor("asphalt", "asphalt_cracked", "asphalt"),
+                ["R1"] = Floor("concrete", "concrete", "concrete_cracked"),
+                ["R2"] = Floor("concrete", "concrete_bay_line", "concrete_oil_stain"),
+                ["R3"] = Floor("wood_planks", "wood_planks", "wood_planks"),
+                ["R4"] = Floor("concrete", "concrete_cracked", "concrete"),
+                ["R5"] = Floor("concrete", "concrete", "concrete_bay_line"),
+                ["R6"] = Floor("concrete_cracked", "concrete_cracked", "concrete_oil_stain"),
+                ["R7"] = Floor("concrete", "concrete", "concrete_cracked"),
+                ["R8"] = Floor("wood_planks", "wood_planks", "concrete"),
             };
             foreach (var room in Level10Layout.Rooms)
             {
