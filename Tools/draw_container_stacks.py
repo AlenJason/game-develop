@@ -291,8 +291,9 @@ def main():
         draw_slum_houses.register(items)
         for n, im in items:
             # (trái, phải pivot, cao trên pivot) theo ô — chép vào HouseRows.Extent
-            half = im.width / 2 / 32
-            print(f'["{n}"] = ({half:.3f}f, {half:.3f}f, {(im.height - FOOT) / 32:.3f}f),')
+            x0, y0, x1, _ = im.getbbox()
+            print(f'["{n}"] = ({(im.width / 2 - x0) / 32:.3f}f, {(x1 - im.width / 2) / 32:.3f}f, '
+                  f'{(im.height - FOOT - y0) / 32:.3f}f),')
     print(len(items), "sprites; preview ->", PREVIEW)
 
 
