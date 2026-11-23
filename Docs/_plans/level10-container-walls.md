@@ -18,7 +18,7 @@ Như `level09-houses.md`: đóng Unity Editor rồi chạy test batch; build b�
 
 ## Phase
 
-- [ ] Phase 1: Sprite container chồng
+- [x] Phase 1: Sprite container chồng
   - [x] Task 1.1: Vẽ mặt dài 20/40 ft × 1–3 tầng, đầu container 1–3 tầng, đơn lẻ có nóc; preview. Files: `Tools/draw_container_stacks.py`, `Docs/_specs/art-style/container_stacks_preview.png`
   - [x] Task 1.2: Xuất vào `City/Props` + `props.json`; in kích thước. Files: `Tools/draw_container_stacks.py`, `Art/Environment/City/Props/cstack_*.png`, `props.json`
   - [x] Checkpoint 1: preview đã duyệt; Unity import đủ `.meta`, pivot đúng chân.
