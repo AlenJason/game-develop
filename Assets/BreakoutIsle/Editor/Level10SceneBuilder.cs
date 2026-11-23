@@ -250,11 +250,11 @@ namespace BreakoutIsle.Editor
             kit.PointLight("Gate post light", new Vector2(23f, 5.5f), 5f, 0.8f, LampColor);
 
             // R2 Container yard A — the hub: a container maze with shadow lanes between the rows.
-            Container(kit, "Yard A Container NW", "container_00", new Vector2(18.5f, 22.6f));
-            Container(kit, "Yard A Container NE", "container_01", new Vector2(27.5f, 22.6f));
-            Container(kit, "Yard A Container SW", "container_02", new Vector2(18.5f, 16.4f));
-            Container(kit, "Yard A Container SE", "container_00", new Vector2(27.5f, 16.4f));
-            Container(kit, "Yard A Container Centre", "container_01", new Vector2(23f, 19.6f));
+            Container(kit, "Yard A Container NW", "cbox_red", new Vector2(18.5f, 22.6f));
+            Container(kit, "Yard A Container NE", "cbox_blue", new Vector2(27.5f, 22.6f));
+            Container(kit, "Yard A Container SW", "cbox_teal", new Vector2(18.5f, 16.4f));
+            Container(kit, "Yard A Container SE", "cbox_red", new Vector2(27.5f, 16.4f));
+            Container(kit, "Yard A Container Centre", "cbox_blue", new Vector2(23f, 19.6f));
             Solid(kit, "Yard A Crates", "crate_stack", new Vector2(31f, 25.2f));
             kit.DarkZone(new Vector2(23f, 17.4f), new Vector2(7f, 2f), "Yard A south lane shadow");
             kit.DarkZone(new Vector2(23f, 23.4f), new Vector2(7f, 2f), "Yard A north lane shadow");
@@ -281,12 +281,12 @@ namespace BreakoutIsle.Editor
 
             // R5 Container yard B — blocking container at the mouth of C4, the accomplice's container with the boat key.
             var k = Level10Layout.Blocker;
-            var blocking = kit.Prop("Blocking Container", Theme, "container_01", new Vector2((k.Left + k.Right + 1) * 0.5f, k.Bottom + 1f), true,
+            var blocking = kit.Prop("Blocking Container", Theme, "cbox_blue", new Vector2((k.Left + k.Right + 1) * 0.5f, k.Bottom + 1f), true,
                 new Vector2(k.Right - k.Left + 1, k.Top - k.Bottom + 1), new Vector2(0f, (k.Top - k.Bottom + 1) * 0.5f - 1f));
-            var lowered = Container(kit, "Lowered Container", "container_01", new Vector2(45f, 24.4f));
+            var lowered = Container(kit, "Lowered Container", "cbox_blue", new Vector2(45f, 24.4f));
             lowered.SetActive(false);
             kit.Reveal("container_route_opened", new[] { consoleRun, lowered }, new[] { consoleIdle, blocking });
-            var accomplice = Container(kit, "Accomplice Container", "container_02", new Vector2(49.5f, 22.6f));
+            var accomplice = Container(kit, "Accomplice Container", "cbox_teal", new Vector2(49.5f, 22.6f));
             kit.QuestAction(accomplice, "city-10-accomplice-container", "boat_key_found", "Mở gói hàng, lấy chìa ca nô", "interact", 1.6f);
             kit.Checkpoint("after-boat-key", new Vector2(40.5f, 17f), "boat_key_found");
             kit.SupportPickup("Yard B Energy", "energy_drink", new Vector2(51f, 15f), "city-10-energy-yard");
