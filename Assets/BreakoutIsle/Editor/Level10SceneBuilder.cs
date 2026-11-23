@@ -34,6 +34,7 @@ namespace BreakoutIsle.Editor
                 "Mở khoá ca nô trước khi hết giờ"
             }, new Vector2(4.5f, 5.5f), "city-10-start");
             kit.Ambience("ambience.city");
+            PlaceContainerWalls(kit);
             PlaceRoomContent(kit);
             PlaceGuards(kit);
             PlaceFinale(kit);
@@ -107,6 +108,128 @@ namespace BreakoutIsle.Editor
             }
             kit.Walls.RefreshAllTiles();
             kit.Floor.RefreshAllTiles();
+        }
+
+        // ------------------------------------------------------------------ container walls
+        private static readonly string[][] Front20 =
+            { null, new[] { "cstack_f20_1a" }, new[] { "cstack_f20_2a", "cstack_f20_2b" }, new[] { "cstack_f20_3a", "cstack_f20_3b" } };
+        private static readonly string[][] Front40 =
+            { null, new[] { "cstack_f40_1a" }, new[] { "cstack_f40_2a", "cstack_f40_2b" }, new[] { "cstack_f40_3a", "cstack_f40_3b", "cstack_f40_step" } };
+        private static readonly string[][] Ends =
+            { null, new[] { "cstack_e_1a" }, new[] { "cstack_e_2a", "cstack_e_2b" }, new[] { "cstack_e_3a", "cstack_e_3b" } };
+
+        /// <summary>
+        /// Stacked containers are the walls of the open yard (Docs/_specs/level10-container-walls.md): long sides on the
+        /// foot lines between the room bands (faces for the room below, roofs for the room above), end-on columns on the
+        /// east / west edges, filler rows in the void east of the crane cabin. The office, warehouse, shed and the street
+        /// keep their walls; the street gets a steel fence on the harbor side.
+        /// </summary>
+        private static void PlaceContainerWalls(LevelKit kit)
+        {
+            var rows = new HouseRows(kit, Theme);
+            var fill = new HouseRows(kit, Theme);
+            var col = 0;
+            void Column(float centre, float foot, int tier)
+            {
+                var set = Ends[tier];
+                var name = set[col++ % set.Length];
+                (centre > 55f ? fill : rows).Row(centre - (HouseRows.Width(name) + 0.03f) / 2f, foot, name);
+            }
+
+            // y 9–13: faces for R1 / R4, roofs for R2 / R5; gaps for C2 and C5; the stack between them stays low.
+            ContainerRow(rows, 13.6f, 22f, 9f, new[] { 3, 2, 3, 1 }, 0);
+            ContainerRow(rows, 24f, 29.95f, 9f, new[] { 2 }, 1);
+            ContainerRow(rows, 32f, 39.9f, 9f, new[] { 3, 1, 2 }, 2);
+            ContainerRow(rows, 39.9f, 56f, 9f, new[] { 3 }, 8);   // nothing below: only full stacks reach R5's edge
+            // West of R1, above and below C1.
+            foreach (var c in new[] { 17.15f, 15.55f, 13.95f })
+            {
+                Column(c, 6f, 1);
+                Column(c, 0.7f, 1);
+            }
+            // South edge of the map: R1 / R4 see roofs.
+            ContainerRow(rows, 18f, 39f, 0f, new[] { 2, 1, 2 }, 3, edge: 2f);
+            // The void east of the crane cabin is container yard too.
+            ContainerRow(fill, 39.05f, 56f, 4.55f, new[] { 3, 2, 3 }, 4);
+            ContainerRow(fill, 39.05f, 56f, 0.1f, new[] { 2, 3, 1 }, 5);
+
+            // East / west edges of R2 and R5, broken by C3 and C4.
+            foreach (var c in new[] { 15.2f, 13.6f, 33.8f, 35.4f, 37f })
+            {
+                Column(c, 14f, 2);
+                Column(c, 21f, 3);
+            }
+            foreach (var c in new[] { 53.8f, 55.4f })
+            {
+                Column(c, 14f, 3);
+                Column(c, 18.5f, 3);
+                Column(c, 23f, 2);
+            }
+
+            // y 27–30: only two tiers fit under the warehouse and the pier; gap for C6.
+            ContainerRow(rows, 12.8f, 22f, 27f, new[] { 2, 1, 2 }, 6);
+            ContainerRow(rows, 24f, 56f, 27f, new[] { 2, 2, 1, 2 }, 7);
+            // West of the pier: a low stack under C7, a tall one above it; columns on the east edge.
+            rows.Row(32f, 31.05f, "cstack_f20_1a");
+            rows.Row(31.05f, 35f, "cstack_f40_3a");
+            foreach (var c in new[] { 53.8f, 55.4f })
+            {
+                Column(c, 31f, 3);
+                Column(c, 35.5f, 2);
+            }
+
+            // Rooms that are real buildings (and the street) keep their walls even where a roof reaches over them.
+            var kept = new Dictionary<Vector3Int, TileBase>();
+            foreach (var id in new[] { "R0", "R3", "R6", "R8" })
+            {
+                var a = Level10Layout.RoomById(id).Area;
+                for (var x = a.Left - 1; x <= a.Right + 1; x++)
+                for (var y = a.Bottom - 1; y <= a.Top + 1; y++)
+                {
+                    var pos = new Vector3Int(x, y, 0);
+                    if (kit.Walls.HasTile(pos)) kept[pos] = kit.Walls.GetTile(pos);
+                }
+            }
+            var walkable = Level10Layout.WalkableCells();
+            rows.Finish(walkable);
+            fill.Finish(walkable, requireTouch: false);
+            foreach (var pair in kept) kit.Walls.SetTile(pair.Key, pair.Value);
+
+            // Steel fence along the street's harbor side (north of R0) instead of its brick wall.
+            var street = Level10Layout.RoomById("R0").Area;
+            var hidden = LevelKit.InvisibleSolidTile();
+            for (var x = street.Left - 1; x <= street.Right + 1; x++)
+            {
+                kit.Walls.SetTile(new Vector3Int(x, street.Top + 1, 0), hidden);
+                var name = x == street.Left - 1 || x == street.Right + 1 || x % 5 == 0 ? "harbor_fence_post" : "harbor_fence_" + (x % 2);
+                kit.Prop("Harbor Fence", Theme, name, new Vector2(x + 0.5f, street.Top + 1), false);
+            }
+            kit.Walls.RefreshAllTiles();
+        }
+
+        /// <summary>
+        /// Long-side stacks filling <paramref name="x0"/>..<paramref name="x1"/> on one foot line, tiers cycling through
+        /// <paramref name="tiers"/> and 40 ft / 20 ft alternating; the leftover centres the row. With <paramref name="edge"/>
+        /// the row stands south of that street edge and shows its roofs up to it.
+        /// </summary>
+        private static void ContainerRow(HouseRows rows, float x0, float x1, float foot, int[] tiers, int seed, float? edge = null)
+        {
+            var picks = new List<string>();
+            var used = 0f;
+            for (var i = 0; ; i++)
+            {
+                var tier = tiers[(i + seed) % tiers.Length];
+                var room = x1 - x0 - used;
+                var long40 = Front40[tier][(i + seed) % Front40[tier].Length];
+                var short20 = Front20[tier][(i + seed) % Front20[tier].Length];
+                var name = (i + seed) % 3 != 1 && room >= HouseRows.Width(long40) ? long40 : room >= HouseRows.Width(short20) ? short20 : null;
+                if (name == null) break;
+                picks.Add(name);
+                used += HouseRows.Width(name);
+            }
+            var start = x0 + (x1 - x0 - used) / 2f;
+            if (edge.HasValue) rows.BackRow(start, edge.Value, 0f, picks.ToArray());
+            else rows.Row(start, foot, picks.ToArray());
         }
 
         // ------------------------------------------------------------------ rooms
