@@ -229,11 +229,11 @@ namespace BreakoutIsle.Editor
             kit.PointLight("Gate post light", new Vector2(23f, 5.5f), 5f, 0.8f, LampColor);
 
             // R2 Container yard A — the hub: a container maze with shadow lanes between the rows.
-            Container(kit, "Yard A Container NW", "cbox_red", new Vector2(18.5f, 22.6f));
-            Container(kit, "Yard A Container NE", "cbox_blue", new Vector2(27.5f, 22.6f));
-            Container(kit, "Yard A Container SW", "cbox_teal", new Vector2(18.5f, 16.4f));
-            Container(kit, "Yard A Container SE", "cbox_red", new Vector2(27.5f, 16.4f));
-            Container(kit, "Yard A Container Centre", "cbox_blue", new Vector2(23f, 19.6f));
+            // Barricades of drums, crates and tyres between the lanes (the lane crossing in the middle stays clear).
+            Barricade(kit, "Yard A Barricade NW", new Vector2(18.5f, 22.6f), "crate_stack", "oil_drum_00", "oil_drum_01");
+            Barricade(kit, "Yard A Barricade NE", new Vector2(27.5f, 22.6f), "oil_drum_01", "tire_stack", "crate_stack");
+            Barricade(kit, "Yard A Barricade SW", new Vector2(18.5f, 16.4f), "tire_stack", "crate_stack", "oil_drum_00");
+            Barricade(kit, "Yard A Barricade SE", new Vector2(27.5f, 16.4f), "oil_drum_00", "oil_drum_01", "crate_stack");
             Solid(kit, "Yard A Crates", "crate_stack", new Vector2(31f, 25.2f));
             kit.DarkZone(new Vector2(23f, 17.4f), new Vector2(7f, 2f), "Yard A south lane shadow");
             kit.DarkZone(new Vector2(23f, 23.4f), new Vector2(7f, 2f), "Yard A north lane shadow");
@@ -338,6 +338,18 @@ namespace BreakoutIsle.Editor
             LevelKit.Set(go.GetComponent<YSortRenderer>(), "orderOffset", offset);
             go.GetComponent<SpriteRenderer>().sortingOrder = YSortRenderer.SortingOrderForY(mountY, 100, offset);
             return go;
+        }
+
+        /// <summary>Three obstacles side by side, one tile apart, centred on <paramref name="centre"/>: each solid and
+        /// blocking sight, so together they cover like the container they replace.</summary>
+        private static void Barricade(LevelKit kit, string name, Vector2 centre, params string[] sprites)
+        {
+            for (var i = 0; i < sprites.Length; i++)
+            {
+                var at = centre + new Vector2(i - (sprites.Length - 1) * 0.5f, (i % 2) * 0.15f);
+                var size = sprites[i] == "crate_stack" ? new Vector2(0.95f, 0.6f) : sprites[i] == "tire_stack" ? new Vector2(0.7f, 0.45f) : new Vector2(0.75f, 0.5f);
+                Solid(kit, name + " " + (i + 1), sprites[i], at, size, new Vector2(0f, size.y * 0.5f));
+            }
         }
 
         private static GameObject Container(LevelKit kit, string name, string sprite, Vector2 at) =>
