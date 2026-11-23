@@ -87,6 +87,22 @@ Màn 7/9 (`PaintBlendGround`) nếu có tile blend nhựa–bê tông; không c�
 - [ ] Mê cung R2 và các container gameplay dùng sprite mới, gameplay không đổi
 - [ ] EditMode + PlayMode Màn 10 pass; ảnh overview đã duyệt
 
+## Làm lại (góp ý duyệt overview lần 1, 2026-11-23)
+
+Thay cho các mục "Vùng áp dụng", "Nền đường xe chạy" ở trên và quyết định 1–2 bên dưới:
+
+1. **Toàn map dùng container làm tường**, kể cả R0, R3, R6, R8 (không còn tường gạch / tôn / bê tông, không rào).
+   Mọi ô tường thành tường vô hình; chỗ nào nhìn thấy ranh giới thì phải là container. Để khe giữa R1 và R4 đủ
+   một cột container, R1 thu còn `x 18..27` (khe `x 28..29`).
+2. **Nền liền mạch**: bỏ toàn bộ tile lẻ (`concrete_bay_line`, `concrete_hazard`, `road_line_*`, vết dầu, sàn gỗ…).
+   Cả map vẽ bằng nền blend dual-grid (`Level07SceneBuilder.PaintBlendGround`, như nền xi măng sau cổng Màn 9):
+   **đường nhựa** cho lối xe (R0, mọi hành lang, và làn nối tiếp hành lang chạy qua R2 / R5), **xi măng** cho phần
+   còn lại; chỗ giáp hai nền chuyển mềm.
+3. **Công tắc gắn trong tường** (như cầu dao Màn 9): bàn điều khiển cần cẩu thành **hộp điều khiển gắn trên mặt
+   container** ở mép bắc R4 (sprite mới `crane_panel_00..03`, 4 khung: tắt → đèn chạy), bấm E từ hàng ô sát tường;
+   đèn báo động đổi sang `alarm_wall_00/01` gắn trên mặt container. Sprite gắn tường sắp lớp như đứng ngay trước
+   chân tường (`YSortRenderer.orderOffset`), không bị container vẽ đè.
+
 ## Quyết định (đã chốt khi review)
 
 1. R0 Đường vào giữ tường gạch + thêm rào thép phía cảng; container chỉ bắt đầu sau cổng.

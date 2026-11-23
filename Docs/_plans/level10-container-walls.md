@@ -28,6 +28,8 @@ Như `level09-houses.md`: đóng Unity Editor rồi chạy test batch; build b�
   - [x] Task 2.2: Mê cung R2 + container chặn / hạ / đồng bọn dùng sprite đơn lẻ có nóc. Files: `Editor/Level10SceneBuilder.cs`
   - [ ] Checkpoint 2: EditMode pass; build sạch (`HouseRows.Finish`); ảnh overview đã duyệt.
 
-- [ ] Phase 3: Nền đường xe chạy
-  - [ ] Task 3.1: Nhựa + vạch giữa, ô đỗ chân dãy container, dải cảnh báo; test không còn `warehouse_wall` lộ ở vùng ngoài trời. Files: `Editor/Level10SceneBuilder.cs`, `Tests/EditMode/Level10LayoutTests.cs`
-  - [ ] Checkpoint 3: EditMode + PlayMode Màn 10 pass; ảnh overview cuối đã duyệt.
+- [ ] Phase 3: Làm lại theo góp ý duyệt (spec mục "Làm lại")
+  - [ ] Task 3.1: Container làm tường toàn map (R0, R3, R6, R8 + khe R1/R4); R1 thu còn x 18..27; mọi ô tường vô hình; bỏ rào. Files: `Editor/Level10Layout.cs`, `Editor/Level10SceneBuilder.cs`
+  - [ ] Task 3.2: Nền blend liền mạch: nhựa cho lối xe, xi măng phần còn lại; bỏ mọi tile lẻ. Files: `Editor/Level10SceneBuilder.cs`
+  - [ ] Task 3.3: Vẽ `crane_panel_00..03`; hộp điều khiển cần cẩu + đèn báo động `alarm_wall` gắn trên mặt container. Files: `Tools/draw_container_stacks.py`, `Art/Environment/City/Props/crane_panel_*.png`, `props.json`, `Editor/Level10SceneBuilder.cs`
+  - [ ] Checkpoint 3: EditMode + PlayMode Màn 10 pass; ảnh overview đã duyệt.
