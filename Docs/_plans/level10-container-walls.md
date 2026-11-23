@@ -21,7 +21,7 @@ Như `level09-houses.md`: đóng Unity Editor rồi chạy test batch; build b�
 - [ ] Phase 1: Sprite container chồng
   - [x] Task 1.1: Vẽ mặt dài 20/40 ft × 1–3 tầng, đầu container 1–3 tầng, đơn lẻ có nóc; preview. Files: `Tools/draw_container_stacks.py`, `Docs/_specs/art-style/container_stacks_preview.png`
   - [x] Task 1.2: Xuất vào `City/Props` + `props.json`; in kích thước. Files: `Tools/draw_container_stacks.py`, `Art/Environment/City/Props/cstack_*.png`, `props.json`
-  - [ ] Checkpoint 1: preview đã duyệt; Unity import đủ `.meta`, pivot đúng chân.
+  - [x] Checkpoint 1: preview đã duyệt; Unity import đủ `.meta`, pivot đúng chân.
 
 - [ ] Phase 2: Dãy container làm tường
   - [ ] Task 2.1: Dãy container quanh R1, R2, R4, R5, R7 và hai bên C2, C4, C5, C6, C7; ô tường dưới container vô hình; R0 thêm rào phía cảng. Files: `Editor/HouseRows.cs`, `Editor/Level10SceneBuilder.cs`
