@@ -39,11 +39,12 @@ Tên HUD: `pier_gate_key` → "Chìa khóa cổng cầu tàu".
 - **Ca nô** ở cuối cầu ~ (59, 36.6), cách cổng cầu tàu ~25 m (trước đây ~15 m).
 - **R8** đổi tên "Police post" / nhãn `ĐỒN CS`. Bàn `police_desk` ~ (6, 34.6) + chìa khoá trên bàn (tương tác bán kính
   1 m). Một cảnh sát gác trong đồn quay qua quay lại (tuần tra ngắn, chậm), vùng tối dọc tường nam để lẻn tới bàn.
-  Thùng gỗ, thùng rác và nước tăng lực giữ nguyên chỗ.
+  Thùng gỗ, thùng rác, nước tăng lực giữ lại. Lính tuần dãy tây nhà kho chỉ đi nửa bắc (y 34.5–36.5) để tường
+  nam tối của nhà kho là lối lẻn sang đồn.
 - **Cổng cầu tàu** chắn C7 ở `x 33..34, y 33..34` (ô `PierGate`). C7 chạy ngang nên cổng nhìn từ cạnh: sprite mới
   `pier_gate_side_00..03` (cổng song sắt nhìn nghiêng, 4 khung trượt mở lên phía bắc). Collider chặn đến khi objective 5.
 - **R5**: bỏ container của đồng bọn. Đất nứt `dig_cracked` ~ (48.5, 22) → cuốc xong thành `dig_hole`. Checkpoint
-  `after-boat-key` không còn; checkpoint finale `after-pier-gate` đặt phía tây cổng, trong nhà kho ~ (29.5, 33.6).
+  `after-boat-key` không còn; checkpoint finale `after-pier-gate` đặt ngay sau cổng, đầu cầu tàu ~ (37.5, 33.6).
 
 ## Cần cẩu nhấc container
 

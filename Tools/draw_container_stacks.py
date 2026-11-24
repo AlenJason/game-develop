@@ -280,6 +280,170 @@ def crane_panel(frame):
     return finish(c.im, rim=False)
 
 
+def line(c, x0, y0, x1, y1, col):
+    n = max(abs(x1 - x0), abs(y1 - y0), 1)
+    for i in range(n + 1):
+        c.put(round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n), col)
+
+
+def crane_hook_cable():
+    """Dây cáp cần cẩu + móc + 2 dây treo xuống 2 góc nóc container cbox_* (rộng 96 px như cbox). Chân sprite = đầu dây
+    treo trên nóc; dây cáp chạy thẳng lên khỏi khung hình (200 px ~ 6 m)."""
+    W, H = 96, 236
+    c = Canvas(W, H, 51)
+    foot = H - 1 - FOOT
+    hook_y = foot - 46                                    # khối móc
+    for y in range(0, hook_y - 8):                        # cáp chính 2 px, sáng trái
+        c.put(47, y, ST[3]); c.put(48, y, ST[1])
+    Y = ramp(YELLOW)
+    c.rect(40, hook_y - 9, 55, hook_y + 1, Y[2])           # puli móc vàng
+    c.hline(40, 55, hook_y - 9, Y[4]); c.hline(40, 55, hook_y + 1, Y[0]); c.vline(55, hook_y - 9, hook_y + 1, Y[1])
+    c.rect(44, hook_y - 6, 51, hook_y - 3, (24, 24, 28))   # sọc đen cảnh báo
+    for x in range(44, 52, 4):
+        c.rect(x, hook_y - 6, x + 1, hook_y - 3, Y[3])
+    c.rect(46, hook_y + 2, 49, hook_y + 8, ST[2])          # móc thép
+    c.rect(44, hook_y + 8, 51, hook_y + 10, ST[2]); c.hline(44, 51, hook_y + 8, ST[3])
+    for x0, x1 in ((45, 7), (50, 88)):                    # 2 dây treo xuống góc nóc
+        line(c, x0, hook_y + 10, x1, foot, ST[1])
+        line(c, x0 + (1 if x1 > x0 else -1), hook_y + 10, x1 + (1 if x1 > x0 else -1), foot, ST[3])
+    for x in (7, 88):                                     # ma ní bám góc nóc
+        c.rect(x - 2, foot - 2, x + 2, foot, ST[0]); c.put(x, foot - 1, ST[3])
+    return finish(c.im, rim=False)
+
+
+def lift_shadow():
+    """Bóng container treo in xuống đất: elip tối mờ 96x26 px (không viền, alpha mềm)."""
+    W, H = 96, 26 + FOOT
+    im = Image.new("RGBA", (W, H))
+    px = im.load()
+    cx, cy, rx, ry = W / 2, (H - FOOT) / 2, 44, 11
+    for y in range(H):
+        for x in range(W):
+            d = ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2
+            if d < 1:
+                px[x, y] = (6, 8, 14, int(110 * min(1, (1 - d) * 2.2)))
+    return im
+
+
+def pier_gate_side(frame):
+    """Cổng cầu tàu chắn hành lang chạy ngang (C7), nhìn nghiêng: trụ thép đầu sọc vàng-đen ở ô bắc (sau) và ô nam
+    (trước), giữa là cánh lưới thép khung vàng + biển cấm đỏ. Chiếm 2 ô sâu (64 px) + cao 1.4 m (44 px).
+    frame 0 đóng; 1–3 cánh rút dần về trụ bắc, khung 3 chỉ còn 2 trụ."""
+    W, D, HT = 26, 64, 44
+    H = FOOT + D + HT + M
+    c = Canvas(W, H, 60 + frame)
+    Y = ramp(YELLOW)
+    foot = H - 1 - FOOT
+    north_foot = foot - D
+
+    def post(bottom):
+        top = bottom - HT - 4
+        c.rect(9, top, 16, bottom, ST[1]); c.vline(9, top, bottom, ST[3]); c.vline(16, top, bottom, ST[0])
+        for y in range(top, top + 12):
+            c.hline(10, 15, y, Y[3] if (y - top) // 3 % 2 == 0 else (24, 24, 28))
+        c.rect(7, bottom - 2, 18, bottom, ST[0])
+
+    post(north_foot)
+    bottom = foot - 3 - [0, 21, 42, 64][frame]            # mép nam của cánh
+    top = north_foot - HT + 4
+    if bottom > north_foot + 2:
+        c.rect(3, top, 22, bottom, Y[3])                  # khung vàng
+        c.vline(3, top, bottom, Y[4]); c.vline(22, top, bottom, Y[1])
+        c.hline(3, 22, top, Y[4]); c.hline(3, 22, bottom, Y[0])
+        c.rect(5, top + 2, 20, bottom - 2, (30, 36, 44))    # lưới thép
+        for y in range(top + 2, bottom - 1):
+            for x in range(5, 21):
+                if (x + y) % 5 == 0 or (x - y) % 5 == 0:
+                    c.put(x, y, ST[3])
+        for y in range(top + 14, bottom - 4, 18):          # thanh giằng
+            c.hline(4, 21, y, Y[2])
+        sy = min(bottom - 14, top + 30)                    # biển cấm
+        if sy > top + 4:
+            c.rect(7, sy, 18, sy + 9, (186, 40, 34)); c.hline(9, 16, sy + 4, (236, 226, 210)); c.hline(9, 16, sy + 5, (236, 226, 210))
+    post(foot)
+    return finish(c.im, rim=False)
+
+def cbox_end(color, seed, w=60, depth=128):
+    """Container đơn nằm dọc: đầu cửa quay về camera (rộng w px), thân chạy về phía bắc = nóc sâu depth px."""
+    R = ramp(color)
+    width, h = w + 2 * M, FOOT + LH + depth + M
+    c = Canvas(width, h, seed)
+    x0, x1 = M, M + w - 1
+    yb = h - 1 - FOOT
+    yt = yb - LH + 1
+    roof(c, x0, x1, yt - depth, yt - 1, R, ribs_vertical=False)
+    end_face(c, x0, x1, yt, yb, R)
+    return finish(c.im, rim=True)
+
+
+def crane_hook_cable_v():
+    """Như crane_hook_cable nhưng cho container nằm dọc (cbox_*_end, nóc 60x128 px): 4 dây treo từ móc ở giữa xuống 4 góc
+    nóc, nhìn từ trên thành dấu X ôm nóc. Chân sprite = mép trước của nóc."""
+    W, D = 66, 128
+    H = 236 + D // 2
+    c = Canvas(W, H, 52)
+    front = H - 1 - FOOT
+    back = front - D
+    cx, hy = W // 2, front - D // 2 - 10                  # móc ngay trên tâm nóc
+    corners = [(5, back + 2), (W - 6, back + 2), (5, front - 1), (W - 6, front - 1)]
+    for x, y in corners[:2]:                              # 2 dây sau vẽ trước
+        line(c, cx, hy + 6, x, y, ST[1]); line(c, cx + (1 if x > cx else -1), hy + 6, x + (1 if x > cx else -1), y, ST[3])
+    for y in range(0, hy - 6):                            # cáp chính
+        c.put(cx - 1, y, ST[3]); c.put(cx, y, ST[1])
+    Y = ramp(YELLOW)
+    c.rect(cx - 6, hy - 6, cx + 5, hy + 3, Y[2])           # khối móc
+    c.hline(cx - 6, cx + 5, hy - 6, Y[4]); c.hline(cx - 6, cx + 5, hy + 3, Y[0]); c.vline(cx + 5, hy - 6, hy + 3, Y[1])
+    c.rect(cx - 3, hy - 4, cx + 2, hy - 1, (24, 24, 28))
+    c.rect(cx - 1, hy - 4, cx, hy - 1, Y[3])
+    c.rect(cx - 2, hy + 4, cx + 1, hy + 6, ST[2])
+    for x, y in corners[2:]:                              # 2 dây trước
+        line(c, cx, hy + 6, x, y, ST[1]); line(c, cx + (1 if x > cx else -1), hy + 6, x + (1 if x > cx else -1), y, ST[3])
+    for x, y in corners:                                  # ma ní góc nóc
+        c.rect(x - 2, y - 2, x + 2, y, ST[0]); c.put(x, y - 1, ST[3])
+    return finish(c.im, rim=False)
+
+
+def lift_shadow_v():
+    """Bóng container nằm dọc treo trên cao: elip mờ 64x128 px."""
+    W, H = 64, 128 + FOOT
+    im = Image.new("RGBA", (W, H))
+    px = im.load()
+    cx, cy, rx, ry = W / 2, (H - FOOT) / 2, 30, 60
+    for y in range(H):
+        for x in range(W):
+            d = ((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2
+            if d < 1:
+                px[x, y] = (6, 8, 14, int(110 * min(1, (1 - d) * 2.2)))
+    return im
+
+
+def pickaxe_leaning():
+    """Cuốc chim dựng nghiêng vào chân container: cán gỗ nghiêng nhẹ (chân trước, đầu tựa tường), đầu thép cong 2 mũi.
+    Cùng màu với icon pickaxe; cao ~1.4 m."""
+    W, H = 30, 46 + FOOT + M
+    c = Canvas(W, H, 70)
+    foot = H - 1 - FOOT
+    WOOD = [(92, 56, 30), (128, 82, 42), (164, 112, 58), (196, 146, 84)]
+    STEEL = [(40, 52, 58), (70, 92, 98), (104, 130, 134), (150, 176, 176)]
+    x0, y0, x1, y1 = 11, foot, 17, foot - 38            # cán: chân -> đỉnh
+    n = y0 - y1
+    for i in range(n + 1):
+        y = y0 - i
+        x = round(x0 + (x1 - x0) * i / n)
+        c.put(x - 1, y, WOOD[0]); c.put(x, y, WOOD[2]); c.put(x + 1, y, WOOD[1])
+        if i % 7 == 3:
+            c.put(x, y, WOOD[3])
+    c.rect(x0 - 1, foot - 1, x0 + 1, foot, WOOD[0])      # đầu cán mòn
+    hy = y1 - 2                                          # đầu cuốc: cong, mũi trái dài hơn
+    for i, dx in enumerate(range(-13, 12)):
+        yy = hy + (abs(dx) * abs(dx)) // 40
+        c.put(x1 + dx, yy, STEEL[2]); c.put(x1 + dx, yy + 1, STEEL[1]); c.put(x1 + dx, yy - 1, STEEL[3] if dx < 0 else STEEL[2])
+    c.put(x1 - 13, hy + 5, STEEL[1]); c.put(x1 + 11, hy + 4, STEEL[1])
+    c.rect(x1 - 2, hy - 2, x1 + 2, hy + 3, STEEL[1])     # khâu tra cán
+    c.hline(x1 - 2, x1 + 2, hy - 2, STEEL[3])
+    return finish(c.im, rim=False)
+
+
 F20, F40 = 90, 154
 
 SPRITES = {
@@ -303,6 +467,13 @@ SPRITES = {
     "cbox_teal": lambda: front_stack([(TEAL, F20, 0)], 18, doors_on_top=True),
     "cbox_blue": lambda: front_stack([(BLUE, F20, 0)], 19, doors_on_top=True),
     **{f"crane_panel_{i:02}": (lambda i=i: crane_panel(i)) for i in range(4)},
+    "crane_hook_cable": crane_hook_cable,
+    "cbox_blue_end": lambda: cbox_end(BLUE, 20),
+    "crane_hook_cable_v": crane_hook_cable_v,
+    "lift_shadow_v": lift_shadow_v,
+    "pickaxe_leaning": pickaxe_leaning,
+    "lift_shadow": lift_shadow,
+    **{f"pier_gate_side_{i:02}": (lambda i=i: pier_gate_side(i)) for i in range(4)},
 }
 
 

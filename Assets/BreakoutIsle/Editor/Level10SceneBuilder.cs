@@ -10,9 +10,9 @@ namespace BreakoutIsle.Editor
 {
     /// <summary>
     /// Level 10 — Harbor, the final level (Map 3). Nine rooms joined by corridors (see <see cref="Level10Layout"/>): badge
-    /// through the harbor gate, collect the courier package, swing the crane to clear yard B, take the boat key from the
-    /// accomplice's container (alarm + 60 s countdown) and reach the boat on the pier.
-    /// Spec: Docs/_specs/level10-harbor.md.
+    /// through the harbor gate, work the crane to hoist the container off the way into yard B, dig up the package holding
+    /// the boat key, sneak into the police post for the pier gate key, open the pier gate (alarm + 60 s countdown) and run
+    /// the long pier to the boat. Spec: Docs/_specs/level10-harbor.md, Docs/_specs/level10-quest-rework.md.
     /// </summary>
     public static class Level10SceneBuilder
     {
@@ -28,10 +28,12 @@ namespace BreakoutIsle.Editor
             kit.Begin("Level10_Objectives", "CampaignLevel10", new[]
             {
                 "Quẹt thẻ mở cổng cảng",
-                "Mở tủ ký gửi của đồng bọn, lấy gói hàng",
+                "Lấy cuốc chim ở văn phòng ký gửi",
                 "Điều khiển cần cẩu nhấc container chặn lối bãi B",
-                "Mở gói hàng trong container đồng bọn, lấy chìa ca nô",
-                "Mở khoá ca nô trước khi hết giờ"
+                "Dùng cuốc chim cuốc đất ở bãi B lấy gói hàng – chìa ca nô",
+                "Lẻn vào đồn cảnh sát lấy chìa khoá cổng cầu tàu",
+                "Mở cổng cầu tàu",
+                "Chạy tới ca nô, mở khoá trước khi hết giờ"
             }, new Vector2(4.5f, 5.5f), "city-10-start");
             kit.Ambience("ambience.city");
             PlaceContainerWalls(kit);
@@ -39,7 +41,7 @@ namespace BreakoutIsle.Editor
             PlaceGuards(kit);
             PlaceFinale(kit);
 
-            kit.Finish(MapLayout(), "9 rooms + 9 corridors: gate, courier locker, crane, boat key, boat.");
+            kit.Finish(MapLayout(), "9 rooms + 9 corridors: gate, crane lift, buried boat key, police post key, pier gate, boat.");
         }
 
         // ------------------------------------------------------------------ tiles
@@ -119,7 +121,7 @@ namespace BreakoutIsle.Editor
             {
                 var set = Ends[tier];
                 var name = set[col++ % set.Length];
-                (to ?? (centre > 55f ? fill : rows)).Row(centre - (HouseRows.Width(name) + 0.03f) / 2f, foot, name);
+                (to ?? rows).Row(centre - (HouseRows.Width(name) + 0.03f) / 2f, foot, name);
             }
 
             // ---- bottom band: R0, R1, R4 (y 2–8)
@@ -134,14 +136,15 @@ namespace BreakoutIsle.Editor
             }
             Column(29f, 2f, 3);                                                     // between R1 and R4
             Column(29f, 5.5f, 1);
-            ContainerRow(fill, 39.05f, 56f, 4.55f, new[] { 3, 2, 3 }, 4);           // the void east of R4
-            ContainerRow(fill, 39.05f, 56f, 0.1f, new[] { 2, 3, 1 }, 5);
+            ContainerRow(fill, 39.05f, 64f, 4.55f, new[] { 3, 2, 3 }, 4);           // the void east of R4
+            ContainerRow(fill, 39.05f, 64f, 0.1f, new[] { 2, 3, 1 }, 5);
 
             // ---- y 9–13: faces for the bottom band, roofs for R2 / R5; gaps for C2 and C5
             ContainerRow(rows, 1f, 22f, 9f, new[] { 3, 2, 3, 1 }, 0);
             ContainerRow(rows, 24f, 27.95f, 9f, new[] { 2 }, 1);
             ContainerRow(rows, 32f, 39.9f, 9f, new[] { 3, 1, 2 }, 2);
             ContainerRow(rows, 39.9f, 56f, 9f, new[] { 3 }, 8);                     // nothing below: full stacks reach R5
+            ContainerRow(fill, 56.05f, 64f, 9f, new[] { 3 }, 9);
             ContainerRow(rows, 1f, 11.9f, 12.8f, new[] { 2 }, 9);                   // second row: roofs for R3
 
             // ---- middle band: R3, R2, R5 (y 14–26); columns broken by C3 and C4
@@ -152,18 +155,22 @@ namespace BreakoutIsle.Editor
                 Column(c, 14f, 2);
                 Column(c, 21f, 3);
             }
-            foreach (var c in new[] { 53.8f, 55.4f })                                // R5 east
+            foreach (var c in new[] { 53.8f, 55.4f })                                // R5 east (the outer one touches no path)
             {
-                Column(c, 14f, 3);
-                Column(c, 18.5f, 3);
-                Column(c, 23f, 2);
+                var to = c > 55f ? fill : null;
+                Column(c, 14f, 3, to);
+                Column(c, 18.5f, 3, to);
+                Column(c, 23f, 2, to);
             }
+            foreach (var foot in new[] { 14f, 18.5f, 23f })                          // the void east of R5, under the long pier
+                ContainerRow(fill, 56.25f, 64f, foot, new[] { 3, 2 }, (int)foot);
 
             // ---- y 25–30: R3 / R8 gap (columns either side of C9); two tiers under R6 / R7; gap for C6
             foreach (var c in new[] { 1f, 2.6f, 4.2f, 7.8f, 9.4f, 11f })
                 Column(c, 25f, c < 3f || c > 10f ? 3 : 2);
             ContainerRow(rows, 11.05f, 22f, 27f, new[] { 2, 1, 2 }, 6);
             ContainerRow(rows, 24f, 56f, 27f, new[] { 2, 2, 1, 2 }, 7);
+            ContainerRow(fill, 56.05f, 64f, 27f, new[] { 2 }, 8);                   // under the long pier: touches no path
 
             // ---- top band: R8, R6, R7 (y 31–37)
             Column(1f, 31f, 3);                                                     // R8 west
@@ -172,14 +179,15 @@ namespace BreakoutIsle.Editor
             rows.Row(11.05f, 35f, "cstack_f40_3b");
             rows.Row(32f, 31.05f, "cstack_f20_1a");                                 // C7 likewise
             rows.Row(31.05f, 35f, "cstack_f40_3a");
-            foreach (var c in new[] { 53.8f, 55.4f })                                // R7 east
+            foreach (var c in new[] { 61.8f, 63.4f })                                // R7 east, past the far end of the pier
             {
-                Column(c, 31f, 3);
-                Column(c, 35.5f, 2);
+                var to = c > 63f ? fill : null;
+                Column(c, 31f, 3, to);
+                Column(c, 35.5f, 2, to);
             }
             ContainerRow(rows, 1f, 11.9f, 38f, new[] { 3, 2 }, 10);                 // map's north edge: faces
             ContainerRow(rows, 15.05f, 30.95f, 38f, new[] { 3, 2, 3 }, 11);
-            ContainerRow(fill, 36f, 56f, 38f, new[] { 3, 2, 3, 1 }, 12);            // across the pier water
+            ContainerRow(fill, 36f, 64f, 38f, new[] { 3, 2, 3, 1 }, 12);            // across the pier water
 
             var walkable = Level10Layout.WalkableCells();
             rows.Finish(walkable);
@@ -222,8 +230,9 @@ namespace BreakoutIsle.Editor
 
             // R1 Gate post — the harbor gate seals C2 until the pass is swiped (objective 1, consumes port_pass).
             var g = Level10Layout.Gate;
-            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2((g.Left + g.Right + 1) * 0.5f, g.Bottom), "city-10-harbor-gate",
-                "harbor_access_opened", "Quẹt thẻ mở cổng cảng", false, new Vector2(g.Right - g.Left + 1, 0.9f), new Vector2(0f, 0.45f));
+            // Drawn standing in the wall line (foot 9, flush with the container stacks); its collider still seals the Gate cells.
+            kit.Gate("Harbor Gate", Theme, "harbor_gate_", new Vector2((g.Left + g.Right + 1) * 0.5f, g.Bottom + 0.9f), "city-10-harbor-gate",
+                "harbor_access_opened", "Quẹt thẻ mở cổng cảng", false, new Vector2(g.Right - g.Left + 1, 0.9f), new Vector2(0f, -0.45f));
             Solid(kit, "Gate Post Desk", "police_desk", new Vector2(26.6f, 3.2f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
             WallMounted(kit, "Gate Post Alarm", "alarm_wall_00", 26.4f, 9f, 9.4f);
             kit.PointLight("Gate post light", new Vector2(23f, 5.5f), 5f, 0.8f, LampColor);
@@ -241,12 +250,13 @@ namespace BreakoutIsle.Editor
             kit.SupportPickup("Yard A Stone", "stone", new Vector2(17f, 25.4f), "city-10-stone-yard");
             kit.SupportPickup("Yard A Bottle", "glass_bottle", new Vector2(31.6f, 14.8f), "city-10-bottle-yard");
 
-            // R3 Courier office — the accomplice's locker (objective 2) under an always-on camera; a dumpster out back.
-            var locker = kit.Chest("Courier Locker", new Vector2(4f, 22.6f), "city-10-courier-locker", "courier_package_found", "Mở tủ ký gửi");
-            var a = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "courier_locker_00"));
-            var b = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "courier_locker_01"));
-            locker.GetComponent<SpriteRenderer>().sprite = a;
-            LevelKit.SetArray(locker, "openFrames", new[] { a, a, b, b });
+            // R3 Courier office — a pickaxe leans on the container wall (it digs up the boat key in yard B); crates, a
+            // dumpster out back, an always-on camera.
+            var pickaxe = kit.QuestPickup("Pickaxe", "pickaxe", new Vector2(3.4f, 24.8f), "city-10-pickaxe", "pickaxe", "pickaxe_found", "Lấy cuốc chim");
+            pickaxe.GetComponent<SpriteRenderer>().sprite = LevelKit.SpriteAt(LevelKit.PropPath(Theme, "pickaxe_leaning"));
+            var pickTrigger = pickaxe.GetComponent<CircleCollider2D>();
+            pickTrigger.radius = 0.8f;
+            pickTrigger.offset = new Vector2(0f, 0.2f);
             Solid(kit, "Office Crates", "crate_stack", new Vector2(8.6f, 23.4f));
             Dumpster(kit, "city-10-dumpster-office", new Vector2(8.4f, 16.6f), new Vector2(8.4f, 17.8f));
             kit.SecurityCameraAt("Camera Courier Office", new Vector2(9.6f, 24.6f), 135f);
@@ -259,17 +269,21 @@ namespace BreakoutIsle.Editor
             consoleRun.SetActive(false);
             kit.QuestAction(consoleIdle, "city-10-crane-console", "container_route_opened", "Điều khiển cần cẩu", "interact", 1f);
             consoleIdle.GetComponent<CircleCollider2D>().offset = new Vector2(0f, 0.3f);   // at the box, in reach from the floor
+            kit.Reveal("container_route_opened", new[] { consoleRun }, new[] { consoleIdle });   // lights up green once worked
 
-            // R5 Container yard B — blocking container at the mouth of C4, the accomplice's container with the boat key.
+            // R5 Container yard B — the crane hoists the blocking container at the mouth of C4 overhead (objective 2): it
+            // hangs there on its cable, the way beneath open. The package with the boat key is buried in the yard.
             var k = Level10Layout.Blocker;
-            var blocking = kit.Prop("Blocking Container", Theme, "cbox_blue", new Vector2((k.Left + k.Right + 1) * 0.5f, k.Bottom + 1f), true,
-                new Vector2(k.Right - k.Left + 1, k.Top - k.Bottom + 1), new Vector2(0f, (k.Top - k.Bottom + 1) * 0.5f - 1f));
-            var lowered = Container(kit, "Lowered Container", "cbox_blue", new Vector2(45f, 24.4f));
-            lowered.SetActive(false);
-            kit.Reveal("container_route_opened", new[] { consoleRun, lowered }, new[] { consoleIdle, blocking });
-            var accomplice = Container(kit, "Accomplice Container", "cbox_teal", new Vector2(49.5f, 22.6f));
-            kit.QuestAction(accomplice, "city-10-accomplice-container", "boat_key_found", "Mở gói hàng, lấy chìa ca nô", "interact", 1.6f);
-            kit.Checkpoint("after-boat-key", new Vector2(40.5f, 17f), "boat_key_found");
+            // Lies lengthwise along the yard's west edge (doors to the camera), covering the Blocker cells.
+            var blocking = kit.Prop("Blocking Container", Theme, "cbox_blue_end", new Vector2((k.Left + k.Right + 1) * 0.5f, k.Bottom), true,
+                new Vector2(k.Right - k.Left + 1, k.Top - k.Bottom + 1), new Vector2(0f, (k.Top - k.Bottom + 1) * 0.5f));
+            CraneLoad(kit, blocking);
+            var dig = kit.Dressing("Buried Package", Theme, "dig_cracked", new Vector2(48.5f, 22f), -7);
+            kit.QuestAction(dig, "city-10-dig", "boat_key_found", "Cuốc đất lấy gói hàng", "interact", 1.1f);   // needs the pickaxe
+            var hole = kit.Dressing("Dug Hole", Theme, "dig_hole", new Vector2(48.5f, 22f), -7);
+            hole.SetActive(false);
+            kit.Reveal("boat_key_found", new[] { hole }, new[] { dig });
+            kit.PointLight("Yard B lamp", new Vector2(48.5f, 23.5f), 3.5f, 0.55f, LampColor);
             kit.SupportPickup("Yard B Energy", "energy_drink", new Vector2(51f, 15f), "city-10-energy-yard");
 
             // R6 Warehouse — crates, drums, deep shadow and a dumpster.
@@ -280,23 +294,51 @@ namespace BreakoutIsle.Editor
             kit.DarkZone(new Vector2(24f, 34f), new Vector2(16f, 6f), "Warehouse darkness");   // on into the mouth of C7
             kit.SupportPickup("Warehouse Can", "tin_can", new Vector2(21.4f, 32.4f), "city-10-can-warehouse");
 
-            // R7 Pier — the boat on the water (objective 5) ends the game.
-            var boat = kit.Prop("Escape Boat", Theme, "boat", new Vector2(50f, 36.6f), false);
+            // R7 Pier — the pier gate on its west column seals C7 (objective 5: the gate key, then the alarm); the boat
+            // waits at the far east end of the long pier (objective 6) and ends the game.
+            var pg = Level10Layout.PierGate;
+            // Against the east end of C7's container walls; the collider still covers the PierGate cells.
+            kit.Gate("Pier Gate", Theme, "pier_gate_side_", new Vector2(pg.Left + 0.2f, pg.Bottom), "city-10-pier-gate", "pier_gate_opened",
+                "Mở cổng cầu tàu", false, new Vector2(0.9f, pg.Top - pg.Bottom + 1), new Vector2(0.3f, (pg.Top - pg.Bottom + 1) * 0.5f));
+            kit.Checkpoint("after-pier-gate", new Vector2(37.5f, 33.6f), "pier_gate_opened");
+            var boat = kit.Prop("Escape Boat", Theme, "boat", new Vector2(59f, 36.6f), false);
             kit.QuestAction(boat, "city-10-boat", "boat_escape_started", "Mở khoá ca nô", "interact", 1.5f);
             kit.AutoAdvance("boat_escape_started", 1.4f, "Rook nổ máy ca nô, rời đảo…");
             WallMounted(kit, "Pier Alarm West", "alarm_wall_00", 40f, 38f, 38.5f);   // on the stacks across the water
             WallMounted(kit, "Pier Alarm East", "alarm_wall_00", 47f, 38f, 38.5f);
             Lamp(kit, "Pier Lamp", new Vector2(43f, 31.6f));
+            Lamp(kit, "Pier Lamp East", new Vector2(54f, 31.6f));
             // Moored hulls shade the quay edge: a strip along the water the pier patrol (on the south side) cannot see into.
-            kit.DarkZone(new Vector2(44f, 35f), new Vector2(16f, 2f), "Pier quay shadow");
+            kit.DarkZone(new Vector2(48f, 35f), new Vector2(24f, 2f), "Pier quay shadow");
 
-            // R8 Workers' shed — crates, a dumpster, the second energy drink for the long way round.
-            Solid(kit, "Shed Crates", "crate_stack", new Vector2(3f, 36.4f));
-            Dumpster(kit, "city-10-dumpster-shed", new Vector2(8.4f, 36.2f), new Vector2(8.4f, 35f));
-            kit.SupportPickup("Shed Energy", "energy_drink", new Vector2(4.5f, 32.5f), "city-10-energy-shed");
+            // R8 Police post — the pier gate key lies on the desk by the north wall (objective 4); a guard paces the west
+            // side, so Rook sneaks in along the shadowed south wall. Crates, a dumpster, the second energy drink.
+            Solid(kit, "Police Desk", "police_desk", new Vector2(6.5f, 35.4f), new Vector2(2.6f, 0.8f), new Vector2(0f, 0.4f));
+            // The interactable sits at the desk's front edge (the player's reach test must not cross the desk's collider);
+            // only its sprite is drawn up on the desk top.
+            var key = kit.Icon("Police Desk Key", "brass_key", new Vector2(6.9f, 35.3f));
+            var keySprite = new GameObject("Key Sprite");
+            keySprite.transform.SetParent(key.transform, false);
+            keySprite.transform.localPosition = new Vector3(0f, 0.65f, 0f);
+            keySprite.transform.localScale = Vector3.one * 0.6f;
+            var keyRenderer = keySprite.AddComponent<SpriteRenderer>();
+            keyRenderer.sprite = key.GetComponent<SpriteRenderer>().sprite;
+            keyRenderer.sortingLayerName = "Actors";
+            UnityEngine.Object.DestroyImmediate(key.GetComponent<YSortRenderer>());
+            UnityEngine.Object.DestroyImmediate(key.GetComponent<SpriteRenderer>());
+            var keySort = keySprite.AddComponent<YSortRenderer>();
+            LevelKit.Set(keySort, "orderOffset", 70);                                     // on the desk top, in front of the desk
+            keyRenderer.sortingOrder = YSortRenderer.SortingOrderForY(35.95f, 100, 70);
+            kit.QuestAction(key, "city-10-desk-key", "pier_gate_key_found", "Lấy chìa khoá cổng cầu tàu", "interact", 1f);
+            kit.Reveal("pier_gate_key_found", null, new[] { key });
+            kit.DarkZone(new Vector2(7f, 31.9f), new Vector2(8f, 1.8f), "Police post south wall shadow");
+            kit.PointLight("Police post lamp", new Vector2(6.5f, 36.6f), 3.5f, 0.75f, LampColor);
+            Solid(kit, "Post Crates", "crate_stack", new Vector2(3f, 36.4f));
+            Dumpster(kit, "city-10-dumpster-shed", new Vector2(9.2f, 36.2f), new Vector2(9.2f, 35f));
+            kit.SupportPickup("Post Energy", "energy_drink", new Vector2(9.5f, 32.5f), "city-10-energy-shed");
         }
 
-        /// <summary>Six police on duty plus the pier patrol that only turns out when the finale alarm goes off. Waypoints sit
+        /// <summary>Seven police on duty plus the pier patrol that only turns out when the finale alarm goes off. Waypoints sit
         /// on room cells, on the 0.5 m pathfinding grid.</summary>
         private static void PlaceGuards(LevelKit kit)
         {
@@ -310,17 +352,20 @@ namespace BreakoutIsle.Editor
             // R4: walks the east side of the crane cabin.
             kit.Guard("Crane Patrol", new Vector2(37.5f, 3f), new[] { new Vector2(37.5f, 3f), new Vector2(37.5f, 8f) }, patrolSpeed: 1.6f);
             // R6: one patrols the dark west aisle, one is posted at the door to the pier.
-            kit.Guard("Warehouse Patrol", new Vector2(19f, 33f), new[] { new Vector2(19f, 33f), new Vector2(19f, 36.5f) }, patrolSpeed: 1.2f);
+            // Keeps to the north of the aisle: the dark south wall is the sneak way to the police post (C8).
+            kit.Guard("Warehouse Patrol", new Vector2(19f, 34.5f), new[] { new Vector2(19f, 34.5f), new Vector2(19f, 36.5f) }, patrolSpeed: 1.2f);
             // Posted just north of the door to the pier, watching the warehouse: three tiles off the doorway, so a sneak along
             // the dark south wall gets past him.
             kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 36.5f), new[] { new Vector2(29.5f, 36.5f), new Vector2(29.5f, 37f) }, patrolSpeed: 0.5f);
-            // R7: the pier patrol appears with the alarm (objective 4).
-            var pier = kit.Guard("Pier Patrol", new Vector2(38f, 32f), new[] { new Vector2(38f, 32f), new Vector2(51f, 32f) }, flashlight: true, patrolSpeed: 1.6f);
+            // R8: paces the west side of the police post, past the desk.
+            kit.Guard("Police Post Guard", new Vector2(3.5f, 32f), new[] { new Vector2(3.5f, 32f), new Vector2(3.5f, 35.5f) }, patrolSpeed: 1.2f);
+            // R7: the pier patrol appears with the alarm (objective 5).
+            var pier = kit.Guard("Pier Patrol", new Vector2(38f, 32f), new[] { new Vector2(38f, 32f), new Vector2(59f, 32f) }, flashlight: true, patrolSpeed: 1.6f);
             pier.gameObject.SetActive(false);
-            kit.Reveal("boat_key_found", new[] { pier.gameObject });
+            kit.Reveal("pier_gate_opened", new[] { pier.gameObject });
         }
 
-        /// <summary>The 60 s finale: starts with the boat key, flashes the alarm lamps, ends at the boat or in capture.</summary>
+        /// <summary>The 60 s finale: starts at the pier gate, flashes the alarm lamps, ends at the boat or in capture.</summary>
         private static void PlaceFinale(LevelKit kit)
         {
             var go = new GameObject("Finale Countdown");
@@ -358,8 +403,27 @@ namespace BreakoutIsle.Editor
             }
         }
 
-        private static GameObject Container(LevelKit kit, string name, string sprite, Vector2 at) =>
-            Solid(kit, name, sprite, at, new Vector2(2.8f, 1.4f), new Vector2(0f, 0.3f));
+        /// <summary>Hooks the crane's cable onto <paramref name="container"/> (a cbox_*_end lying lengthwise) and lets
+        /// <see cref="CraneLift"/> hoist it 2.6 m once the crane is worked (four slings cross the roof in an X); a soft shadow marks the ground beneath while it hangs.</summary>
+        private static void CraneLoad(LevelKit kit, GameObject container)
+        {
+            const float roofFront = 1.25f;                                           // the cable sprite's foot: the roof's front edge (over the end face)
+            var at = (Vector2)container.transform.position;
+            var cable = kit.Prop("Crane Cable", Theme, "crane_hook_cable_v", at + new Vector2(0f, roofFront), false);
+            cable.transform.SetParent(container.transform, true);
+            var cableOrder = Mathf.RoundToInt(roofFront * 100f) + 5;                // just in front of the container
+            LevelKit.Set(cable.GetComponent<YSortRenderer>(), "orderOffset", cableOrder);
+            cable.GetComponent<SpriteRenderer>().sortingOrder = YSortRenderer.SortingOrderForY(at.y + roofFront, 100, cableOrder);
+            var shadow = kit.Dressing("Crane Load Shadow", Theme, "lift_shadow_v", at, -6);
+            shadow.SetActive(false);
+            var lift = container.AddComponent<CraneLift>();
+            LevelKit.Set(lift, "session", kit.Session);
+            LevelKit.Set(lift, "objectiveId", "container_route_opened");
+            LevelKit.Set(lift, "load", container.transform);
+            LevelKit.SetArray(lift, "blockers", container.GetComponents<Collider2D>());
+            LevelKit.SetArray(lift, "sorters", new[] { container.GetComponent<YSortRenderer>(), cable.GetComponent<YSortRenderer>() });
+            LevelKit.Set(lift, "shadow", shadow);
+        }
 
         // ------------------------------------------------------------------ map
         private static LevelMapLayout MapLayout()
@@ -378,9 +442,12 @@ namespace BreakoutIsle.Editor
                 new[]
                 {
                     new LevelMapMarker("Gate marker", new Vector2(22.5f, 8.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 8f),
-                    new LevelMapMarker("Locker marker", new Vector2(4.5f, 22.5f), new Color(1f, 0.7f, 0.3f), "TỦ", 8f),
+                    new LevelMapMarker("Pickaxe marker", new Vector2(3.4f, 24.5f), new Color(1f, 0.7f, 0.3f), "CUỐC", 8f),
                     new LevelMapMarker("Crane marker", new Vector2(34.5f, 8.5f), new Color(1f, 0.85f, 0.3f), "CẦN CẨU", 8f),
-                    new LevelMapMarker("Boat marker", new Vector2(50.5f, 36.5f), new Color(0.4f, 0.9f, 1f), "CA NÔ", 10f)
+                    new LevelMapMarker("Dig marker", new Vector2(48.5f, 22f), new Color(1f, 0.7f, 0.3f), "ĐẤT NỨT", 8f),
+                    new LevelMapMarker("Key marker", new Vector2(6.9f, 35.6f), new Color(1f, 0.7f, 0.3f), "CHÌA", 8f),
+                    new LevelMapMarker("Pier gate marker", new Vector2(36.5f, 34f), new Color(1f, 0.48f, 0.27f), "CỔNG", 8f),
+                    new LevelMapMarker("Boat marker", new Vector2(59f, 36.5f), new Color(0.4f, 0.9f, 1f), "CA NÔ", 10f)
                 });
         }
     }

@@ -2808,6 +2808,166 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_hook_cable",
+      "file": "crane_hook_cable.png",
+      "size": [
+        96,
+        236
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0169
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_blue_end",
+      "file": "cbox_blue_end.png",
+      "size": [
+        66,
+        175
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0229
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_hook_cable_v",
+      "file": "crane_hook_cable_v.png",
+      "size": [
+        66,
+        300
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0133
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "lift_shadow_v",
+      "file": "lift_shadow_v.png",
+      "size": [
+        64,
+        132
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0303
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pickaxe_leaning",
+      "file": "pickaxe_leaning.png",
+      "size": [
+        30,
+        53
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0755
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "lift_shadow",
+      "file": "lift_shadow.png",
+      "size": [
+        96,
+        30
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.1333
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_00",
+      "file": "pier_gate_side_00.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_01",
+      "file": "pier_gate_side_01.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_02",
+      "file": "pier_gate_side_02.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_03",
+      "file": "pier_gate_side_03.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {

@@ -43,7 +43,7 @@ namespace BreakoutIsle.Tests
             var clock = new FinaleClock();
             clock.Start();
             clock.Tick(60f);
-            clock.Resync(keyTaken: true, escaped: false);
+            clock.Resync(gateOpened: true, escaped: false);
             Assert.That(clock.Running, Is.True);
             Assert.That(clock.Remaining, Is.EqualTo(60f));
             Assert.That(clock.Expired, Is.False);
@@ -53,9 +53,9 @@ namespace BreakoutIsle.Tests
             Assert.That(clock.Tick(100f), Is.False, "A stopped clock never runs out.");
             Assert.That(clock.Remaining, Is.EqualTo(50f));
 
-            clock.Resync(keyTaken: true, escaped: true);
+            clock.Resync(gateOpened: true, escaped: true);
             Assert.That(clock.Running, Is.False);
-            clock.Resync(keyTaken: false, escaped: false);
+            clock.Resync(gateOpened: false, escaped: false);
             Assert.That(clock.Running, Is.False);
         }
     }
