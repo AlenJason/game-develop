@@ -19,6 +19,7 @@ namespace BreakoutIsle.Editor
         private const string LevelProps = Root + "/Art/Environment/Prison/Props/Level02/";
         private static readonly Vector2 YardGatePosition = new Vector2(37.5f, 13.5f);
         private static readonly Vector2 YardExitPosition = new Vector2(42.5f, 13.5f);
+        private static readonly Vector2 IntakeSpawnPosition = new Vector2(4.5f, 6f);
         private static readonly Vector3Int[] Cardinal = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
 
         [MenuItem("Breakout Isle/Scenes/Build Level 02 Dining and Laundry")]
@@ -68,6 +69,7 @@ namespace BreakoutIsle.Editor
             wallMap.RefreshAllTiles();
             EditorUtility.SetDirty(floorMap);
             EditorUtility.SetDirty(wallMap);
+            BuildWestIntake(wallMap, floorMap);
 
             var objectives = PrepareObjectives();
             RookLocomotionBuilder.Build();
@@ -76,7 +78,8 @@ namespace BreakoutIsle.Editor
             if (playerPrefab == null) throw new System.InvalidOperationException("Build Rook locomotion prefab first.");
             var player = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab, scene);
             player.name = "Rook - Player";
-            player.transform.position = new Vector3(4.5f, 6f, 0f);
+            player.transform.position = IntakeSpawnPosition;
+            player.GetComponent<PlayerMotor>().ConfigureInitialSpawnFacing(IntakeSpawnPosition, Vector2.right);
             var stealth = GetOrAdd<PlayerStealthState>(player);
             GetOrAdd<PlayerStealthZone>(player);
 
@@ -212,11 +215,19 @@ namespace BreakoutIsle.Editor
             Set(exitTrigger, "transitionService", transition);
 
             var obstacleMask = (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding"));
+            // Keep the yard watch inside the laundry loop, clear of the north aisle and the gate approach.
+            var yardWatch = CreateGuard("Yard Watch", new Vector2(26.5f, 10f),
+                new[] { new Vector2(26.5f, 10f), new Vector2(28f, 10f) }, obstacleMask, guardController);
+            Set(yardWatch, "visionRange", 3f);
+            var laundryGuard = CreateGuard("Laundry Guard", new Vector2(25f, 5.5f),
+                new[] { new Vector2(24f, 5.5f), new Vector2(32.5f, 5.5f), new Vector2(32.5f, 11.5f), new Vector2(24f, 11.5f) },
+                obstacleMask, guardController);
+            Set(laundryGuard, "visionRange", 3.5f);
             var guards = new[]
             {
                 CreateGuard("Cafeteria Guard", new Vector2(14f, 8f), new[] { new Vector2(14f, 4.2f), new Vector2(14f, 11.2f) }, obstacleMask, guardController),
-                CreateGuard("Laundry Guard", new Vector2(25f, 5.5f), new[] { new Vector2(24f, 5.5f), new Vector2(34f, 5.5f), new Vector2(34f, 11.5f), new Vector2(24f, 11.5f) }, obstacleMask, guardController),
-                CreateGuard("Yard Watch", new Vector2(34.5f, 9.5f), new[] { new Vector2(34.5f, 9.5f), new Vector2(34.5f, 12.5f) }, obstacleMask, guardController)
+                laundryGuard,
+                yardWatch
             };
             var sign = MakeLevelProp("Yard Exit Sign", "yard_exit_sign", new Vector2(36.25f, 14.35f));
             sign.GetComponent<YSortRenderer>().enabled = false;
@@ -271,6 +282,7 @@ namespace BreakoutIsle.Editor
             var stealth = player.GetComponent<PlayerStealthState>();
             var cameraA = CreateSecurityCamera("Cafeteria Security Camera", new Vector2(13.5f, 14.03f), obstacleMask, stealth);
             var cameraB = CreateSecurityCamera("Laundry Security Camera", new Vector2(33.5f, 14.03f), obstacleMask, stealth);
+            Set(cameraB, "detectionRange", 3f);
             var cameraBreaker = MakeProp("Security Camera Cutoff", "breaker_00", new Vector2(32f, 3.5f), false);
             cameraBreaker.layer = LayerMask.NameToLayer("Interactable");
             var cameraTrigger = cameraBreaker.AddComponent<CircleCollider2D>();
@@ -375,6 +387,43 @@ namespace BreakoutIsle.Editor
                     for (var x = left; x <= right; x++)
                         cells.Add(new Vector3Int(x, y, 0));
             }
+        }
+
+        private static void BuildWestIntake(Tilemap walls, Tilemap floor)
+        {
+            // Replace the west perimeter tiles with a real shutter opening and its closed rear door.
+            for (var y = 5; y <= 7; y++) walls.SetTile(new Vector3Int(1, y, 0), null);
+            var thresholdTile = GetTile("floor_warning");
+            for (var y = 5; y <= 7; y++) floor.SetTile(new Vector3Int(2, y, 0), thresholdTile);
+            LayThreshold("West Intake Threshold", new Vector2(2.1f, 6.5f), 3, vertical: true);
+            var shutter = new GameObject("West Intake Rear Shutter", typeof(SpriteRenderer), typeof(BoxCollider2D));
+            shutter.layer = LayerMask.NameToLayer("Vision");
+            shutter.transform.position = new Vector2(1.5f, 6.5f);
+            var shutterRenderer = shutter.GetComponent<SpriteRenderer>();
+            shutterRenderer.sprite = SpriteAt(Root + "/Art/Environment/Prison/Props/prison_exit_shutter_00.png");
+            shutterRenderer.sortingLayerName = "Props";
+            shutterRenderer.sortingOrder = -490;
+            var shutterCollider = shutter.GetComponent<BoxCollider2D>();
+            shutterCollider.size = new Vector2(0.75f, 3.2f);
+            var intakeThreshold = GetTile("floor_warning");
+            for (var y = 5; y <= 7; y++) floor.SetTile(new Vector3Int(1, y, 0), intakeThreshold);
+
+            var sign = MakeLevelProp("West Intake Sign", "yard_exit_sign", new Vector2(1.55f, 8.2f));
+            var signRenderer = sign.GetComponent<SpriteRenderer>();
+            signRenderer.sortingLayerName = "Props";
+            signRenderer.sortingOrder = -480;
+
+            // Service cart tracks make the route legible without crossing the safe intake lane.
+            LayThreshold("Laundry Cart Track", new Vector2(27.8f, 9.5f), 8);
+            LayThreshold("Yard Service Track", new Vector2(34.3f, 13.1f), 4, vertical: true);
+            LayThreshold("Yard Exit Threshold", new Vector2(42f, 13.5f), 3, vertical: true);
+            for (var y = 12; y <= 14; y++) floor.SetTile(new Vector3Int(42, y, 0), GetTile("floor_warning"));
+            var destinationSign = MakeLevelProp("Yard Transition Sign", "yard_exit_sign", new Vector2(42f, 15.4f));
+            destinationSign.GetComponent<SpriteRenderer>().sortingLayerName = "Props";
+
+            var linenBundle = SpriteAt(Root + "/Art/Environment/Prison/Props/Dressing/laundry_bundle.png");
+            MakeProp("Laundry Bundle West", linenBundle, new Vector2(23.1f, 11.3f), Vector2.zero);
+            MakeProp("Laundry Bundle East", linenBundle, new Vector2(32.6f, 11.2f), Vector2.zero);
         }
 
         private static GameObject MakeProp(string name, string spriteName, Vector2 position, bool collider)
@@ -498,7 +547,7 @@ namespace BreakoutIsle.Editor
                 LevelSprite("yard_gate_00"), LevelSprite("yard_gate_01"),
                 LevelSprite("yard_gate_02"), LevelSprite("yard_gate_03")
             };
-            var go = MakeProp(name, frames[0], position, new Vector2(0.78f, 3.16f));
+            var go = MakeProp(name, frames[0], position, new Vector2(0.78f, 4.35f));
             var renderer = go.GetComponent<SpriteRenderer>();
             var collider = go.GetComponent<BoxCollider2D>();
             collider.offset = Vector2.zero;

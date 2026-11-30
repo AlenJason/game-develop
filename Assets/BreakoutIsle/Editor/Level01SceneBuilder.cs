@@ -24,8 +24,9 @@ namespace BreakoutIsle.Editor
         private const int VentPortalTiles = 2;
         private const float VentClearWidth = 1.5f;
         private const int ExitGateX = 37;
-        internal const int ExitTunnelEndX = 49;
-        internal static readonly Vector2 ExitTriggerPosition = new Vector2(48f, 13.5f);
+        // Keep the cross-level service passage short so the shutter reads as the threshold.
+        internal const int ExitTunnelEndX = 44;
+        internal static readonly Vector2 ExitTriggerPosition = new Vector2(43f, 13.5f);
 
         [MenuItem("Breakout Isle/Scenes/Build Level 01 Prison")]
         public static void Build()
@@ -212,20 +213,24 @@ namespace BreakoutIsle.Editor
             AddHidingSpot(locker, "cell-locker", new Vector2(3.15f, 2.7f));
             MakeProp("Cell Desk", "desk", new Vector2(3.2f, 8.1f), true);
             MakeProp("Prisoner Bedding", "blanket_roll", new Vector2(3.55f, 6.15f), false);
+            MakeProp("Cell Linen Bundle", "laundry_bundle", new Vector2(7.1f, 4.5f), false, Props + "Dressing/");
+            MakeProp("Cell Side Shelf", "desk", new Vector2(7.05f, 5.55f), false);
 
             MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true);
+            MakeProp("Office Service Laundry Bundle", "laundry_bundle", new Vector2(34.1f, 16.5f), false, Props + "Dressing/");
             var keyIcon = SpriteAt("Assets/BreakoutIsle/Art/UI/Icons/keycard.png");
             var key = MakeIconObject("Office Keycard", keyIcon, new Vector2(29.85f, 16.15f));
             AddPickup(key, "office-keycard", "keycard", "find-keycard", "Lấy thẻ từ");
             var officeLocker = MakeProp("Office Locker", "locker_closed", new Vector2(32f, 16.2f), true);
             AddHidingSpot(officeLocker, "office-locker", new Vector2(32f, 15.3f));
             MakeExitGate(session);
+            BuildExitThresholdAndSign();
             var campaignExit = new GameObject("Exit Passage - Continue Campaign");
             campaignExit.transform.position = ExitTriggerPosition;
             campaignExit.layer = LayerMask.NameToLayer("Interactable");
             var campaignExitCollider = campaignExit.AddComponent<BoxCollider2D>();
             campaignExitCollider.isTrigger = true;
-            campaignExitCollider.size = new Vector2(0.7f, 2.6f);
+            campaignExitCollider.size = new Vector2(0.8f, 3f);
             var campaignExitTrigger = campaignExit.AddComponent<CampaignExitTrigger>();
             var campaignExitSerialized = new SerializedObject(campaignExitTrigger);
             campaignExitSerialized.FindProperty("transitionService").objectReferenceValue = campaignTransition;
@@ -530,6 +535,39 @@ namespace BreakoutIsle.Editor
             renderer.sprite = SpriteAt(Props + "prison_exit_shutter_00.png");
             ConfigureGate(gateObject, session, box, renderer,
                 "prison-exit-gate", "escape", "Quẹt thẻ từ mở cổng", "prison_exit_shutter");
+        }
+
+        private static void BuildExitThresholdAndSign()
+        {
+            var floor = GameObject.Find("Floor").GetComponent<Tilemap>();
+            var threshold = GetTile("floor_warning");
+            for (var y = 12; y <= 14; y++)
+                floor.SetTile(new Vector3Int(ExitTunnelEndX, y, 0), threshold);
+
+            // Leave the portal visibly open beyond the walkable tunnel instead of ending at brick.
+            var walls = GameObject.Find("Walls and sight blockers").GetComponent<Tilemap>();
+            for (var y = 12; y <= 14; y++) walls.SetTile(new Vector3Int(ExitTunnelEndX, y, 0), null);
+            var openFrame = new GameObject("Open Exit Shutter Frame", typeof(SpriteRenderer));
+            openFrame.transform.position = new Vector2(ExitTunnelEndX, 13.5f);
+            var frameRenderer = openFrame.GetComponent<SpriteRenderer>();
+            frameRenderer.sprite = SpriteAt(Props + "prison_exit_shutter_03.png");
+            frameRenderer.sortingLayerName = "Props";
+            frameRenderer.sortingOrder = -490;
+
+            var sign = new GameObject("Exit Passage Sign", typeof(TextMesh));
+            sign.transform.position = new Vector3(ExitGateX + 1.5f, 15.45f, 0f);
+            var label = sign.GetComponent<TextMesh>();
+            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            label.text = "TO LAUNDRY";
+            label.fontSize = 28;
+            label.characterSize = 0.18f;
+            label.anchor = TextAnchor.MiddleCenter;
+            label.alignment = TextAlignment.Center;
+            label.color = new Color(0.91f, 0.78f, 0.48f);
+            var renderer = sign.GetComponent<MeshRenderer>();
+            renderer.sharedMaterial = label.font.material;
+            renderer.sortingLayerName = "Props";
+            renderer.sortingOrder = 20;
         }
 
         private static void ConfigureGate(GameObject go, LevelSession session, Collider2D collider,

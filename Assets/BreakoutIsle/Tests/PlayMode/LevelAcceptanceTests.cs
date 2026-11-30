@@ -87,6 +87,40 @@ namespace BreakoutIsle.Tests
         public IEnumerator Stealth_Level07_BackDoor() => RunLevel(7, ghost: false, QaRoutes.Level07BackDoor());
 
         [UnityTest]
+        public IEnumerator Level02LaundryPatrolsStayClearOfEachOther()
+        {
+            SceneManager.LoadScene("Level02_DiningLaundry");
+            yield return null;
+            yield return null;
+
+            var coordinator = Object.FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (!coordinator.StartNewGame(QaRoutes.InitialCheckpoints[1]))
+                Assert.That(coordinator.ConfirmRestartAndStartNewGame(QaRoutes.InitialCheckpoints[1]), Is.True);
+
+            var laundryGuard = GameObject.Find("Laundry Guard").GetComponent<GuardBrain>();
+            var yardWatch = GameObject.Find("Yard Watch").GetComponent<GuardBrain>();
+            var laundryStart = (Vector2)laundryGuard.transform.position;
+            var yardStart = (Vector2)yardWatch.transform.position;
+            var laundryTravel = 0f;
+            var yardTravel = 0f;
+            var minimumSeparation = float.PositiveInfinity;
+            var end = Time.time + 24f;
+            while (Time.time < end)
+            {
+                yield return new WaitForFixedUpdate();
+                var laundryPosition = (Vector2)laundryGuard.transform.position;
+                var yardPosition = (Vector2)yardWatch.transform.position;
+                minimumSeparation = Mathf.Min(minimumSeparation, Vector2.Distance(laundryPosition, yardPosition));
+                laundryTravel = Mathf.Max(laundryTravel, Vector2.Distance(laundryStart, laundryPosition));
+                yardTravel = Mathf.Max(yardTravel, Vector2.Distance(yardStart, yardPosition));
+            }
+
+            Assert.That(minimumSeparation, Is.GreaterThan(0.9f), "Laundry patrols should pass with room between their colliders.");
+            Assert.That(laundryTravel, Is.GreaterThan(6f), "The laundry guard should cover its patrol.");
+            Assert.That(yardTravel, Is.GreaterThan(1f), "The yard watch should cover its patrol.");
+        }
+
+        [UnityTest]
         public IEnumerator Level02CamerasSweepOnFixedMountsAndStopAtCutoff()
         {
             SceneManager.LoadScene("Level02_DiningLaundry");

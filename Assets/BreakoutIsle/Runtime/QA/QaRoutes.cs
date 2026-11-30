@@ -93,7 +93,7 @@ namespace BreakoutIsle.QA
             new WaitClear(new[] { V(33f, 13.5f), V(35.5f, 13.5f), V(31f, 14.5f) }, 6f, label: "chờ lính văn phòng quay đi"),
             new Go(V(36.2f, 13.5f), label: "tới cổng khu giam"),
             new Interact("escape", "quẹt thẻ mở cổng"),
-            new Go(V(48.2f, 13.5f), label: "đi hết đường hầm ra khỏi khu giam")
+            new Go(V(43.2f, 13.5f), label: "đi hết đường hầm ra khỏi khu giam")
         };
 
         public static List<Step> Level02() => new List<Step>
@@ -111,7 +111,7 @@ namespace BreakoutIsle.QA
             new Go(V(17.2f, 3.2f), label: "men tường nam"),
             new Go(V(18.6f, 6.3f), label: "lách sang lối phòng giặt"),
             new WaitFor(() => { var g = FindGuard("Laundry Guard"); return g != null && g.State == Gameplay.GuardState.Patrol &&
-                g.transform.position.x > 33.5f && g.Forward.y > 0.5f; }, "canh lính phòng giặt rẽ lên cạnh đông", 40f),
+                g.transform.position.x > 32f && g.Forward.y > 0.5f; }, "canh lính phòng giặt rẽ lên cạnh đông", 40f),
             new Go(V(22.5f, 6.4f), label: "sang phòng giặt"),
             new Go(V(26.6f, 5.8f), label: "tới chìa khóa hòm"),
             new Interact("laundry_chest_key_found", "nhặt chìa khóa hòm"),
@@ -125,16 +125,15 @@ namespace BreakoutIsle.QA
             new Go(V(17.2f, 3.4f), label: "rời nhà ăn"),
             new Go(V(18.6f, 6.3f), label: "nấp ở lối sang phòng giặt"),
             new WaitFor(() => { var g = FindGuard("Laundry Guard"); return g != null && g.State == Gameplay.GuardState.Patrol &&
-                g.transform.position.y > 11f && g.Forward.x < -0.5f && g.transform.position.x > 31.5f; },
+                g.transform.position.y > 11f && g.Forward.x < -0.5f && g.transform.position.x > 30f; },
                 "canh lính phòng giặt đi về phía tây ở cạnh bắc", 40f),
             new Go(V(22.5f, 6.8f), label: "băng nửa nam phòng giặt"),
-            new Go(V(33.6f, 7f)),
-            new Go(V(35.2f, 9.5f)),
-            new Go(V(35.6f, 12.4f), label: "tới cổng sân"),
+            new Go(V(36.35f, 7f), label: "sang sát tường phải"),
+            new Go(V(36.35f, 12.4f), label: "men tường tới cổng sân"),
             new Go(V(36.6f, 13.5f), label: "đứng trước cổng"),
             new WaitClear(V(40f, 14f), 2.5f, label: "chờ lính gác sân quay đi"),
             new Interact("yard_gate_opened", "mở cổng sân tù"),
-            new Go(V(39.6f, 13.5f), label: "ra sân tù")
+            new Go(V(42.5f, 13.5f), label: "ra sân tù")
         };
 
         public static List<Step> Level03() => new List<Step>
@@ -165,7 +164,7 @@ namespace BreakoutIsle.QA
             new Interact("fence_cut", "cắt hàng rào"),
             new Mark("after-fence"),
             new Go(V(30.5f, 15.6f), label: "chui qua lỗ rào"),
-            new Go(V(37.6f, 16.2f), label: "tới đống thùng"),
+            new Go(V(37.6f, 16.9f), label: "tới đống thùng"),
             new Interact("wall_climbed", "trèo tường")
         };
 

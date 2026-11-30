@@ -28,18 +28,23 @@ namespace BreakoutIsle.Editor
             var wall = LevelKit.Tile("Prison", "wall_clean", true);
             var fence = LevelKit.TileFromSprite("Yard", "fence_tile", LevelKit.PropPath("Yard", "fence_tile"), true);
 
-            // Walkable areas: workshop (west), yard, generator shed (east), fence gap, and the strip beyond the fence.
+            // Walkable areas: workshop (west), yard, generator shed (east), rear service lane, fence gap, and the strip beyond the fence.
             kit.Room(2, 2, 6, 13, (x, y) => (x + y) % 5 == 0 ? floorScuffed : floor);
             kit.Room(7, 6, 7, 7, (x, y) => threshold);
             kit.Room(8, 2, 42, 13, (x, y) => (x * 7 + y * 3) % 11 == 0 ? dirtLeaf : dirt);
+            kit.Room(8, -3, 15, -1, (x, y) => x <= 9 ? threshold : dirt);
+            kit.Room(13, 0, 15, 1, (x, y) => x == 13 ? threshold : dirt);
             kit.Room(43, 10, 43, 11, (x, y) => threshold);
             kit.Room(44, 8, 48, 13, (x, y) => (x + y) % 4 == 0 ? floorScuffed : floorClean);
             kit.Room(29, 14, 31, 14, (x, y) => dirtLeaf);
             kit.Room(8, 15, 42, 18, (x, y) => (x * 13 + y * 7) % 17 == 0 ? grassDark : grass);
-            kit.SurroundWithWalls(wall, new Rect(0, 0, 50, 21));
+            // A worn forest trail catches the climb landing immediately beyond the outer wall.
+            kit.Room(35, 20, 41, 22, (x, y) => x >= 37 && x <= 39 ? dirt : ((x + y) % 4 == 0 ? dirtLeaf : grass));
+            kit.SurroundWithWalls(wall, new Rect(0, -5, 50, 29));
             for (var x = 8; x <= 42; x++)
                 if (x < 29 || x > 31) kit.Walls.SetTile(new Vector3Int(x, 14, 0), fence);
             PrisonMapEdges.Apply(kit.Walls, kit.Floor.HasTile, wall);
+            BuildRearServiceEntry(kit.Walls, kit.Floor, fence);
             kit.Walls.RefreshAllTiles();
 
             kit.Begin("Level03_Objectives", "CampaignLevel03", new[]
@@ -49,7 +54,8 @@ namespace BreakoutIsle.Editor
                 "Tắt đèn pha B ở xưởng mộc",
                 "Cắt hàng rào lưới",
                 "Trèo tường ra bìa rừng"
-            }, new Vector2(9.2f, 2.6f), "prison-03-start");
+            }, new Vector2(11.5f, -1.5f), "prison-03-start");
+            kit.Player.GetComponent<PlayerMotor>().ConfigureInitialSpawnFacing(new Vector2(11.5f, -1.5f), Vector2.right);
             kit.Ambience("ambience.prison");
 
             // Workshop: wire cutters on the workbench, tower B breaker in the back.
@@ -61,6 +67,8 @@ namespace BreakoutIsle.Editor
             var lockerSpot = kit.Hiding(workshopLocker, "workshop-locker", new Vector2(2.85f, 3.10f), "Trốn vào tủ đồ");
             LevelKit.Set(lockerSpot, "openSprite", LevelKit.SpriteAt(LevelKit.PropPath("Prison", "locker_open")));
             SetHidingInterior(lockerSpot, new Vector2(2.65f, 4.20f));
+            kit.Prop("Workshop Timber Offcuts", "City", "crate_stack", new Vector2(5.7f, 8.8f), false);
+            kit.Prop("Workshop Spare Board Stack", "City", "crate_stack", new Vector2(2.8f, 8.1f), false);
             kit.DarkZone(new Vector2(4f, 7f), new Vector2(4f, 5f), "Workshop shadows");
 
             // Watchtowers + sweeping searchlights.
@@ -77,9 +85,14 @@ namespace BreakoutIsle.Editor
             InstallPlaque("Watchtower A plaque", "A", new Vector2(14.50f, 14.74f), towerAColor);
             InstallPlaque("Watchtower B plaque", "B", new Vector2(35.50f, 14.74f), towerBColor);
             kit.LowProp("Generator unit", "Yard", "generator_unit", new Vector2(47.68f, 11.19f), new Vector2(1.58f, 0.50f), new Vector2(0f, 0.31f));
+            kit.Prop("Shed Service Crate", "City", "crate_stack", new Vector2(48.1f, 8.1f), false);
+            kit.Prop("Shed Linen Bundle", "Prison", "laundry_cart_00", new Vector2(48f, 12.2f), false);
             kit.LowProp("Workshop lumber crate", "City", "crate_stack", new Vector2(5.62f, 4.17f), new Vector2(1f, 0.52f), new Vector2(0f, 0.30f));
             kit.PointLight("Shed lamp", new Vector2(46f, 11f), 4f, 0.7f, new Color(1f, 0.85f, 0.55f));
             kit.PointLight("Workshop lamp", new Vector2(4f, 10f), 4f, 0.6f, new Color(1f, 0.85f, 0.55f));
+            kit.Dressing("Forest silhouette west", "Forest", "broadleaf_tree", new Vector2(35f, 21.7f), -30);
+            kit.Dressing("Forest silhouette east", "Forest", "broadleaf_tree", new Vector2(41f, 21.8f), -30);
+            kit.Dressing("Trailside moss rock", "Forest", "moss_rock", new Vector2(36f, 22f), -20);
 
             // Yard cover: laundry carts and shadow along buildings.
             var cart = kit.Prop("Yard Laundry Cart", "Prison", "laundry_cart_00", new Vector2(21f, 7.5f), true, new Vector2(1.6f, 0.7f), new Vector2(0f, 0.4f));
@@ -108,15 +121,17 @@ namespace BreakoutIsle.Editor
             var cutFence = kit.Gate("Yard Fence Section", "Yard", "fence_cut_", new Vector2(30.5f, 14.5f), "yard-fence", "fence_cut",
                 "Cắt hàng rào bằng kìm", false, new Vector2(3f, 1f), Vector2.zero);
             var fenceSprite = cutFence.GetComponent<SpriteRenderer>();
-            fenceSprite.sortingOrder = kit.Walls.GetComponent<TilemapRenderer>().sortingOrder + 1;
+            var wallRenderer = kit.Walls.GetComponent<TilemapRenderer>();
+            fenceSprite.sortingLayerID = wallRenderer.sortingLayerID;
+            fenceSprite.sortingOrder = wallRenderer.sortingOrder + 1;
             Object.DestroyImmediate(cutFence.GetComponent<YSortRenderer>());
             InstallFenceStub(cutFence.transform, "West fence stub", -1.25f);
             InstallFenceStub(cutFence.transform, "East fence stub", 1.25f);
-            var crates = kit.Prop("Wall Climb Crates", "Yard", "climb_crates", new Vector2(38f, 17.1f), true, new Vector2(1.6f, 0.6f), new Vector2(0f, 0.3f));
-            var step = kit.Prop("Lower climbing crate", "Yard", "climb_crates", new Vector2(37.8f, 16.90f), false);
+            var crates = kit.Prop("Wall Climb Crates", "Yard", "climb_crates", new Vector2(38f, 17.6f), true, new Vector2(1.6f, 0.6f), new Vector2(0f, 0.3f));
+            var step = kit.Prop("Lower climbing crate", "Yard", "climb_crates", new Vector2(37.8f, 17.25f), false);
             step.transform.localScale = Vector3.one * 0.45f;
             var climb = kit.QuestAction(crates, "yard-wall-climb", "wall_climbed", "Trèo tường ra ngoài", "climb", 1.2f);
-            LevelKit.Set(climb, "traversalApproach", Anchor(crates.transform, "Climb approach", new Vector2(37.92f, 16.61f)));
+            LevelKit.Set(climb, "traversalApproach", Anchor(crates.transform, "Climb approach", new Vector2(37.92f, 17.08f)));
             LevelKit.Set(climb, "traversalCrest", Anchor(crates.transform, "Climb crest", new Vector2(38f, 18.46f)));
             LevelKit.Set(climb, "traversalLanding", Anchor(crates.transform, "Climb beyond the wall", new Vector2(38f, 20.06f)));
             kit.AutoAdvance("wall_climbed", 0f, "Đã thoát khỏi nhà tù! Tiến vào bìa rừng…");
@@ -132,18 +147,22 @@ namespace BreakoutIsle.Editor
             kit.Checkpoint("after-tower-b", new Vector2(7f, 6.5f), "tower_power_b_off");
             kit.Checkpoint("after-fence", new Vector2(28.2f, 13.3f), "fence_cut");
 
-            var layout = LevelKit.Layout("NHÀ TÙ · MÀN 03/10", new Rect(1f, 1f, 49f, 19f), new[]
+            var layout = LevelKit.Layout("NHÀ TÙ · MÀN 03/10", new Rect(1f, -5f, 49f, 29f), new[]
             {
                 new LevelMapRegion("Workshop", new Rect(2, 2, 5, 12), new Color(0.84f, 0.62f, 0.34f), "XƯỞNG"),
                 new LevelMapRegion("Yard", new Rect(8, 2, 35, 12), new Color(0.63f, 0.60f, 0.48f), "SÂN TÙ"),
                 new LevelMapRegion("Shed", new Rect(44, 8, 5, 6), new Color(0.54f, 0.63f, 0.48f), "MÁY ĐIỆN"),
                 new LevelMapRegion("Outer strip", new Rect(8, 15, 35, 4), new Color(0.42f, 0.58f, 0.40f), "NGOÀI RÀO"),
+                new LevelMapRegion("Forest climb trail", new Rect(35, 20, 7, 3), new Color(0.34f, 0.54f, 0.36f), "BÌA RỪNG"),
+                new LevelMapRegion("Rear service lane", new Rect(8, -3, 8, 3), new Color(0.52f, 0.58f, 0.50f), "LỐI DỊCH VỤ"),
+                new LevelMapRegion("Yard lane turn", new Rect(13, 0, 3, 2), new Color(0.58f, 0.62f, 0.48f)),
                 new LevelMapRegion("Workshop threshold", new Rect(6, 6, 2, 2), new Color(0.78f, 0.65f, 0.42f)),
                 new LevelMapRegion("Generator threshold", new Rect(42, 10, 2, 2), new Color(0.78f, 0.65f, 0.42f))
             }, new[]
             {
+                new LevelMapMarker("Rear yard entry", new Vector2(9.5f, -1.5f), new Color(0.95f, 0.78f, 0.37f), "VÀO", 9f),
                 new LevelMapMarker("Fence marker", new Vector2(30.5f, 14.5f), new Color(1f, 0.85f, 0.3f), "RÀO", 8f),
-                new LevelMapMarker("Exit marker", new Vector2(38f, 18.46f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
+                new LevelMapMarker("Exit marker", new Vector2(38f, 20.06f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
             });
             kit.Finish(layout, "workshop wire cutters, two searchlight towers with breakers, guard pairs, fence cut and wall climb.");
         }
@@ -153,6 +172,39 @@ namespace BreakoutIsle.Editor
             var cell = new Vector3Int(x, y);
             floor.SetTileFlags(cell, floor.GetTileFlags(cell) & ~TileFlags.LockColor);
             floor.SetColor(cell, new Color(0.62f, 0.70f, 0.80f));
+        }
+
+        private static void BuildRearServiceEntry(Tilemap walls, Tilemap floor, Tile fence)
+        {
+            // Fence the added three-cell lane on every side; only its north-east elbow joins the yard.
+            for (var y = -3; y <= -1; y++)
+            {
+                walls.SetTile(new Vector3Int(7, y, 0), fence);
+                walls.SetTile(new Vector3Int(16, y, 0), fence);
+            }
+            for (var x = 7; x <= 16; x++) walls.SetTile(new Vector3Int(x, -4, 0), fence);
+            for (var x = 8; x <= 12; x++)
+            {
+                walls.SetTile(new Vector3Int(x, 0, 0), fence);
+                walls.SetTile(new Vector3Int(x, 1, 0), fence);
+            }
+            walls.SetTile(new Vector3Int(7, 0, 0), fence);
+            walls.SetTile(new Vector3Int(7, 1, 0), fence);
+            walls.SetTile(new Vector3Int(16, 0, 0), fence);
+            walls.SetTile(new Vector3Int(16, 1, 0), fence);
+
+            // Threshold strip gives the gate's transparent bars a continuous floor backing.
+            for (var y = -3; y <= -1; y++)
+                floor.SetTile(new Vector3Int(9, y, 0), LevelKit.Tile("Prison", "floor_warning"));
+
+            var gate = new GameObject("Rear Yard Gate - Service Lane", typeof(SpriteRenderer), typeof(BoxCollider2D));
+            gate.layer = LayerMask.NameToLayer("Vision");
+            gate.transform.position = new Vector2(9.5f, -1.5f);
+            var sprite = gate.GetComponent<SpriteRenderer>();
+            sprite.sprite = LevelKit.SpriteAt(LevelKit.PropPath("Prison", "Level02/yard_gate_00"));
+            sprite.sortingLayerName = "Props";
+            sprite.sortingOrder = -490;
+            gate.GetComponent<BoxCollider2D>().size = new Vector2(0.78f, 3.2f);
         }
 
         private static void SetHidingInterior(HidingSpot spot, Vector2 interior)

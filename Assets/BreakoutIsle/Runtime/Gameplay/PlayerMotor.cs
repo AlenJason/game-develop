@@ -10,6 +10,10 @@ namespace BreakoutIsle.Gameplay
         private const float SprintSpeed = 6f;
         private const float InputDeadZone = 0.01f;
 
+        [SerializeField] private bool useInitialSpawnFacing;
+        [SerializeField] private Vector2 initialSpawnPosition;
+        [SerializeField] private Vector2 initialSpawnFacing = Vector2.down;
+
         private Rigidbody2D _body;
         private Animator _animator;
         private PlayerInputReader _input;
@@ -31,12 +35,23 @@ namespace BreakoutIsle.Gameplay
         internal bool IsMoving { get; private set; }
         internal bool HasMoveInput => MoveInput.sqrMagnitude > InputDeadZone * InputDeadZone;
 
+        public void ConfigureInitialSpawnFacing(Vector2 spawnPosition, Vector2 direction)
+        {
+            useInitialSpawnFacing = direction.sqrMagnitude > InputDeadZone * InputDeadZone;
+            initialSpawnPosition = spawnPosition;
+            initialSpawnFacing = useInitialSpawnFacing ? direction.normalized : Vector2.down;
+            if (useInitialSpawnFacing) SetFacing(initialSpawnFacing);
+        }
+
         private void Awake()
         {
+            if (useInitialSpawnFacing && initialSpawnFacing.sqrMagnitude > InputDeadZone * InputDeadZone)
+                _facing = initialSpawnFacing.normalized;
             _body = GetComponent<Rigidbody2D>();
             _animator = GetComponent<Animator>();
             _input = GetComponent<PlayerInputReader>();
             _movementModifiers = GetComponent<PlayerMovementModifiers>();
+            SetFacing(_facing);
             _body.gravityScale = 0f;
             _body.freezeRotation = true;
             _previousPhysicsPosition = _body.position;
@@ -142,7 +157,9 @@ namespace BreakoutIsle.Gameplay
             _stamina.RestoreFull();
             ResetMovementOrigin(position);
             _freeSprintTime = 0f;
-            SetFacing(Vector2.down);
+            var isInitialSpawn = useInitialSpawnFacing &&
+                                 ((Vector2)position - initialSpawnPosition).sqrMagnitude < 0.01f;
+            SetFacing(isInitialSpawn ? initialSpawnFacing : Vector2.down);
             _input?.ResetGameplayInputUntilNeutral();
             _input?.SetGameplayBlocked(false);
             ForestGameplayResetter.ResetTransientState();
