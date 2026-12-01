@@ -7,10 +7,12 @@ namespace BreakoutIsle.Editor
 {
     /// <summary>
     /// Level 3 — Prison yard and watchtowers. Get wire cutters from the carpentry workshop, kill both tower
-    /// searchlights at their breakers, cut the fence and climb the outer wall into the forest.
+    /// searchlights (or time their sweep), cut the fence and climb the outer wall into the forest.
     /// </summary>
     public static class Level03SceneBuilder
     {
+        internal const float WatchtowerLampHeight = 2.31f;
+
         [MenuItem("Breakout Isle/Scenes/Build Level 03 Prison Yard")]
         public static void Build()
         {
@@ -50,8 +52,8 @@ namespace BreakoutIsle.Editor
             kit.Begin("Level03_Objectives", "CampaignLevel03", new[]
             {
                 "Lấy kìm cắt ở xưởng mộc",
-                "Tắt đèn pha A ở nhà máy điện",
-                "Tắt đèn pha B ở xưởng mộc",
+                "Tắt đèn pha A ở nhà máy điện (tùy chọn)",
+                "Tắt đèn pha B ở xưởng mộc (tùy chọn)",
                 "Cắt hàng rào lưới",
                 "Trèo tường ra bìa rừng"
             }, new Vector2(11.5f, -1.5f), "prison-03-start");
@@ -67,8 +69,7 @@ namespace BreakoutIsle.Editor
             var lockerSpot = kit.Hiding(workshopLocker, "workshop-locker", new Vector2(2.85f, 3.10f), "Trốn vào tủ đồ");
             LevelKit.Set(lockerSpot, "openSprite", LevelKit.SpriteAt(LevelKit.PropPath("Prison", "locker_open")));
             SetHidingInterior(lockerSpot, new Vector2(2.65f, 4.20f));
-            kit.Prop("Workshop Timber Offcuts", "City", "crate_stack", new Vector2(5.7f, 8.8f), false);
-            kit.Prop("Workshop Spare Board Stack", "City", "crate_stack", new Vector2(2.8f, 8.1f), false);
+            kit.Prop("Workshop Timber Offcuts", "Yard", "lumber_rack", new Vector2(5.7f, 8.8f), false);
             kit.DarkZone(new Vector2(4f, 7f), new Vector2(4f, 5f), "Workshop shadows");
 
             // Watchtowers + sweeping searchlights.
@@ -85,14 +86,15 @@ namespace BreakoutIsle.Editor
             InstallPlaque("Watchtower A plaque", "A", new Vector2(14.50f, 14.74f), towerAColor);
             InstallPlaque("Watchtower B plaque", "B", new Vector2(35.50f, 14.74f), towerBColor);
             kit.LowProp("Generator unit", "Yard", "generator_unit", new Vector2(47.68f, 11.19f), new Vector2(1.58f, 0.50f), new Vector2(0f, 0.31f));
-            kit.Prop("Shed Service Crate", "City", "crate_stack", new Vector2(48.1f, 8.1f), false);
-            kit.Prop("Shed Linen Bundle", "Prison", "laundry_cart_00", new Vector2(48f, 12.2f), false);
-            kit.LowProp("Workshop lumber crate", "City", "crate_stack", new Vector2(5.62f, 4.17f), new Vector2(1f, 0.52f), new Vector2(0f, 0.30f));
+            kit.Prop("Shed Service Supplies", "Yard", "service_pallet", new Vector2(47.8f, 8.1f), false);
+            kit.Prop("Shed Linen Bundle", "Prison", "Dressing/laundry_bundle", new Vector2(44.9f, 12.65f), false);
+            kit.LowProp("Workshop lumber crate", "Yard", "workshop_crates", new Vector2(5.62f, 4.17f), new Vector2(1f, 0.52f), new Vector2(0f, 0.30f));
             kit.PointLight("Shed lamp", new Vector2(46f, 11f), 4f, 0.7f, new Color(1f, 0.85f, 0.55f));
             kit.PointLight("Workshop lamp", new Vector2(4f, 10f), 4f, 0.6f, new Color(1f, 0.85f, 0.55f));
-            kit.Dressing("Forest silhouette west", "Forest", "broadleaf_tree", new Vector2(35f, 21.7f), -30);
+            kit.Dressing("Forest silhouette west", "Forest", "broadleaf_tree", new Vector2(36.25f, 21.8f), -30);
             kit.Dressing("Forest silhouette east", "Forest", "broadleaf_tree", new Vector2(41f, 21.8f), -30);
-            kit.Dressing("Trailside moss rock", "Forest", "moss_rock", new Vector2(36f, 22f), -20);
+            kit.Dressing("Trailside moss rock", "Forest", "moss_rock", new Vector2(35.75f, 20.45f), -20);
+            DressYard(kit);
 
             // Yard cover: laundry carts and shadow along buildings.
             var cart = kit.Prop("Yard Laundry Cart", "Prison", "laundry_cart_00", new Vector2(21f, 7.5f), true, new Vector2(1.6f, 0.7f), new Vector2(0f, 0.4f));
@@ -120,6 +122,9 @@ namespace BreakoutIsle.Editor
             // Fence section to cut and the outer wall climb.
             var cutFence = kit.Gate("Yard Fence Section", "Yard", "fence_cut_", new Vector2(30.5f, 14.5f), "yard-fence", "fence_cut",
                 "Cắt hàng rào bằng kìm", false, new Vector2(3f, 1f), Vector2.zero);
+            ConfigureFenceSequence(spotA, spotB, cutFence);
+            spotA.GetComponent<LineRenderer>().SetPosition(1, spotA.BeamPosition);
+            spotB.GetComponent<LineRenderer>().SetPosition(1, spotB.BeamPosition);
             var fenceSprite = cutFence.GetComponent<SpriteRenderer>();
             var wallRenderer = kit.Walls.GetComponent<TilemapRenderer>();
             fenceSprite.sortingLayerID = wallRenderer.sortingLayerID;
@@ -128,8 +133,6 @@ namespace BreakoutIsle.Editor
             InstallFenceStub(cutFence.transform, "West fence stub", -1.25f);
             InstallFenceStub(cutFence.transform, "East fence stub", 1.25f);
             var crates = kit.Prop("Wall Climb Crates", "Yard", "climb_crates", new Vector2(38f, 17.6f), true, new Vector2(1.6f, 0.6f), new Vector2(0f, 0.3f));
-            var step = kit.Prop("Lower climbing crate", "Yard", "climb_crates", new Vector2(37.8f, 17.25f), false);
-            step.transform.localScale = Vector3.one * 0.45f;
             var climb = kit.QuestAction(crates, "yard-wall-climb", "wall_climbed", "Trèo tường ra ngoài", "climb", 1.2f);
             LevelKit.Set(climb, "traversalApproach", Anchor(crates.transform, "Climb approach", new Vector2(37.92f, 17.08f)));
             LevelKit.Set(climb, "traversalCrest", Anchor(crates.transform, "Climb crest", new Vector2(38f, 18.46f)));
@@ -165,6 +168,66 @@ namespace BreakoutIsle.Editor
                 new LevelMapMarker("Exit marker", new Vector2(38f, 20.06f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
             });
             kit.Finish(layout, "workshop wire cutters, two searchlight towers with breakers, guard pairs, fence cut and wall climb.");
+        }
+
+        internal static void DressYard(LevelKit kit)
+        {
+            var parent = new GameObject("Prison Yard Dressing").transform;
+
+            // Group the raised equipment near yard edges. Paths and guard sight lines use the existing layout.
+            kit.Prop("Workshop Yard Supplies", "Yard", "service_pallet", new Vector2(11.1f, 11.2f), false)
+                .transform.SetParent(parent, true);
+            var yardSupplies = kit.Prop("South Maintenance Supplies", "Yard", "service_pallet", new Vector2(24.0f, 3.1f), false);
+            yardSupplies.GetComponent<SpriteRenderer>().flipX = true;
+            yardSupplies.transform.SetParent(parent, true);
+
+            // Ground detail stays below actors and the moving searchlight pools.
+            PlaceGroundDetails(kit, parent, "storm_drain", -75, new[]
+            {
+                (10.6f, -2.45f, 0.82f), (17.6f, 2.8f, 1f), (23.8f, 11.8f, 1f),
+                (35.0f, 2.8f, 1f), (41.8f, 9.0f, 0.92f), (46.0f, 9.9f, 0.68f)
+            });
+            PlaceGroundDetails(kit, parent, "tire_ruts", -85, new[]
+            {
+                (12.95f, -1.75f, 0.80f), (14.55f, 0.75f, 0.65f),
+                (16.2f, 3.5f, 1.08f), (19.1f, 5.05f, 0.94f), (25.65f, 4.65f, 0.86f),
+                (30.2f, 6.0f, 1.05f), (34.6f, 7.25f, 0.86f), (39.8f, 9.7f, 0.80f)
+            });
+            PlaceGroundDetails(kit, parent, "verge_scrub", -70, new[]
+            {
+                (9.0f, 2.55f, 0.78f), (28.9f, 2.65f, 0.80f), (38.0f, 2.5f, 1f),
+                (18.4f, 13.45f, 0.88f), (25.75f, 13.55f, 0.70f), (39.3f, 13.45f, 0.85f),
+                (9.3f, 17.9f, 1f), (13.6f, 15.5f, 0.88f), (18.1f, 18.25f, 1.15f),
+                (23.2f, 15.6f, 0.83f), (27.0f, 18.3f, 1.1f), (33.9f, 17.85f, 0.94f),
+                (41.6f, 18.25f, 1.08f), (36.3f, 20.5f, 0.95f), (40.4f, 20.65f, 0.90f)
+            });
+        }
+
+        private static void PlaceGroundDetails(LevelKit kit, Transform parent, string sprite, int order,
+            (float x, float y, float scale)[] placements)
+        {
+            foreach (var (x, y, scale) in placements)
+            {
+                var detail = kit.Dressing(sprite, "Yard", sprite, new Vector2(x, y), order);
+                detail.transform.SetParent(parent, true);
+                detail.transform.localScale = Vector3.one * scale;
+            }
+        }
+
+        /// <summary>Shared builder/scene-adapter setup for the fence route and its staggered spotlight sweeps.</summary>
+        internal static void ConfigureFenceSequence(SweepingSpotlight spotA, SweepingSpotlight spotB, GateInteractable fence)
+        {
+            if (spotA == null || spotB == null || fence == null) throw new System.ArgumentNullException("Both yard searchlights and the fence gate are required.");
+            var loop = new[]
+            {
+                new Vector2(30.5f, 13.3f),
+                new Vector2(39.5f, 10.3f),
+                new Vector2(30.5f, 7.3f),
+                new Vector2(21.5f, 10.3f)
+            };
+            spotA.ConfigureSweep(loop, 4f, 1.55f, 0);
+            spotB.ConfigureSweep(loop, 4f, 1.55f, 2);
+            fence.ConfigureTimedCut(new[] { spotA, spotB }, 2.5f);
         }
 
         private static void TintShadow(Tilemap floor, int x, int y)
@@ -248,9 +311,9 @@ namespace BreakoutIsle.Editor
 
         private static SweepingSpotlight Spotlight(LevelKit kit, string name, Vector2 towerFeet, Vector2[] sweep, float speed)
         {
-            kit.Prop(name + " Watchtower", "Yard", "watchtower", towerFeet, true, new Vector2(1.8f, 0.6f), new Vector2(0f, 0.3f));
+            kit.Prop(name + " Watchtower", "Yard", "watchtower_level03", towerFeet, true, new Vector2(1.8f, 0.6f), new Vector2(0f, 0.3f));
             var root = new GameObject(name + " Searchlight");
-            root.transform.position = towerFeet + new Vector2(0f, 2.6f);
+            root.transform.position = towerFeet + new Vector2(0f, WatchtowerLampHeight);
             var beam = new GameObject("Beam");
             beam.transform.SetParent(root.transform, false);
             beam.transform.position = sweep[0];

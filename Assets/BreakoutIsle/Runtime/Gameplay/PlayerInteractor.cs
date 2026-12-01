@@ -89,8 +89,12 @@ namespace BreakoutIsle.Gameplay
             foreach (var behaviour in collider.GetComponentsInParent<MonoBehaviour>())
             {
                 if (!(behaviour is IPlayerInteractable candidate) || !candidate.CanInteract(this)) continue;
-                var targetPosition = behaviour.transform.position;
+                var targetPosition = candidate is IInteractionContact authored
+                    ? authored.InteractionContact
+                    : (Vector2)behaviour.transform.position;
                 var distance = ((Vector2)targetPosition - (Vector2)transform.position).sqrMagnitude;
+                if (candidate is GateInteractable timedGate && timedGate.RequiresContactRange && distance > interactionRange * interactionRange)
+                    continue;
                 if (distance >= bestDistance || IsOccluded(targetPosition, collider, behaviour.transform, playerColliders)) continue;
                 best = candidate;
                 bestDistance = distance;

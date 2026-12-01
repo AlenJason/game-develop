@@ -18,6 +18,7 @@ namespace BreakoutIsle.Editor
         private const string ObjectivePath = Root + "/Data/Level01_Objectives.asset";
         private const string CampaignPath = Root + "/Data/CampaignLevel01.asset";
         private const string Props = Root + "/Art/Environment/Prison/Props/";
+        private const string Level01Props = Props + "Level01/";
         private const int VentEntryX = 7;
         private const int VentOutletX = 18;
         private const int VentBendY = 11;
@@ -214,7 +215,8 @@ namespace BreakoutIsle.Editor
             MakeProp("Cell Desk", "desk", new Vector2(3.2f, 8.1f), true);
             MakeProp("Prisoner Bedding", "blanket_roll", new Vector2(3.55f, 6.15f), false);
             MakeProp("Cell Linen Bundle", "laundry_bundle", new Vector2(7.1f, 4.5f), false, Props + "Dressing/");
-            MakeProp("Cell Side Shelf", "desk", new Vector2(7.05f, 5.55f), false);
+            MakeProp("Cell Utility Shelf", "cell_utility_shelf", new Vector2(7.75f, 5.55f), true, Level01Props);
+            AddEnvironmentDressing(floorMap);
 
             var guardDesk = MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true);
             MakeProp("Office Service Laundry Bundle", "laundry_bundle", new Vector2(34.1f, 16.5f), false, Props + "Dressing/");
@@ -331,6 +333,49 @@ namespace BreakoutIsle.Editor
             return go;
         }
 
+        private static void AddEnvironmentDressing(Tilemap floor)
+        {
+            var dressing = new GameObject("Level 01 Environment Dressing").transform;
+            PlaceFurniture("Cell Toilet and Basin", "cell_sanitary_unit", new Vector2(7.85f, 2.65f), new Vector2(1.2f, 0.55f));
+            PlaceFurniture("Dark Route - Pipe Manifold", "service_pipe_manifold", new Vector2(10.65f, 3.15f), new Vector2(1.42f, 0.48f));
+            PlaceFurniture("Utility Alcove - Pipe Manifold", "service_pipe_manifold", new Vector2(22.55f, 6.25f), new Vector2(1.42f, 0.48f));
+            PlaceFurniture("Office Records Cabinet", "records_cabinet", new Vector2(26.25f, 16.45f), new Vector2(0.74f, 0.55f));
+            PlaceFurniture("Office Waiting Bench", "waiting_bench", new Vector2(26.5f, 12.8f), new Vector2(1.59f, 0.65f));
+
+            PlaceClutter("Utility Alcove - Pail", "bucket", new Vector2(21.18f, 6.47f));
+            PlaceClutter("Cell - Cleaning Rag", "rag", new Vector2(7.1f, 3.6f));
+
+            var scuffed = GetTile("floor_scuffed");
+            foreach (var p in new[] { new Vector3Int(7, 2), new Vector3Int(7, 3), new Vector3Int(21, 7),
+                new Vector3Int(24, 11), new Vector3Int(31, 12), new Vector3Int(38, 13), new Vector3Int(41, 13) })
+                floor.SetTile(p, scuffed);
+
+            var drain = GetTile("floor_dark_drain");
+            foreach (var p in new[] { new Vector3Int(12, 4), new Vector3Int(16, 3) })
+                floor.SetTile(p, drain);
+
+            void PlaceFurniture(string name, string spriteName, Vector2 position, Vector2 footprint)
+            {
+                var prop = Place(name, spriteName, position, true, Level01Props);
+                var solid = prop.GetComponent<BoxCollider2D>();
+                solid.size = footprint;
+                solid.offset = new Vector2(0f, footprint.y * 0.5f);
+            }
+
+            void PlaceClutter(string name, string spriteName, Vector2 position)
+            {
+                Place(name, spriteName, position, false, Props + "Dressing/");
+            }
+
+            GameObject Place(string name, string spriteName, Vector2 position, bool solid, string folder)
+            {
+                var prop = MakeProp(name, spriteName, position, solid, folder);
+                prop.transform.SetParent(dressing, true);
+                prop.GetComponent<SpriteRenderer>().sortingOrder = YSortRenderer.SortingOrderForY(position.y, 100);
+                return prop;
+            }
+        }
+
         internal static void PlaceOfficeKeycard(GameObject desk, GameObject key)
         {
             key.transform.position = desk.transform.position + new Vector3(-0.125f, 1.03125f, 0f);
@@ -387,7 +432,8 @@ namespace BreakoutIsle.Editor
             trigger.radius = 0.42f;
         }
 
-        private static void AddHidingSpot(GameObject go, string stableId, Vector2 exitPosition, bool isLocker = true)
+        private static void AddHidingSpot(GameObject go, string stableId, Vector2 exitPosition, bool isLocker = true,
+            float triggerSize = 1f)
         {
             go.layer = LayerMask.NameToLayer("Hiding");
             go.AddComponent<HidingSpot>();
@@ -397,7 +443,7 @@ namespace BreakoutIsle.Editor
                 so.FindProperty("openSprite").objectReferenceValue = SpriteAt(Props + "locker_open.png");
             var trigger = go.AddComponent<BoxCollider2D>();
             trigger.isTrigger = true;
-            trigger.size = new Vector2(1f, 1f);
+            trigger.size = Vector2.one * triggerSize;
             var exit = new GameObject("Safe Hiding Exit");
             exit.transform.SetParent(go.transform.parent, true);
             exit.transform.position = exitPosition;
@@ -510,13 +556,12 @@ namespace BreakoutIsle.Editor
 
         private static void BuildVentCover()
         {
-            var crates = MakeProp("Vent Cover - Crate Stack", "crate_stack", new Vector2(17.05f, 9.22f),
-                true, Root + "/Art/Environment/City/Props/");
-            crates.transform.localScale = new Vector3(0.69f, 0.69f, 1f);
+            var crates = MakeProp("Vent Cover - Crate Stack", "service_crate_stack", new Vector2(17.05f, 9.22f),
+                true, Level01Props);
             var solid = crates.GetComponent<BoxCollider2D>();
-            solid.size = new Vector2(1.67f, 0.78f);
-            solid.offset = new Vector2(0f, 0.4f);
-            AddHidingSpot(crates, "vent-crate-cover", new Vector2(17.05f, 8.62f), isLocker: false);
+            solid.size = new Vector2(1.15f, 0.54f);
+            solid.offset = new Vector2(0f, 0.276f);
+            AddHidingSpot(crates, "vent-crate-cover", new Vector2(17.05f, 8.62f), isLocker: false, triggerSize: 0.69f);
             MakeProp("Vent Cover - Cloth Bundle", "laundry_bundle", new Vector2(15.95f, 9.18f), false, Props + "Dressing/");
             MakeProp("Vent Cover - Rolled Bedding", "blanket_roll", new Vector2(15.53f, 9.36f), false);
         }

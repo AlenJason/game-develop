@@ -128,7 +128,7 @@ namespace BreakoutIsle.QA
             new Go(V(18.4f, 3.2f)),
             WaitForCafeteriaGuard(),
             new Go(V(9.6f, 3.2f), label: "về phía tây nhà ăn"),
-            new Go(V(9.6f, 5.1f), sneak: true, label: "tới hòm vừa lộ ra"),
+            new Go(V(10.5f, 4.75f), sneak: true, label: "đến trước hòm vừa lộ ra"),
             new Interact("yard_gate_key_found", "mở hòm lấy chìa cổng sân"),
             new Mark("after-chest"),
             new Go(V(8.5f, 3.2f), label: "trở lại góc chờ phía nam"),

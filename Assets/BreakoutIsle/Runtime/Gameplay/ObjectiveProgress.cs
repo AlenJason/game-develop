@@ -30,7 +30,7 @@ namespace BreakoutIsle.Gameplay
                 if (_definition.steps == null)
                     return null;
                 foreach (var step in _definition.steps)
-                    if (!_completed.Contains(step.id))
+                    if (!step.optional && !_completed.Contains(step.id))
                         return step;
                 return null;
             }
@@ -43,7 +43,7 @@ namespace BreakoutIsle.Gameplay
             var step = Find(objectiveId);
             if (step == null || _completed.Contains(step.id))
                 return false;
-            if (string.IsNullOrEmpty(step.sequenceGroupId) && !step.canCompleteOutOfOrder && Current != step)
+            if (string.IsNullOrEmpty(step.sequenceGroupId) && !step.optional && !step.canCompleteOutOfOrder && Current != step)
                 return false;
             if (!string.IsNullOrEmpty(step.sequenceGroupId) && !ReferenceEquals(step, NextSequenceStep(step.sequenceGroupId)))
             {
@@ -99,7 +99,7 @@ namespace BreakoutIsle.Gameplay
             var foundIncomplete = false;
             foreach (var step in _definition.steps)
             {
-                if (step.canCompleteOutOfOrder || !string.IsNullOrEmpty(step.sequenceGroupId)) continue;
+                if (step.optional || step.canCompleteOutOfOrder || !string.IsNullOrEmpty(step.sequenceGroupId)) continue;
                 if (!candidate.Contains(step.id)) foundIncomplete = true;
                 else if (foundIncomplete) return false;
             }
@@ -153,7 +153,7 @@ namespace BreakoutIsle.Gameplay
             return groups.Values;
         }
 
-        private ObjectiveStepDefinition Find(string objectiveId)
+        internal ObjectiveStepDefinition Find(string objectiveId)
         {
             if (_definition.steps == null)
                 return null;

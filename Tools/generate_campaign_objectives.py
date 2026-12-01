@@ -13,33 +13,39 @@ GUID_NAMESPACE = UUID("a8713251-8b96-48a6-97b7-e8ea5ca0c837")
 
 
 def step(objective_id, description, *, prerequisite="", requires=(), out_of_order=False,
-         sequence_group="", sequence_index=0, item="", consume=False, reward=""):
+         optional=False, sequence_group="", sequence_index=0, item="", consume=False, reward="",
+         blocked_message="", completed_message=""):
     return {
         "id": objective_id,
         "description": description,
         "prerequisiteId": prerequisite,
         "requiredCompletedObjectiveIds": list(requires),
         "canCompleteOutOfOrder": out_of_order,
+        "optional": optional,
         "sequenceGroupId": sequence_group,
         "sequenceIndex": sequence_index,
         "requiredQuestItemId": item,
         "consumeRequiredItem": consume,
         "rewardQuestItemId": reward,
+        "blockedMessage": blocked_message,
+        "completedMessage": completed_message,
     }
 
 
 LEVELS = [
     ("Level02_Objectives", "prison-02", [
-        step("power_cut", "Cut power in the engineering room"),
-        step("laundry_chest_key_found", "Find the laundry chest key", prerequisite="power_cut", reward="laundry_chest_key"),
-        step("yard_gate_key_found", "Open the chest and take the yard gate key", prerequisite="laundry_chest_key_found", item="laundry_chest_key", consume=True, reward="yard_gate_key"),
+        step("power_cut", "Cut power in the engineering room", completed_message="Khóa hòm ở nhà ăn đã nhả. Tìm chìa hòm trong phòng giặt."),
+        step("laundry_chest_key_found", "Find the laundry chest key", prerequisite="power_cut",
+             reward="laundry_chest_key", blocked_message="Hãy tắt cầu dao chính ở phòng kỹ thuật trước."),
+        step("yard_gate_key_found", "Open the chest and take the yard gate key", prerequisite="laundry_chest_key_found",
+             item="laundry_chest_key", consume=True, reward="yard_gate_key", blocked_message="Cần chìa khóa hòm trong phòng giặt."),
         step("yard_gate_opened", "Open the yard gate", prerequisite="yard_gate_key_found", item="yard_gate_key", consume=True),
     ]),
     ("Level03_Objectives", "prison-03", [
         step("wirecutters_found", "Find the wire cutters", reward="wire_cutters"),
-        step("tower_power_a_off", "Disable the first tower light", out_of_order=True),
-        step("tower_power_b_off", "Disable the second tower light", out_of_order=True),
-        step("fence_cut", "Cut through the fence", requires=("tower_power_a_off", "tower_power_b_off"), item="wire_cutters", consume=True),
+        step("tower_power_a_off", "Optional: disable tower A light", out_of_order=True, optional=True),
+        step("tower_power_b_off", "Optional: disable tower B light", out_of_order=True, optional=True),
+        step("fence_cut", "Cut through the fence", item="wire_cutters", consume=True),
         step("wall_climbed", "Climb out beyond the fence", prerequisite="fence_cut"),
     ]),
     ("Level04_Objectives", "forest-04", [
@@ -131,12 +137,16 @@ def render_asset(name, level_id, steps):
             f"    prerequisiteId: {yaml_quote(item['prerequisiteId'])}",
             "    requiredCompletedObjectiveIds: " + ("[" + ", ".join(item["requiredCompletedObjectiveIds"]) + "]" if item["requiredCompletedObjectiveIds"] else "[]"),
             f"    canCompleteOutOfOrder: {1 if item['canCompleteOutOfOrder'] else 0}",
+            f"    optional: {1 if item['optional'] else 0}",
             f"    sequenceGroupId: {yaml_quote(item['sequenceGroupId'])}",
             f"    sequenceIndex: {item['sequenceIndex']}",
             f"    requiredQuestItemId: {yaml_quote(item['requiredQuestItemId'])}",
             f"    consumeRequiredItem: {1 if item['consumeRequiredItem'] else 0}",
             f"    rewardQuestItemId: {yaml_quote(item['rewardQuestItemId'])}",
         ])
+        for field in ("blockedMessage", "completedMessage"):
+            if item[field]:
+                lines.append(f"    {field}: {yaml_quote(item[field])}")
     return "\n".join(lines) + "\n"
 
 

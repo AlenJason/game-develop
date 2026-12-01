@@ -1,0 +1,42 @@
+{
+  "art_source": "host_image",
+  "tool": "Codex ImageGen",
+  "source": "raw.png",
+  "source_sha256": "d5400b7f7f5af9e2158b44749cf8f8a4ca65877377d20cabe0811d7fdf0fb22f",
+  "prompt": "prompt-used.txt",
+  "style_reference": "../style-reference.png",
+  "pixels_per_unit": 32,
+  "filter": "Point",
+  "sprites": {
+    "camera_cutoff_housing": {
+      "cell": 1,
+      "canvas_px": [
+        64,
+        64
+      ],
+      "visible_px": [
+        41,
+        46
+      ],
+      "pivot": [
+        0.5,
+        0.03125
+      ]
+    },
+    "boiler_connector": {
+      "cell": 2,
+      "canvas_px": [
+        96,
+        32
+      ],
+      "visible_px": [
+        70,
+        22
+      ],
+      "pivot": [
+        0.5,
+        0.0625
+      ]
+    }
+  }
+}

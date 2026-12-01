@@ -133,6 +133,7 @@ namespace BreakoutIsle.Editor
 
             var guards = BuildCafeteriaAndLaundry(session, transition, guardController, out var chestReveal);
             BuildPowerAndCameras(session, player, chestReveal);
+            BuildEnvironmentDressing();
             var chaseRelay = sessionObject.AddComponent<GuardChaseSaveRelay>();
             Set(chaseRelay, "coordinator", coordinator);
             SetArray(chaseRelay, "guards", guards);
@@ -180,11 +181,12 @@ namespace BreakoutIsle.Editor
             Set(chest, "session", session);
             Set(chest, "spriteRenderer", chestRoot.GetComponent<SpriteRenderer>());
             SetArray(chest, "openFrames", LoadPropFrames("chest_"));
-            var recess = MakeLevelProp("Cafeteria Storage Recess", "chest_recess", new Vector2(10.5f, 5.38f));
-            recess.GetComponent<YSortRenderer>().enabled = false;
-            var recessRenderer = recess.GetComponent<SpriteRenderer>();
-            recessRenderer.sortingLayerName = "Ground";
-            recessRenderer.sortingOrder = 24;
+            var recess = MakeLevelProp("Cafeteria Storage Recess", "chest_recess", new Vector2(10.5f, 5.38f),
+                new Vector2(1.8f, 0.78f));
+            // The front lip leaves room to reach the chest without offering a path through its base.
+            recess.GetComponent<BoxCollider2D>().offset = new Vector2(0f, 0.57f);
+            Set(recess.GetComponent<YSortRenderer>(), "orderOffset", -16);
+            recess.GetComponent<SpriteRenderer>().sortingOrder = YSortRenderer.SortingOrderForY(5.38f, 100, -16);
             var lockedChest = MakeProp("Chest Behind Locked Recess", "chest_00", chestRoot.transform.position, false);
             lockedChest.GetComponent<SpriteRenderer>().color = new Color(0.37f, 0.44f, 0.56f);
             var recessLight = MakePracticalLight("Unlocked Recess Indicator", new Vector2(11.14f, 6.48f), 0.49f,
@@ -235,6 +237,33 @@ namespace BreakoutIsle.Editor
             marker.sortingLayerName = "Ground";
             marker.sortingOrder = 28;
             return guards;
+        }
+
+        private static void BuildEnvironmentDressing()
+        {
+            var dressing = new GameObject("Level 02 Room Dressing").transform;
+
+            Place("Cafeteria Serving Counter", "serving_counter", 6.5f, 12.15f, 2.2f, 0.7f);
+            Place("Cafeteria Tray Return", "tray_return", 16.6f, 12.35f, 1.25f, 0.65f);
+
+            Place("Engineering West Boiler", "utility_boiler", 3.65f, 25.35f, 1.25f, 0.8f);
+            Place("Engineering East Boiler", "utility_boiler", 5.55f, 25.35f, 1.25f, 0.8f);
+            Place("Engineering Boiler Connector", "boiler_connector", 4.6f, 27.23f);
+            Place("Engineering Service Bench", "maintenance_bench", 9.55f, 25.65f, 2.05f, 0.75f);
+            Place("Engineering Intake Bench", "maintenance_bench", 3.45f, 18.45f, 2.05f, 0.75f);
+
+            Place("Laundry Folding Table", "folding_table", 29.2f, 3.0f, 2.05f, 0.75f);
+            Place("Laundry Detergent Cabinet", "detergent_cabinet", 34.8f, 8.75f, 1.45f, 0.65f);
+
+            Place("Yard South Supply Pallet", "yard_crate_pallet", 40.05f, 12.05f, 1.85f, 0.7f);
+            Place("Yard North Supply Pallet", "yard_crate_pallet", 46.2f, 16.05f, 1.85f, 0.7f);
+
+            void Place(string name, string sprite, float x, float y, float width = 0f, float depth = 0f)
+            {
+                var prop = MakeLevelProp(name, sprite, new Vector2(x, y), new Vector2(width, depth));
+                prop.transform.SetParent(dressing, true);
+                prop.GetComponent<SpriteRenderer>().sortingOrder = YSortRenderer.SortingOrderForY(y, 100);
+            }
         }
 
         private static void BuildPowerAndCameras(LevelSession session, GameObject player, ChestPowerReveal chestReveal)
@@ -289,7 +318,7 @@ namespace BreakoutIsle.Editor
             cameraTrigger.isTrigger = true;
             cameraTrigger.radius = 0.55f;
             var cameraBreakerVisual = cameraBreaker.AddComponent<PowerSwitchVisual>();
-            Set(cameraBreakerVisual, "spriteRenderer", cameraBreaker.GetComponent<SpriteRenderer>());
+            BuildCameraCutoffHousing(cameraBreaker, cameraBreakerVisual);
             Set(cameraBreakerVisual, "poweredSprite", SpriteAt(PropPath("breaker_00")));
             Set(cameraBreakerVisual, "unpoweredSprite", SpriteAt(PropPath("breaker_03")));
             LevelKit.ConfigurePrisonBreakerFrames(cameraBreakerVisual);
@@ -299,6 +328,25 @@ namespace BreakoutIsle.Editor
             Set(cameraSwitch, "session", session);
             SetArray(cameraSwitch, "linkedConsumers", new MonoBehaviour[] { cameraBreakerVisual, cameraA, cameraB });
             Set(cameraSwitch, "baselinePowered", true);
+        }
+
+        private static void BuildCameraCutoffHousing(GameObject breaker, PowerSwitchVisual visual)
+        {
+            var housing = breaker.GetComponent<SpriteRenderer>();
+            var face = MakeProp("Camera Switch Face", housing.sprite, breaker.transform.position, Vector2.zero);
+            face.transform.SetParent(breaker.transform, false);
+            face.transform.localPosition = new Vector3(-0.16f, 0.65f, 0f);
+            face.transform.localScale = Vector3.one * 0.6f;
+            Set(face.GetComponent<YSortRenderer>(), "orderOffset", 67);
+            var faceRenderer = face.GetComponent<SpriteRenderer>();
+            faceRenderer.sortingOrder = YSortRenderer.SortingOrderForY(face.transform.position.y, 100, 67);
+            Set(visual, "spriteRenderer", faceRenderer);
+
+            housing.sprite = LevelSprite("camera_cutoff_housing");
+            housing.sortingOrder = YSortRenderer.SortingOrderForY(breaker.transform.position.y, 100);
+            var baseCollider = breaker.AddComponent<BoxCollider2D>();
+            baseCollider.size = new Vector2(1.15f, 0.46f);
+            baseCollider.offset = new Vector2(0f, 0.28f);
         }
 
         private static SecurityCamera CreateSecurityCamera(string name, Vector2 position,
@@ -408,13 +456,11 @@ namespace BreakoutIsle.Editor
             var intakeThreshold = GetTile("floor_warning");
             for (var y = 5; y <= 7; y++) floor.SetTile(new Vector3Int(1, y, 0), intakeThreshold);
 
-            var sign = MakeLevelProp("West Intake Sign", "yard_exit_sign", new Vector2(1.55f, 8.2f));
-            var signRenderer = sign.GetComponent<SpriteRenderer>();
-            signRenderer.sortingLayerName = "Props";
-            signRenderer.sortingOrder = -480;
-
-            // Service cart tracks make the route legible without crossing the safe intake lane.
-            LayThreshold("Laundry Cart Track", new Vector2(27.8f, 9.5f), 8);
+            floor.SetTile(new Vector3Int(8, 14, 0), thresholdTile);
+            floor.SetTile(new Vector3Int(12, 14, 0), thresholdTile);
+            var laundryDrain = GetTile("floor_drain");
+            floor.SetTile(new Vector3Int(28, 9, 0), laundryDrain);
+            floor.SetTile(new Vector3Int(31, 9, 0), laundryDrain);
             LayThreshold("Yard Service Track", new Vector2(34.3f, 13.1f), 4, vertical: true);
             LayThreshold("Yard Exit Threshold", new Vector2(42f, 13.5f), 3, vertical: true);
             for (var y = 12; y <= 14; y++) floor.SetTile(new Vector3Int(42, y, 0), GetTile("floor_warning"));

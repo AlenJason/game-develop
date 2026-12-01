@@ -231,43 +231,6 @@ def spotlight_pool():
     save(img, ROOT / "Yard/Props/spotlight_pool.png")
 
 
-def crates():
-    img = Image.new("RGBA", (64, 64), CLEAR)
-    d = ImageDraw.Draw(img)
-    wood = (132, 98, 62)
-    def crate(x0, y0, x1, y1, seed):
-        bevel_rect(img, (x0, y0, x1, y1), wood, seed)
-        r = ramp(wood)
-        d.line([(x0 + 2, y0 + 2), (x1 - 2, y1 - 2)], fill=r[1], width=2)
-        d.line([(x0 + 2, y1 - 2), (x1 - 2, y0 + 2)], fill=r[1], width=2)
-        d.rectangle([x0, y0, x1, y1], outline=r[0])
-    crate(8, 34, 34, 58, 21)
-    crate(32, 38, 56, 60, 22)
-    crate(18, 12, 44, 36, 23)
-    # rope hanging over the wall
-    for y in range(4, 34):
-        img.putpixel((48 + (y // 5) % 2, y), (196, 170, 112, 255))
-    img = outline(img)
-    img = shadow(img, 32, 60, 26, 3)
-    save(img, ROOT / "Yard/Props/climb_crates.png")
-
-
-def workbench():
-    img = Image.new("RGBA", (96, 96), CLEAR)
-    d = ImageDraw.Draw(img)
-    bevel_rect(img, (12, 44, 84, 54), (138, 104, 66), seed=31)
-    for x in (16, 78):
-        bevel_rect(img, (x, 54, x + 4, 76), (100, 74, 48), seed=x)
-    # tools on the bench
-    bevel_rect(img, (22, 38, 40, 43), (120, 126, 130), seed=32)   # vice
-    d.line([(50, 42), (64, 36)], fill=(160, 120, 70, 255), width=2)  # saw handle
-    d.line([(64, 36), (78, 41)], fill=(176, 182, 186, 255), width=3)  # saw blade
-    d.rectangle([26, 60, 70, 62], fill=(84, 62, 40, 255))  # shelf
-    img = outline(img)
-    img = shadow(img, 48, 76, 36, 3)
-    save(img, ROOT / "Yard/Props/workbench.png")
-
-
 # ---------------------------------------------------------------- forest / swamp / station (Map 2)
 def dig_spot():
     for name, marked in (("dig_mound", False), ("dig_marked", True)):
@@ -401,8 +364,6 @@ if __name__ == "__main__":
     chain_fence_frames()
     watchtower()
     spotlight_pool()
-    crates()
-    workbench()
     dig_spot()
     skiff()
     dam_wall()
@@ -421,7 +382,6 @@ MANIFEST = {
     "Yard/Props": {
         "fence_cut_00.png": [0.5, 0.5], "fence_cut_01.png": [0.5, 0.5], "fence_cut_02.png": [0.5, 0.5], "fence_cut_03.png": [0.5, 0.5],
         "fence_tile.png": [0.5, 0.5], "watchtower.png": None, "spotlight_pool.png": [0.5, 0.5],
-        "climb_crates.png": None, "workbench.png": None,
     },
     "Forest/Props": {
         "bridge_gate_00.png": None, "bridge_gate_01.png": None, "bridge_gate_02.png": None, "bridge_gate_03.png": None,

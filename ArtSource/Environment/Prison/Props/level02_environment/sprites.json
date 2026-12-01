@@ -1,0 +1,132 @@
+{
+  "art_source": "host_image",
+  "tool": "Codex ImageGen",
+  "source": "raw.png",
+  "source_sha256": "8aca96c8a7881252f0a62797a6b8c93256a955cbe3a76928166c081b07c3bb28",
+  "prompt": "prompt-used.txt",
+  "pixels_per_unit": 32,
+  "filter": "Point",
+  "sprites": {
+    "serving_counter": {
+      "cell": 1,
+      "canvas_px": [
+        96,
+        64
+      ],
+      "visible_px": [
+        79,
+        52
+      ],
+      "pivot": [
+        0.5,
+        0.03125
+      ]
+    },
+    "tray_return": {
+      "cell": 2,
+      "canvas_px": [
+        64,
+        64
+      ],
+      "visible_px": [
+        43,
+        45
+      ],
+      "pivot": [
+        0.5,
+        0.03125
+      ]
+    },
+    "utility_boiler": {
+      "cell": 3,
+      "canvas_px": [
+        64,
+        96
+      ],
+      "visible_px": [
+        45,
+        67
+      ],
+      "pivot": [
+        0.5,
+        0.020833333333333332
+      ]
+    },
+    "maintenance_bench": {
+      "cell": 4,
+      "canvas_px": [
+        96,
+        64
+      ],
+      "visible_px": [
+        72,
+        46
+      ],
+      "pivot": [
+        0.5,
+        0.03125
+      ]
+    },
+    "folding_table": {
+      "cell": 5,
+      "canvas_px": [
+        96,
+        64
+      ],
+      "visible_px": [
+        73,
+        44
+      ],
+      "pivot": [
+        0.5,
+        0.03125
+      ]
+    },
+    "linen_shelf": {
+      "cell": 6,
+      "canvas_px": [
+        56,
+        53
+      ],
+      "visible_px": [
+        46,
+        50
+      ],
+      "pivot": [
+        0.5,
+        0.06
+      ]
+    },
+    "detergent_cabinet": {
+      "cell": 7,
+      "canvas_px": [
+        64,
+        64
+      ],
+      "visible_px": [
+        51,
+        52
+      ],
+      "pivot": [
+        0.5,
+        0.03125
+      ]
+    },
+    "yard_crate_pallet": {
+      "cell": 8,
+      "canvas_px": [
+        96,
+        64
+      ],
+      "visible_px": [
+        64,
+        40
+      ],
+      "pivot": [
+        0.5,
+        0.03125
+      ]
+    }
+  },
+  "style_reference": "style-reference.png"
+}

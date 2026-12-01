@@ -229,7 +229,70 @@ namespace BreakoutIsle.Tests
                 Assert.That(camera.GetComponentInChildren<SecurityCameraCone>().GetComponent<MeshRenderer>().enabled, Is.False);
                 Assert.That(camera.transform.Find(camera.name + " Status Light").GetComponent<Behaviour>().enabled, Is.False);
             }
-            Assert.That(cutoff.GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("breaker_03"));
+            Assert.That(cutoff.GetComponent<SpriteRenderer>().sprite.name, Is.EqualTo("camera_cutoff_housing"));
+            Assert.That(cutoff.transform.Find("Camera Switch Face").GetComponent<SpriteRenderer>().sprite.name,
+                Is.EqualTo("breaker_03"));
+        }
+
+        [UnityTest]
+        public IEnumerator Level02ExplainsQuestPrerequisitesAndKeepsChestReachable()
+        {
+            SceneManager.LoadScene("Level02_DiningLaundry");
+            yield return null;
+            yield return null;
+
+            var coordinator = Object.FindAnyObjectByType<CheckpointSaveCoordinator>();
+            if (!coordinator.StartNewGame(QaRoutes.InitialCheckpoints[1]))
+                Assert.That(coordinator.ConfirmRestartAndStartNewGame(QaRoutes.InitialCheckpoints[1]), Is.True);
+
+            var player = Object.FindAnyObjectByType<PlayerInteractor>();
+            var motor = player.GetComponent<PlayerMotor>();
+            var session = player.Session;
+            var messages = new List<string>();
+            session.MessageShown += messages.Add;
+            var savedCheckpoint = string.Empty;
+            coordinator.CheckpointSaved += id => savedCheckpoint = id;
+
+            InteractAt(new Vector2(27f, 4.05f));
+            Assert.That(messages, Does.Contain("Hãy tắt cầu dao chính ở phòng kỹ thuật trước."));
+            Assert.That(session.Inventory.HasQuestItem("laundry_chest_key"), Is.False);
+
+            InteractAt(new Vector2(5f, 20.35f));
+            Assert.That(session.Progress.IsCompleted("power_cut"), Is.True);
+            Assert.That(messages, Does.Contain("Khóa hòm ở nhà ăn đã nhả. Tìm chìa hòm trong phòng giặt."));
+
+            var recess = GameObject.Find("Cafeteria Storage Recess").GetComponent<BoxCollider2D>();
+            Assert.That(recess.isTrigger, Is.False);
+            Assert.That(recess.OverlapPoint(new Vector2(10.5f, 5.9f)), Is.True);
+            InteractAt(new Vector2(10.5f, 4.55f));
+            Assert.That(messages, Does.Contain("Cần chìa khóa hòm trong phòng giặt."));
+            Assert.That(session.Progress.IsCompleted("yard_gate_key_found"), Is.False);
+
+            InteractAt(new Vector2(27f, 4.05f));
+            InteractAt(new Vector2(10.5f, 4.55f));
+            Assert.That(session.Inventory.HasQuestItem("yard_gate_key"), Is.True);
+            Assert.That(Object.FindAnyObjectByType<AnimatedQuestChest>().IsOpened, Is.True);
+
+            yield return null;
+            Assert.That(savedCheckpoint, Is.EqualTo("after-chest"));
+            Assert.That(coordinator.RetryFromCheckpoint(), Is.True);
+            Assert.That(Vector2.Distance(player.transform.position, new Vector2(17.2f, 3.4f)), Is.LessThan(0.2f));
+            Assert.That(session.Inventory.HasQuestItem("yard_gate_key"), Is.True);
+            Assert.That(Object.FindAnyObjectByType<AnimatedQuestChest>().IsOpened, Is.True);
+            var stealth = player.GetComponent<PlayerStealthState>();
+            var until = Time.time + 7f;
+            while (Time.time < until)
+            {
+                Assert.That(stealth.IsCaptured, Is.False, "The after-chest checkpoint should be safe while the guard patrols.");
+                yield return null;
+            }
+
+            void InteractAt(Vector2 position)
+            {
+                motor.RestoreAt(position);
+                Physics2D.SyncTransforms();
+                player.TryInteract();
+            }
         }
 
         private static IEnumerator RunLevel(int index, bool ghost, List<QaAutopilot.Step> routeOverride = null)

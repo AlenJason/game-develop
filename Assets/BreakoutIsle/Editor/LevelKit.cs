@@ -68,7 +68,7 @@ namespace BreakoutIsle.Editor
             Floor = MakeTilemap(grid, "Floor", "World", "Ground", -100, false);
             Decor = MakeTilemap(grid, "Ground Detail", "World", "Ground", -90, false);
             Water = MakeTilemap(grid, "Deep Water", "World", "Ground", -95, true);
-            Walls = MakeTilemap(grid, "Walls and sight blockers", "Vision", "Actors", -500, true);
+            Walls = MakeTilemap(grid, "Walls and sight blockers", "Vision", "Props", -500, true);
             _backgroundColor = background;
         }
 
