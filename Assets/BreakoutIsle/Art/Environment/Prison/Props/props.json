@@ -37,6 +37,13 @@
       ]
     },
     {
+      "id": "office_keycard",
+      "file": "office_keycard.png",
+      "size": [22, 16],
+      "pixelsPerUnit": 32,
+      "pivot": [0.5, 0.5]
+    },
+    {
       "id": "locker_closed",
       "file": "locker_closed.png",
       "size": [

@@ -87,6 +87,49 @@ namespace BreakoutIsle.Tests
         public IEnumerator Stealth_Level07_BackDoor() => RunLevel(7, ghost: false, QaRoutes.Level07BackDoor());
 
         [UnityTest]
+        public IEnumerator Level01OfficeKeycardDisappearsWhenCollected()
+        {
+            SceneManager.LoadScene("Level01_Prison");
+            yield return null;
+            yield return null;
+
+            QaGhostMode.Apply();
+            Object.FindAnyObjectByType<ObjectiveCheckpointRelay>().enabled = false;
+
+            var player = Object.FindAnyObjectByType<PlayerInteractor>();
+            var session = player.Session;
+            Assert.That(session.Progress.TryRestoreCompleted(new[] { "find-spoon", "open-vent" }), Is.True);
+
+            var pickup = GameObject.Find("Office Keycard").GetComponent<QuestPickup>();
+            var artwork = pickup.GetComponentInChildren<SpriteRenderer>();
+            var collider = pickup.GetComponent<Collider2D>();
+            Assert.That(artwork.enabled, Is.True);
+            Assert.That(artwork.sprite.name, Is.EqualTo("office_keycard"));
+            Assert.That(artwork.sprite.rect.size, Is.EqualTo(new Vector2(22f, 16f)));
+
+            player.GetComponent<PlayerMotor>().RestoreAt(new Vector2(29.2f, 15.4f));
+            Physics2D.SyncTransforms();
+            player.TryInteract();
+
+            Assert.That(session.Inventory.HasQuestItem("keycard"), Is.True);
+            Assert.That(session.Progress.IsCompleted("find-keycard"), Is.True);
+            Assert.That(collider.enabled, Is.False);
+
+            var action = player.GetComponent<PlayerActionAnimator>();
+            Assert.That(action.CurrentAction, Is.EqualTo("interact"));
+            Assert.That(action.TryGetActionDuration("interact", out var duration), Is.True);
+            yield return new WaitForSeconds(duration);
+            Assert.That(artwork.enabled, Is.False, "The card sprite must disappear after the pickup animation.");
+
+            var collectedState = pickup.CaptureWorldState();
+            pickup.RestoreWorldState(pickup.CaptureBaselineWorldState());
+            Assert.That(artwork.enabled, Is.True);
+            pickup.RestoreWorldState(collectedState);
+            Assert.That(artwork.enabled, Is.False, "Restoring a collected card must not redraw it.");
+            Assert.That(collider.enabled, Is.False);
+        }
+
+        [UnityTest]
         public IEnumerator Level02LaundryPatrolsStayClearOfEachOther()
         {
             SceneManager.LoadScene("Level02_DiningLaundry");

@@ -216,11 +216,11 @@ namespace BreakoutIsle.Editor
             MakeProp("Cell Linen Bundle", "laundry_bundle", new Vector2(7.1f, 4.5f), false, Props + "Dressing/");
             MakeProp("Cell Side Shelf", "desk", new Vector2(7.05f, 5.55f), false);
 
-            MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true);
+            var guardDesk = MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true);
             MakeProp("Office Service Laundry Bundle", "laundry_bundle", new Vector2(34.1f, 16.5f), false, Props + "Dressing/");
-            var keyIcon = SpriteAt("Assets/BreakoutIsle/Art/UI/Icons/keycard.png");
-            var key = MakeIconObject("Office Keycard", keyIcon, new Vector2(29.85f, 16.15f));
+            var key = new GameObject("Office Keycard");
             AddPickup(key, "office-keycard", "keycard", "find-keycard", "Lấy thẻ từ");
+            PlaceOfficeKeycard(guardDesk, key);
             var officeLocker = MakeProp("Office Locker", "locker_closed", new Vector2(32f, 16.2f), true);
             AddHidingSpot(officeLocker, "office-locker", new Vector2(32f, 15.3f));
             MakeExitGate(session);
@@ -331,17 +331,31 @@ namespace BreakoutIsle.Editor
             return go;
         }
 
-        private static GameObject MakeIconObject(string name, Sprite sprite, Vector2 position)
+        internal static void PlaceOfficeKeycard(GameObject desk, GameObject key)
         {
-            var go = new GameObject(name);
-            go.transform.position = position;
-            go.layer = LayerMask.NameToLayer("Interactable");
-            var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = sprite;
-            renderer.sortingLayerName = "Actors";
-            go.AddComponent<YSortRenderer>();
-            go.AddComponent<CircleCollider2D>().radius = 0.35f;
-            return go;
+            key.transform.position = desk.transform.position + new Vector3(-0.125f, 1.03125f, 0f);
+            var visual = new GameObject("Keycard Artwork");
+            visual.transform.SetParent(key.transform, false);
+
+            var deskRenderer = desk.GetComponent<SpriteRenderer>();
+            var renderer = visual.AddComponent<SpriteRenderer>();
+            renderer.sprite = SpriteAt(Props + "office_keycard.png");
+            renderer.sharedMaterial = deskRenderer.sharedMaterial;
+            renderer.sortingLayerID = deskRenderer.sortingLayerID;
+            renderer.sortingOrder = deskRenderer.sortingOrder + 1;
+
+            // Sort the artwork just above the desk, whose pivot sits at floor level.
+            const int precision = 100;
+            var sorting = new SerializedObject(visual.AddComponent<YSortRenderer>());
+            sorting.FindProperty("precision").intValue = precision;
+            sorting.FindProperty("orderOffset").intValue =
+                YSortRenderer.SortingOrderForY(desk.transform.position.y, precision, 1) -
+                YSortRenderer.SortingOrderForY(key.transform.position.y, precision);
+            sorting.ApplyModifiedPropertiesWithoutUndo();
+
+            var pickup = new SerializedObject(key.GetComponent<QuestPickup>());
+            pickup.FindProperty("spriteRenderer").objectReferenceValue = renderer;
+            pickup.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void AddPickup(GameObject go, string stableId, string item, string objective, string prompt,
