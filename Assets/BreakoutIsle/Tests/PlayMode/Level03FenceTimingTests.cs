@@ -12,6 +12,34 @@ namespace BreakoutIsle.Tests
     public sealed class Level03FenceTimingTests
     {
         [UnityTest]
+        public IEnumerator WallBreakersAreReachableFromTheFloorAndControlTheirOwnSearchlights()
+        {
+            yield return LoadLevel();
+            var (player, _, lights) = ResolveScene();
+            var breakers = Object.FindObjectsByType<PowerSwitchInteractable>().OrderBy(breaker => breaker.StableId).ToArray();
+            Assert.That(breakers.Select(breaker => breaker.StableId), Is.EqualTo(new[] { "tower-a-breaker", "tower-b-breaker" }));
+
+            for (var i = 0; i < breakers.Length; i++)
+            {
+                var breaker = breakers[i];
+                var cabinet = breaker.GetComponentInChildren<SpriteRenderer>();
+                Assert.That(cabinet.bounds.center.y, Is.GreaterThan(14f));
+                Assert.That(cabinet.sprite.name, Is.EqualTo("breaker_00"));
+                player.GetComponent<PlayerMotor>().RestoreAt((Vector2)breaker.transform.position + Vector2.down * 0.9f);
+                Physics2D.SyncTransforms();
+                yield return null;
+                Assert.That(player.Current, Is.SameAs(breaker));
+                player.TryInteract();
+
+                var letter = i == 0 ? "A" : "B";
+                Assert.That(lights.Single(light => light.name == $"Tower {letter} Searchlight").IsPowered, Is.False);
+                Assert.That(lights.Count(light => light.IsPowered), Is.EqualTo(1 - i));
+                yield return new WaitForSeconds(0.35f);
+                Assert.That(cabinet.sprite.name, Is.EqualTo("breaker_03"));
+            }
+        }
+
+        [UnityTest]
         public IEnumerator BothPoweredSearchlightsBlockStartingTheCutWhenEitherCoversRook()
         {
             yield return LoadLevel();

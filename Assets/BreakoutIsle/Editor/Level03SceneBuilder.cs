@@ -77,16 +77,14 @@ namespace BreakoutIsle.Editor
             // Watchtowers + sweeping searchlights.
             var spotA = Spotlight(kit, "Tower A", new Vector2(15f, 12.2f), new[] { new Vector2(16f, 10f), new Vector2(23f, 11f), new Vector2(25f, 4.5f), new Vector2(15f, 5f) }, 2.1f);
             var spotB = Spotlight(kit, "Tower B", new Vector2(36f, 12.2f), new[] { new Vector2(26f, 11f), new Vector2(40f, 3f), new Vector2(41f, 11f), new Vector2(30f, 4f) }, 2.4f);
-            kit.PowerSwitch("Tower A Breaker", LevelKit.EarlyPrisonBreakerTheme, "breaker_00", "breaker_03", new Vector2(46f, 12.6f), "tower-a-breaker",
+            var breakerA = kit.PowerSwitch("Tower A Breaker", LevelKit.EarlyPrisonBreakerTheme, "breaker_00", "breaker_03", BreakerContact(TowerABreakerX), "tower-a-breaker",
                 "tower_power_a_off", "Gạt cần tắt đèn pha A", spotA);
-            kit.PowerSwitch("Tower B Breaker", LevelKit.EarlyPrisonBreakerTheme, "breaker_00", "breaker_03", new Vector2(2.8f, 12.6f), "tower-b-breaker",
+            var breakerB = kit.PowerSwitch("Tower B Breaker", LevelKit.EarlyPrisonBreakerTheme, "breaker_00", "breaker_03", BreakerContact(TowerBBreakerX), "tower-b-breaker",
                 "tower_power_b_off", "Gạt cần tắt đèn pha B", spotB);
-            var towerAColor = new Color32(243, 195, 101, 255);
-            var towerBColor = new Color32(119, 207, 216, 255);
-            InstallPlaque("Breaker A plaque", "A", new Vector2(46.72f, 13.45f), towerAColor);
-            InstallPlaque("Breaker B plaque", "B", new Vector2(3.50f, 13.45f), towerBColor);
-            InstallPlaque("Watchtower A plaque", "A", new Vector2(14.50f, 14.74f), towerAColor);
-            InstallPlaque("Watchtower B plaque", "B", new Vector2(35.50f, 14.74f), towerBColor);
+            MountYardBreaker(breakerA, InstallPlaque("Breaker A plaque", "A", Vector2.zero, TowerAColor), TowerABreakerX);
+            MountYardBreaker(breakerB, InstallPlaque("Breaker B plaque", "B", Vector2.zero, TowerBColor), TowerBBreakerX);
+            InstallPlaque("Watchtower A plaque", "A", new Vector2(14.50f, 14.74f), TowerAColor);
+            InstallPlaque("Watchtower B plaque", "B", new Vector2(35.50f, 14.74f), TowerBColor);
             kit.LowProp("Generator unit", "Yard", "generator_unit", new Vector2(47.68f, 11.19f), new Vector2(1.58f, 0.50f), new Vector2(0f, 0.31f));
             kit.Prop("Shed Service Supplies", "Yard", "service_pallet", new Vector2(47.8f, 8.1f), false);
             kit.Prop("Shed Linen Bundle", "Prison", "Dressing/laundry_bundle", new Vector2(44.9f, 12.65f), false);
@@ -275,7 +273,38 @@ namespace BreakoutIsle.Editor
             stub.AddComponent<BoxCollider2D>().size = new Vector2(0.5f, 1f);
         }
 
-        private static void InstallPlaque(string name, string letter, Vector2 position, Color color)
+        internal const float TowerABreakerX = 46.5f;
+        internal const float TowerBBreakerX = 3f;
+        private static readonly Color32 TowerAColor = new Color32(243, 195, 101, 255);
+        private static readonly Color32 TowerBColor = new Color32(119, 207, 216, 255);
+
+        private static Vector2 BreakerContact(float x) => new Vector2(x, 13.25f);
+
+        internal static void MountYardBreaker(PowerSwitchInteractable breaker, TextMesh plaque, float x)
+        {
+            // The interaction ray ends on the floor below the wall's collision cell.
+            breaker.transform.position = BreakerContact(x);
+            var floorSprite = breaker.GetComponent<SpriteRenderer>();
+            var cabinet = new GameObject("Wall-mounted cabinet", typeof(SpriteRenderer)) { layer = breaker.gameObject.layer };
+            cabinet.transform.SetParent(breaker.transform, false);
+            cabinet.transform.localScale = Vector3.one * 0.5f;
+            // All four 32 PPU frames share an off-center silhouette on their 64px canvases.
+            const float faceCenter = 14f + 1f / 32f;
+            cabinet.transform.position = new Vector2(x - 8.5f / 64f, faceCenter + 4.5f / 64f);
+            var wallSprite = cabinet.GetComponent<SpriteRenderer>();
+            EditorUtility.CopySerialized(floorSprite, wallSprite);
+            wallSprite.sortingOrder = YSortRenderer.SortingOrderForY(14f - 9f / 32f, 100, 101);
+            LevelKit.Set(breaker.GetComponent<PowerSwitchVisual>(), "spriteRenderer", wallSprite);
+            Object.DestroyImmediate(breaker.GetComponent<YSortRenderer>());
+            Object.DestroyImmediate(floorSprite);
+
+            plaque.transform.SetParent(breaker.transform, false);
+            plaque.transform.position = new Vector2(x + 0.48f, faceCenter);
+            plaque.characterSize = 0.14f;
+            plaque.GetComponent<MeshRenderer>().sortingOrder = wallSprite.sortingOrder + 1;
+        }
+
+        private static TextMesh InstallPlaque(string name, string letter, Vector2 position, Color color)
         {
             var plaque = new GameObject(name);
             plaque.transform.position = position;
@@ -291,6 +320,7 @@ namespace BreakoutIsle.Editor
             renderer.sharedMaterial = label.font.material;
             renderer.sortingLayerName = "Actors";
             renderer.sortingOrder = 220;
+            return label;
         }
 
         private static SweepingSpotlight Spotlight(LevelKit kit, string name, Vector2 towerFeet, Vector2[] sweep, float speed)
