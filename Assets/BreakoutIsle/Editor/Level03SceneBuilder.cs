@@ -50,6 +50,7 @@ namespace BreakoutIsle.Editor
             BuildRearServiceEntry(kit.Walls, kit.Floor, fence);
             kit.Walls.RefreshAllTiles();
 
+            var arrival = PrisonYardPassage.Handoff(PrisonYardPassage.YardGate);
             kit.Begin("Level03_Objectives", "CampaignLevel03", new[]
             {
                 "Lấy kìm cắt ở xưởng mộc",
@@ -57,8 +58,8 @@ namespace BreakoutIsle.Editor
                 "Tắt đèn pha B ở xưởng mộc (tùy chọn)",
                 "Cắt hàng rào lưới",
                 "Trèo tường ra bìa rừng"
-            }, new Vector2(11.5f, -1.5f), "prison-03-start");
-            kit.Player.GetComponent<PlayerMotor>().ConfigureInitialSpawnFacing(new Vector2(11.5f, -1.5f), Vector2.right);
+            }, arrival, "prison-03-start");
+            kit.Player.GetComponent<PlayerMotor>().ConfigureInitialSpawnFacing(arrival, Vector2.right);
             kit.Ambience("ambience.prison");
 
             // Workshop: wire cutters on the workbench, tower B breaker in the back.
@@ -164,7 +165,8 @@ namespace BreakoutIsle.Editor
                 new LevelMapMarker("Exit marker", new Vector2(38f, 20.06f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
             });
             Level03YardGround.Apply(kit.Floor, kit.Walls, kit.Decor, fence);
-            PrisonWallVisuals.Build(kit.Walls, RearServiceFenceArt);
+            PrisonYardPassage.ApplyArt(kit.Floor, kit.Walls, kit.Decor, PrisonYardPassage.YardGate);
+            PrisonWallVisuals.Build(kit.Walls, PrisonYardPassage.FenceArt(PrisonYardPassage.YardGate));
             kit.Finish(layout, "workshop wire cutters, two searchlight towers with breakers, guard pairs, fence cut and wall climb.");
         }
 
@@ -182,7 +184,7 @@ namespace BreakoutIsle.Editor
             // Ground detail stays below actors and the moving searchlight pools.
             PlaceGroundDetails(kit, parent, "storm_drain", -75, new[]
             {
-                (10.6f, -2.45f, 0.82f), (17.6f, 2.8f, 1f), (23.8f, 11.8f, 1f),
+                (17.6f, 2.8f, 1f), (23.8f, 11.8f, 1f),
                 (35.0f, 2.8f, 1f), (41.8f, 9.0f, 0.92f), (46.0f, 9.9f, 0.68f)
             });
             PlaceGroundDetails(kit, parent, "verge_scrub", -70, new[]
@@ -222,20 +224,6 @@ namespace BreakoutIsle.Editor
             fence.ConfigureTimedCut(new[] { spotA, spotB }, 2.5f);
         }
 
-        private const int RearFenceStartX = 8;
-        private const int RearFenceEndX = 11;
-        internal static readonly (Vector3Int GateJoint, Vector3Int End) RearServiceFenceArt =
-            (new Vector3Int(9, 0, 0), new Vector3Int(RearFenceEndX, 0, 0));
-
-        internal static void InstallRearServiceFence(Tilemap walls, Tile fence)
-        {
-            // A short return at the west end joins the single fence run to the masonry.
-            for (var x = RearFenceStartX; x <= RearFenceEndX; x++)
-                walls.SetTile(new Vector3Int(x, 0, 0), fence);
-            walls.SetTile(new Vector3Int(RearFenceStartX, 1, 0), fence);
-            walls.SetTile(new Vector3Int(7, 1, 0), fence);
-        }
-
         private static void BuildRearServiceEntry(Tilemap walls, Tilemap floor, Tile fence)
         {
             // The west mouth is the approach from the previous level. The rear gate closes the lane beyond it.
@@ -245,7 +233,10 @@ namespace BreakoutIsle.Editor
                 walls.SetTile(new Vector3Int(16, y, 0), fence);
             }
             for (var x = 8; x <= 16; x++) walls.SetTile(new Vector3Int(x, -4, 0), fence);
-            InstallRearServiceFence(walls, fence);
+            PrisonYardPassage.InstallNorthFence(walls, fence, PrisonYardPassage.YardGate);
+            walls.SetTile(new Vector3Int(7, 1), fence);
+            for (var x = 9; x <= 12; x++) walls.SetTile(new Vector3Int(x, 1), null);
+            walls.SetTile(new Vector3Int(12, 0), null);
             walls.SetTile(new Vector3Int(16, 0, 0), fence);
             walls.SetTile(new Vector3Int(16, 1, 0), fence);
 
@@ -255,7 +246,7 @@ namespace BreakoutIsle.Editor
 
             var gate = new GameObject("Rear Yard Gate - Service Lane", typeof(SpriteRenderer), typeof(BoxCollider2D));
             gate.layer = LayerMask.NameToLayer("Vision");
-            gate.transform.position = new Vector2(9.5f, -1.5f);
+            gate.transform.position = PrisonYardPassage.GateCenter(PrisonYardPassage.YardGate);
             var sprite = gate.GetComponent<SpriteRenderer>();
             sprite.sprite = LevelKit.SpriteAt(LevelKit.PropPath("Prison", "Level02/yard_gate_00"));
             sprite.sortingLayerName = "Props";

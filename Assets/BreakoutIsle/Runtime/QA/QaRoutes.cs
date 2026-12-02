@@ -144,7 +144,7 @@ namespace BreakoutIsle.QA
             new Go(V(36.6f, 13.5f), label: "đứng trước cổng"),
             new WaitClear(V(40f, 14f), 2.5f, label: "chờ lính gác sân quay đi"),
             new Interact("yard_gate_opened", "mở cổng sân tù"),
-            new Go(V(42.5f, 13.5f), label: "ra sân tù")
+            new Go(V(39.5f, 13.5f), label: "ra sân tù")
         };
 
         public static List<Step> Level03() => new List<Step>

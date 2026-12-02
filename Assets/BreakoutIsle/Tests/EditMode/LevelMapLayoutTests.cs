@@ -36,7 +36,7 @@ namespace BreakoutIsle.Tests
         [Test]
         public void Level02LayoutUsesItsAuthoredBoundsRegionsAndExitMarker()
         {
-            var yardTrigger = new Vector2(42.5f, 13.5f);
+            var yardTrigger = new Vector2(39.5f, 13.5f);
             var layout = BreakoutUiBuilder.CreateLevel02MapLayout(yardTrigger);
 
             Assert.That(layout.levelTitle, Is.EqualTo("NHÀ TÙ · MÀN 02/10"));
@@ -52,7 +52,7 @@ namespace BreakoutIsle.Tests
             Assert.That(layout.markers[0].worldPosition, Is.EqualTo(yardTrigger),
                 "The RA marker must identify the actual Level 03 transition trigger.");
             Assert.That(BreakoutUiBuilder.NormalizeMapPosition(layout.worldBounds, layout.markers[0].worldPosition).x,
-                Is.EqualTo(40.5f / 42f).Within(0.0001f));
+                Is.EqualTo(37.5f / 42f).Within(0.0001f));
         }
 
         [Test]

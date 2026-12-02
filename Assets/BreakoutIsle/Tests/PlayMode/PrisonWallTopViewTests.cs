@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Linq;
+using BreakoutIsle.Gameplay;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -11,20 +12,45 @@ namespace BreakoutIsle.Tests
     public sealed class PrisonWallTopViewTests
     {
         [UnityTest]
-        public IEnumerator LaundryYardFenceUsesSlimSidesAndConnectedCorners()
+        public IEnumerator LaundryExitAndYardArrivalShareTheServicePassage()
         {
             yield return SceneManager.LoadSceneAsync("Level02_DiningLaundry");
             yield return null;
 
-            var fence = GameObject.Find("Fence tiles").GetComponent<Tilemap>();
-            Assert.That(fence.GetSprite(new Vector3Int(48, 15))?.name, Is.EqualTo("mesh_5"));
-            var horizontal = fence.GetSprite(new Vector3Int(46, 18));
-            Assert.That(horizontal?.name, Is.EqualTo("mesh_a"));
-            Assert.That(horizontal.rect.height, Is.EqualTo(39));
-            Assert.That(horizontal.pivot.y, Is.EqualTo(23).Within(.01f));
-            Assert.That(fence.GetSprite(new Vector3Int(43, 18))?.name, Is.EqualTo("mesh_6"));
-            Assert.That(fence.GetSprite(new Vector3Int(48, 18))?.name, Is.EqualTo("mesh_c"));
-            Assert.That(fence.GetComponent<TilemapCollider2D>(), Is.Null);
+            var laundryGate = GameObject.Find("Yard Gate - Key Required").transform.position;
+            var exit = Object.FindAnyObjectByType<CampaignExitTrigger>().transform.position;
+            var drainOffset = GameObject.Find("Service Passage Drain").transform.position - laundryGate;
+            var fenceRun = Sprites("Fence tiles", new Vector3Int(37, 15), 3);
+            var floor = Sprites("Floor", new Vector3Int(37, 13), 5);
+            var warnings = Sprites("Ground Detail", new Vector3Int(36, 13), 5);
+            Assert.That(fenceRun, Is.EqualTo(new[] { "mesh_gate_joint", "mesh_a", "mesh_service_end" }));
+            Assert.That(floor, Is.All.Not.Null);
+            Assert.That(warnings.Count(sprite => sprite == "yard_hazard_paint"), Is.EqualTo(2));
+
+            var session = Object.FindAnyObjectByType<LevelSession>();
+            Assert.That(session.Progress.TryRestoreCompleted(session.Objectives.steps.Select(step => step.id).ToArray()), Is.True);
+            Object.FindAnyObjectByType<PlayerMotor>().RestoreAt(exit);
+            var deadline = Time.realtimeSinceStartup + 10f;
+            while (SceneManager.GetActiveScene().name == "Level02_DiningLaundry" && Time.realtimeSinceStartup < deadline)
+                yield return null;
+            Assert.That(SceneManager.GetActiveScene().name, Is.EqualTo("Level03_PrisonYard"));
+            yield return null;
+
+            var yardGate = GameObject.Find("Rear Yard Gate - Service Lane").transform.position;
+            var arrival = GameObject.Find("Safe Spawn - prison-03-start").transform.position;
+            Assert.That(arrival - yardGate, Is.EqualTo(exit - laundryGate));
+            Assert.That(Vector3.Distance(Object.FindAnyObjectByType<PlayerMotor>().transform.position, arrival), Is.LessThan(.1f));
+            Assert.That(Vector3.Distance(GameObject.Find("Service Passage Drain").transform.position - yardGate,
+                drainOffset), Is.LessThan(.001f));
+            Assert.That(Sprites("Fence tiles", new Vector3Int(9, 0), 3), Is.EqualTo(fenceRun));
+            Assert.That(Sprites("Floor", new Vector3Int(9, -2), 5), Is.EqualTo(floor));
+            Assert.That(Sprites("Ground Detail", new Vector3Int(8, -2), 5), Is.EqualTo(warnings));
+        }
+
+        private static string[] Sprites(string layer, Vector3Int first, int count)
+        {
+            var map = GameObject.Find(layer).GetComponent<Tilemap>();
+            return Enumerable.Range(0, count).Select(index => map.GetSprite(first + Vector3Int.right * index)?.name).ToArray();
         }
 
         [UnityTest]

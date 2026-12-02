@@ -17,8 +17,8 @@ namespace BreakoutIsle.Editor
         private const string ObjectivePath = Root + "/Data/Level02_Objectives.asset";
         private const string CampaignPath = Root + "/Data/CampaignLevel02.asset";
         private const string LevelProps = Root + "/Art/Environment/Prison/Props/Level02/";
-        private static readonly Vector2 YardGatePosition = new Vector2(37.5f, 13.5f);
-        private static readonly Vector2 YardExitPosition = new Vector2(42.5f, 13.5f);
+        private static readonly Vector2 YardGatePosition = PrisonYardPassage.GateCenter(PrisonYardPassage.LaundryGate);
+        private static readonly Vector2 YardExitPosition = PrisonYardPassage.Handoff(PrisonYardPassage.LaundryGate);
         private static readonly Vector2 IntakeSpawnPosition = new Vector2(4.5f, 6f);
         private static readonly Vector3Int[] Cardinal = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
 
@@ -65,6 +65,8 @@ namespace BreakoutIsle.Editor
                     wallMap.SetTile(neighbour, neighbour.x >= 38 ? yardFence : wall);
             }
             PrisonMapEdges.Apply(wallMap, walkable.Contains, wall);
+            var passageFloor = AssetDatabase.LoadAssetAtPath<Tile>(Root + "/Tiles/City/concrete.asset");
+            PrisonYardPassage.LayLaundryApproach(floorMap, wallMap, passageFloor, yardFence, wall);
             floorMap.RefreshAllTiles();
             wallMap.RefreshAllTiles();
             EditorUtility.SetDirty(floorMap);
@@ -146,7 +148,9 @@ namespace BreakoutIsle.Editor
             BreakoutUiBuilder.BuildLevelHud(player, session, coordinator,
                 BreakoutUiBuilder.CreateLevel02MapLayout(YardExitPosition));
             PrisonGround.ApplyIndoor(floorMap, wallMap, 2);
-            PrisonWallVisuals.Build(wallMap);
+            PrisonYardPassage.ApplyArt(floorMap, wallMap, gridObject.transform.Find("Ground Detail").GetComponent<Tilemap>(),
+                PrisonYardPassage.LaundryGate);
+            PrisonWallVisuals.Build(wallMap, PrisonYardPassage.FenceArt(PrisonYardPassage.LaundryGate));
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
@@ -170,7 +174,6 @@ namespace BreakoutIsle.Editor
             MakeLevelProp("Laundry Washer East", "washer", new Vector2(30.4f, 12.3f), new Vector2(1.1f, 0.6f));
             LayThreshold("Engineering Hall Threshold", new Vector2(10.5f, 15.5f), 5);
             LayThreshold("Laundry Threshold", new Vector2(22.25f, 8f), 4, vertical: true);
-            LayThreshold("Yard Gate Track", YardGatePosition, 3, vertical: true);
 
             var chestRoot = MakeProp("Power Revealed Chest", "chest_00", new Vector2(10.5f, 5.5f), false);
             var chestCollider = chestRoot.AddComponent<CircleCollider2D>();
@@ -256,9 +259,6 @@ namespace BreakoutIsle.Editor
 
             Place("Laundry Folding Table", "folding_table", 29.2f, 3.0f, 2.05f, 0.75f);
             Place("Laundry Detergent Cabinet", "detergent_cabinet", 34.8f, 8.75f, 1.45f, 0.65f);
-
-            Place("Yard South Supply Pallet", "yard_crate_pallet", 40.05f, 12.05f, 1.85f, 0.7f);
-            Place("Yard North Supply Pallet", "yard_crate_pallet", 46.2f, 16.05f, 1.85f, 0.7f);
 
             void Place(string name, string sprite, float x, float y, float width = 0f, float depth = 0f)
             {
@@ -415,8 +415,6 @@ namespace BreakoutIsle.Editor
             // A three-tile opening in the dividing wall matches the sliding gate.
             AddRoom(36, 12, 37, 14);
             AddRoom(38, 12, 43, 14);
-            // Beyond the transition line the lane opens into the next yard.
-            AddRoom(44, 10, 47, 17);
             var concrete = AssetDatabase.LoadAssetAtPath<Tile>(Root + "/Tiles/City/concrete.asset");
             var wornConcrete = AssetDatabase.LoadAssetAtPath<Tile>(Root + "/Tiles/City/concrete_cracked.asset");
             foreach (var cell in cells)
@@ -467,10 +465,6 @@ namespace BreakoutIsle.Editor
             floor.SetTile(new Vector3Int(28, 9, 0), laundryDrain);
             floor.SetTile(new Vector3Int(31, 9, 0), laundryDrain);
             LayThreshold("Yard Service Track", new Vector2(34.3f, 13.1f), 4, vertical: true);
-            LayThreshold("Yard Exit Threshold", new Vector2(42f, 13.5f), 3, vertical: true);
-            for (var y = 12; y <= 14; y++) floor.SetTile(new Vector3Int(42, y, 0), GetTile("floor_warning"));
-            var destinationSign = MakeLevelProp("Yard Transition Sign", "yard_exit_sign", new Vector2(42f, 15.4f));
-            destinationSign.GetComponent<SpriteRenderer>().sortingLayerName = "Props";
 
             var linenBundle = SpriteAt(Root + "/Art/Environment/Prison/Props/Dressing/laundry_bundle.png");
             MakeProp("Laundry Bundle West", linenBundle, new Vector2(23.1f, 11.3f), Vector2.zero);
@@ -600,6 +594,9 @@ namespace BreakoutIsle.Editor
             };
             var go = MakeProp(name, frames[0], position, new Vector2(0.78f, 4.35f));
             var renderer = go.GetComponent<SpriteRenderer>();
+            go.GetComponent<YSortRenderer>().enabled = false;
+            renderer.sortingLayerName = "Props";
+            renderer.sortingOrder = -490;
             var collider = go.GetComponent<BoxCollider2D>();
             collider.offset = Vector2.zero;
             var gate = go.AddComponent<GateInteractable>();
