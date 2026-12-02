@@ -151,6 +151,7 @@ namespace BreakoutIsle.Editor
             PrisonYardPassage.ApplyArt(floorMap, wallMap, gridObject.transform.Find("Ground Detail").GetComponent<Tilemap>(),
                 PrisonYardPassage.LaundryGate);
             PrisonWallVisuals.Build(wallMap, PrisonYardPassage.FenceArt(PrisonYardPassage.LaundryGate));
+            PrisonGateMounts.Apply(2);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);

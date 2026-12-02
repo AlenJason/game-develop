@@ -165,6 +165,7 @@ namespace BreakoutIsle.Editor
             Level03YardGround.Apply(kit.Floor, kit.Walls, kit.Decor, fence);
             PrisonYardPassage.ApplyArt(kit.Floor, kit.Walls, kit.Decor, PrisonYardPassage.YardGate);
             PrisonWallVisuals.Build(kit.Walls, PrisonYardPassage.FenceArt(PrisonYardPassage.YardGate));
+            PrisonGateMounts.Apply(3);
             kit.Finish(layout, "workshop wire cutters, two searchlight towers with breakers, guard pairs, fence cut and wall climb.");
         }
 

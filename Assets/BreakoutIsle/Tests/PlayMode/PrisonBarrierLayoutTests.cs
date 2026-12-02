@@ -27,6 +27,9 @@ namespace BreakoutIsle.Tests
             var exit = Object.FindAnyObjectByType<CampaignExitTrigger>();
             Assert.That((Vector2)exit.transform.position, Is.EqualTo(new Vector2(43f, 13.5f)));
             AssertBarrier("prison-exit-gate", new Vector2(35.4f, 13.4f), exit.transform.position);
+            AssertGateSockets("Prison Exit Gate");
+            AssertGateSockets("Open Exit Shutter Frame");
+            AssertGateSockets("Locked Iron Cell Door");
         }
 
         [UnityTest]
@@ -160,6 +163,8 @@ namespace BreakoutIsle.Tests
             yield return LoadScene("Level02_DiningLaundry");
             var exit = Object.FindAnyObjectByType<CampaignExitTrigger>();
             AssertBarrier("prison-02-yard-gate", new Vector2(35.6f, 11.2f), exit.transform.position);
+            AssertGateSockets("Yard Gate - Key Required");
+            AssertGateSockets("West Intake Rear Shutter");
         }
 
         [UnityTest]
@@ -167,6 +172,33 @@ namespace BreakoutIsle.Tests
         {
             yield return LoadScene("Level03_PrisonYard");
             AssertBarrier("yard-fence", new Vector2(30.4f, 13.2f), new Vector2(30.4f, 15.8f));
+            AssertGateSockets("Rear Yard Gate - Service Lane");
+            var fence = Object.FindObjectsByType<GateInteractable>().Single(g => g.StableId == "yard-fence");
+            var renderer = fence.GetComponent<SpriteRenderer>();
+            var wasOpen = fence.IsOpen;
+            try
+            {
+                foreach (var open in new[] { false, true })
+                {
+                    fence.SetOpen(open, false);
+                    Assert.That(renderer.sprite.rect.size, Is.EqualTo(new Vector2(96, 39)));
+                    Assert.That(renderer.sprite.pivot.y, Is.EqualTo(23).Within(.01f));
+                }
+            }
+            finally { fence.SetOpen(wasOpen, false); }
+        }
+
+        private static void AssertGateSockets(string name)
+        {
+            var gate = GameObject.Find(name);
+            Assert.That(gate, Is.Not.Null, name);
+            foreach (var socketName in new[] { "South gate socket", "North gate socket" })
+            {
+                var socket = gate.transform.Find(socketName);
+                Assert.That(socket, Is.Not.Null, name);
+                Assert.That(socket.GetComponent<SpriteRenderer>().sprite, Is.Not.Null, name);
+                Assert.That(socket.GetComponent<Collider2D>(), Is.Null, name);
+            }
         }
 
         private static IEnumerator LoadScene(string scene)

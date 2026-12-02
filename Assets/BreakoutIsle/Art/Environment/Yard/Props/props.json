@@ -6,12 +6,12 @@
       "file": "fence_cut_00.png",
       "size": [
         96,
-        32
+        39
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.5897436
       ],
       "anchor": "center",
       "role": "authored_extra",
@@ -22,12 +22,12 @@
       "file": "fence_cut_01.png",
       "size": [
         96,
-        32
+        39
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.5897436
       ],
       "anchor": "center",
       "role": "authored_extra",
@@ -38,12 +38,12 @@
       "file": "fence_cut_02.png",
       "size": [
         96,
-        32
+        39
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.5897436
       ],
       "anchor": "center",
       "role": "authored_extra",
@@ -54,12 +54,12 @@
       "file": "fence_cut_03.png",
       "size": [
         96,
-        32
+        39
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.5897436
       ],
       "anchor": "center",
       "role": "authored_extra",
