@@ -15,12 +15,11 @@ FLOOR = Path("Assets/BreakoutIsle/Art/Environment/Yard/GroundTerrain/ground_terr
 FENCE = Path("Assets/BreakoutIsle/Art/Environment/Yard/Props/fence_tile.png")
 NORTH, EAST, SOUTH, WEST = 1, 2, 4, 8
 LEFT, RIGHT, NEAR, FAR = 9, 23, 11, 21
-FACE_HEIGHT = 20
+FACE_HEIGHT = 26
 MESH_TOP = SIZE - FAR
-FENCE_OFFSET = MESH_TOP - 4
-MESH_BOTTOM = 28 + FENCE_OFFSET
-POST_TOP = 2 + FENCE_OFFSET
-FENCE_HEIGHT = SIZE + FENCE_OFFSET
+FENCE_HEIGHT = SIZE - NEAR + FACE_HEIGHT
+MESH_BOTTOM = FENCE_HEIGHT - 4
+POST_TOP = MESH_TOP - 2
 
 
 def tint(rgb, strength):
@@ -104,9 +103,18 @@ def wall_faces():
         yield f"front_{mask:x}", sprite
 
 
+def fence_post(fence, top, source_top):
+    post = Image.new("RGBA", (4, FENCE_HEIGHT - top))
+    shaft = fence.crop((14, 10, 18, 11))
+    post.paste(shaft.resize(post.size, Image.Resampling.NEAREST))
+    post.paste(fence.crop((14, source_top, 18, 6)), (0, 0))
+    post.paste(fence.crop((14, 28, 18, SIZE)), (0, post.height - 4))
+    return post
+
+
 def fence_mounts():
     fence = Image.open(FENCE).convert("RGBA")
-    post = fence.crop((14, 4, 18, SIZE))
+    post = fence_post(fence, MESH_TOP, 4)
     bracket = fence.crop((13, 14, 19, 18))
     anchor = fence.crop((0, 4, 1, 6)).resize((6, 2), Image.Resampling.NEAREST)
     for mask in range(1, 16):
@@ -129,9 +137,13 @@ def fence_mounts():
 
 def fence_tiles():
     fence = Image.open(FENCE).convert("RGBA")
-    post = fence.crop((14, 2, 18, SIZE))
-    # Translate the full-height face. Keep the slim runs registered to the cell edges.
-    wire = fence.crop((3, 6, 9, 28))
+    post = fence_post(fence, POST_TOP, 2)
+    # Repeat the wire at its native pitch, keeping the side rails registered to the grid.
+    wire = fence.crop((3, 6, 9, 12))
+    height_of_wire = MESH_BOTTOM - MESH_TOP - 2
+    pattern = Image.new("RGBA", (wire.width, height_of_wire))
+    for y in range(0, height_of_wire, wire.height):
+        pattern.paste(wire, (0, y))
     rail = fence.crop((0, 4, 1, 6))
     lower_rail = fence.crop((0, 28, 1, 30))
     spine = fence.crop((13, 10, 19, 11))
@@ -147,7 +159,7 @@ def fence_tiles():
             for x in range(left, right):
                 # Five six-pixel repeats fit the 30px span between the edge pixels.
                 phase = min(30, max(0, x - 1)) % wire.width
-                sprite.paste(wire.crop((phase, 0, phase + 1, wire.height)), (x, MESH_TOP + 2))
+                sprite.paste(pattern.crop((phase, 0, phase + 1, height_of_wire)), (x, MESH_TOP + 2))
                 sprite.paste(rail, (x, MESH_TOP))
                 sprite.paste(lower_rail, (x, MESH_BOTTOM))
         if mask & NORTH:
@@ -174,7 +186,7 @@ def ground_edges():
 
 def service_fence_details(mesh):
     fence = Image.open(FENCE).convert("RGBA")
-    post = fence.crop((14, 2, 18, SIZE))
+    post = fence_post(fence, POST_TOP, 2)
 
     gate = mesh["mesh_a"].copy()
     collar = fence.crop((13, 28, 19, 32)).resize((8, 5), Image.Resampling.NEAREST)
@@ -201,7 +213,8 @@ def main():
     # Compatible arms must meet at exactly the same pixels in both directions.
     assert sum(caps["cap_5"].getpixel((x, 0))[3] > 0 for x in range(SIZE)) == 14
     assert sum(caps["cap_a"].getpixel((0, y))[3] > 0 for y in range(SIZE)) == 10
-    assert MESH_BOTTOM - MESH_TOP == 24
+    assert MESH_BOTTOM - MESH_TOP == 32
+    assert SIZE - NEAR + FACE_HEIGHT == FENCE_HEIGHT
     assert mesh["mesh_a"].getpixel((16, FENCE_HEIGHT - 1))[3]
     for mask, wall_x, fence_x in ((WEST, SIZE - 1, 0), (EAST, 0, SIZE - 1)):
         edge = [y for y in range(FENCE_HEIGHT) if mounts[f"tie_{mask:x}"].getpixel((fence_x, y))[3]]

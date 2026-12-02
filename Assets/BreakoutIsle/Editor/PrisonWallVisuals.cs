@@ -14,11 +14,14 @@ namespace BreakoutIsle.Editor
         private const string RootName = "Prison Wall Visuals";
         // In the 32px atlas the coping ends 11 pixels above the cell's south edge.
         private const float FaceTop = 11f / 32f;
-        private const float FaceHeight = 20f / 32f;
+        private const float FaceHeight = 26f / 32f;
         private static readonly Vector3Int North = Vector3Int.up;
         private static readonly Vector3Int East = Vector3Int.right;
         private static readonly Vector3Int South = Vector3Int.down;
         private static readonly Vector3Int West = Vector3Int.left;
+
+        internal static int FaceSortingOrder(int row) =>
+            YSortRenderer.SortingOrderForY(row + FaceTop - FaceHeight, 100);
 
         public static void Build(Tilemap blockers, (Vector3Int GateJoint, Vector3Int End)? serviceFence = null)
         {
@@ -78,8 +81,7 @@ namespace BreakoutIsle.Editor
                 if (!tiles.TryGetValue($"front_{mask:x}", out var faceTile)) continue;
                 if (!faces.TryGetValue(cell.y, out var face))
                 {
-                    var order = YSortRenderer.SortingOrderForY(cell.y + FaceTop - FaceHeight, 100);
-                    face = MakeLayer(root.transform, $"Face {cell.y}", order, material);
+                    face = MakeLayer(root.transform, $"Face {cell.y}", FaceSortingOrder(cell.y), material);
                     face.tileAnchor = new Vector3(.5f, FaceTop - .5f, 0f);
                     faces.Add(cell.y, face);
                 }

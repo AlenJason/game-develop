@@ -181,8 +181,8 @@ namespace BreakoutIsle.Tests
                 foreach (var open in new[] { false, true })
                 {
                     fence.SetOpen(open, false);
-                    Assert.That(renderer.sprite.rect.size, Is.EqualTo(new Vector2(96, 39)));
-                    Assert.That(renderer.sprite.pivot.y, Is.EqualTo(23).Within(.01f));
+                    Assert.That(renderer.sprite.rect.size, Is.EqualTo(new Vector2(96, 47)));
+                    Assert.That(renderer.sprite.pivot.y, Is.EqualTo(31).Within(.01f));
                 }
             }
             finally { fence.SetOpen(wasOpen, false); }
