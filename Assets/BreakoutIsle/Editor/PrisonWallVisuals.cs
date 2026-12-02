@@ -20,7 +20,7 @@ namespace BreakoutIsle.Editor
         private static readonly Vector3Int South = Vector3Int.down;
         private static readonly Vector3Int West = Vector3Int.left;
 
-        public static void Build(Tilemap blockers)
+        public static void Build(Tilemap blockers, (Vector3Int GateJoint, Vector3Int End)? serviceFence = null)
         {
             var tiles = new Dictionary<string, Tile>();
             foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(TilesetPath))
@@ -58,7 +58,7 @@ namespace BreakoutIsle.Editor
             root.transform.SetParent(parent, false);
             var blockerRenderer = blockers.GetComponent<TilemapRenderer>();
             var material = blockerRenderer.sharedMaterial;
-            CopyFenceArt(root.transform, blockers, blockerRenderer, masonry, tiles);
+            BuildFenceArt(root.transform, blockers, blockerRenderer, masonry, boundary, tiles, serviceFence);
             blockerRenderer.enabled = false;
             AddGroundDetails(root.transform, parent.Find("Floor").GetComponent<Tilemap>(), masonry, tiles);
             var tops = new Dictionary<int, Tilemap>();
@@ -91,8 +91,9 @@ namespace BreakoutIsle.Editor
             EditorUtility.SetDirty(blockerRenderer);
         }
 
-        private static void CopyFenceArt(Transform parent, Tilemap blockers, TilemapRenderer source,
-            HashSet<Vector3Int> masonry, Dictionary<string, Tile> tiles)
+        private static void BuildFenceArt(Transform parent, Tilemap blockers, TilemapRenderer source,
+            HashSet<Vector3Int> masonry, HashSet<Vector3Int> boundary, Dictionary<string, Tile> tiles,
+            (Vector3Int GateJoint, Vector3Int End)? serviceFence)
         {
             Tilemap fence = null;
             Tilemap mounts = null;
@@ -102,10 +103,22 @@ namespace BreakoutIsle.Editor
                 if (tile == null || masonry.Contains(cell)) continue;
                 if (fence == null)
                     fence = MakeLayer(parent, "Fence tiles", source.sortingOrder, source.sharedMaterial, source.sortingLayerName);
-                fence.SetTile(cell, tile);
-                fence.SetTileFlags(cell, TileFlags.None);
-                fence.SetTransformMatrix(cell, blockers.GetTransformMatrix(cell));
-                fence.SetColor(cell, blockers.GetColor(cell));
+                if (tile.name == "fence_tile" || tile.name == "fence_corner")
+                {
+                    var fenceMask = WallMask(cell, boundary);
+                    if (IsParallelFence(cell, cell + North, masonry, boundary)) fenceMask &= ~1;
+                    if (IsParallelFence(cell, cell + South, masonry, boundary)) fenceMask &= ~4;
+                    var sprite = cell == serviceFence?.GateJoint ? "mesh_gate_joint" :
+                        cell == serviceFence?.End ? "mesh_service_end" : $"mesh_{fenceMask:x}";
+                    fence.SetTile(cell, tiles[sprite]);
+                }
+                else
+                {
+                    fence.SetTile(cell, tile);
+                    fence.SetTileFlags(cell, TileFlags.None);
+                    fence.SetTransformMatrix(cell, blockers.GetTransformMatrix(cell));
+                    fence.SetColor(cell, blockers.GetColor(cell));
+                }
                 var mask = WallMask(cell, masonry);
                 if (mask == 0) continue;
                 if (mounts == null)
@@ -115,6 +128,15 @@ namespace BreakoutIsle.Editor
             }
             if (fence != null) fence.CompressBounds();
             if (mounts != null) mounts.CompressBounds();
+        }
+
+        private static bool IsParallelFence(Vector3Int cell, Vector3Int neighbour,
+            HashSet<Vector3Int> masonry, HashSet<Vector3Int> boundary)
+        {
+            // Both rows continue in the same direction, so this is a parallel panel, not a corner.
+            return boundary.Contains(neighbour) && !masonry.Contains(neighbour) &&
+                ((boundary.Contains(cell + East) && boundary.Contains(neighbour + East)) ||
+                 (boundary.Contains(cell + West) && boundary.Contains(neighbour + West)));
         }
 
         private static void AddGroundDetails(Transform parent, Tilemap floor, HashSet<Vector3Int> masonry,

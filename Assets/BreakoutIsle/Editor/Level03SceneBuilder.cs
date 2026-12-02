@@ -76,9 +76,9 @@ namespace BreakoutIsle.Editor
             // Watchtowers + sweeping searchlights.
             var spotA = Spotlight(kit, "Tower A", new Vector2(15f, 12.2f), new[] { new Vector2(16f, 10f), new Vector2(23f, 11f), new Vector2(25f, 4.5f), new Vector2(15f, 5f) }, 2.1f);
             var spotB = Spotlight(kit, "Tower B", new Vector2(36f, 12.2f), new[] { new Vector2(26f, 11f), new Vector2(40f, 3f), new Vector2(41f, 11f), new Vector2(30f, 4f) }, 2.4f);
-            kit.PowerSwitch("Tower A Breaker", "Prison", "breaker_00", "breaker_03", new Vector2(46f, 12.6f), "tower-a-breaker",
+            kit.PowerSwitch("Tower A Breaker", LevelKit.EarlyPrisonBreakerTheme, "breaker_00", "breaker_03", new Vector2(46f, 12.6f), "tower-a-breaker",
                 "tower_power_a_off", "Gạt cần tắt đèn pha A", spotA);
-            kit.PowerSwitch("Tower B Breaker", "Prison", "breaker_00", "breaker_03", new Vector2(2.8f, 12.6f), "tower-b-breaker",
+            kit.PowerSwitch("Tower B Breaker", LevelKit.EarlyPrisonBreakerTheme, "breaker_00", "breaker_03", new Vector2(2.8f, 12.6f), "tower-b-breaker",
                 "tower_power_b_off", "Gạt cần tắt đèn pha B", spotB);
             var towerAColor = new Color32(243, 195, 101, 255);
             var towerBColor = new Color32(119, 207, 216, 255);
@@ -164,7 +164,7 @@ namespace BreakoutIsle.Editor
                 new LevelMapMarker("Exit marker", new Vector2(38f, 20.06f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
             });
             Level03YardGround.Apply(kit.Floor, kit.Walls, kit.Decor, fence);
-            PrisonWallVisuals.Build(kit.Walls);
+            PrisonWallVisuals.Build(kit.Walls, RearServiceFenceArt);
             kit.Finish(layout, "workshop wire cutters, two searchlight towers with breakers, guard pairs, fence cut and wall climb.");
         }
 
@@ -222,6 +222,20 @@ namespace BreakoutIsle.Editor
             fence.ConfigureTimedCut(new[] { spotA, spotB }, 2.5f);
         }
 
+        private const int RearFenceStartX = 8;
+        private const int RearFenceEndX = 11;
+        internal static readonly (Vector3Int GateJoint, Vector3Int End) RearServiceFenceArt =
+            (new Vector3Int(9, 0, 0), new Vector3Int(RearFenceEndX, 0, 0));
+
+        internal static void InstallRearServiceFence(Tilemap walls, Tile fence)
+        {
+            // A short return at the west end joins the single fence run to the masonry.
+            for (var x = RearFenceStartX; x <= RearFenceEndX; x++)
+                walls.SetTile(new Vector3Int(x, 0, 0), fence);
+            walls.SetTile(new Vector3Int(RearFenceStartX, 1, 0), fence);
+            walls.SetTile(new Vector3Int(7, 1, 0), fence);
+        }
+
         private static void BuildRearServiceEntry(Tilemap walls, Tilemap floor, Tile fence)
         {
             // The west mouth is the approach from the previous level. The rear gate closes the lane beyond it.
@@ -231,12 +245,7 @@ namespace BreakoutIsle.Editor
                 walls.SetTile(new Vector3Int(16, y, 0), fence);
             }
             for (var x = 8; x <= 16; x++) walls.SetTile(new Vector3Int(x, -4, 0), fence);
-            for (var x = 8; x <= 12; x++)
-            {
-                walls.SetTile(new Vector3Int(x, 0, 0), fence);
-                walls.SetTile(new Vector3Int(x, 1, 0), fence);
-            }
-            walls.SetTile(new Vector3Int(7, 1, 0), fence);
+            InstallRearServiceFence(walls, fence);
             walls.SetTile(new Vector3Int(16, 0, 0), fence);
             walls.SetTile(new Vector3Int(16, 1, 0), fence);
 

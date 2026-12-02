@@ -1,4 +1,4 @@
-"""Bake prison wall tops, south-facing brickwork, fence mounts, and floor edges."""
+"""Bake prison masonry, directional chain-link fence tiles, and floor edges."""
 
 import argparse
 from pathlib import Path
@@ -16,6 +16,11 @@ FENCE = Path("Assets/BreakoutIsle/Art/Environment/Yard/Props/fence_tile.png")
 NORTH, EAST, SOUTH, WEST = 1, 2, 4, 8
 LEFT, RIGHT, NEAR, FAR = 9, 23, 11, 21
 FACE_HEIGHT = 20
+MESH_TOP = SIZE - FAR
+FENCE_OFFSET = MESH_TOP - 4
+MESH_BOTTOM = 28 + FENCE_OFFSET
+POST_TOP = 2 + FENCE_OFFSET
+FENCE_HEIGHT = SIZE + FENCE_OFFSET
 
 
 def tint(rgb, strength):
@@ -101,19 +106,61 @@ def wall_faces():
 
 def fence_mounts():
     fence = Image.open(FENCE).convert("RGBA")
-    post = fence.crop((14, 1, 18, SIZE))
+    post = fence.crop((14, 4, 18, SIZE))
     bracket = fence.crop((13, 14, 19, 18))
+    anchor = fence.crop((0, 4, 1, 6)).resize((6, 2), Image.Resampling.NEAREST)
     for mask in range(1, 16):
-        sprite = Image.new("RGBA", (SIZE, SIZE))
+        height = FENCE_HEIGHT if mask & (EAST | WEST) else SIZE
+        sprite = Image.new("RGBA", (SIZE, height))
         if mask & WEST:
-            sprite.alpha_composite(post, (0, 1))
+            sprite.alpha_composite(post, (0, MESH_TOP))
+            sprite.alpha_composite(anchor, (0, MESH_TOP))
+            sprite.alpha_composite(anchor, (0, MESH_BOTTOM))
         if mask & EAST:
-            sprite.alpha_composite(post, (SIZE - post.width, 1))
+            sprite.alpha_composite(post, (SIZE - post.width, MESH_TOP))
+            sprite.alpha_composite(anchor, (SIZE - anchor.width, MESH_TOP))
+            sprite.alpha_composite(anchor, (SIZE - anchor.width, MESH_BOTTOM))
         if mask & NORTH:
             sprite.alpha_composite(bracket, (13, 0))
         if mask & SOUTH:
             sprite.alpha_composite(bracket, (13, SIZE - bracket.height))
         yield f"tie_{mask:x}", sprite
+
+
+def fence_tiles():
+    fence = Image.open(FENCE).convert("RGBA")
+    post = fence.crop((14, 2, 18, SIZE))
+    # Translate the full-height face. Keep the slim runs registered to the cell edges.
+    wire = fence.crop((3, 6, 9, 28))
+    rail = fence.crop((0, 4, 1, 6))
+    lower_rail = fence.crop((0, 28, 1, 30))
+    spine = fence.crop((13, 10, 19, 11))
+    for mask in range(16):
+        horizontal = mask & (EAST | WEST)
+        vertical = mask & (NORTH | SOUTH)
+        height = FENCE_HEIGHT if horizontal or not vertical else SIZE
+        sprite = Image.new("RGBA", (SIZE, height))
+        if horizontal or not vertical:
+            half = vertical and horizontal in (EAST, WEST)
+            left = 16 if half and horizontal == EAST else 0
+            right = 16 if half and horizontal == WEST else SIZE
+            for x in range(left, right):
+                # Five six-pixel repeats fit the 30px span between the edge pixels.
+                phase = min(30, max(0, x - 1)) % wire.width
+                sprite.paste(wire.crop((phase, 0, phase + 1, wire.height)), (x, MESH_TOP + 2))
+                sprite.paste(rail, (x, MESH_TOP))
+                sprite.paste(lower_rail, (x, MESH_BOTTOM))
+        if mask & NORTH:
+            sprite.paste(spine.resize((spine.width, MESH_TOP + 2), Image.Resampling.NEAREST), (13, 0))
+        if mask & SOUTH:
+            top = 0 if mask & NORTH and not horizontal else MESH_TOP + 2
+            sprite.paste(spine.resize((spine.width, SIZE - top), Image.Resampling.NEAREST), (13, top))
+        if horizontal or not vertical:
+            sprite.alpha_composite(post, (14, POST_TOP))
+        elif not (mask & NORTH and mask & SOUTH):
+            end = 3 if mask & SOUTH else 27
+            sprite.alpha_composite(post.crop((0, 0, post.width, 5)), (14, end))
+        yield f"mesh_{mask:x}", sprite
 
 
 def ground_edges():
@@ -125,6 +172,20 @@ def ground_edges():
             yield f"skirt_{material}_{q}", floor.crop((x, y, x + 16, y + 16))
 
 
+def service_fence_details(mesh):
+    fence = Image.open(FENCE).convert("RGBA")
+    post = fence.crop((14, 2, 18, SIZE))
+
+    gate = mesh["mesh_a"].copy()
+    collar = fence.crop((13, 28, 19, 32)).resize((8, 5), Image.Resampling.NEAREST)
+    gate.alpha_composite(collar, (12, 25))
+    gate.alpha_composite(post.crop((0, 14, 4, 17)), (14, 29))
+
+    end = mesh["mesh_8"].copy()
+    end.alpha_composite(post, (SIZE - post.width, POST_TOP))
+    return {"mesh_gate_joint": gate, "mesh_service_end": end}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sheet", type=Path, required=True)
@@ -133,29 +194,49 @@ def main():
     across, along = materials()
     caps = {f"cap_{mask:x}": cap_tile(across, along, mask) for mask in range(16)}
     fronts = dict(wall_faces())
-    tiles = {**caps, **dict(fence_mounts()), **dict(ground_edges()), **fronts}
+    mesh = dict(fence_tiles())
+    mounts = dict(fence_mounts())
+    tiles = {**caps, **mounts, **dict(ground_edges()), **fronts, **mesh, **service_fence_details(mesh)}
 
     # Compatible arms must meet at exactly the same pixels in both directions.
     assert sum(caps["cap_5"].getpixel((x, 0))[3] > 0 for x in range(SIZE)) == 14
     assert sum(caps["cap_a"].getpixel((0, y))[3] > 0 for y in range(SIZE)) == 10
+    assert MESH_BOTTOM - MESH_TOP == 24
+    assert mesh["mesh_a"].getpixel((16, FENCE_HEIGHT - 1))[3]
+    for mask, wall_x, fence_x in ((WEST, SIZE - 1, 0), (EAST, 0, SIZE - 1)):
+        edge = [y for y in range(FENCE_HEIGHT) if mounts[f"tie_{mask:x}"].getpixel((fence_x, y))[3]]
+        assert min(edge) == MESH_TOP
+        assert caps["cap_a"].getpixel((wall_x, MESH_TOP))[3]
+        assert fronts["front_a"].getpixel((wall_x, MESH_BOTTOM - (SIZE - NEAR)))[3]
+    for mask, fence_y, wall_y in ((NORTH, 0, SIZE - 1), (SOUTH, SIZE - 1, 0)):
+        for x in range(14, 18):
+            assert mesh[f"mesh_{mask:x}"].getpixel((x, fence_y))[3]
+            assert mounts[f"tie_{mask:x}"].getpixel((x, fence_y))[3]
+            assert caps["cap_5"].getpixel((x, wall_y))[3]
     for mask in range(16):
         a = caps[f"cap_{mask:x}"]
         for neighbour in range(16):
             b = caps[f"cap_{neighbour:x}"]
             if mask & NORTH and neighbour & SOUTH:
                 assert all(a.getpixel((x, 0)) == b.getpixel((x, SIZE - 1)) for x in range(SIZE))
+                mesh_a, mesh_b = mesh[f"mesh_{mask:x}"], mesh[f"mesh_{neighbour:x}"]
+                assert all(mesh_a.getpixel((x, 0))[3] and mesh_b.getpixel((x, SIZE - 1))[3]
+                           for x in range(14, 18))
             if mask & EAST and neighbour & WEST:
                 assert all(a.getpixel((SIZE - 1, y)) == b.getpixel((0, y)) for y in range(SIZE))
                 front_a, front_b = fronts[f"front_{mask:x}"], fronts[f"front_{neighbour:x}"]
                 assert all(front_a.getpixel((SIZE - 1, y)) == front_b.getpixel((0, y)) for y in range(SIZE))
+                mesh_a, mesh_b = mesh[f"mesh_{mask:x}"], mesh[f"mesh_{neighbour:x}"]
+                assert all(mesh_a.getpixel((SIZE - 1, y)) == mesh_b.getpixel((0, y)) for y in range(FENCE_HEIGHT))
 
-    sheet = Image.new("RGBA", (SIZE * COLUMNS, ((len(tiles) + COLUMNS - 1) // COLUMNS) * SIZE))
+    # Keep the fence sprite pivot 16 pixels below the top so the added height extends south.
+    sheet = Image.new("RGBA", (SIZE * COLUMNS, ((len(tiles) + COLUMNS - 1) // COLUMNS) * FENCE_HEIGHT))
     for index, sprite in enumerate(tiles.values()):
-        sheet.paste(sprite, (index % COLUMNS * SIZE, index // COLUMNS * SIZE))
+        sheet.paste(sprite, (index % COLUMNS * SIZE, index // COLUMNS * FENCE_HEIGHT))
     args.sheet.parent.mkdir(parents=True, exist_ok=True)
     sheet.save(args.sheet, optimize=True)
     args.names.write_text("".join(f"{name},{sprite.width},{sprite.height}\n" for name, sprite in tiles.items()), encoding="utf-8")
-    print("16 wall tops, 12 south faces, 15 fence attachments, and 28 ground edges")
+    print("16 wall tops, 12 south faces, 18 fence tiles, 15 fence attachments, and 28 ground edges")
 
 
 if __name__ == "__main__":

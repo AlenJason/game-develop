@@ -549,6 +549,8 @@ namespace BreakoutIsle.Editor
             return chest;
         }
 
+        public const string EarlyPrisonBreakerTheme = "Prison/EarlyLevels";
+
         public PowerSwitchInteractable PowerSwitch(string name, string theme, string poweredSprite, string unpoweredSprite, Vector2 position,
             string stableId, string objectiveId, string prompt, params MonoBehaviour[] consumers)
         {
@@ -561,8 +563,9 @@ namespace BreakoutIsle.Editor
             Set(visual, "spriteRenderer", go.GetComponent<SpriteRenderer>());
             Set(visual, "poweredSprite", SpriteAt(PropPath(theme, poweredSprite)));
             Set(visual, "unpoweredSprite", SpriteAt(PropPath(theme, unpoweredSprite)));
-            if (theme == "Prison" && poweredSprite == "breaker_00" && unpoweredSprite == "breaker_03")
-                ConfigurePrisonBreakerFrames(visual);
+            if ((theme == "Prison" || theme == EarlyPrisonBreakerTheme) &&
+                poweredSprite == "breaker_00" && unpoweredSprite == "breaker_03")
+                ConfigurePrisonBreakerFrames(visual, theme);
             var power = go.AddComponent<PowerSwitchInteractable>();
             Set(power, "persistentId", stableId);
             Set(power, "objectiveId", objectiveId);
@@ -575,10 +578,10 @@ namespace BreakoutIsle.Editor
             return power;
         }
 
-        public static void ConfigurePrisonBreakerFrames(PowerSwitchVisual visual)
+        public static void ConfigurePrisonBreakerFrames(PowerSwitchVisual visual, string theme)
         {
-            Set(visual, "transitionEarly", SpriteAt(PropPath("Prison", "breaker_01")));
-            Set(visual, "transitionLate", SpriteAt(PropPath("Prison", "breaker_02")));
+            Set(visual, "transitionEarly", SpriteAt(PropPath(theme, "breaker_01")));
+            Set(visual, "transitionLate", SpriteAt(PropPath(theme, "breaker_02")));
         }
 
         /// <summary>Wall-mounted security camera (Prison camera sprite) that sweeps and reports the player to guards.
