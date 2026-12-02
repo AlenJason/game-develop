@@ -42,7 +42,8 @@ namespace BreakoutIsle.Editor
             kit.Room(8, 15, 42, 18, (x, y) => (x * 13 + y * 7) % 17 == 0 ? grassDark : grass);
             // A worn forest trail catches the climb landing immediately beyond the outer wall.
             kit.Room(35, 20, 41, 22, (x, y) => x >= 37 && x <= 39 ? dirt : ((x + y) % 4 == 0 ? dirtLeaf : grass));
-            kit.SurroundWithWalls(wall, new Rect(0, -5, 50, 29));
+            // Keep the far end of the landing trail open into the forest.
+            kit.SurroundWithWalls(wall, new Rect(0, -5, 50, 27));
             for (var x = 8; x <= 42; x++)
                 if (x < 29 || x > 31) kit.Walls.SetTile(new Vector3Int(x, 14, 0), fence);
             PrisonMapEdges.Apply(kit.Walls, kit.Floor.HasTile, wall);
@@ -110,11 +111,6 @@ namespace BreakoutIsle.Editor
             SetHidingInterior(shedCart, new Vector2(39.5f, 6.68f));
             kit.DarkZone(new Vector2(25f, 2.7f), new Vector2(34f, 1.4f), "South wall shadow");
             kit.DarkZone(new Vector2(41f, 9f), new Vector2(2f, 8f), "East wall shadow");
-            for (var x = 8; x < 42; x++)
-                TintShadow(kit.Floor, x, 2);
-            for (var y = 5; y < 13; y++)
-                for (var x = 40; x < 42; x++)
-                    TintShadow(kit.Floor, x, y);
             kit.SupportPickup("Yard Stone", "stone", new Vector2(11f, 8f), "yard-stone-1");
             kit.SupportPickup("Yard Bottle", "glass_bottle", new Vector2(33f, 3f), "yard-bottle");
             kit.SupportPickup("Shed Stone", "stone", new Vector2(45f, 9f), "yard-stone-2");
@@ -167,6 +163,8 @@ namespace BreakoutIsle.Editor
                 new LevelMapMarker("Fence marker", new Vector2(30.5f, 14.5f), new Color(1f, 0.85f, 0.3f), "RÀO", 8f),
                 new LevelMapMarker("Exit marker", new Vector2(38f, 20.06f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
             });
+            Level03YardGround.Apply(kit.Floor, kit.Walls, kit.Decor, fence);
+            PrisonWallVisuals.Build(kit.Walls);
             kit.Finish(layout, "workshop wire cutters, two searchlight towers with breakers, guard pairs, fence cut and wall climb.");
         }
 
@@ -186,12 +184,6 @@ namespace BreakoutIsle.Editor
             {
                 (10.6f, -2.45f, 0.82f), (17.6f, 2.8f, 1f), (23.8f, 11.8f, 1f),
                 (35.0f, 2.8f, 1f), (41.8f, 9.0f, 0.92f), (46.0f, 9.9f, 0.68f)
-            });
-            PlaceGroundDetails(kit, parent, "tire_ruts", -85, new[]
-            {
-                (12.95f, -1.75f, 0.80f), (14.55f, 0.75f, 0.65f),
-                (16.2f, 3.5f, 1.08f), (19.1f, 5.05f, 0.94f), (25.65f, 4.65f, 0.86f),
-                (30.2f, 6.0f, 1.05f), (34.6f, 7.25f, 0.86f), (39.8f, 9.7f, 0.80f)
             });
             PlaceGroundDetails(kit, parent, "verge_scrub", -70, new[]
             {
@@ -230,28 +222,20 @@ namespace BreakoutIsle.Editor
             fence.ConfigureTimedCut(new[] { spotA, spotB }, 2.5f);
         }
 
-        private static void TintShadow(Tilemap floor, int x, int y)
-        {
-            var cell = new Vector3Int(x, y);
-            floor.SetTileFlags(cell, floor.GetTileFlags(cell) & ~TileFlags.LockColor);
-            floor.SetColor(cell, new Color(0.62f, 0.70f, 0.80f));
-        }
-
         private static void BuildRearServiceEntry(Tilemap walls, Tilemap floor, Tile fence)
         {
-            // Fence the added three-cell lane on every side; only its north-east elbow joins the yard.
+            // The west mouth is the approach from the previous level. The rear gate closes the lane beyond it.
             for (var y = -3; y <= -1; y++)
             {
-                walls.SetTile(new Vector3Int(7, y, 0), fence);
+                walls.SetTile(new Vector3Int(7, y, 0), null);
                 walls.SetTile(new Vector3Int(16, y, 0), fence);
             }
-            for (var x = 7; x <= 16; x++) walls.SetTile(new Vector3Int(x, -4, 0), fence);
+            for (var x = 8; x <= 16; x++) walls.SetTile(new Vector3Int(x, -4, 0), fence);
             for (var x = 8; x <= 12; x++)
             {
                 walls.SetTile(new Vector3Int(x, 0, 0), fence);
                 walls.SetTile(new Vector3Int(x, 1, 0), fence);
             }
-            walls.SetTile(new Vector3Int(7, 0, 0), fence);
             walls.SetTile(new Vector3Int(7, 1, 0), fence);
             walls.SetTile(new Vector3Int(16, 0, 0), fence);
             walls.SetTile(new Vector3Int(16, 1, 0), fence);

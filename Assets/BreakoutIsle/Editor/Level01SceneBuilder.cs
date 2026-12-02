@@ -256,6 +256,8 @@ namespace BreakoutIsle.Editor
             BreakoutUiBuilder.BuildLevelHud(player, session, coordinator,
                 mapLayout: BreakoutUiBuilder.CreateLevel01MapLayout(campaignExit.transform.position));
 
+            PrisonGround.ApplyIndoor(floorMap, wallMap, 1);
+            PrisonWallVisuals.Build(wallMap);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
@@ -614,7 +616,7 @@ namespace BreakoutIsle.Editor
             frameRenderer.sortingOrder = -490;
 
             var sign = new GameObject("Exit Passage Sign", typeof(TextMesh));
-            sign.transform.position = new Vector3(ExitGateX + 1.5f, 15.45f, 0f);
+            sign.transform.position = new Vector3(ExitGateX + 1.5f, 15.60f, 0f);
             var label = sign.GetComponent<TextMesh>();
             label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             label.text = "TO LAUNDRY";
@@ -625,8 +627,8 @@ namespace BreakoutIsle.Editor
             label.color = new Color(0.91f, 0.78f, 0.48f);
             var renderer = sign.GetComponent<MeshRenderer>();
             renderer.sharedMaterial = label.font.material;
-            renderer.sortingLayerName = "Props";
-            renderer.sortingOrder = 20;
+            renderer.sortingLayerName = "Actors";
+            renderer.sortingOrder = YSortRenderer.SortingOrderForY(15.5f, 100, 2);
         }
 
         private static void ConfigureGate(GameObject go, LevelSession session, Collider2D collider,

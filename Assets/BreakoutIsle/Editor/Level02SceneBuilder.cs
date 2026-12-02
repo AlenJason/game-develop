@@ -145,6 +145,8 @@ namespace BreakoutIsle.Editor
 
             BreakoutUiBuilder.BuildLevelHud(player, session, coordinator,
                 BreakoutUiBuilder.CreateLevel02MapLayout(YardExitPosition));
+            PrisonGround.ApplyIndoor(floorMap, wallMap, 2);
+            PrisonWallVisuals.Build(wallMap);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
