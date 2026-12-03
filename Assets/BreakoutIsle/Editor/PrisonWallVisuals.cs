@@ -23,7 +23,8 @@ namespace BreakoutIsle.Editor
         internal static int FaceSortingOrder(int row) =>
             YSortRenderer.SortingOrderForY(row + FaceTop - FaceHeight, 100);
 
-        public static void Build(Tilemap blockers, (Vector3Int GateJoint, Vector3Int End)? serviceFence = null)
+        public static void Build(Tilemap blockers, (Vector3Int GateJoint, Vector3Int End)? serviceFence = null,
+            bool hasVent = false)
         {
             var tiles = new Dictionary<string, Tile>();
             foreach (var asset in AssetDatabase.LoadAllAssetsAtPath(TilesetPath))
@@ -52,6 +53,7 @@ namespace BreakoutIsle.Editor
             masonry.UnionWith(posts);
             var boundary = new HashSet<Vector3Int>(masonry);
             boundary.UnionWith(fence);
+            PrisonBarrierColliders.Build(blockers, masonry, boundary, hasVent);
 
             var parent = blockers.transform.parent;
             var previous = parent.Find(RootName);
@@ -107,9 +109,7 @@ namespace BreakoutIsle.Editor
                     fence = MakeLayer(parent, "Fence tiles", source.sortingOrder, source.sharedMaterial, source.sortingLayerName);
                 if (tile.name == "fence_tile" || tile.name == "fence_corner")
                 {
-                    var fenceMask = WallMask(cell, boundary);
-                    if (IsParallelFence(cell, cell + North, masonry, boundary)) fenceMask &= ~1;
-                    if (IsParallelFence(cell, cell + South, masonry, boundary)) fenceMask &= ~4;
+                    var fenceMask = FenceMask(cell, masonry, boundary);
                     var sprite = cell == serviceFence?.GateJoint ? "mesh_gate_joint" :
                         cell == serviceFence?.End ? "mesh_service_end" : $"mesh_{fenceMask:x}";
                     fence.SetTile(cell, tiles[sprite]);
@@ -183,7 +183,15 @@ namespace BreakoutIsle.Editor
             return layer.GetComponent<Tilemap>();
         }
 
-        private static int WallMask(Vector3Int cell, HashSet<Vector3Int> walls)
+        internal static int FenceMask(Vector3Int cell, HashSet<Vector3Int> masonry, HashSet<Vector3Int> boundary)
+        {
+            var mask = WallMask(cell, boundary);
+            if (IsParallelFence(cell, cell + North, masonry, boundary)) mask &= ~1;
+            if (IsParallelFence(cell, cell + South, masonry, boundary)) mask &= ~4;
+            return mask;
+        }
+
+        internal static int WallMask(Vector3Int cell, HashSet<Vector3Int> walls)
         {
             var north = walls.Contains(cell + North);
             var east = walls.Contains(cell + East);

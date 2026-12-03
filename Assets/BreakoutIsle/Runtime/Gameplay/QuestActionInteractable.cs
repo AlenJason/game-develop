@@ -25,6 +25,8 @@ namespace BreakoutIsle.Gameplay
         private PlayerStealthState _traversalStealth;
         private Collider2D _traversalCollider;
         private SpriteRenderer _traversalRenderer;
+        private YSortRenderer _traversalSort;
+        private SpriteRenderer _climbProp;
         private bool _colliderWasEnabled;
         private bool _rendererWasEnabled;
 
@@ -82,6 +84,8 @@ namespace BreakoutIsle.Gameplay
             _traversalStealth = player.GetComponent<PlayerStealthState>();
             _traversalCollider = player.GetComponent<Collider2D>();
             _traversalRenderer = player.GetComponent<SpriteRenderer>();
+            _traversalSort = player.GetComponent<YSortRenderer>();
+            _climbProp = GetComponent<SpriteRenderer>();
             _colliderWasEnabled = _traversalCollider != null && _traversalCollider.enabled;
             _rendererWasEnabled = _traversalRenderer != null && _traversalRenderer.enabled;
             if (_traversalCollider != null)
@@ -114,7 +118,12 @@ namespace BreakoutIsle.Gameplay
                 if (progress < 0.24f)
                     MovePlayer(player.transform, body, Vector2.Lerp(start, approach, progress / 0.24f));
                 else if (progress < 0.76f)
+                {
+                    if (_traversalSort != null && _climbProp != null && _traversalRenderer != null &&
+                        _climbProp.sortingLayerID == _traversalRenderer.sortingLayerID)
+                        _traversalSort.MinimumSortingOrder = _climbProp.sortingOrder + 1;
                     MovePlayer(player.transform, body, Vector2.Lerp(approach, crest, (progress - 0.24f) / 0.52f));
+                }
                 else
                 {
                     // The outer wall tilemap renders behind actors for normal play. Hide Rook once
@@ -167,6 +176,9 @@ namespace BreakoutIsle.Gameplay
             _traversalCollider = null;
             _traversalRenderer = null;
             _traversalStealth = null;
+            if (_traversalSort != null) _traversalSort.MinimumSortingOrder = null;
+            _traversalSort = null;
+            _climbProp = null;
         }
 
         public WorldEntityRecord CaptureWorldState() => new WorldEntityRecord { stableId = persistentId, state = _completed ? "completed" : "available" };

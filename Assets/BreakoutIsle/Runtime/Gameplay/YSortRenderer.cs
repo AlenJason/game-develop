@@ -9,6 +9,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField, Min(1)] private int precision = 100;
 
         private Renderer _renderer;
+        internal int? MinimumSortingOrder { get; set; }
 
         private void Awake()
         {
@@ -17,7 +18,8 @@ namespace BreakoutIsle.Gameplay
 
         private void LateUpdate()
         {
-            _renderer.sortingOrder = SortingOrderForY(transform.position.y, precision, orderOffset);
+            var order = SortingOrderForY(transform.position.y, precision, orderOffset);
+            _renderer.sortingOrder = Mathf.Max(order, MinimumSortingOrder ?? order);
         }
 
         public static int SortingOrderForY(float worldY, int precision, int orderOffset = 0)

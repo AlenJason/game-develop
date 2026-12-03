@@ -13,7 +13,12 @@ namespace BreakoutIsle.Tests
 
             Assert.That(layout.levelTitle, Is.EqualTo("NHÀ TÙ · MÀN 01/10"));
             Assert.That(layout.worldBounds, Is.EqualTo(new Rect(2f, 2f, 42f, 20f)));
+            Assert.That(layout.useReadableFloorplan, Is.True);
             Assert.That(layout.regions, Has.Length.EqualTo(9));
+            Assert.That(layout.markers, Has.Some.Matches<LevelMapMarker>(m =>
+                m.name == "Vent entry marker" && m.worldPosition == new Vector2(8f, 10.5f)));
+            Assert.That(layout.markers, Has.Some.Matches<LevelMapMarker>(m =>
+                m.name == "Vent outlet marker" && m.worldPosition == new Vector2(19f, 10.5f)));
             Assert.That(layout.regions, Has.Some.Matches<LevelMapRegion>(
                 region => region.name == "Vent duct" && region.worldRect == new Rect(7, 11, 13, 1)));
             Assert.That(layout.markers[0].worldPosition, Is.EqualTo(new Vector2(43f, 13.5f)));
@@ -48,7 +53,12 @@ namespace BreakoutIsle.Tests
                 region => region.name == "Laundry passage" && region.worldRect.Contains(new Vector2(20f, 8f))));
             Assert.That(layout.regions, Has.Some.Matches<LevelMapRegion>(
                 region => region.name == "Yard gate passage" && region.worldRect.Contains(new Vector2(37.5f, 13.5f))));
-            Assert.That(layout.markers, Has.Length.EqualTo(1));
+            Assert.That(layout.useReadableFloorplan, Is.True);
+            Assert.That(layout.markers, Has.Length.EqualTo(3));
+            Assert.That(layout.markers, Has.Some.Matches<LevelMapMarker>(m =>
+                m.name == "Main power marker" && m.worldPosition == new Vector2(5f, 21f)));
+            Assert.That(layout.markers, Has.Some.Matches<LevelMapMarker>(m =>
+                m.name == "Chest marker" && m.worldPosition == new Vector2(10.5f, 5.5f)));
             Assert.That(layout.markers[0].worldPosition, Is.EqualTo(yardTrigger),
                 "The RA marker must identify the actual Level 03 transition trigger.");
             Assert.That(BreakoutUiBuilder.NormalizeMapPosition(layout.worldBounds, layout.markers[0].worldPosition).x,

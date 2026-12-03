@@ -19,41 +19,50 @@ MonoBehaviour:
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
-    completedMessage: "Kh\u00f3a h\u00f2m \u1edf nh\u00e0 \u0103n \u0111\u00e3 nh\u1ea3. T\u00ecm ch\u00eca h\u00f2m trong ph\u00f2ng gi\u1eb7t."
+    blockedMessage: 
+    completedMessage: "Kh\xF3a h\xF2m \u1EDF nh\xE0 \u0103n \u0111\xE3 nh\u1EA3. T\xECm ch\xECa h\xF2m trong ph\xF2ng gi\u1EB7t."
   - id: laundry_chest_key_found
     description: "T\xECm ch\xECa kh\xF3a h\xF2m trong ph\xF2ng gi\u1EB7t"
     prerequisiteId: power_cut
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: laundry_chest_key
-    blockedMessage: "H\u00e3y t\u1eaft c\u1ea7u dao ch\u00ednh \u1edf ph\u00f2ng k\u1ef9 thu\u1eadt tr\u01b0\u1edbc."
+    blockedMessage: "H\xE3y t\u1EAFt c\u1EA7u dao ch\xEDnh \u1EDF ph\xF2ng k\u1EF9 thu\u1EADt tr\u01B0\u1EDBc."
+    completedMessage: 
   - id: yard_gate_key_found
     description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa kh\xF3a c\u1ED5ng s\xE2n"
     prerequisiteId: laundry_chest_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: laundry_chest_key
     consumeRequiredItem: 1
     rewardQuestItemId: yard_gate_key
-    blockedMessage: "C\u1ea7n ch\u00eca kh\u00f3a h\u00f2m trong ph\u00f2ng gi\u1eb7t."
+    blockedMessage: "C\u1EA7n ch\xECa kh\xF3a h\xF2m trong ph\xF2ng gi\u1EB7t."
+    completedMessage: "\u0110\xE3 l\u1EA5y ch\xECa c\u1ED5ng s\xE2n. Qua ph\xF2ng gi\u1EB7t, men t\u01B0\u1EDDng ph\u1EA3i t\u1EDBi c\u1ED5ng."
   - id: yard_gate_opened
-    description: "D\xF9ng ch\xECa kh\xF3a m\u1EDF c\u1ED5ng s\xE2n t\xF9"
+    description: "Qua ph\xF2ng gi\u1EB7t, m\u1EDF c\u1ED5ng s\xE2n"
     prerequisiteId: yard_gate_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: yard_gate_key
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 

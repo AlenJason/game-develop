@@ -217,7 +217,8 @@ namespace BreakoutIsle.Gameplay
         private void OnInteractionSucceeded(IPlayerInteractable target, Vector2 direction)
         {
             // An interactable may already have started a specific action (climb, dig) this frame.
-            if (target is HidingSpot || IsPlayingAction && _actionStartedFrame == Time.frameCount) return;
+            if (target is HidingSpot or GateInteractable { RequiresContactRange: true } ||
+                IsPlayingAction && _actionStartedFrame == Time.frameCount) return;
             var isVent = target.StableId == "vent-access" || target.StableId == "vent-route-gate";
             var action = isVent && session?.Progress?.IsCompleted("open-vent") == true ? "pry" : "interact";
             PlayAction(action, direction);

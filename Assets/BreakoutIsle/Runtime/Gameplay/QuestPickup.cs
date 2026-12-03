@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BreakoutIsle.Gameplay
 {
-    public sealed class QuestPickup : MonoBehaviour, IPlayerInteractable, IPersistedWorldState
+    public sealed class QuestPickup : MonoBehaviour, IPlayerInteractable, IInteractionContact, IPersistedWorldState
     {
         [SerializeField] private string persistentId;
         [SerializeField] private string itemId;
@@ -14,6 +14,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private string outfitId;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Collider2D pickupCollider;
+        [SerializeField] private Vector2 interactionOffset;
         [SerializeField] private bool hideSpriteWhenCollected = true;
         private bool _collected;
         private Coroutine _hideVisual;
@@ -21,6 +22,7 @@ namespace BreakoutIsle.Gameplay
         public string StableId => persistentId;
         public string Prompt => prompt;
         public string PersistentId => persistentId;
+        public Vector2 InteractionContact => transform.TransformPoint(interactionOffset);
 
         private void Awake()
         {

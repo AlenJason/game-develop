@@ -152,6 +152,7 @@ namespace BreakoutIsle.Editor
                 PrisonYardPassage.LaundryGate);
             PrisonWallVisuals.Build(wallMap, PrisonYardPassage.FenceArt(PrisonYardPassage.LaundryGate));
             PrisonGateMounts.Apply(2);
+            PrisonWayfinding.DressLaundryRoute();
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
@@ -188,7 +189,7 @@ namespace BreakoutIsle.Editor
             Set(chest, "spriteRenderer", chestRoot.GetComponent<SpriteRenderer>());
             SetArray(chest, "openFrames", LoadPropFrames("chest_"));
             var recess = MakeLevelProp("Cafeteria Storage Recess", "chest_recess", new Vector2(10.5f, 5.38f),
-                new Vector2(1.8f, 0.78f));
+                new Vector2(2.05f, 0.86f));
             // The front lip leaves room to reach the chest without offering a path through its base.
             recess.GetComponent<BoxCollider2D>().offset = new Vector2(0f, 0.57f);
             Set(recess.GetComponent<YSortRenderer>(), "orderOffset", -16);
@@ -388,7 +389,8 @@ namespace BreakoutIsle.Editor
             head.sprite = LevelSprite("camera_head");
             Set(camera, "sweepArcDegrees", 90f);
             // The lens center is 13.5 pixels left and 2 pixels above the head pivot.
-            camera.ConfigureSweepVisual(head.transform, new Vector2(-13.5f, 2f) / 32f, 33f);
+            // Project the wall-mounted lens onto the room floor in front of the wall foot.
+            camera.ConfigureSweepVisual(head.transform, new Vector2(-13.5f, 2f) / 32f, 33f, Vector2.down * .5f);
         }
 
         private static LevelObjectiveSet PrepareObjectives()
@@ -400,7 +402,8 @@ namespace BreakoutIsle.Editor
             set.steps[0].description = "Tắt điện ở phòng kỹ thuật";
             set.steps[1].description = "Tìm chìa khóa hòm trong phòng giặt";
             set.steps[2].description = "Mở hòm lấy chìa khóa cổng sân";
-            set.steps[3].description = "Dùng chìa khóa mở cổng sân tù";
+            set.steps[2].completedMessage = "Đã lấy chìa cổng sân. Qua phòng giặt, men tường phải tới cổng.";
+            set.steps[3].description = "Qua phòng giặt, mở cổng sân";
             EditorUtility.SetDirty(set);
             return set;
         }
@@ -548,7 +551,9 @@ namespace BreakoutIsle.Editor
             renderer.sprite = sprite;
             renderer.sortingLayerName = "Actors";
             go.AddComponent<YSortRenderer>();
-            go.AddComponent<CircleCollider2D>().radius = 0.35f;
+            var trigger = go.AddComponent<CircleCollider2D>();
+            trigger.radius = 0.35f;
+            trigger.isTrigger = true;
             return go;
         }
 

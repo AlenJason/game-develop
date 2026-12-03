@@ -468,6 +468,16 @@ namespace BreakoutIsle.Editor
             return pickup;
         }
 
+        internal static void PlacePickupContact(QuestPickup pickup, Vector2 worldContact)
+        {
+            // Put the query and its sight ray on the reachable side of the furniture.
+            var offset = (Vector2)pickup.transform.InverseTransformPoint(worldContact);
+            pickup.GetComponent<CircleCollider2D>().offset = offset;
+            var serialized = new SerializedObject(pickup);
+            serialized.FindProperty("interactionOffset").vector2Value = offset;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         public SupportItemPickup SupportPickup(string name, string itemId, Vector2 position, string stableId)
         {
             var go = Icon(name, itemId, position);

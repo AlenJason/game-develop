@@ -34,6 +34,12 @@ namespace BreakoutIsle.Tests
                 var letter = i == 0 ? "A" : "B";
                 Assert.That(lights.Single(light => light.name == $"Tower {letter} Searchlight").IsPowered, Is.False);
                 Assert.That(lights.Count(light => light.IsPowered), Is.EqualTo(1 - i));
+                foreach (var spotlight in lights)
+                {
+                    var beam = spotlight.transform.Find("Beam");
+                    Assert.That(beam.GetComponent<SpriteRenderer>().enabled, Is.EqualTo(spotlight.IsPowered));
+                    Assert.That(beam.Find("Detection boundary"), Is.Null);
+                }
                 yield return new WaitForSeconds(0.35f);
                 Assert.That(cabinet.sprite.name, Is.EqualTo("breaker_03"));
             }
@@ -90,9 +96,25 @@ namespace BreakoutIsle.Tests
 
             Assert.That(gate.Interact(player), Is.True);
             Assert.That(gate.Prompt, Does.Contain("["), "The current interaction prompt shows the cut progress bar.");
+            var sparks = gate.GetComponentInChildren<ParticleSystem>();
+            Assert.That(sparks.isPlaying, Is.True);
+            Assert.That(player.GetComponent<PlayerInputReader>().GameplayBlocked, Is.False,
+                "The cutting gesture must leave movement available to cancel the cut.");
+            var motor = player.GetComponent<PlayerMotor>();
+            motor.RestoreAt(gate.InteractionContact + Vector2.right * 0.3f);
+            yield return null;
+            yield return null;
+            Assert.That(sparks.isPlaying, Is.False, "Aborting must stop the contact effect.");
+            Assert.That(gate.IsOpen, Is.False);
+            Assert.That(player.Session.Inventory.HasQuestItem("wire_cutters"), Is.True);
+
+            motor.RestoreAt(gate.InteractionContact);
+            Assert.That(gate.Interact(player), Is.True);
             for (var elapsed = 0f; elapsed < 4f && !gate.IsOpen; elapsed += Time.deltaTime)
                 yield return null;
             Assert.That(gate.IsOpen, Is.True);
+            Assert.That(sparks.isPlaying, Is.False);
+            Assert.That(gate.transform.Find("Worn Fence Ties").gameObject.activeSelf, Is.False);
             Assert.That(player.Session.Inventory.HasQuestItem("wire_cutters"), Is.False);
         }
 

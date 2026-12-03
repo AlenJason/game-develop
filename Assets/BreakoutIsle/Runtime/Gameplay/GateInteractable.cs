@@ -28,11 +28,15 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private SweepingSpotlight[] interruptingLights = Array.Empty<SweepingSpotlight>();
         [SerializeField] private Transform interactionContact;
 
+        [SerializeField] private GameObject cutGuide;
+        [SerializeField] private ParticleSystem cutSparks;
+
         private Coroutine _animation;
         private Coroutine _interaction;
         private bool _interacting;
         private float _interactionProgress;
         private PlayerStealthState _cuttingStealth;
+        private PlayerActionAnimator _cuttingAnimator;
         private Vector2 _interactionStartPosition;
         private bool _subscribed;
 
@@ -105,6 +109,9 @@ namespace BreakoutIsle.Gameplay
                 _cuttingStealth = player.GetComponent<PlayerStealthState>();
                 _interactionStartPosition = position;
                 if (_cuttingStealth != null) _cuttingStealth.Captured += OnPlayerCaptured;
+                _cuttingAnimator = player.GetComponent<PlayerActionAnimator>();
+                PlayCutGesture(position);
+                if (cutSparks != null) cutSparks.Play();
                 _interaction = StartCoroutine(CutFence(player, interactionDuration));
                 return true;
             }
@@ -141,6 +148,8 @@ namespace BreakoutIsle.Gameplay
                 }
                 elapsed += Time.deltaTime;
                 _interactionProgress = Mathf.Clamp01(elapsed / duration);
+                if (elapsed < duration && _cuttingAnimator != null && !_cuttingAnimator.IsPlayingAction)
+                    PlayCutGesture(player.transform.position);
             }
             UnsubscribeInterruptingLights();
             _interaction = null;
@@ -209,8 +218,18 @@ namespace BreakoutIsle.Gameplay
             }
         }
 
+        private void PlayCutGesture(Vector2 position)
+        {
+            // The interaction contact sits in front of the fence. Face the visible mesh.
+            _cuttingAnimator?.PlayAction("pry", (Vector2)transform.position - position, blockGameplayInput: false);
+        }
+
         private void UnsubscribeCuttingPlayer()
         {
+            if (cutSparks != null) cutSparks.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+            if (_cuttingAnimator != null && _cuttingAnimator.CurrentAction == "pry")
+                _cuttingAnimator.StopAction();
+            _cuttingAnimator = null;
             if (_cuttingStealth != null) _cuttingStealth.Captured -= OnPlayerCaptured;
             _cuttingStealth = null;
         }
@@ -272,6 +291,7 @@ namespace BreakoutIsle.Gameplay
 
         private void ApplyVisual(bool open, bool animate)
         {
+            if (cutGuide != null) cutGuide.SetActive(!open);
             if (_animation != null)
             {
                 StopCoroutine(_animation);

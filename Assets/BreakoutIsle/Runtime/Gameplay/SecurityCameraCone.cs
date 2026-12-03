@@ -74,6 +74,8 @@ namespace BreakoutIsle.Gameplay
             var localForward = securityCamera.LocalForward;
             var range = securityCamera.DetectionRange;
             var angle = securityCamera.FieldOfViewDegrees;
+            var origin = securityCamera.SightOrigin;
+            var localOffset = (Vector2)transform.InverseTransformPoint(origin);
             var startAngle = Mathf.Atan2(localForward.y, localForward.x) * Mathf.Rad2Deg - angle * 0.5f;
             for (var i = 0; i <= RayCount; i++)
             {
@@ -81,8 +83,8 @@ namespace BreakoutIsle.Gameplay
                 var radians = degrees * Mathf.Deg2Rad;
                 var localDirection = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
                 var worldDirection = (Vector2)transform.TransformDirection(localDirection);
-                var hit = Physics2D.Raycast(transform.position, worldDirection, _obstacleFilter, _nearestHit, range);
-                _vertices[i + 1] = localDirection * (hit > 0 ? _nearestHit[0].distance : range);
+                var hit = Physics2D.Raycast(origin, worldDirection, _obstacleFilter, _nearestHit, range);
+                _vertices[i + 1] = localOffset + localDirection * (hit > 0 ? _nearestHit[0].distance : range);
             }
             _mesh.vertices = _vertices;
             _mesh.RecalculateBounds();

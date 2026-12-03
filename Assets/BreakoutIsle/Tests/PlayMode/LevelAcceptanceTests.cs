@@ -107,7 +107,8 @@ namespace BreakoutIsle.Tests
             Assert.That(artwork.sprite.name, Is.EqualTo("office_keycard"));
             Assert.That(artwork.sprite.rect.size, Is.EqualTo(new Vector2(22f, 16f)));
 
-            player.GetComponent<PlayerMotor>().RestoreAt(new Vector2(29.2f, 15.4f));
+            Assert.That(collider.isTrigger, Is.True);
+            player.GetComponent<PlayerMotor>().RestoreAt(new Vector2(29.2f, 14.3f));
             Physics2D.SyncTransforms();
             player.TryInteract();
 
@@ -253,6 +254,9 @@ namespace BreakoutIsle.Tests
             var savedCheckpoint = string.Empty;
             coordinator.CheckpointSaved += id => savedCheckpoint = id;
 
+            foreach (var name in new[] { "Laundry Chest Key", "Cafeteria Stone", "Laundry Tin Can" })
+                Assert.That(GameObject.Find(name).GetComponent<CircleCollider2D>().isTrigger, Is.True, name);
+
             InteractAt(new Vector2(27f, 4.05f));
             Assert.That(messages, Does.Contain("Hãy tắt cầu dao chính ở phòng kỹ thuật trước."));
             Assert.That(session.Inventory.HasQuestItem("laundry_chest_key"), Is.False);
@@ -272,6 +276,7 @@ namespace BreakoutIsle.Tests
             InteractAt(new Vector2(10.5f, 4.55f));
             Assert.That(session.Inventory.HasQuestItem("yard_gate_key"), Is.True);
             Assert.That(Object.FindAnyObjectByType<AnimatedQuestChest>().IsOpened, Is.True);
+            Assert.That(messages, Does.Contain("Đã lấy chìa cổng sân. Qua phòng giặt, men tường phải tới cổng."));
 
             yield return null;
             Assert.That(savedCheckpoint, Is.EqualTo("after-chest"));

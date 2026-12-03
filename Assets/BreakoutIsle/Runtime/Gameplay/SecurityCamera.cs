@@ -17,6 +17,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private Transform rotatingHead;
         [SerializeField] private Vector2 lensOffset;
         [SerializeField] private float headRotationOffset;
+        [SerializeField] private Vector2 worldSightOffset;
 
         private Quaternion _baselineRotation;
         private float _sweepEpoch;
@@ -29,6 +30,7 @@ namespace BreakoutIsle.Gameplay
         public float FieldOfViewDegrees => fieldOfViewDegrees;
         public Vector2 LocalForward => localForward.sqrMagnitude > 0f ? localForward.normalized : Vector2.up;
         public Vector2 ForwardDirection => transform.TransformDirection(LocalForward);
+        public Vector2 SightOrigin => (Vector2)transform.position + worldSightOffset;
 
         private void Awake()
         {
@@ -53,11 +55,12 @@ namespace BreakoutIsle.Gameplay
                 _nextReportTime = Time.time + reportCooldownSeconds;
         }
 
-        public void ConfigureSweepVisual(Transform head, Vector2 lens, float rotationOffset)
+        public void ConfigureSweepVisual(Transform head, Vector2 lens, float rotationOffset, Vector2 sightOffset = default)
         {
             rotatingHead = head;
             lensOffset = lens;
             headRotationOffset = rotationOffset;
+            worldSightOffset = sightOffset;
             UpdateSweep(0f);
         }
 
@@ -89,10 +92,10 @@ namespace BreakoutIsle.Gameplay
             var target = (Vector2)candidate.transform.position;
             // Like guards: in shadow or inside a crowd the player is only noticed from very close.
             var shadow = candidate.GetComponent<PlayerStealthZone>();
-            if (shadow != null && shadow.IsInDarkZone && Vector2.Distance(transform.position, target) > GuardDetectionMath.DarkZoneSightRange)
+            if (shadow != null && shadow.IsInDarkZone && Vector2.Distance(SightOrigin, target) > GuardDetectionMath.DarkZoneSightRange)
                 return false;
-            return IsWithinView(transform.position, forward, target, detectionRange, fieldOfViewDegrees) &&
-                   HasClearLineOfSight(transform.position, target, obstacleMask, transform, candidate.transform);
+            return IsWithinView(SightOrigin, forward, target, detectionRange, fieldOfViewDegrees) &&
+                   HasClearLineOfSight(SightOrigin, target, obstacleMask, transform, candidate.transform);
         }
 
         public static bool IsWithinView(Vector2 origin, Vector2 forward, Vector2 target, float range, float fieldOfViewDegrees)

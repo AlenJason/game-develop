@@ -201,24 +201,26 @@ namespace BreakoutIsle.Editor
                 (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding")), supportProjectile);
             actionAnimator.BindGameplayEvents(interactor, session, player.GetComponent<PlayerStealthState>(), supportItems);
 
-            MakeProp("Cell Bed", "bed", new Vector2(5.55f, 7.05f), true);
+            MakeProp("Cell Bed", "bed", new Vector2(5.55f, 7.05f), true, footprint: new Vector2(0.96f, 1.95f));
             var pillow = MakeProp("Hidden Spoon Pillow", "pillow", new Vector2(5.55f, 8.75f), false);
             var pillowSorting = new SerializedObject(pillow.GetComponent<YSortRenderer>());
             pillowSorting.FindProperty("orderOffset").intValue = 200;
             pillowSorting.ApplyModifiedPropertiesWithoutUndo();
             AddPickup(pillow, "pillow-spoon", "spoon", "find-spoon", "Kiểm tra gối", hideAfterPickup: false);
+            LevelKit.PlacePickupContact(pillow.GetComponent<QuestPickup>(), new Vector2(6.12f, 8.75f));
             BuildVentPassage(session);
             BuildLockedCellDoor();
             BuildVentCover();
             var locker = MakeProp("Cell Locker", "locker_closed", new Vector2(3.15f, 3.55f), true);
             AddHidingSpot(locker, "cell-locker", new Vector2(3.15f, 2.7f));
-            MakeProp("Cell Desk", "desk", new Vector2(3.2f, 8.1f), true);
+            var deskFootprint = new Vector2(2.35f, 0.75f);
+            MakeProp("Cell Desk", "desk", new Vector2(3.2f, 8.1f), true, footprint: deskFootprint);
             MakeProp("Prisoner Bedding", "blanket_roll", new Vector2(3.55f, 6.15f), false);
             MakeProp("Cell Linen Bundle", "laundry_bundle", new Vector2(7.1f, 4.5f), false, Props + "Dressing/");
             MakeProp("Cell Utility Shelf", "cell_utility_shelf", new Vector2(7.75f, 5.55f), true, Level01Props);
             AddEnvironmentDressing(floorMap);
 
-            var guardDesk = MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true);
+            var guardDesk = MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true, footprint: deskFootprint);
             MakeProp("Office Service Laundry Bundle", "laundry_bundle", new Vector2(34.1f, 16.5f), false, Props + "Dressing/");
             var key = new GameObject("Office Keycard");
             AddPickup(key, "office-keycard", "keycard", "find-keycard", "Lấy thẻ từ");
@@ -257,7 +259,7 @@ namespace BreakoutIsle.Editor
                 mapLayout: BreakoutUiBuilder.CreateLevel01MapLayout(campaignExit.transform.position));
 
             PrisonGround.ApplyIndoor(floorMap, wallMap, 1);
-            PrisonWallVisuals.Build(wallMap);
+            PrisonWallVisuals.Build(wallMap, hasVent: true);
             PrisonGateMounts.Apply(1);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -317,7 +319,8 @@ namespace BreakoutIsle.Editor
             return set;
         }
 
-        private static GameObject MakeProp(string name, string spriteName, Vector2 position, bool collider, string folder = null)
+        private static GameObject MakeProp(string name, string spriteName, Vector2 position, bool collider, string folder = null,
+            Vector2? footprint = null)
         {
             var go = new GameObject(name);
             go.transform.position = position;
@@ -330,8 +333,8 @@ namespace BreakoutIsle.Editor
             if (collider)
             {
                 var solid = go.AddComponent<BoxCollider2D>();
-                solid.size = new Vector2(0.9f, 0.7f);
-                solid.offset = new Vector2(0f, 0.35f);
+                solid.size = footprint ?? new Vector2(0.9f, 0.7f);
+                solid.offset = Vector2.up * (solid.size.y * 0.5f);
             }
             return go;
         }
@@ -404,6 +407,7 @@ namespace BreakoutIsle.Editor
             var pickup = new SerializedObject(key.GetComponent<QuestPickup>());
             pickup.FindProperty("spriteRenderer").objectReferenceValue = renderer;
             pickup.ApplyModifiedPropertiesWithoutUndo();
+            LevelKit.PlacePickupContact(key.GetComponent<QuestPickup>(), (Vector2)desk.transform.position + new Vector2(-0.125f, -0.04f));
         }
 
         private static void AddPickup(GameObject go, string stableId, string item, string objective, string prompt,
@@ -411,7 +415,11 @@ namespace BreakoutIsle.Editor
         {
             go.layer = LayerMask.NameToLayer("Interactable");
             if (go.GetComponent<Collider2D>() == null)
-                go.AddComponent<CircleCollider2D>().radius = 0.35f;
+            {
+                var trigger = go.AddComponent<CircleCollider2D>();
+                trigger.radius = 0.35f;
+                trigger.isTrigger = true;
+            }
             var pickup = go.AddComponent<QuestPickup>();
             var so = new SerializedObject(pickup);
             so.FindProperty("persistentId").stringValue = stableId;
@@ -616,20 +624,7 @@ namespace BreakoutIsle.Editor
             frameRenderer.sortingLayerName = "Props";
             frameRenderer.sortingOrder = -490;
 
-            var sign = new GameObject("Exit Passage Sign", typeof(TextMesh));
-            sign.transform.position = new Vector3(ExitGateX + 1.5f, 15.60f, 0f);
-            var label = sign.GetComponent<TextMesh>();
-            label.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-            label.text = "TO LAUNDRY";
-            label.fontSize = 28;
-            label.characterSize = 0.18f;
-            label.anchor = TextAnchor.MiddleCenter;
-            label.alignment = TextAlignment.Center;
-            label.color = new Color(0.91f, 0.78f, 0.48f);
-            var renderer = sign.GetComponent<MeshRenderer>();
-            renderer.sharedMaterial = label.font.material;
-            renderer.sortingLayerName = "Actors";
-            renderer.sortingOrder = YSortRenderer.SortingOrderForY(15.5f, 100, 2);
+            PrisonWayfinding.DressCellRoute();
         }
 
         private static void ConfigureGate(GameObject go, LevelSession session, Collider2D collider,

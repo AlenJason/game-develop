@@ -26,6 +26,8 @@ namespace BreakoutIsle.Tests
             Assert.That(fenceRun, Is.EqualTo(new[] { "mesh_gate_joint", "mesh_a", "mesh_service_end" }));
             Assert.That(floor, Is.All.Not.Null);
             Assert.That(warnings.Count(sprite => sprite == "yard_hazard_paint"), Is.EqualTo(2));
+            Assert.That(BarrierFootprints().OverlapPoint(new Vector2(38.5f, 14.65f)), Is.True);
+            Assert.That(BarrierFootprints().OverlapPoint(new Vector2(38.5f, 15.4f)), Is.False);
 
             var session = Object.FindAnyObjectByType<LevelSession>();
             Assert.That(session.Progress.TryRestoreCompleted(session.Objectives.steps.Select(step => step.id).ToArray()), Is.True);
@@ -46,6 +48,22 @@ namespace BreakoutIsle.Tests
             Assert.That(Sprites("Floor", new Vector3Int(9, -2), 5), Is.EqualTo(floor));
             Assert.That(Sprites("Ground Detail", new Vector3Int(8, -2), 5), Is.EqualTo(warnings));
         }
+
+        [UnityTest]
+        public IEnumerator PrisonWallCollisionStartsAtTheBrickFootAndLeavesSpaceBesideSideWalls()
+        {
+            yield return SceneManager.LoadSceneAsync("Level01_Prison");
+            yield return null;
+
+            var footprints = BarrierFootprints();
+            Assert.That(footprints.OverlapPoint(new Vector2(28.5f, 17.45f)), Is.False);
+            Assert.That(footprints.OverlapPoint(new Vector2(28.5f, 17.6f)), Is.True);
+            Assert.That(footprints.OverlapPoint(new Vector2(22.5f, 15.5f)), Is.True);
+            Assert.That(footprints.OverlapPoint(new Vector2(22.8f, 15.5f)), Is.False);
+        }
+
+        private static CompositeCollider2D BarrierFootprints() =>
+            GameObject.Find("Walls and sight blockers").GetComponentInChildren<CompositeCollider2D>();
 
         private static string[] Sprites(string layer, Vector3Int first, int count)
         {
@@ -81,9 +99,12 @@ namespace BreakoutIsle.Tests
 
             var blockers = Object.FindObjectsByType<Tilemap>().Single(map => map.name == "Walls and sight blockers");
             Assert.That(blockers.GetComponent<TilemapRenderer>().enabled, Is.False);
-            Assert.That(blockers.GetComponent<TilemapCollider2D>().enabled, Is.True);
-            Assert.That(Physics2D.OverlapPoint(new Vector2(7.5f, 1.5f), 1 << LayerMask.NameToLayer("Vision")), Is.Not.Null);
-            Assert.That(Physics2D.OverlapPoint(new Vector2(8.5f, .5f), 1 << LayerMask.NameToLayer("Vision")), Is.Not.Null);
+            Assert.That(blockers.GetComponent<TilemapCollider2D>().enabled, Is.False);
+            var footprints = blockers.GetComponentInChildren<CompositeCollider2D>();
+            Assert.That(footprints.OverlapPoint(new Vector2(7.5f, 1.5f)), Is.True);
+            Assert.That(footprints.OverlapPoint(new Vector2(8.5f, -.34f)), Is.True);
+            Assert.That(footprints.OverlapPoint(new Vector2(8.5f, .5f)), Is.True);
+            Assert.That(footprints.OverlapPoint(new Vector2(8.8f, .5f)), Is.False);
             Assert.That(blockers.HasTile(new Vector3Int(9, 1)), Is.False);
             Assert.That(blockers.HasTile(new Vector3Int(12, 0)), Is.False);
         }

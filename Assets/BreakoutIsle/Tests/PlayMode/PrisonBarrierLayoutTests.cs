@@ -33,6 +33,33 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
+        public IEnumerator Level01ExitGateDrawsBetweenTheTwoWallFaces()
+        {
+            yield return LoadScene("Level01_Prison");
+            var gate = GameObject.Find("Prison Exit Gate").GetComponent<GateInteractable>();
+            var leaf = gate.transform.Find("Exit Gate Rail and Reader").GetComponent<SpriteRenderer>();
+            var wallBehind = GameObject.Find("Face 15").GetComponent<TilemapRenderer>();
+            var wallInFront = GameObject.Find("Face 11").GetComponent<TilemapRenderer>();
+            var renderers = gate.GetComponentsInChildren<SpriteRenderer>();
+            var wasOpen = gate.IsOpen;
+            try
+            {
+                foreach (var open in new[] { false, true })
+                {
+                    gate.SetOpen(open, false);
+                    Assert.That(leaf.sprite, Is.Not.Null);
+                    foreach (var renderer in renderers)
+                    {
+                        Assert.That(renderer.sortingLayerID, Is.EqualTo(wallBehind.sortingLayerID));
+                        Assert.That(renderer.sortingOrder, Is.GreaterThan(wallBehind.sortingOrder));
+                        Assert.That(renderer.sortingOrder, Is.LessThan(wallInFront.sortingOrder));
+                    }
+                }
+            }
+            finally { gate.SetOpen(wasOpen, false); }
+        }
+
+        [UnityTest]
         public IEnumerator Level01VentPortalsSortAgainstRooksFeet()
         {
             yield return LoadScene("Level01_Prison");
@@ -171,7 +198,7 @@ namespace BreakoutIsle.Tests
         public IEnumerator Level03FenceKeepsTheOuterStripSealedUntilCut()
         {
             yield return LoadScene("Level03_PrisonYard");
-            AssertBarrier("yard-fence", new Vector2(30.4f, 13.2f), new Vector2(30.4f, 15.8f));
+            AssertBarrier("yard-fence", new Vector2(30.4f, 12.8f), new Vector2(30.4f, 15.8f));
             AssertGateSockets("Rear Yard Gate - Service Lane");
             var fence = Object.FindObjectsByType<GateInteractable>().Single(g => g.StableId == "yard-fence");
             var renderer = fence.GetComponent<SpriteRenderer>();
@@ -186,6 +213,37 @@ namespace BreakoutIsle.Tests
                 }
             }
             finally { fence.SetOpen(wasOpen, false); }
+        }
+
+        [UnityTest]
+        public IEnumerator Level03WorkshopPropsBlockFeetAndLeaveTheCuttersReachable()
+        {
+            yield return LoadScene("Level03_PrisonYard");
+            var bench = GameObject.Find("Workshop Bench").GetComponent<BoxCollider2D>();
+            Assert.That(bench.OverlapPoint(new Vector2(4.5f, 11.05f)), Is.True);
+            foreach (var name in new[] { "Workshop Timber Offcuts", "Shed Service Supplies",
+                "Workshop Yard Supplies", "South Maintenance Supplies" })
+            {
+                var prop = GameObject.Find(name);
+                var footprint = prop.GetComponent<BoxCollider2D>();
+                Assert.That(footprint, Is.Not.Null, name);
+                Assert.That(footprint.isTrigger, Is.False, name);
+                Assert.That(prop.layer, Is.EqualTo(LayerMask.NameToLayer("World")), name);
+            }
+
+            var player = Object.FindAnyObjectByType<PlayerInteractor>();
+            var capsule = player.GetComponent<CapsuleCollider2D>();
+            var approach = new Vector2(4.1f, 10.12f);
+            var filter = new ContactFilter2D { useTriggers = false };
+            filter.SetLayerMask(Physics2D.GetLayerCollisionMask(player.gameObject.layer));
+            var hits = new Collider2D[8];
+            var count = Physics2D.OverlapCapsule(approach + capsule.offset, capsule.size, capsule.direction,
+                0f, filter, hits);
+            Assert.That(hits.Take(count), Is.Empty, "Rook needs room to stand at the front of the bench.");
+            player.GetComponent<PlayerMotor>().RestoreAt(approach);
+            Physics2D.SyncTransforms();
+            player.TryInteract();
+            Assert.That(player.Session.Inventory.HasQuestItem("wire_cutters"), Is.True);
         }
 
         private static void AssertGateSockets(string name)
