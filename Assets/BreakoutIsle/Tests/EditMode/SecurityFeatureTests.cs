@@ -79,7 +79,7 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void Level09Breaker_CutsAllFiveCameras_AndRestoredStateKeepsThemOff()
+        public void Level09Breaker_CutsAllSixCameras_AndRestoredStateKeepsThemOff()
         {
             const string path = "Assets/BreakoutIsle/Scenes/Level09_NightMarket.unity";
             if (!System.IO.File.Exists(path)) Assert.Ignore("Level 9 scene has not been built yet.");
@@ -93,7 +93,7 @@ namespace BreakoutIsle.Tests
                     cameras.AddRange(root.GetComponentsInChildren<SecurityCamera>(true));
                     breaker = breaker != null ? breaker : root.GetComponentInChildren<PowerSwitchInteractable>(true);
                 }
-                Assert.That(cameras.Count, Is.EqualTo(5));
+                Assert.That(cameras.Count, Is.EqualTo(6));
                 Assert.That(breaker, Is.Not.Null);
                 InvokePrivate(breaker, "Awake");
                 Assert.That(cameras.TrueForAll(c => c.IsPowered), Is.True, "Cameras start powered.");

@@ -27,7 +27,7 @@ AMP, BAND, HOLE = 0.28, 0.34, 0.08  # biên độ lượn, bề rộng dải m�
 
 # Tile gốc kèm biến thể cùng chất liệu; bản "ground_*" đã làm phẳng sáng tối tầm thấp để lặp không lộ lưới ô.
 SOURCES = {"concrete": ("concrete_cracked", "concrete_oil_stain"), "asphalt": ("asphalt_cracked", "asphalt_puddle"),
-           "cobblestone": ("cobblestone_puddle",), "dirt_alley": ()}
+           "cobblestone": ("cobblestone_puddle",), "dirt_alley": (), "sewer_floor": ()}
 
 
 def low_pass(a, r=6):
@@ -54,6 +54,8 @@ def flatten_sources():
         detail = a - low
         loud = (np.abs(detail.mean(axis=2)) > 14)[..., None] if base == "concrete" else np.zeros((32, 32, 1), bool)
         calm = np.clip(detail, -6, 6) - detail
+        if base == "sewer_floor":  # ron + đốm sáng phiến đá lặp mỗi ô: giữ dáng phiến, nén còn nửa độ tương phản
+            loud, calm = (np.abs(detail.mean(axis=2)) > 10)[..., None], -0.5 * detail
         for name in (base,) + variants:
             v = np.asarray(Image.open(TILES / f"{name}.png").convert("RGB"), dtype=np.float64)
             v = np.where(loud & (np.abs(v - a).sum(axis=2, keepdims=True) < 30), v + calm, v)
