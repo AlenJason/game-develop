@@ -310,40 +310,55 @@ namespace BreakoutIsle.QA
             new Interact("city_edge_reached", "chui vào hầm sang khu ổ chuột"),
         };
 
-        /// <summary>Level 6: west trail to the shed breaker, south forest to the dead fence gap, office key, west shadow to the gate, truck.</summary>
+        /// <summary>Level 6 (rooms): west trail → generator shed (breaker inside) → forest road behind the patrol → dead fence gap
+        /// → log office (key inside) → compound west shadow → station gate → truck.</summary>
         public static List<Step> Level06() => new List<Step>
         {
-            new Go(V(8f, 6f), label: "vào bìa rừng"),
-            new Go(V(8.6f, 20f), sneak: true, label: "men đường mòn phía tây"),
-            new Go(V(8.6f, 27.4f), sneak: true),
-            new WaitFor(() => { var g = FindGuard("Shed Guard"); return g == null || g.State == Gameplay.GuardState.Patrol && g.transform.position.x > 16.5f; },
-                "canh lính nhà kho đi sang phía đông", 40f),
-            new Go(V(8f, 28.6f), sneak: true, label: "tới cầu dao"),
+            new Go(V(6f, 7f), label: "vào lối mòn phía tây"),
+            new Go(V(6f, 12f), sneak: true),
+            new Go(V(6f, 20f), sneak: true, label: "men lối mòn tối, bước qua dây chuông"),
+            new Go(V(6f, 24.6f), sneak: true),
+            new WaitFor(() => { var g = FindGuard("Shed Guard"); return g == null || g.State == Gameplay.GuardState.Patrol &&
+                g.Forward.y > 0.5f && g.transform.position.y > 32f; }, "canh lính nhà máy đi lên phía bắc", 40f),
+            new Go(V(8.5f, 29.3f), sneak: true, label: "tới cửa nhà máy"),
+            new Interact(label: "vào nhà máy phát điện (E)"),
+            new Go(V(67.4f, 15.2f), label: "tới cầu dao"),
             new Interact("electric_fence_disabled", "ngắt cầu dao hàng rào điện"),
+            new Go(V(65.5f, 13.6f), label: "ra cửa nhà máy"),
+            new WaitFor(() => { var g = FindGuard("Shed Guard"); return g == null || g.State == Gameplay.GuardState.Patrol &&
+                g.Forward.y > 0.5f && g.transform.position.y > 31f; }, "canh lính nhà máy đi lên phía bắc", 40f),
+            new Interact(label: "ra ngoài (E)"),
             new Mark("after-fence"),
-            new Go(V(8.6f, 20f), label: "quay xuống"),
-            new Go(V(8.6f, 9.6f)),
-            new Go(V(22f, 9.6f), sneak: true, label: "tới hàng rào phía nam"),
-            new Go(V(29f, 10.6f), sneak: true),
-            new WaitClear(new[] { V(34.5f, 11.6f), V(34.5f, 15f) }, 6f, label: "chờ lính và chó trong trạm"),
-            new Go(V(34.5f, 11.6f), sneak: true),
-            new Go(V(34.5f, 15f), sneak: true, label: "chui qua khe rào đã ngắt điện"),
-            new Go(V(34.5f, 16.2f), sneak: true, label: "tới cửa văn phòng"),
-            new Go(V(34.5f, 18.6f), sneak: true),
-            new Go(V(35.2f, 19.6f), sneak: true, label: "tới bàn"),
+            new Go(V(6f, 24.6f), sneak: true, label: "quay xuống lối mòn"),
+            new Go(V(6f, 12f), sneak: true),
+            new Go(V(6f, 6.2f)),
+            new WaitFor(() => { var g = FindGuard("Forest Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.Forward.x > 0.5f && g.transform.position.x > 13f && g.transform.position.x < 18f; }, "canh lính đường rừng vừa đi về phía đông", 60f),
+            new Go(V(18f, 6.2f), label: "đi theo sau lính đường rừng"),
+            new Go(V(32.5f, 6.4f)),
+            new Go(V(32.5f, 11.4f), sneak: true, label: "tới khe rào đã ngắt điện"),
+            new WaitFor(() => { var g = FindGuard("Compound Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.Forward.y > 0.5f && g.transform.position.x > 41f; }, "canh lính sân trạm đi lên ở cạnh đông", 40f),
+            new Go(V(32.5f, 14f), sneak: true, label: "chui qua khe rào"),
+            new Go(V(32.5f, 17.3f), sneak: true, label: "tới cửa văn phòng"),
+            new Interact(label: "vào văn phòng (E)"),
+            new Go(V(64.6f, 5f), label: "tới bàn"),
             new Interact("station_gate_key_found", "lấy chìa khóa cổng"),
+            new Go(V(66.5f, 2.6f), label: "ra cửa văn phòng"),
+            new WaitClear(V(32.5f, 17f), 6f, label: "chờ trước văn phòng vắng"),
+            new Interact(label: "ra sân trạm (E)"),
             new Mark("after-key"),
-            new Go(V(34.5f, 18.4f), sneak: true),
-            new Go(V(34.5f, 16f), sneak: true, label: "ra khỏi văn phòng"),
-            new Go(V(27.5f, 16f), sneak: true, label: "men bóng tối phía tây"),
-            new Go(V(27.5f, 26.4f), sneak: true),
-            new WaitClear(new[] { V(35.5f, 26.8f), V(35.5f, 30f) }, 6f, label: "chờ lính bãi xe"),
-            new Go(V(35.5f, 26.8f), label: "tới cổng trạm"),
+            new Go(V(26f, 16.6f), sneak: true, label: "men bóng tối phía tây"),
+            new Go(V(23f, 17f), sneak: true),
+            new Go(V(23f, 25.8f), sneak: true),
+            new WaitClear(new[] { V(32.5f, 26.3f), V(32.5f, 29f) }, 6f, label: "chờ lính bãi xe"),
+            new Go(V(32.5f, 26.2f), label: "tới cổng trạm"),
             new Interact("station_gate_opened", "mở cổng trạm"),
-            new Go(V(35.5f, 29.8f), label: "vào bãi xe"),
-            new Go(V(35f, 31.4f)),
+            new Go(V(32.5f, 29f), label: "vào bãi xe"),
+            new Go(V(32f, 31.6f)),
             new Interact("truck_escape_started", "trốn vào thùng xe tải")
         };
+
         /// <summary>Level 7 front-door route: laundry yard → square → pawnshop → back store safe → square → manhole.</summary>
         public static List<Step> Level07() => new List<Step>
         {

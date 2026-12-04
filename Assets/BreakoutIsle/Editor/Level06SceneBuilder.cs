@@ -1,21 +1,50 @@
+using System.Collections.Generic;
 using BreakoutIsle.Gameplay;
 using UnityEditor;
 using UnityEngine;
+using static BreakoutIsle.Editor.Map2Terrain;
+using Cells = BreakoutIsle.Editor.Level07Layout.Cells;
+using Corridor = BreakoutIsle.Editor.Level07Layout.Corridor;
+using Room = BreakoutIsle.Editor.Level07Layout.Room;
 
 namespace BreakoutIsle.Editor
 {
     /// <summary>
-    /// Level 6 — Ranger station (Map 2 finale). Cut the breaker at the generator shed to kill the electric fence, slip
-    /// into the compound, take the gate key from the log office, open the yard gate and hide in the cargo truck bound
-    /// for the port city. Woods split the approach into a west trail, the shed clearing and an east timber yard;
-    /// bell tripwires on the approach paths and coordinated dog + guard patrols.
+    /// Level 6 — Ranger station (Map 2 finale), room-and-corridor layout ringed by forest. Walk the west trail to the
+    /// generator shed and cut the fence breaker inside, slip through the dead fence gap into the compound, take the gate
+    /// key inside the log office, open the station gate and hide in the cargo truck bound for the port city.
     /// </summary>
     public static class Level06SceneBuilder
     {
-        private static readonly string[] Woods = { "pine_tree", "pine_tree", "broadleaf_tree", "broadleaf_tree", "dead_tree" };
+        public static readonly Layout Map = new Layout(new Cells(0, 0, 55, 39), new[]
+        {
+            new Room("R0", "Forest road", "ĐƯỜNG RỪNG", new Cells(2, 2, 50, 7)),
+            new Room("R1", "West trail", "LỐI MÒN TÂY", new Cells(3, 11, 9, 21)),
+            new Room("R2", "Generator clearing", "NHÀ MÁY ĐIỆN", new Cells(2, 25, 15, 37)),
+            new Room("R3", "Station compound", "SÂN TRẠM", new Cells(22, 13, 42, 26)),
+            new Room("R4", "Truck yard", "BÃI XE", new Cells(22, 28, 42, 37)),
+            new Room("R5", "Timber yard", "BÃI GỖ", new Cells(46, 20, 53, 34)),
+        }, new[]
+        {
+            new Corridor("C1", "R0", "R1", new Cells(5, 8, 7, 10)),
+            new Corridor("C2", "R1", "R2", new Cells(5, 22, 7, 24)),
+            new Corridor("C3", "R0", "R3", new Cells(31, 8, 33, 12)),
+            new Corridor("C4", "R3", "R4", new Cells(31, 27, 33, 27)),
+            new Corridor("C5", "R0", "R5", new Cells(47, 8, 49, 19)),
+        });
 
-        // Compound (fenced) x 26..44, y 14..27 with the office inside; truck yard x 26..44, y 29..37 behind the station gate.
-        private const int FenceW = 25, FenceE = 45, FenceS = 13, FenceN = 28, YardTop = 37;
+        public static readonly Cells Office = new Cells(62, 2, 71, 8);
+        public static readonly Vector2Int OfficeDoor = new Vector2Int(32, 18);
+        public static readonly Cells Shed = new Cells(62, 13, 68, 17);
+        public static readonly Vector2Int ShedDoor = new Vector2Int(8, 30);
+        private const int FenceW = 21, FenceE = 43, FenceS = 12, FenceMid = 27, FenceN = 38;
+
+        private static bool IsFence(Vector2Int c) =>
+            (c.x == FenceW || c.x == FenceE) && c.y >= FenceS && c.y <= FenceN ||
+            (c.y == FenceS || c.y == FenceMid || c.y == FenceN) && c.x >= FenceW && c.x <= FenceE && !(c.x >= 31 && c.x <= 33 && c.y != FenceN);
+        private static bool IsPath(Vector2Int c) =>
+            (c.y == 4 || c.y == 5) && c.x >= 3 && c.x <= 50 || c.x == 6 && c.y >= 6 && c.y <= 29 || c.x == 32 && c.y >= 6 && c.y <= 17 ||
+            c.x == 48 && c.y >= 6 && c.y <= 30 || (c.x == 31 || c.x == 33) && c.y >= 27 && c.y <= 37;
 
         [MenuItem("Breakout Isle/Scenes/Build Level 06 Ranger Station")]
         public static void Build()
@@ -23,68 +52,56 @@ namespace BreakoutIsle.Editor
             var kit = new LevelKit("forest-06", "Level06_RangerStation");
             kit.BeginScene(0.38f, new Color(0.60f, 0.70f, 0.86f), new Color(0.03f, 0.05f, 0.05f));
 
-            var grass = LevelKit.Tile("Forest", "grass_worn");
-            var grassDark = LevelKit.Tile("Forest", "grass_dark");
-            var leaf = LevelKit.Tile("Forest", "leaf_earth");
-            var path = LevelKit.Tile("Forest", "earth_path");
-            var gravel = LevelKit.Tile("Forest", "gravel");
-            var floor = LevelKit.Tile("Forest", "plank_floor");
-            var floorWorn = LevelKit.Tile("Forest", "plank_floor_worn");
             var boundary = LevelKit.Tile("Forest", "grass_dark", true);
-            var wall = LevelKit.Tile("Forest", "log_wall", true);
+            var grassDark = LevelKit.Tile("Forest", "grass_dark");
+            var planks = LevelKit.Tile("Forest", "plank_floor");
+            var planksWorn = LevelKit.Tile("Forest", "plank_floor_worn");
+            var logWall = LevelKit.Tile("Forest", "log_wall", true);
             var fence = LevelKit.TileFromSprite("Forest", "wire_fence_tile", LevelKit.PropPath("Forest", "wire_fence_tile"), true);
 
-            kit.Room(2, 2, 54, 37, (x, y) =>
+            var walk = Carve(kit, Map);
+            kit.Room(Office.Left, Office.Bottom, Office.Right, Office.Top, (x, y) => (x + y) % 4 == 0 ? planksWorn : planks);
+            kit.Room(Shed.Left, Shed.Bottom, Shed.Right, Shed.Top, (x, y) => planksWorn);
+
+            var area = new RectInt(0, 0, 56, 40);
+            PaintGround(kit, area, c =>
             {
-                if (y == 7 && x <= 50 || x == 34 && y <= 12 || x == 10 && y >= 7 && y <= 30 || y == 30 && x <= 10) return path;
-                var n = LevelKit.Patch(x, y, 6, 5f);
-                if (n < 0.3f) return grassDark;
-                if (n > 0.7f) return leaf;
-                return LevelKit.Hash01(x, y, 61) < 0.05f ? leaf : grass;
+                if (c.x < 0 || c.y < 0 || c.x > 55 || c.y > 39) return 0;
+                var id = Map.AreaAt(c);
+                if (IsFence(c)) return Gravel;
+                if (id == null) return DarkGrass;
+                if (IsPath(c)) return Path;
+                switch (id)
+                {
+                    case "R3": case "R4": case "C4": return LevelKit.Patch(c.x, c.y, 62, 3f) > 0.74f ? Leaf : Gravel;
+                    case "R5": return LevelKit.Patch(c.x, c.y, 63, 3f) > 0.6f ? Mud : Gravel;
+                    case "R1": return LevelKit.Patch(c.x, c.y, 64, 3f) < 0.4f ? DarkGrass : Leaf;
+                    default: return Patchy(c, Grass, 61);
+                }
             });
-            kit.PaintFloor(FenceW + 1, FenceS + 1, FenceE - 1, FenceN - 1, (x, y) => LevelKit.Patch(x, y, 62, 3f) > 0.72f ? leaf : gravel);
-            kit.PaintFloor(FenceW + 1, FenceN + 1, FenceE - 1, YardTop, (x, y) => x == 34 || x == 36 ? path : gravel);
-
-            // Woods that split the approach.
-            kit.Thicket(14, 10, 21, 18, grassDark, 601, Woods);    // west wood (trail at x 10, gap north of it)
-            kit.Thicket(14, 23, 21, 30, grassDark, 602, Woods);    // north-west wood
-            kit.Thicket(48, 13, 53, 22, grassDark, 603, Woods);    // east wood beside the timber yard
-            kit.Thicket(3, 13, 6, 22, grassDark, 604, Woods);      // far west strip (shed clearing above)
-            kit.Thicket(46, 2, 54, 4, grassDark, 605, Woods);      // south-east corner
-            kit.Thicket(2, 34, 8, 37, grassDark, 606, Woods);      // behind the shed
-            kit.SurroundWithWalls(boundary, new Rect(0, 0, 57, 40));
+            PaintCanopy(kit, area, c => c.x >= 0 && c.y >= 0 && c.x <= 55 && c.y <= 39 && !walk.Contains(c) && !IsFence(c));
+            kit.SurroundWithWalls(boundary, new Rect(0, 0, 72, 40));
             kit.HideWalls(boundary, grassDark);
-
-            for (var y = FenceS; y <= YardTop; y++) { kit.Walls.SetTile(new Vector3Int(FenceW, y, 0), fence); kit.Walls.SetTile(new Vector3Int(FenceE, y, 0), fence); }
-            for (var x = FenceW; x <= FenceE; x++)
-            {
-                if (x < 33 || x > 35) kit.Walls.SetTile(new Vector3Int(x, FenceS, 0), fence);   // south fence, electric gap 33..35
-                if (x < 34 || x > 36) kit.Walls.SetTile(new Vector3Int(x, FenceN, 0), fence);   // north fence, station gate 34..36
-            }
-            // Log office inside the compound (door on the south wall at x=34).
-            for (var x = 30; x <= 38; x++) { if (x != 34) kit.Walls.SetTile(new Vector3Int(x, 17, 0), wall); kit.Walls.SetTile(new Vector3Int(x, 24, 0), wall); }
-            for (var y = 17; y <= 24; y++) { kit.Walls.SetTile(new Vector3Int(30, y, 0), wall); kit.Walls.SetTile(new Vector3Int(38, y, 0), wall); }
-            for (var y = 18; y <= 23; y++) for (var x = 31; x <= 37; x++) kit.Floor.SetTile(new Vector3Int(x, y, 0), (x + y) % 4 == 0 ? floorWorn : floor);
+            for (var y = 0; y <= 39; y++)
+            for (var x = 0; x <= 55; x++)
+                if (IsFence(new Vector2Int(x, y))) kit.Walls.SetTile(new Vector3Int(x, y, 0), fence);
             kit.Walls.RefreshAllTiles();
-            kit.Floor.RefreshAllTiles();
 
             kit.Begin("Level06_Objectives", "CampaignLevel06", new[]
             {
-                "Ngắt cầu dao hàng rào điện",
+                "Ngắt cầu dao hàng rào điện trong nhà máy",
                 "Lấy chìa khóa cổng trong văn phòng trạm",
                 "Mở cổng trạm kiểm lâm",
                 "Trốn vào thùng xe tải chở hàng"
             }, new Vector2(4f, 4f), "forest-06-start");
             kit.Ambience("ambience.forest");
+            kit.CameraBounds(new Rect(0f, 0f, 56f, 40f));
 
-            // Generator shed with the fence breaker (north-west clearing).
-            kit.Prop("Generator Shed", "Forest", "generator_shed", new Vector2(5.4f, 30.6f), true, new Vector2(3.6f, 0.8f), new Vector2(0f, 0.45f));
-            kit.Prop("Shed Log Pile", "Forest", "log_pile", new Vector2(9.4f, 32.8f), false);
-            kit.Prop("Shed Barrels", "Forest", "water_barrels", new Vector2(2.9f, 29.4f), false);
+            // Electric fence section across the south gap (31..33, row 12).
             var fenceSection = new GameObject("Electric Fence Section");
-            fenceSection.transform.position = new Vector2(34.5f, FenceS + 0.5f);
-            var fenceOn = kit.Prop("Electric Fence (on)", "Forest", "electric_fence_on", new Vector2(34.5f, FenceS - 0.1f), false);
-            var fenceOff = kit.Prop("Electric Fence (gap)", "Forest", "electric_fence_gap", new Vector2(34.5f, FenceS - 0.1f), false);
+            fenceSection.transform.position = new Vector2(32.5f, FenceS + 0.5f);
+            var fenceOn = kit.Prop("Electric Fence (on)", "Forest", "electric_fence_on", new Vector2(32.5f, FenceS - 0.1f), false);
+            var fenceOff = kit.Prop("Electric Fence (gap)", "Forest", "electric_fence_gap", new Vector2(32.5f, FenceS - 0.1f), false);
             fenceOn.transform.SetParent(fenceSection.transform, true);
             fenceOff.transform.SetParent(fenceSection.transform, true);
             fenceSection.layer = LayerMask.NameToLayer("Vision");
@@ -94,7 +111,7 @@ namespace BreakoutIsle.Editor
             var sparks = new SpriteRenderer[3];
             for (var i = 0; i < sparks.Length; i++)
             {
-                var spark = kit.Prop("Spark " + i, "Forest", "spark", new Vector2(33.6f + 0.9f * i, FenceS + 1.2f + 0.5f * (i % 2)), false);
+                var spark = kit.Prop("Spark " + i, "Forest", "spark", new Vector2(31.6f + 0.9f * i, FenceS + 1.2f + 0.5f * (i % 2)), false);
                 spark.transform.SetParent(fenceSection.transform, true);
                 sparks[i] = spark.GetComponent<SpriteRenderer>();
                 sparks[i].sortingOrder = 50;
@@ -104,105 +121,108 @@ namespace BreakoutIsle.Editor
             LevelKit.SetArray(electric, "sparks", sparks);
             LevelKit.SetArray(electric, "poweredOnly", new[] { fenceOn });
             LevelKit.SetArray(electric, "unpoweredOnly", new[] { fenceOff });
-            kit.PowerSwitch("Fence Breaker", "Forest", "fence_breaker_00", "fence_breaker_03", new Vector2(8f, 29.6f), "fence-breaker",
-                "electric_fence_disabled", "Ngắt cầu dao hàng rào điện", electric);
-            kit.PointLight("Shed lamp", new Vector2(6.5f, 29f), 4f, 0.8f, new Color(1f, 0.82f, 0.5f));
+            kit.Prop("Ranger Sign", "Forest", "ranger_sign", new Vector2(29.6f, 9.4f), false);
+            kit.Prop("Station Flag", "Forest", "flag_pole", new Vector2(35.4f, 9.4f), false);
 
-            // Station office: the gate key on the desk.
-            kit.Prop("Station Desk", "Forest", "ranger_desk", new Vector2(34f, 21f), true, new Vector2(2.2f, 0.6f), new Vector2(0f, 0.4f));
-            kit.QuestPickup("Station Gate Key", "brass_key", new Vector2(35.2f, 20.2f), "station-gate-key", "station_gate_key", "station_gate_key_found", "Lấy chìa khóa cổng trạm");
-            var officeLocker = kit.Prop("Office Locker", "Forest", "ranger_cabinet_closed", new Vector2(31.6f, 18.2f), true);
-            kit.Hiding(officeLocker, "station-locker", new Vector2(32.6f, 18.6f), "Trốn vào tủ đồ");
-            kit.PointLight("Office lamp", new Vector2(34f, 20.5f), 4.5f, 0.85f, new Color(1f, 0.86f, 0.6f));
-            kit.Prop("Ranger Sign", "Forest", "ranger_sign", new Vector2(31f, 11.4f), false);
-            kit.Prop("Station Flag", "Forest", "flag_pole", new Vector2(37.6f, 11.4f), false);
+            // Generator shed (R2): the fence breaker is inside, next to the generator.
+            Building(kit, "Generator Shed", "generator_shed", ShedDoor, 4f, 3f, 2.2f);
+            kit.PointLight("Shed lamp", new Vector2(8.5f, 29.4f), 4f, 0.8f, new Color(1f, 0.82f, 0.5f));
+            kit.Prop("Shed Log Pile", "Forest", "log_pile", new Vector2(12.6f, 30.6f), false);
+            kit.Prop("Shed Barrels", "Forest", "water_barrels", new Vector2(3.4f, 30.2f), false);
+            Interior(kit, Shed, planksWorn, logWall, 65, ShedDoor, "forest-06-shed", "Vào nhà máy phát điện", "Ra ngoài");
+            kit.Prop("Big Generator", "Forest", "big_generator", new Vector2(63.8f, 15.6f), true, new Vector2(3.2f, 0.8f), new Vector2(0f, 0.5f));
+            kit.PowerSwitch("Fence Breaker", "Forest", "fence_breaker_00", "fence_breaker_03", new Vector2(67.4f, 16.2f), "fence-breaker",
+                "electric_fence_disabled", "Ngắt cầu dao hàng rào điện", electric);
+            kit.PointLight("Generator lamp", new Vector2(65.5f, 15f), 4.5f, 1f, new Color(1f, 0.82f, 0.5f));
+
+            // Log office (R3) with the gate key inside.
+            Building(kit, "Ranger Office", "ranger_office", OfficeDoor, 6f, 4.2f, 2.5f);
+            kit.PointLight("Office porch lamp", new Vector2(32.5f, 17.4f), 3.6f, 0.9f, new Color(1f, 0.86f, 0.6f));
+            Interior(kit, Office, planks, logWall, 66, OfficeDoor, "forest-06-office", "Vào văn phòng trạm", "Ra sân trạm");
+            kit.Prop("Station Desk", "Forest", "ranger_desk", new Vector2(64f, 6.6f), true, new Vector2(2.2f, 0.6f), new Vector2(0f, 0.4f));
+            kit.QuestPickup("Station Gate Key", "brass_key", new Vector2(64.6f, 5.6f), "station-gate-key", "station_gate_key", "station_gate_key_found", "Lấy chìa khóa cổng trạm");
+            var cabinet = kit.Prop("Office Locker", "Forest", "ranger_cabinet_closed", new Vector2(70.6f, 6.4f), true);
+            kit.Hiding(cabinet, "station-locker", new Vector2(70.6f, 5.5f), "Trốn vào tủ đồ");
+            kit.Prop("Office Shelf", "Forest", "supply_shelf", new Vector2(67.6f, 7.4f), true, new Vector2(2.4f, 0.5f), new Vector2(0f, 0.3f));
+            kit.Prop("Office Weapon Rack", "Forest", "weapon_rack", new Vector2(62.6f, 2.6f), true, new Vector2(1.4f, 0.5f), new Vector2(0f, 0.3f));
+            kit.Prop("Office Stove", "Forest", "wood_stove", new Vector2(70.8f, 2.6f), true, new Vector2(1f, 0.5f), new Vector2(0f, 0.3f));
+            kit.PointLight("Office lamp", new Vector2(66f, 5f), 5.5f, 1f, new Color(1f, 0.86f, 0.6f));
 
             // Station gate (north fence) to the truck yard, and the truck.
-            kit.Gate("Station Gate", "Forest", "ranger_gate_", new Vector2(35.5f, FenceN - 0.1f), "station-gate", "station_gate_opened",
+            kit.Gate("Station Gate", "Forest", "ranger_gate_", new Vector2(32.5f, FenceMid - 0.1f), "station-gate", "station_gate_opened",
                 "Mở cổng trạm bằng chìa khóa", false, new Vector2(3f, 1f), new Vector2(0f, 0.6f));
-            var truck = kit.Prop("Cargo Truck", "Forest", "truck", new Vector2(35f, 32.6f), true, new Vector2(3.6f, 1f), new Vector2(0f, 0.6f));
+            var truck = kit.Prop("Cargo Truck", "Forest", "truck", new Vector2(32f, 33f), true, new Vector2(3.6f, 1f), new Vector2(0f, 0.6f));
             kit.QuestAction(truck, "cargo-truck", "truck_escape_started", "Trốn vào thùng xe tải", "hide-enter", 2.2f);
             kit.AutoAdvance("truck_escape_started", 2f, "Xe tải nổ máy, chở Rook về thành phố cảng…");
-            kit.PointLight("Yard flood light", new Vector2(40f, 34f), 5f, 0.8f, new Color(1f, 0.9f, 0.7f));
-            kit.Prop("Yard Water Barrels", "Forest", "water_barrels", new Vector2(43.4f, 36.6f), false);
-            kit.Prop("Yard Supply Crates", "Forest", "supply_crates", new Vector2(27.4f, 36.4f), false);
-            kit.Prop("Yard Log Pile", "Forest", "log_pile", new Vector2(43f, 29.8f), false);
+            kit.PointLight("Yard flood light", new Vector2(38f, 34f), 5f, 0.8f, new Color(1f, 0.9f, 0.7f));
+            kit.Prop("Yard Water Barrels", "Forest", "water_barrels", new Vector2(41.4f, 36.6f), false);
+            kit.Prop("Yard Supply Crates", "Forest", "supply_crates", new Vector2(23.6f, 36.4f), false);
+            kit.Prop("Yard Log Pile", "Forest", "log_pile", new Vector2(41f, 29.4f), false);
 
-            // East timber yard outside the fence.
-            foreach (var p in new[] { new Vector2(48.5f, 26f), new Vector2(51.5f, 26.6f), new Vector2(48.6f, 31f), new Vector2(52f, 33.4f) })
+            // Timber yard (R5) with the rangers' bunkhouse.
+            Building(kit, "Ranger Bunkhouse", "woodcutter_cabin", new Vector2Int(50, 30), 4f, 3.4f, 2.4f, enterable: false);
+            foreach (var p in new[] { new Vector2(49f, 22f), new Vector2(52f, 23.6f), new Vector2(51.6f, 27f) })
                 kit.LowProp("Timber Stack", "Forest", "log_pile", p, new Vector2(1.6f, 0.5f), new Vector2(0f, 0.25f));
-            kit.Prop("Timber Crates", "Forest", "supply_crates", new Vector2(51f, 30f), false);
-            kit.PointLight("Timber lamp", new Vector2(50f, 28.5f), 3.5f, 0.7f, new Color(1f, 0.82f, 0.5f));
-            kit.Prop("Timber Lantern", "Forest", "lantern_post", new Vector2(50f, 28.2f), false);
+            kit.Prop("Timber Lantern", "Forest", "lantern_post", new Vector2(47.6f, 28.4f), false);
+            kit.PointLight("Timber lamp", new Vector2(48f, 28.8f), 3.6f, 0.8f, new Color(1f, 0.82f, 0.5f));
 
-            // Tripwires on the approach paths, forest cover, and coordinated patrols.
-            kit.Tripwire("wire-west", new Vector2(10f, 21f), false);
-            kit.Tripwire("wire-south", new Vector2(24f, 7f), false);
-            kit.Tripwire("wire-east", new Vector2(42f, 7.5f), true);
-            kit.Tripwire("wire-shed", new Vector2(12f, 26f), true);
-            kit.Tripwire("wire-timber", new Vector2(47f, 24.5f), true);
-            foreach (var t in new[] { new Vector2(7f, 9.5f), new Vector2(23f, 21f), new Vector2(13f, 3.6f), new Vector2(28f, 4f), new Vector2(43f, 9.2f), new Vector2(52f, 9f), new Vector2(22.5f, 34f), new Vector2(48f, 36f) })
-                Tree(kit, t);
-            for (var x = 3; x <= 53; x += 3) kit.Prop("Edge Tree S", "Forest", x % 2 == 0 ? "pine_tree" : "broadleaf_tree", new Vector2(x, 1.6f), false);
-            Bush(kit, "station-bush-w", new Vector2(12.4f, 20.6f));
-            Bush(kit, "station-bush-s", new Vector2(30f, 9.6f));
-            Bush(kit, "station-bush-yard", new Vector2(43f, 15.6f));
-            Bush(kit, "station-bush-truck", new Vector2(28f, 33f));
-            Bush(kit, "station-bush-east", new Vector2(47.2f, 11.4f));
-            Bush(kit, "station-bush-shed", new Vector2(12.6f, 33.6f));
+            // Tripwires on the approach paths, lone trees, bushes and shade.
+            kit.Tripwire("wire-west", new Vector2(6f, 16f), true);
+            kit.Tripwire("wire-road", new Vector2(20f, 3.6f), false);
+            kit.Tripwire("wire-timber", new Vector2(48f, 12f), true);
+            kit.Tripwire("wire-shed", new Vector2(13f, 33f), false);
+            foreach (var t in new[] { new Vector2(13f, 6.6f), new Vector2(26f, 3f), new Vector2(42f, 6.6f), new Vector2(8.6f, 13f), new Vector2(3.6f, 35.6f), new Vector2(14.4f, 26.4f), new Vector2(52.6f, 32.6f) })
+            {
+                var pick = LevelKit.Hash01(Mathf.RoundToInt(t.x * 10f), Mathf.RoundToInt(t.y * 10f), 9);
+                kit.Prop("Forest Tree", "Forest", pick < 0.5f ? "pine_tree" : "broadleaf_tree", t, true, new Vector2(0.7f, 0.5f), new Vector2(0f, 0.25f));
+            }
+            Level04SceneBuilder.Bush(kit, "station-bush-trail", new Vector2(8.4f, 18.6f));
+            Level04SceneBuilder.Bush(kit, "station-bush-road", new Vector2(27f, 7.4f));
+            Level04SceneBuilder.Bush(kit, "station-bush-yard", new Vector2(41.4f, 14.6f));
+            Level04SceneBuilder.Bush(kit, "station-bush-truck", new Vector2(24f, 31f));
+            Level04SceneBuilder.Bush(kit, "station-bush-shed", new Vector2(14f, 35.6f));
+            Level04SceneBuilder.Bush(kit, "station-bush-timber", new Vector2(52.4f, 20.6f));
             var dressing = new[] { "fern", "mushrooms", "woodland_flowers", "pebbles", "fallen_branch", "stump" };
             var rnd = new System.Random(6);
-            for (var i = 0; i < 170; i++)
+            for (var i = 0; i < 150; i++)
             {
-                var p = new Vector2(3 + (float)rnd.NextDouble() * 51, 3 + (float)rnd.NextDouble() * 34);
-                var c = new Vector3Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y), 0);
-                if (!kit.Walkable.Contains(c) || c.x >= FenceW - 1 && c.x <= FenceE + 1 && c.y >= FenceS - 1) continue;
+                var p = new Vector2(1 + (float)rnd.NextDouble() * 54, 1 + (float)rnd.NextDouble() * 38);
+                var c = new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
+                var id = Map.AreaAt(c);
+                if (!walk.Contains(c) || id == "R3" || id == "R4" || IsPath(c)) continue;
                 kit.Dressing("Dressing", "Forest", dressing[rnd.Next(dressing.Length)], p);
             }
-            kit.DarkZone(new Vector2(11.5f, 22f), new Vector2(3f, 8f), "Forest shadow");
-            kit.DarkZone(new Vector2(27.5f, 21f), new Vector2(2.6f, 12f), "Compound west shadow");
-            kit.DarkZone(new Vector2(4.5f, 26.5f), new Vector2(4f, 4f), "Shed shadow");
-            kit.DarkZone(new Vector2(46.8f, 12f), new Vector2(2.6f, 5f), "East wood shadow");
+            kit.DarkZone(new Vector2(6f, 16f), new Vector2(7f, 11f), "West trail shade");
+            kit.DarkZone(new Vector2(23.4f, 20f), new Vector2(2.8f, 13f), "Compound west shadow");
+            kit.DarkZone(new Vector2(3.6f, 34f), new Vector2(3f, 6f), "Shed shadow");
+            kit.DarkZone(new Vector2(48f, 14f), new Vector2(3f, 9f), "Timber track shade");
 
-            kit.Guard("Shed Guard", new Vector2(13f, 32f), new[] { new Vector2(13f, 32f), new Vector2(13f, 36f), new Vector2(17.5f, 36f), new Vector2(17.5f, 32f) }, flashlight: true);
-            kit.Guard("Forest Patrol", new Vector2(30f, 5f), new[] { new Vector2(22f, 5f), new Vector2(44f, 5f) }, flashlight: true);
-            kit.Guard("Compound Patrol", new Vector2(42f, 15.5f), new[] { new Vector2(42f, 15.5f), new Vector2(42f, 26.5f), new Vector2(39.6f, 26.5f), new Vector2(39.6f, 15.5f) });
-            kit.Guard("Truck Yard Guard", new Vector2(41f, 31f), new[] { new Vector2(41f, 31f), new Vector2(41f, 36f), new Vector2(38f, 36f) });
-            kit.Guard("Timber Patrol", new Vector2(46.6f, 28f), new[] { new Vector2(46.6f, 23.5f), new Vector2(46.6f, 35.5f) }, flashlight: true);
-            kit.Dog("Station Dog", new Vector2(43.4f, 17f), new[] { new Vector2(43.4f, 15f), new Vector2(43.4f, 26f) });
-            kit.SupportPickup("Station Meat", "meat", new Vector2(18f, 5f), "station-meat");
-            kit.SupportPickup("Station Firecracker", "firecracker", new Vector2(22.5f, 31.5f), "station-firecracker");
-            kit.SupportPickup("Station Energy", "energy_drink", new Vector2(3.5f, 24f), "station-energy");
-            kit.SupportPickup("Station Bottle", "glass_bottle", new Vector2(9f, 5f), "station-bottle");
+            kit.Guard("Forest Patrol", new Vector2(28f, 4f), new[] { new Vector2(12f, 4f), new Vector2(45f, 4f) }, flashlight: true);
+            kit.Guard("Shed Guard", new Vector2(11.6f, 27f), new[] { new Vector2(11.6f, 26.4f), new Vector2(11.6f, 36.4f) }, flashlight: true);
+            kit.Guard("Compound Patrol", new Vector2(37f, 14f), new[] { new Vector2(37f, 14f), new Vector2(41.6f, 14f), new Vector2(41.6f, 25.6f), new Vector2(37f, 25.6f) });
+            kit.Guard("Truck Yard Guard", new Vector2(38f, 30f), new[] { new Vector2(38f, 29.6f), new Vector2(41.4f, 29.6f), new Vector2(41.4f, 36.4f) });
+            kit.Guard("Timber Patrol", new Vector2(47f, 26f), new[] { new Vector2(47f, 20.6f), new Vector2(47f, 33.6f) }, flashlight: true);
+            kit.Dog("Station Dog", new Vector2(39.4f, 17f), new[] { new Vector2(39.4f, 15f), new Vector2(39.4f, 25f) });
+            kit.SupportPickup("Station Meat", "meat", new Vector2(18f, 5.6f), "station-meat");
+            kit.SupportPickup("Station Firecracker", "firecracker", new Vector2(51f, 21f), "station-firecracker");
+            kit.SupportPickup("Station Energy", "energy_drink", new Vector2(4f, 20f), "station-energy");
+            kit.SupportPickup("Station Bottle", "glass_bottle", new Vector2(9f, 3.4f), "station-bottle");
 
-            kit.Checkpoint("after-fence", new Vector2(4.5f, 26f), "electric_fence_disabled");
-            kit.Checkpoint("after-key", new Vector2(27.5f, 22f), "station_gate_key_found");
+            kit.Checkpoint("after-fence", new Vector2(3.4f, 33.6f), "electric_fence_disabled");
+            kit.Checkpoint("after-key", new Vector2(23f, 21f), "station_gate_key_found");
 
-            var layout = LevelKit.Layout("TRẠM KIỂM LÂM · MÀN 06/10", new Rect(1f, 1f, 55f, 37f), new[]
+            var tints = new Dictionary<string, Color>
             {
-                new LevelMapRegion("Forest", new Rect(2, 2, 53, 10), new Color(0.33f, 0.52f, 0.35f), "RỪNG"),
-                new LevelMapRegion("Compound", new Rect(26, 14, 19, 14), new Color(0.6f, 0.6f, 0.52f), "TRẠM"),
-                new LevelMapRegion("Office", new Rect(31, 18, 7, 6), new Color(0.78f, 0.62f, 0.38f), "VĂN PHÒNG"),
-                new LevelMapRegion("Truck yard", new Rect(26, 29, 19, 9), new Color(0.56f, 0.56f, 0.6f), "BÃI XE"),
-                new LevelMapRegion("Timber yard", new Rect(46, 24, 9, 13), new Color(0.6f, 0.5f, 0.36f), "BÃI GỖ")
-            }, new[]
+                ["R3"] = new Color(0.6f, 0.6f, 0.52f), ["R4"] = new Color(0.56f, 0.56f, 0.6f), ["R5"] = new Color(0.6f, 0.5f, 0.36f),
+                ["R2"] = new Color(0.45f, 0.55f, 0.4f),
+            };
+            var layout = Map.MapLayout("TRẠM KIỂM LÂM · MÀN 06/10", tints, new[]
             {
-                new LevelMapMarker("Breaker marker", new Vector2(8f, 29.6f), new Color(1f, 0.85f, 0.3f), "ĐIỆN", 8f),
-                new LevelMapMarker("Truck marker", new Vector2(35f, 32.6f), new Color(1f, 0.48f, 0.27f), "XE", 10f)
+                new LevelMapMarker("Breaker marker", new Vector2(8.5f, 31f), new Color(1f, 0.85f, 0.3f), "ĐIỆN", 8f),
+                new LevelMapMarker("Office marker", new Vector2(32.5f, 20f), new Color(1f, 0.85f, 0.3f), "VĂN PHÒNG", 8f),
+                new LevelMapMarker("Truck marker", new Vector2(32f, 33f), new Color(1f, 0.48f, 0.27f), "XE", 10f)
             });
-            kit.Finish(layout, "breaker at the generator shed kills the electric fence, log-office gate key, station gate, cargo-truck escape, five tripwires, timber yard, dog and five patrols.");
-        }
-
-        private static void Tree(LevelKit kit, Vector2 at)
-        {
-            var pick = LevelKit.Hash01(Mathf.RoundToInt(at.x * 10f), Mathf.RoundToInt(at.y * 10f), 9);
-            kit.Prop("Forest Tree", "Forest", pick < 0.5f ? "pine_tree" : "broadleaf_tree", at, true, new Vector2(0.7f, 0.5f), new Vector2(0f, 0.25f));
-        }
-
-        private static void Bush(LevelKit kit, string id, Vector2 at)
-        {
-            var bush = kit.Prop("Thick Bush " + id, "Forest", "hiding_bush", at, true, new Vector2(1f, 0.6f), new Vector2(0f, 0.3f));
-            kit.Hiding(bush, id, at + new Vector2(0f, -0.9f), "Chui vào bụi cây");
+            kit.Finish(layout, "room-and-corridor ranger station: breaker inside the generator shed, gate key inside the log office, electric fence gap, station gate, cargo-truck escape, tripwires, dog and five patrols.");
         }
     }
 }
