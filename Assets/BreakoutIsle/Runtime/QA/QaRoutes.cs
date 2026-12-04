@@ -171,61 +171,83 @@ namespace BreakoutIsle.QA
             new Interact("wall_climbed", "trèo tường")
         };
 
-        /// <summary>Level 4: south edge to fragment B and C, west edge to fragment A, meadow to the camp shovel, west clearing dig, river bridge.</summary>
+        /// <summary>Level 4 (rooms): west clearing → woodcutter's clearing (A) → pine stand (B) → east meadow (C) → command tent
+        /// (shovel) → back through the pine stand to the west clearing dig → woodcutter's clearing → river bank → bridge.</summary>
         public static List<Step> Level04() => new List<Step>
         {
-            new Go(V(8.6f, 2.8f), label: "men sát mép nam, tránh bẫy trên đường mòn"),
-            new Go(V(27f, 2.8f)),
-            new Go(V(40.4f, 2.8f), label: "tới mảnh bản đồ B"),
-            new Go(V(41f, 3.2f)),
-            new Interact("map_piece_b_found", "nhặt mảnh bản đồ B"),
-            new Go(V(46.5f, 2.8f), label: "đi vào đồng cỏ phía đông"),
-            new Go(V(53.4f, 3.2f), sneak: true),
-            new Go(V(53.5f, 7f), sneak: true, label: "tới mảnh bản đồ C"),
-            new Interact("map_piece_c_found", "nhặt mảnh bản đồ C"),
-            new Go(V(53.4f, 3f), sneak: true, label: "rời đồng cỏ"),
-            new Go(V(46.5f, 2.8f)),
-            new Go(V(27f, 2.8f), label: "men sát mép nam về phía tây"),
-            new Go(V(8.6f, 2.8f)),
-            new Go(V(3.6f, 4.5f)),
-            new Go(V(3.6f, 15f), sneak: true, label: "men mép tây qua trảng"),
-            new Go(V(3.6f, 22f), sneak: true),
-            new Go(V(4f, 26.6f), label: "vào túi rừng tây bắc"),
-            new Go(V(4.6f, 28.8f), label: "tới mảnh bản đồ A"),
-            new Interact("burial_site_revealed", "nhặt mảnh A, ghép bản đồ"),
-            new Mark("after-map"),
-            new Go(V(3.6f, 22f), label: "vòng về phía nam"),
-            new Go(V(3.6f, 8f), sneak: true),
-            new Go(V(4f, 2.8f)),
-            new Go(V(27f, 2.8f), label: "men sát mép nam"),
-            new Go(V(36.2f, 3.2f)),
-            new Go(V(36.2f, 11f), sneak: true, label: "tiếp cận trại qua đồng cỏ"),
-            new WaitFor(() => { var g = FindGuard("Camp Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
-                g.transform.position.y > 24f && g.Forward.x < -0.5f && g.transform.position.x > 37f; }, "canh lính trại vừa rẽ vào cạnh bắc", 40f),
-            new Go(V(38.6f, 19.8f), label: "tới lều lấy xẻng"),
-            new Interact("shovel_found", "lấy xẻng"),
-            new Go(V(36.2f, 12f), label: "rút khỏi trại"),
-            new Go(V(36.2f, 3.2f)),
-            new Go(V(27f, 2.8f), label: "men sát mép nam về phía tây"),
-            new Go(V(8.6f, 2.8f)),
-            new Go(V(3.6f, 4.5f)),
-            new Go(V(3.6f, 14.6f), sneak: true, label: "tới gần chỗ đào"),
+            new Go(V(6f, 9f), label: "lên lối sang trảng cỏ"),
+            new Go(V(6f, 13f)),
+            new Go(V(3.2f, 15f), sneak: true, label: "men bóng tối mép tây trảng cỏ"),
+            new Go(V(3.2f, 25f), sneak: true),
+            new Go(V(5f, 27.5f), label: "sang lán tiều phu"),
+            new Go(V(8.4f, 30f), label: "tới mảnh bản đồ A"),
+            new Interact("map_piece_a_found", "nhặt mảnh bản đồ A"),
+            new Go(V(5f, 27.5f)),
+            new Go(V(3.2f, 24f), sneak: true, label: "quay về trảng cỏ"),
+            new Go(V(3.2f, 18f), sneak: true),
             new WaitFor(() => { var g = FindGuard("Clearing Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
-                g.transform.position.x > 13f && g.Forward.y > 0.5f && g.transform.position.y > 11f; }, "canh lính trảng đi lên ở cạnh đông", 40f),
-            new Go(V(7.6f, 15f), label: "tới chỗ đào"),
+                g.Forward.y > 0.5f && g.transform.position.y > 21.5f; }, "canh lính trảng cỏ đi lên phía bắc", 40f),
+            new Go(V(9f, 18f), sneak: true),
+            new Go(V(16.5f, 18f), sneak: true, label: "sang rừng thông"),
+            new WaitFor(() => { var g = FindGuard("Pine Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.transform.position.x > 28f; }, "canh lính rừng thông ở phía đông", 40f),
+            new Go(V(22f, 17f), sneak: true),
+            new Go(V(24.6f, 15.8f), sneak: true, label: "tới mảnh bản đồ B"),
+            new Interact("map_piece_b_found", "nhặt mảnh bản đồ B"),
+            new WaitFor(() => { var g = FindGuard("Pine Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.transform.position.y > 19f; }, "canh lính rừng thông ở phía bắc", 40f),
+            new Go(V(25f, 11f), sneak: true, label: "xuống lối mòn phía nam"),
+            new Go(V(25f, 6.5f)),
+            new Go(V(32f, 3.6f), label: "theo đường mòn sang đông, tránh bẫy"),
+            new Go(V(35f, 5.6f)),
+            new WaitFor(() => { var g = FindGuard("Meadow Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.Forward.x > 0.5f && g.transform.position.x > 47f; }, "canh lính đồng cỏ đi về phía đông", 40f),
+            new Go(V(41f, 7.4f), sneak: true, label: "vào bóng tối mép rừng đồng cỏ"),
+            new Go(V(50f, 7.4f), sneak: true),
+            new WaitFor(() => { var g = FindGuard("Meadow Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.Forward.x < -0.5f && g.transform.position.x < 47f; }, "canh lính đồng cỏ đi về phía tây", 40f),
+            new Go(V(51.8f, 6f), sneak: true, label: "tới mảnh bản đồ C"),
+            new Interact("burial_site_revealed", "nhặt mảnh C, ghép bản đồ"),
+            new Go(V(46f, 7.6f), sneak: true),
+            new Go(V(46f, 10.6f), sneak: true, label: "lên lối vào trại"),
+            new Mark("after-map"),
+            new WaitFor(() => { var g = FindGuard("Camp Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.transform.position.y > 18.5f && g.Forward.x < -0.5f && g.transform.position.x < 42f; }, "canh lính trại đi về phía tây ở cạnh bắc", 40f),
+            new Go(V(46f, 13.4f), sneak: true),
+            new Go(V(43.5f, 20.2f), label: "tới cửa lều chỉ huy"),
+            new Interact(label: "vào lều chỉ huy (E)"),
+            new Go(V(68.2f, 3.4f), label: "tới chỗ để xẻng"),
+            new Interact("shovel_found", "lấy xẻng"),
+            new Go(V(66.5f, 2.6f), label: "ra cửa lều"),
+            new Interact(label: "ra khỏi lều (E)"),
+            new WaitFor(() => { var g = FindGuard("Camp Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.transform.position.y < 14.5f && g.Forward.x > 0.5f && g.transform.position.x > 43f; }, "canh lính trại đi về phía đông ở cạnh nam", 40f),
+            new Go(V(36.5f, 17f), sneak: true, label: "sang lối về rừng thông"),
+            new Go(V(33f, 17f), sneak: true),
+            new WaitFor(() => { var g = FindGuard("Pine Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.transform.position.x < 23f; }, "canh lính rừng thông ở phía tây", 40f),
+            new Go(V(27f, 16.6f), sneak: true),
+            new WaitFor(() => { var g = FindGuard("Pine Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.transform.position.x > 24f; }, "canh lính rừng thông đi sang đông", 40f),
+            new Go(V(19.6f, 18f), sneak: true),
+            new Go(V(15f, 18f), sneak: true, label: "về trảng cỏ"),
+            new WaitFor(() => { var g = FindGuard("Clearing Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
+                g.Forward.y > 0.5f && g.transform.position.y > 21.5f; }, "canh lính trảng cỏ đi lên phía bắc", 40f),
+            new Go(V(9f, 18.4f), sneak: true),
+            new Go(V(4.4f, 18.6f), sneak: true, label: "tới chỗ đào"),
             new Interact("buried_chest_dug", "đào hòm"),
             new Wait(0.5f, "hòm trồi lên"),
             new Interact("bridge_key_found", "mở hòm lấy chìa khóa cầu"),
             new Mark("after-chest"),
-            new Go(V(3.6f, 22f), sneak: true, label: "lên phía bắc theo mép tây"),
-            new Go(V(4f, 26.6f)),
-            new Go(V(9f, 30.4f), sneak: true, label: "men bờ sông"),
+            new Go(V(3.2f, 25f), sneak: true, label: "lên lán tiều phu"),
+            new Go(V(5f, 27.8f)),
+            new Go(V(9.6f, 29.6f), sneak: true),
             new WaitFor(() => { var g = FindGuard("River Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
                 g.Forward.x > 0.5f && g.transform.position.x > 30f; }, "canh lính bờ sông đi về phía đông", 40f),
-            new Go(V(17f, 30.4f), sneak: true),
-            new Go(V(20.5f, 30.3f), label: "tới cổng cầu treo"),
+            new Go(V(12.6f, 30.4f), sneak: true, label: "ra bờ sông"),
+            new Go(V(22.5f, 30.3f), label: "tới cổng cầu treo"),
             new Interact("bridge_exit_opened", "mở khóa cổng cầu"),
-            new Go(V(20.5f, 37.4f), label: "qua cầu")
+            new Go(V(22.5f, 37.4f), label: "qua cầu")
         };
 
         /// <summary>Level 5: west lane to the dam valve, across the drained bed and the stream to the tower key, back to the chest, skiff.</summary>
