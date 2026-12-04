@@ -338,6 +338,24 @@
         32
       ],
       "pixelsPerUnit": 32
+    },
+    {
+      "id": "tent_floor",
+      "file": "tent_floor.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
+    },
+    {
+      "id": "canvas_wall",
+      "file": "canvas_wall.png",
+      "size": [
+        32,
+        32
+      ],
+      "pixelsPerUnit": 32
     }
   ],
   "postprocess": "fixed cell crop, 3px separator trim, nearest-neighbor downsample"

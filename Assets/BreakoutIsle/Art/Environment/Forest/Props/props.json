@@ -1164,6 +1164,166 @@
       "anchor": "center",
       "role": "authored_extra",
       "occlusionPolicy": "normal"
+    },
+    {
+      "id": "command_tent",
+      "file": "command_tent.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "ranger_office",
+      "file": "ranger_office.png",
+      "size": [
+        192,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0125
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "woodcutter_cabin",
+      "file": "woodcutter_cabin.png",
+      "size": [
+        128,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "fishing_hut",
+      "file": "fishing_hut.png",
+      "size": [
+        128,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "map_table",
+      "file": "map_table.png",
+      "size": [
+        96,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "camp_cot",
+      "file": "camp_cot.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "weapon_rack",
+      "file": "weapon_rack.png",
+      "size": [
+        64,
+        80
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "wood_stove",
+      "file": "wood_stove.png",
+      "size": [
+        64,
+        80
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "supply_shelf",
+      "file": "supply_shelf.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
+    },
+    {
+      "id": "big_generator",
+      "file": "big_generator.png",
+      "size": [
+        128,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal"
     }
   ],
   "animations": {
