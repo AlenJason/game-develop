@@ -7,7 +7,8 @@ using UnityEngine;
 namespace BreakoutIsle.Tests
 {
     /// <summary>Level 10 layout contract from Docs/_specs/level10-harbor.md: rooms joined only by their corridors, the gate
-    /// seals the yard until objective 1, the blocking container seals yard B until objective 3, the pier water blocks.</summary>
+    /// seals the yard until objective 1, the blocking container seals yard B until the crane lifts it, the pier gate seals
+    /// the pier until objective 5, the pier water blocks.</summary>
     public sealed class Level10LayoutTests
     {
         private static readonly Vector2Int[] Cardinal = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
@@ -94,6 +95,14 @@ namespace BreakoutIsle.Tests
             Assert.That(seen.Any(c => Level10Layout.AreaAt(c) == "R7"), Is.True);
         }
 
+        [Test]
+        public void PierGate_SealsThePier_UntilOpened()
+        {
+            var seen = Flood(Level10Layout.WalkableCells(pierGateOpen: false));
+            Assert.That(seen.Any(c => Level10Layout.AreaAt(c) == "R7"), Is.False, "R7 is reachable past the pier gate");
+            Assert.That(seen.Any(c => Level10Layout.AreaAt(c) == "R8"), Is.True);
+        }
+
         private const string ScenePath = "Assets/BreakoutIsle/Scenes/Level10_Harbor.unity";
 
         [Test]
@@ -135,10 +144,17 @@ namespace BreakoutIsle.Tests
                     return RoomOf(go.transform.position);
                 }
                 Assert.That(RoomOfNamed("Harbor Gate"), Is.EqualTo("R1"));
-                Assert.That(RoomOfNamed("Courier Locker"), Is.EqualTo("R3"));
+                Assert.That(RoomOfNamed("Pickaxe"), Is.EqualTo("R3"));
                 Assert.That(RoomOfNamed("Crane Console"), Is.EqualTo("R4"));
+                // The crane control box hangs on the container wall: foot on R4's top row, nothing solid in the room.
+                var console = roots.First(g => g.name == "Crane Console");
+                Assert.That(Mathf.FloorToInt(console.transform.position.y), Is.EqualTo(Level10Layout.RoomById("R4").Area.Top));
+                Assert.That(console.GetComponent<SpriteRenderer>().sprite.name, Does.StartWith("crane_panel"));
+                Assert.That(console.GetComponent<BoxCollider2D>(), Is.Null);
                 Assert.That(RoomOfNamed("Blocking Container"), Is.EqualTo("R5"));
-                Assert.That(RoomOfNamed("Accomplice Container"), Is.EqualTo("R5"));
+                Assert.That(RoomOfNamed("Buried Package"), Is.EqualTo("R5"));
+                Assert.That(RoomOfNamed("Police Desk Key"), Is.EqualTo("R8"));
+                Assert.That(RoomOfNamed("Pier Gate"), Is.EqualTo("R7"));
                 Assert.That(RoomOfNamed("Escape Boat"), Is.EqualTo("R7"));
                 var hiding = roots.SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true)).Select(h => RoomOf(h.transform.position)).OrderBy(id => id);
                 Assert.That(hiding, Is.EqualTo(new[] { "R0", "R3", "R6", "R8" }));
@@ -149,13 +165,13 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void BuiltScene_HasSixPolice_PlusHiddenPierPatrol_OnRoomCells()
+        public void BuiltScene_HasSevenPolice_PlusHiddenPierPatrol_OnRoomCells()
         {
             WithScene(scene =>
             {
                 var walkable = Level10Layout.WalkableCells();
                 var guards = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.GuardBrain>(true)).ToList();
-                Assert.That(guards.Count(g => g.gameObject.activeSelf), Is.EqualTo(6));
+                Assert.That(guards.Count(g => g.gameObject.activeSelf), Is.EqualTo(7));
                 var pier = guards.Single(g => !g.gameObject.activeSelf);
                 Assert.That(pier.name, Is.EqualTo("Pier Patrol"));
                 foreach (var guard in guards)

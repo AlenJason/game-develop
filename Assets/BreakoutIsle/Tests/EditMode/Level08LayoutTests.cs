@@ -116,7 +116,7 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void BuiltScene_PlacesValvesBarrierChestAndExitInTheirRooms()
+        public void BuiltScene_PlacesValvesPipeChestAndExitInTheirRooms()
         {
             WithScene(scene =>
             {
@@ -129,10 +129,10 @@ namespace BreakoutIsle.Tests
                 Assert.That(RoomOf("Valve Circle"), Is.EqualTo("R4"));
                 Assert.That(RoomOf("Valve Triangle"), Is.EqualTo("R1"));
                 Assert.That(RoomOf("Valve Square"), Is.EqualTo("R2"));
-                Assert.That(RoomOf("Maintenance Chest Key"), Is.EqualTo("R5"));
-                Assert.That(RoomOf("Sewer Barrier"), Is.EqualTo("R6"));
-                Assert.That(RoomOf("Maintenance Chest"), Is.EqualTo("R6"));
-                Assert.That(RoomOf("Market Manhole (closed)"), Is.EqualTo("R7"));
+                Assert.That(RoomOf("Pickaxe"), Is.EqualTo("R5"));
+                Assert.That(RoomOf("Tunnel Pipe (flowing)"), Is.EqualTo("R3"));
+                Assert.That(RoomOf("Buried Chest"), Is.EqualTo("R6"));
+                Assert.That(RoomOf("Market Outfall (closed)"), Is.EqualTo("R7"));
                 var hiding = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true))
                     .Select(h => Level08Layout.AreaAt(Vector2Int.FloorToInt(h.transform.position))).OrderBy(id => id);
                 Assert.That(hiding, Is.EqualTo(new[] { "R2", "R5" }));
@@ -183,6 +183,37 @@ namespace BreakoutIsle.Tests
                     if (walkable.Contains(c + d) && seen.Add(c + d)) queue.Enqueue(c + d);
             }
             return seen;
+        }
+
+        [Test]
+        public void NorthWalls_FitFullHeightAboveEveryTopRow()
+        {
+            var open = Level08Layout.WalkableCells();
+            foreach (var w in Level08Layout.Water) foreach (var c in w.All()) open.Add(c);
+            var faces = Level08Layout.NorthFaces();
+            foreach (var c in open)
+            {
+                if (open.Contains(c + Vector2Int.up)) continue;
+                for (var d = 1; d <= Level08Layout.FaceHeight + 1; d++) // two face rows, then the wall top
+                {
+                    var f = c + Vector2Int.up * d;
+                    Assert.That(open.Contains(f), Is.False, $"north wall of {c} runs into open ground at {f}");
+                    Assert.That(f.y < Level08Layout.Bounds.Top, Is.True, $"north wall of {c} leaves the map at {f}");
+                }
+                Assert.That(faces.ContainsKey(c + Vector2Int.up * (Level08Layout.FaceHeight + 1)), Is.False,
+                    $"wall top above {c} is a face of another area");
+            }
+        }
+
+        [Test]
+        public void Valves_SitOnLowerNorthFace_AboveADryCellOfTheirRoom()
+        {
+            var faces = Level08Layout.NorthFaces();
+            foreach (var (symbol, room, face) in Level08Layout.Valves)
+            {
+                Assert.That(faces.TryGetValue(face, out var row) && row == 1, Is.True, $"valve {symbol} is not on a lower north face");
+                Assert.That(Level08Layout.AreaAt(face + Vector2Int.down), Is.EqualTo(room), $"valve {symbol} is not turned from {room}");
+            }
         }
 
         private static IEnumerable<(string, IEnumerable<Vector2Int>)> AllAreas()

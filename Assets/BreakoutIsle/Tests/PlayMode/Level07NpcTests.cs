@@ -49,12 +49,18 @@ namespace BreakoutIsle.Tests
             yield return null;
             Assert.That(owner.State, Is.EqualTo(OwnerState.AtCounter), "Noise outside the shop is ignored.");
 
-            NoiseSystem.Land(new Vector2(39.6f, 17.4f), 6f);
+            NoiseSystem.Land(new Vector2(69.6f, 17.4f), 6f);
             Assert.That(owner.State, Is.EqualTo(OwnerState.Investigating));
             yield return Until(() => owner.State == OwnerState.Waiting, 10f);
-            Assert.That(Vector2.Distance(owner.transform.position, new Vector2(39.6f, 17.4f)), Is.LessThan(0.2f));
+            Assert.That(Vector2.Distance(owner.transform.position, new Vector2(69.6f, 17.4f)), Is.LessThan(0.2f));
             yield return Until(() => owner.State == OwnerState.AtCounter, 15f);
             Assert.That(Vector2.Distance(owner.transform.position, post), Is.LessThan(0.2f), "Owner walks back to the post.");
+
+            // A can stopped by the counter's front (just off the floor strip) is still heard; the owner walks to the floor.
+            NoiseSystem.Land(new Vector2(72f, 20.2f), 6f);
+            Assert.That(owner.State, Is.EqualTo(OwnerState.Investigating), "Noise against the counter is heard.");
+            yield return Until(() => owner.State == OwnerState.Waiting, 10f);
+            Assert.That(owner.transform.position.y, Is.LessThan(19.8f), "Owner stays on the shop floor.");
         }
 
         private static IEnumerator Load()

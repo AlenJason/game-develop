@@ -10,6 +10,9 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private string prompt = "Pick up";
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Collider2D pickupCollider;
+        [Tooltip("Stolen goods (Level 9 butcher's meat): only taken while the player sneaks; otherwise the owner would notice.")]
+        [SerializeField] private bool requiresSneak;
+        [SerializeField] private string notSneakingMessage = "Người bán đang để ý — bấm Ctrl đi nhẹ rồi mới lén lấy.";
         private bool _collected;
 
         public string StableId => persistentId;
@@ -26,10 +29,19 @@ namespace BreakoutIsle.Gameplay
 
         public bool Interact(PlayerInteractor player)
         {
-            if (!CanInteract(player) || !player.Session.TryAddSupportItem(itemId, out _)) return false;
+            if (!CanInteract(player)) return false;
+            var motor = player.GetComponent<PlayerMotor>();
+            if (!CanTake(requiresSneak, motor != null && motor.IsSneaking))
+            {
+                player.Session.ShowMessage(notSneakingMessage);   // ponytail: no detection yet, the owner reaction comes later
+                return false;
+            }
+            if (!player.Session.TryAddSupportItem(itemId, out _)) return false;
             SetCollected(true);
             return true;
         }
+
+        public static bool CanTake(bool requiresSneak, bool sneaking) => !requiresSneak || sneaking;
 
         public WorldEntityRecord CaptureWorldState() => new WorldEntityRecord
         {

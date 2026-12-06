@@ -11,6 +11,9 @@ namespace BreakoutIsle.Gameplay
         private Renderer _renderer;
         internal int? MinimumSortingOrder { get; set; }
 
+        /// <summary>Added to the y-based order; raised while something hangs overhead (see <see cref="CraneLift"/>).</summary>
+        public int OrderOffset { get => orderOffset; set => orderOffset = value; }
+
         private void Awake()
         {
             _renderer = GetComponent<Renderer>();

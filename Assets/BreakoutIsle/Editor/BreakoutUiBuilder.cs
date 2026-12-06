@@ -711,7 +711,7 @@ namespace BreakoutIsle.Editor
 
         private static Sprite[] LoadSupportIcons()
         {
-            var ids = new[] { "spoon", "keycard", "brass_key", "wire_cutters", "shovel", "map_fragment", "cipher_note", "civilian_clothes", "stone", "tin_can", "glass_bottle", "firecracker", "meat", "energy_drink", "boat_key", "port_pass" };
+            var ids = new[] { "spoon", "keycard", "brass_key", "wire_cutters", "shovel", "map_fragment", "cipher_note", "civilian_clothes", "stone", "tin_can", "glass_bottle", "firecracker", "meat", "energy_drink", "boat_key", "port_pass", "pickaxe" };
             var result = new List<Sprite>();
             foreach (var id in ids)
             {

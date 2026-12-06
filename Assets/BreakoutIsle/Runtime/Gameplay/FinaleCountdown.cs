@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace BreakoutIsle.Gameplay
 {
-    /// <summary>Pure finale clock: 60 s from the boat key, expires exactly once, stops when the boat is reached.</summary>
+    /// <summary>Pure finale clock: 60 s from the pier gate, expires exactly once, stops when the boat is reached.</summary>
     public sealed class FinaleClock
     {
         public const float DurationSeconds = 60f;
@@ -33,21 +33,21 @@ namespace BreakoutIsle.Gameplay
             return true;
         }
 
-        /// <summary>Checkpoint retry: back to a full minute if the key is held and the boat not yet reached, else off.</summary>
-        public void Resync(bool keyTaken, bool escaped)
+        /// <summary>Checkpoint retry: back to a full minute if the pier gate is open and the boat not yet reached, else off.</summary>
+        public void Resync(bool gateOpened, bool escaped)
         {
-            if (keyTaken && !escaped) Start();
+            if (gateOpened && !escaped) Start();
             else { Remaining = DurationSeconds; Running = false; Expired = false; }
         }
     }
 
     /// <summary>
-    /// Level 10 finale: taking the boat key (after its checkpoint is saved) starts a 60 s countdown; running out counts
-    /// as being caught, so the player retries from after-boat-key with a fresh minute. Reaching the boat stops it.
+    /// Level 10 finale: opening the pier gate (after its checkpoint is saved) starts a 60 s countdown; running out counts
+    /// as being caught, so the player retries from after-pier-gate with a fresh minute. Reaching the boat stops it.
     /// </summary>
     public sealed class FinaleCountdown : MonoBehaviour
     {
-        public const string StartObjective = "boat_key_found";
+        public const string StartObjective = "pier_gate_opened";
         public const string EndObjective = "boat_escape_started";
 
         [SerializeField] private LevelSession session;

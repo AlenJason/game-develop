@@ -40,6 +40,7 @@ namespace BreakoutIsle.Tests
                 Assert.That(session.Progress.CompletedIds.Count, Is.EqualTo(0), sceneName + " should start with no objectives completed.");
                 var transition = Object.FindAnyObjectByType<CampaignTransitionService>();
                 transition.ChapterCompleted += _ => chapterCompleted = true;
+                transition.CampaignCompleted += () => chapterCompleted = true;   // the final level ends the game
                 var pilot = QaAutopilot.Attach(Object.FindAnyObjectByType<PlayerInteractor>().gameObject, QaRoutes.For(sceneName));
                 var started = Time.unscaledTime;
                 while (SceneManager.GetActiveScene().name == sceneName && !chapterCompleted && Time.unscaledTime - started < 400f)
@@ -52,7 +53,7 @@ namespace BreakoutIsle.Tests
                 yield return null;
             }
 
-            Assert.That(chapterCompleted, Is.True, "Finishing the last built level should end the playable chapter.");
+            Assert.That(chapterCompleted, Is.True, "Finishing the last built level should end the playable chapter (or the campaign).");
             var victory = GameObject.Find("Victory Screen");
             Assert.That(victory != null && victory.activeInHierarchy, Is.True, "The chapter-complete screen should be visible.");
             Time.timeScale = 1f;
@@ -106,7 +107,7 @@ namespace BreakoutIsle.Tests
             Assert.That(session.Progress.IsCompleted("cipher_note_found"), Is.True);
             var safe = GameObject.Find("Pawnshop Safe").GetComponent<AnimatedQuestChest>();
             Assert.That(safe.CaptureWorldState().state, Is.EqualTo("open"));
-            Assert.That(Vector2.Distance(player.position, new Vector2(41.5f, 29.4f)), Is.LessThan(0.6f), "Player should respawn at the after-cipher anchor.");
+            Assert.That(Vector2.Distance(player.position, new Vector2(71.5f, 29.4f)), Is.LessThan(0.6f), "Player should respawn at the after-cipher anchor.");
 
             // Level 8 hand-over: only the cipher note is carried among quest items, together with the outfit.
             session.Inventory.AddQuestItem("civilian_clothes");
@@ -156,10 +157,10 @@ namespace BreakoutIsle.Tests
             Time.captureFramerate = 0;
         }
 
-        /// <summary>Level 8: the after-chest checkpoint restores the market exit key, the open chest, the raised barrier and
-        /// all three valves.</summary>
+        /// <summary>Level 8: the after-chest checkpoint restores the market exit key, the open buried chest, the open tunnel
+        /// pipe and all three valves.</summary>
         [UnityTest, Timeout(600000)]
-        public IEnumerator Level08_AfterChestCheckpoint_RestoresKeyChestBarrierAndValves()
+        public IEnumerator Level08_AfterChestCheckpoint_RestoresKeyChestPipeAndValves()
         {
             const string scene = "Level08_Sewer";
             if (!Application.CanStreamedLevelBeLoaded(scene)) Assert.Ignore(scene + " is not in the build yet.");
@@ -196,14 +197,15 @@ namespace BreakoutIsle.Tests
             yield return null;
 
             Assert.That(session.Inventory.HasQuestItem("market_exit_key"), Is.True);
-            Assert.That(session.Inventory.HasQuestItem("sewer_chest_key"), Is.False, "The chest key is consumed by the chest.");
-            Assert.That(GameObject.Find("Maintenance Chest").GetComponent<AnimatedQuestChest>().CaptureWorldState().state, Is.EqualTo("open"));
-            Assert.That(GameObject.Find("Sewer Barrier").GetComponent<GateInteractable>().IsOpen, Is.True);
+            Assert.That(session.Inventory.HasQuestItem("pickaxe"), Is.True);
+            Assert.That(GameObject.Find("Buried Chest").GetComponent<AnimatedQuestChest>().CaptureWorldState().state, Is.EqualTo("open"));
+            Assert.That(GameObject.Find("Tunnel Pipe (open)"), Is.Not.Null, "The tunnel pipe should stay open.");
+            Assert.That(GameObject.Find("Cracked Earth"), Is.Null, "The dug earth should stay dug.");
             foreach (var valve in new[] { "Valve Circle", "Valve Triangle", "Valve Square" })
-                Assert.That(GameObject.Find(valve).GetComponent<SpriteRenderer>().sprite.name, Does.Contain("valve_03"), valve + " should stay open");
+                Assert.That(GameObject.Find(valve).GetComponent<SpriteRenderer>().sprite.name, Does.Contain("valve_pipe_03"), valve + " should stay open");
             foreach (var id in new[] { "valve_a_opened", "valve_b_opened", "valve_c_opened" })
                 Assert.That(session.Progress.IsCompleted(id), Is.True);
-            Assert.That(Vector2.Distance(player.position, new Vector2(24.5f, 30f)), Is.LessThan(0.6f), "Player should respawn at the after-chest anchor.");
+            Assert.That(Vector2.Distance(player.position, new Vector2(24.5f, 35f)), Is.LessThan(0.6f), "Player should respawn at the after-chest anchor.");
             Time.captureFramerate = 0;
         }
 
@@ -282,7 +284,7 @@ namespace BreakoutIsle.Tests
             Assert.That(session.Progress.IsCompleted("market_cameras_disabled"), Is.True);
             foreach (var camera in Object.FindObjectsByType<SecurityCamera>())
                 Assert.That(camera.IsPowered, Is.False, camera.name + " should stay off after the retry");
-            Assert.That(Vector2.Distance(player.position, new Vector2(50.5f, 19.5f)), Is.LessThan(0.6f), "Player should respawn at the after-pass anchor.");
+            Assert.That(Vector2.Distance(player.position, new Vector2(79.5f, 19.5f)), Is.LessThan(0.6f), "Player should respawn at the after-pass anchor.");
             Time.captureFramerate = 0;
         }
     }

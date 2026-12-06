@@ -27,6 +27,22 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void CameraStaysInsideMapBounds_AndFollowsFreelyWithoutBounds()
+        {
+            var area = new Rect(0f, 0f, 40f, 30f);
+            var nearCorner = PixelCameraFollow.ClampToBounds(new Vector3(1f, 2f, -10f), area, 10f, 5.625f);
+            Assert.That(nearCorner.x, Is.EqualTo(10f).Within(0.001f));
+            Assert.That(nearCorner.y, Is.EqualTo(5.625f).Within(0.001f));
+            Assert.That(nearCorner.z, Is.EqualTo(-10f));
+            var inside = PixelCameraFollow.ClampToBounds(new Vector3(20f, 15f, -10f), area, 10f, 5.625f);
+            Assert.That((Vector2)inside, Is.EqualTo(new Vector2(20f, 15f)));
+            var free = PixelCameraFollow.ClampToBounds(new Vector3(-50f, 2f, -10f), default, 10f, 5.625f);
+            Assert.That(free.x, Is.EqualTo(-50f));
+            var narrow = PixelCameraFollow.ClampToBounds(new Vector3(3f, 15f, -10f), new Rect(0f, 0f, 12f, 30f), 10f, 5.625f);
+            Assert.That(narrow.x, Is.EqualTo(6f).Within(0.001f));
+        }
+
+        [Test]
         public void StandingSpritesSortByFeetPositionOnTheSharedActorLayer()
         {
             var closerToCamera = YSortRenderer.SortingOrderForY(2f, 100);

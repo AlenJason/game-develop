@@ -751,6 +751,2223 @@
       "anchor": "center",
       "role": "authored_extra",
       "occlusionPolicy": "normal"
+    },
+    {
+      "id": "slum_shack_tin",
+      "file": "slum_shack_tin.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_hut_stilts",
+      "file": "slum_hut_stilts.png",
+      "size": [
+        160,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_house_twostorey",
+      "file": "slum_house_twostorey.png",
+      "size": [
+        160,
+        224
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0179
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_shack_collapsed",
+      "file": "slum_shack_collapsed.png",
+      "size": [
+        192,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_tin_r",
+      "file": "slum_side_tin_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_plank_r",
+      "file": "slum_side_plank_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_tin_l",
+      "file": "slum_side_tin_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_side_plank_l",
+      "file": "slum_side_plank_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_tin",
+      "file": "slum_back_tin.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_plank",
+      "file": "slum_back_plank.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_noodle_stall",
+      "file": "slum_noodle_stall.png",
+      "size": [
+        160,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_container_home",
+      "file": "slum_container_home.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_ladder_stilt",
+      "file": "slum_ladder_stilt.png",
+      "size": [
+        128,
+        216
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0185
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_tenement_narrow",
+      "file": "slum_tenement_narrow.png",
+      "size": [
+        128,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_tarp_shelter",
+      "file": "slum_tarp_shelter.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0312
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_repair_shop",
+      "file": "slum_repair_shop.png",
+      "size": [
+        192,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_pigeon_loft",
+      "file": "slum_pigeon_loft.png",
+      "size": [
+        160,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_water_house",
+      "file": "slum_water_house.png",
+      "size": [
+        160,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_shrine_house",
+      "file": "slum_shrine_house.png",
+      "size": [
+        128,
+        168
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0238
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_stacked_shack",
+      "file": "slum_stacked_shack.png",
+      "size": [
+        160,
+        224
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0179
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_brick",
+      "file": "slum_back_brick.png",
+      "size": [
+        192,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_tall",
+      "file": "slum_back_tall.png",
+      "size": [
+        128,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_back_narrow",
+      "file": "slum_back_narrow.png",
+      "size": [
+        96,
+        144
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0278
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_sign",
+      "file": "pawn_sign.png",
+      "size": [
+        48,
+        104
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0385
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "trash_pile",
+      "file": "trash_pile.png",
+      "size": [
+        64,
+        40
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.1
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "tire_stack",
+      "file": "tire_stack.png",
+      "size": [
+        40,
+        48
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0833
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_shelf",
+      "file": "pawn_shelf.png",
+      "size": [
+        64,
+        80
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.05
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "shadow_blob",
+      "file": "shadow_blob.png",
+      "size": [
+        64,
+        16
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "bottom_center",
+      "role": "decal",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_house",
+      "file": "pawn_house.png",
+      "size": [
+        240,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pawn_backdoor",
+      "file": "pawn_backdoor.png",
+      "size": [
+        128,
+        136
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0294
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "slum_low_house",
+      "file": "slum_low_house.png",
+      "size": [
+        160,
+        112
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0357
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "market_stall_back_00",
+      "file": "market_stall_back_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "market_stall_back_01",
+      "file": "market_stall_back_01.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_city_props.py"
+    },
+    {
+      "id": "valve_pipe_00",
+      "file": "valve_pipe_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "valve_pipe_01",
+      "file": "valve_pipe_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "valve_pipe_02",
+      "file": "valve_pipe_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "valve_pipe_03",
+      "file": "valve_pipe_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.25
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "alarm_wall_00",
+      "file": "alarm_wall_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "anchor": "feet",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "alarm_wall_01",
+      "file": "alarm_wall_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.2
+      ],
+      "anchor": "feet",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_00",
+      "file": "outfall_closed_00.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_01",
+      "file": "outfall_closed_01.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_02",
+      "file": "outfall_closed_02.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_closed_03",
+      "file": "outfall_closed_03.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_00",
+      "file": "outfall_open_00.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_01",
+      "file": "outfall_open_01.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_02",
+      "file": "outfall_open_02.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_open_03",
+      "file": "outfall_open_03.png",
+      "size": [
+        160,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_00",
+      "file": "outfall_stream_00.png",
+      "size": [
+        128,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_01",
+      "file": "outfall_stream_01.png",
+      "size": [
+        128,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_02",
+      "file": "outfall_stream_02.png",
+      "size": [
+        128,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "outfall_stream_03",
+      "file": "outfall_stream_03.png",
+      "size": [
+        128,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_00",
+      "file": "pipe_stream_00.png",
+      "size": [
+        64,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_01",
+      "file": "pipe_stream_01.png",
+      "size": [
+        64,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_02",
+      "file": "pipe_stream_02.png",
+      "size": [
+        64,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "pipe_stream_03",
+      "file": "pipe_stream_03.png",
+      "size": [
+        64,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "anchor": "top",
+      "role": "decor",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "round_pipe_wet_00",
+      "file": "round_pipe_wet_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "round_pipe_wet_01",
+      "file": "round_pipe_wet_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "round_pipe_wet_02",
+      "file": "round_pipe_wet_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "round_pipe_wet_03",
+      "file": "round_pipe_wet_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "round_pipe_dry",
+      "file": "round_pipe_dry.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "round_pipe_open",
+      "file": "round_pipe_open.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "dig_cracked",
+      "file": "dig_cracked.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "dig_hole",
+      "file": "dig_hole.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "interactable",
+      "source": "Tools/draw_sewer_walls.py"
+    },
+    {
+      "id": "ew_ramen_machiya",
+      "file": "ew_ramen_machiya.png",
+      "size": [
+        192,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_narrow_tenement",
+      "file": "ew_narrow_tenement.png",
+      "size": [
+        128,
+        256
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_corner_grocery",
+      "file": "ew_corner_grocery.png",
+      "size": [
+        192,
+        176
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0227
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_cinema",
+      "file": "ew_cinema.png",
+      "size": [
+        256,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_garage",
+      "file": "ew_garage.png",
+      "size": [
+        208,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_bathhouse",
+      "file": "ew_bathhouse.png",
+      "size": [
+        224,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_family_house",
+      "file": "ew_family_house.png",
+      "size": [
+        176,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_izakaya_bar",
+      "file": "ew_izakaya_bar.png",
+      "size": [
+        160,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_stacked_patchwork",
+      "file": "ew_stacked_patchwork.png",
+      "size": [
+        176,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_clock_shop",
+      "file": "ew_clock_shop.png",
+      "size": [
+        144,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_back_tile",
+      "file": "ew_back_tile.png",
+      "size": [
+        176,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_back_flat",
+      "file": "ew_back_flat.png",
+      "size": [
+        160,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_back_tin",
+      "file": "ew_back_tin.png",
+      "size": [
+        192,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_plaster_r",
+      "file": "ew_side_plaster_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_plaster_l",
+      "file": "ew_side_plaster_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_wood_r",
+      "file": "ew_side_wood_r.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_side_wood_l",
+      "file": "ew_side_wood_l.png",
+      "size": [
+        96,
+        192
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0208
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_police_station",
+      "file": "ew_police_station.png",
+      "size": [
+        288,
+        240
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0167
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "harbor_fence_0",
+      "file": "harbor_fence_0.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_1",
+      "file": "harbor_fence_1.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_post",
+      "file": "harbor_fence_post.png",
+      "size": [
+        32,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_gate_l",
+      "file": "harbor_fence_gate_l.png",
+      "size": [
+        37,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "harbor_fence_gate_r",
+      "file": "harbor_fence_gate_r.png",
+      "size": [
+        37,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5676,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/draw_harbor_fence.py"
+    },
+    {
+      "id": "ew_butcher_shop",
+      "file": "ew_butcher_shop.png",
+      "size": [
+        176,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "meat_display",
+      "file": "meat_display.png",
+      "size": [
+        64,
+        48
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0833
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "ew_power_plant",
+      "file": "ew_power_plant.png",
+      "size": [
+        144,
+        208
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0192
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "plant_breaker_on",
+      "file": "plant_breaker_on.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_power_walls.py"
+    },
+    {
+      "id": "plant_breaker_off",
+      "file": "plant_breaker_off.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "role": "interactable",
+      "source": "Tools/draw_power_walls.py"
+    },
+    {
+      "id": "station_counter",
+      "file": "station_counter.png",
+      "size": [
+        128,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "station_bench",
+      "file": "station_bench.png",
+      "size": [
+        96,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "water_cooler",
+      "file": "water_cooler.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "filing_cabinet",
+      "file": "filing_cabinet.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "staff_locker",
+      "file": "staff_locker.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "pc_desk",
+      "file": "pc_desk.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "office_chair",
+      "file": "office_chair.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "holding_cell_bars",
+      "file": "holding_cell_bars.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "holding_cell_side",
+      "file": "holding_cell_side.png",
+      "size": [
+        32,
+        160
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "cell_cot",
+      "file": "cell_cot.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "archive_shelf",
+      "file": "archive_shelf.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "evidence_cage",
+      "file": "evidence_cage.png",
+      "size": [
+        96,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "potted_plant",
+      "file": "potted_plant.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "waste_bin",
+      "file": "waste_bin.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "notice_board",
+      "file": "notice_board.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "wall_clock",
+      "file": "wall_clock.png",
+      "size": [
+        64,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0417
+      ],
+      "anchor": "feet",
+      "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "cstack_f20_1a",
+      "file": "cstack_f20_1a.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_2a",
+      "file": "cstack_f20_2a.png",
+      "size": [
+        97,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_2b",
+      "file": "cstack_f20_2b.png",
+      "size": [
+        97,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_3a",
+      "file": "cstack_f20_3a.png",
+      "size": [
+        97,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_3b",
+      "file": "cstack_f20_3b.png",
+      "size": [
+        97,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_1a",
+      "file": "cstack_f40_1a.png",
+      "size": [
+        160,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_2a",
+      "file": "cstack_f40_2a.png",
+      "size": [
+        161,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_2b",
+      "file": "cstack_f40_2b.png",
+      "size": [
+        161,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_3a",
+      "file": "cstack_f40_3a.png",
+      "size": [
+        161,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_3b",
+      "file": "cstack_f40_3b.png",
+      "size": [
+        161,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_step",
+      "file": "cstack_f40_step.png",
+      "size": [
+        161,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_1a",
+      "file": "cstack_e_1a.png",
+      "size": [
+        54,
+        111
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.036
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_2a",
+      "file": "cstack_e_2a.png",
+      "size": [
+        54,
+        151
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0265
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_2b",
+      "file": "cstack_e_2b.png",
+      "size": [
+        54,
+        151
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0265
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_3a",
+      "file": "cstack_e_3a.png",
+      "size": [
+        54,
+        191
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0209
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_3b",
+      "file": "cstack_e_3b.png",
+      "size": [
+        54,
+        191
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0209
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_red",
+      "file": "cbox_red.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_teal",
+      "file": "cbox_teal.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_blue",
+      "file": "cbox_blue.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_00",
+      "file": "crane_panel_00.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_01",
+      "file": "crane_panel_01.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_02",
+      "file": "crane_panel_02.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_03",
+      "file": "crane_panel_03.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_hook_cable",
+      "file": "crane_hook_cable.png",
+      "size": [
+        96,
+        236
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0169
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_blue_end",
+      "file": "cbox_blue_end.png",
+      "size": [
+        66,
+        175
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0229
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_hook_cable_v",
+      "file": "crane_hook_cable_v.png",
+      "size": [
+        66,
+        300
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0133
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "lift_shadow_v",
+      "file": "lift_shadow_v.png",
+      "size": [
+        64,
+        132
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0303
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pickaxe_leaning",
+      "file": "pickaxe_leaning.png",
+      "size": [
+        30,
+        53
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0755
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "lift_shadow",
+      "file": "lift_shadow.png",
+      "size": [
+        96,
+        30
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.1333
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_00",
+      "file": "pier_gate_side_00.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_01",
+      "file": "pier_gate_side_01.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_02",
+      "file": "pier_gate_side_02.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_03",
+      "file": "pier_gate_side_03.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {

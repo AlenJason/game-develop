@@ -12,22 +12,22 @@ namespace BreakoutIsle.Tests
         private static readonly Vector2Int[] Cardinal = { Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right };
 
         [Test]
-        public void Layout_HasNineRoomsAndElevenCorridors()
+        public void Layout_HasTwelveRoomsAndTwelveCorridors()
         {
-            Assert.That(Level09Layout.Rooms.Length, Is.EqualTo(9));
-            Assert.That(Level09Layout.Corridors.Length, Is.EqualTo(11));
+            Assert.That(Level09Layout.Rooms.Length, Is.EqualTo(12));
+            Assert.That(Level09Layout.Corridors.Length, Is.EqualTo(12));
         }
 
         [Test]
         public void Areas_DoNotOverlap_AndStayInsideBoundaryRing()
         {
             var owner = new Dictionary<Vector2Int, string>();
-            var b = Level09Layout.Bounds;
             foreach (var (id, cells) in AllAreas())
             foreach (var c in cells)
             {
                 Assert.That(owner.ContainsKey(c), Is.False, $"{id} overlaps {(owner.TryGetValue(c, out var o) ? o : "")} at {c}");
                 owner[c] = id;
+                var b = Level09Layout.IsInterior(id) ? Level09Layout.InteriorBounds : Level09Layout.Bounds;
                 Assert.That(c.x > b.Left && c.x < b.Right && c.y > b.Bottom && c.y < b.Top, Is.True, $"{id} touches the boundary at {c}");
             }
         }
@@ -53,6 +53,14 @@ namespace BreakoutIsle.Tests
                 touching.Add((a, n));
             }
 
+            // The station door counts as touching (its inside lies away from the map).
+            foreach (var d in Level09Layout.Doors)
+            {
+                Assert.That(Level09Layout.AreaAt(d.Outside), Is.EqualTo(d.OutsideArea), $"door {d.Id} outside cell");
+                Assert.That(Level09Layout.AreaAt(d.Inside), Is.EqualTo(d.InsideArea), $"door {d.Id} inside cell");
+                Assert.That(Level09Layout.AreaAt(d.OutsideWall), Is.Null, $"door {d.Id} outside wall is walkable");
+                Assert.That(Level09Layout.AreaAt(d.InsideWall), Is.Null, $"door {d.Id} inside wall is walkable");
+            }
             foreach (var k in Level09Layout.Corridors)
             {
                 Assert.That(touching.Contains((k.Id, k.From)), Is.True, $"{k.Id} does not reach {k.From}");
@@ -101,12 +109,150 @@ namespace BreakoutIsle.Tests
                     Assert.That(go, Is.Not.Null, name + " is missing");
                     return Level09Layout.AreaAt(Vector2Int.FloorToInt(go.transform.position));
                 }
-                Assert.That(RoomOf("Market Breaker"), Is.EqualTo("R3"));
+                Assert.That(RoomOf("Market Breaker"), Is.EqualTo("R11"));
                 Assert.That(RoomOf("Harbor Pass"), Is.EqualTo("R6"));
-                Assert.That(RoomOf("Harbor Gate"), Is.EqualTo("R7"));
+                Assert.That(RoomOf("Harbor Gate"), Is.EqualTo("R10"));
                 var hiding = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.HidingSpot>(true))
                     .Select(h => Level09Layout.AreaAt(Vector2Int.FloorToInt(h.transform.position))).OrderBy(id => id);
                 Assert.That(hiding, Is.EqualTo(new[] { "R0", "R3", "R4" }));
+            });
+        }
+
+        [Test]
+        public void BuiltScene_ButcherWatchesTheStall_MeatOnlyStolenWhileSneaking()
+        {
+            Assert.That(Gameplay.SupportItemPickup.CanTake(requiresSneak: true, sneaking: false), Is.False);
+            Assert.That(Gameplay.SupportItemPickup.CanTake(requiresSneak: true, sneaking: true), Is.True);
+            Assert.That(Gameplay.SupportItemPickup.CanTake(requiresSneak: false, sneaking: false), Is.True);
+            WithScene(scene =>
+            {
+                var all = scene.GetRootGameObjects();
+                var butcher = all.FirstOrDefault(g => g.name == "Butcher");
+                var meat = all.FirstOrDefault(g => g.name == "Alley Meat");
+                Assert.That(butcher != null && butcher.GetComponent<Gameplay.CivilianWitness>() != null, Is.True, "butcher missing");
+                Assert.That(meat, Is.Not.Null);
+                Assert.That(Level09Layout.AreaAt(Vector2Int.FloorToInt(butcher.transform.position)), Is.EqualTo("R3"));
+                Assert.That(Vector2.Distance(butcher.transform.position, meat.transform.position), Is.LessThan(2.5f));
+                var pickup = new UnityEditor.SerializedObject(meat.GetComponent<Gameplay.SupportItemPickup>());
+                Assert.That(pickup.FindProperty("requiresSneak").boolValue, Is.True);
+                // The interactor rays from the player to the pickup's transform: no solid collider (the stall) may block it.
+                Physics2D.SyncTransforms();
+                bool Blocked(Vector2 target)
+                {
+                    var from = new Vector2(target.x, 5.4f);
+                    return Physics2D.RaycastAll(from, Vector2.up, target.y - from.y)
+                        .Any(h => !h.collider.isTrigger && !h.collider.transform.IsChildOf(meat.transform));
+                }
+                Assert.That(Blocked(new Vector2(17.4f, 6.75f)), Is.True, "sanity: the stall top is behind its collider");
+                Assert.That(Blocked(meat.transform.position), Is.False, "the stall blocks the meat from the interactor");
+            });
+        }
+
+        [Test]
+        public void BuiltScene_WallCameras_DrawInFrontOfTheWallTheyHangOn()
+        {
+            WithScene(scene =>
+            {
+                var all = scene.GetRootGameObjects();
+                var mounts = all.Where(g => g.name.EndsWith(" (wall mount)")).ToList();
+                Assert.That(mounts.Count, Is.EqualTo(6));
+                foreach (var mount in mounts)
+                {
+                    var camera = all.Single(g => g.name == mount.name.Replace(" (wall mount)", ""));
+                    var sort = new UnityEditor.SerializedObject(mount.GetComponent<Gameplay.YSortRenderer>());
+                    var order = Gameplay.YSortRenderer.SortingOrderForY(mount.transform.position.y, sort.FindProperty("precision").intValue,
+                        sort.FindProperty("orderOffset").intValue);
+                    var wallFoot = Gameplay.YSortRenderer.SortingOrderForY(camera.transform.position.y + 0.1f, sort.FindProperty("precision").intValue);
+                    Assert.That(order, Is.GreaterThan(wallFoot), mount.name + " sorts behind its wall");
+                }
+            });
+        }
+
+        [Test]
+        public void BuiltScene_TwoCamerasFlankTheStationDoor_ItsStepAlwaysInView()
+        {
+            WithScene(scene =>
+            {
+                var door = Level09Layout.Doors.Single(d => d.Id == "station");
+                var step = new Vector2(door.Outside.x + 0.5f, door.Outside.y + 0.8f);       // where the player stands to press E
+                var all = scene.GetRootGameObjects();
+                foreach (var name in new[] { "Camera Station Door West", "Camera Station Door East" })
+                {
+                    var camera = all.FirstOrDefault(g => g.name == name);
+                    Assert.That(camera, Is.Not.Null, name);
+                    var so = new UnityEditor.SerializedObject(camera.GetComponent<Gameplay.SecurityCamera>());
+                    var fov = so.FindProperty("fieldOfViewDegrees").floatValue;
+                    var sweep = so.FindProperty("sweepArcDegrees").floatValue;
+                    var range = so.FindProperty("detectionRange").floatValue;
+                    var forward = (Vector2)(camera.transform.rotation * (Vector3)so.FindProperty("localForward").vector2Value);
+                    var toStep = step - (Vector2)camera.transform.position;
+                    Assert.That(toStep.magnitude, Is.LessThan(range), name + " cannot reach the door step");
+                    Assert.That(Vector2.Angle(forward, toStep) + sweep / 2f, Is.LessThan(fov / 2f), name + " sweeps off the door step");
+                }
+            });
+        }
+
+        [Test]
+        public void BuiltScene_StationReserves_LeaveOnlyForAFirecrackerOutside()
+        {
+            var station = new Rect(67, 2, 32, 27);
+            Assert.That(Gameplay.FirecrackerCallOut.Answers(new Vector2(20.5f, 22f), 12f, station), Is.True, "firecracker in the square");
+            Assert.That(Gameplay.FirecrackerCallOut.Answers(new Vector2(20.5f, 22f), 10f, station), Is.False, "a bottle is not enough");
+            Assert.That(Gameplay.FirecrackerCallOut.Answers(new Vector2(72f, 20f), 12f, station), Is.False, "a bang inside the station");
+            WithScene(scene =>
+            {
+                var callOut = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.FirecrackerCallOut>(true)).Single();
+                var so = new UnityEditor.SerializedObject(callOut);
+                var reserves = so.FindProperty("reserves");
+                Assert.That(reserves.arraySize, Is.EqualTo(2));
+                for (var i = 0; i < reserves.arraySize; i++)
+                {
+                    var guard = (GameObject)reserves.GetArrayElementAtIndex(i).objectReferenceValue;
+                    Assert.That(guard.GetComponent<Gameplay.GuardBrain>(), Is.Not.Null);
+                    var area = Level09Layout.AreaAt(Vector2Int.FloorToInt(guard.transform.position));
+                    Assert.That(area == "R5" || area == "R6", Is.True, guard.name + " is not inside the station");
+                    Assert.That(so.FindProperty("ignoredArea").rectValue.Contains(guard.transform.position), Is.True);
+                }
+                Assert.That(so.FindProperty("persistentId").stringValue, Is.Not.Empty);
+            });
+        }
+
+        [Test]
+        public void Firecracker_GoesOffWithABangAndABurst()
+        {
+            var firecracker = SupportItemSceneBuilder.DefaultProfiles().Single(p => p.itemId == "firecracker");
+            Assert.That(firecracker.fuseSeconds, Is.EqualTo(3f));
+            Assert.That(firecracker.landingSound, Is.EqualTo("throw.firecracker"));
+            Assert.That(firecracker.burstFrames, Has.Length.EqualTo(6));
+            foreach (var frame in firecracker.burstFrames)
+            {
+                Assert.That(frame, Is.Not.Null);
+                Assert.That(frame.pixelsPerUnit, Is.EqualTo(32f), frame.name);
+                Assert.That(frame.pivot.y / frame.rect.height, Is.EqualTo(0.25f).Within(0.01f), "burst rises from the ground");
+                Assert.That(frame.texture.filterMode, Is.EqualTo(FilterMode.Point), frame.name);
+            }
+        }
+
+        [Test]
+        public void BuiltScene_HarborPassLiesOnTheRecordsDesk_TakenFromItsFrontEdge()
+        {
+            WithScene(scene =>
+            {
+                var all = scene.GetRootGameObjects();
+                var pass = all.FirstOrDefault(g => g.name == "Harbor Pass");
+                var desk = all.FirstOrDefault(g => g.name == "Records Desk");
+                Assert.That(pass != null && desk != null, Is.True, "pass or desk missing");
+                var look = new UnityEditor.SerializedObject(pass.GetComponent<Gameplay.QuestPickup>())
+                    .FindProperty("spriteRenderer").objectReferenceValue as SpriteRenderer;
+                Assert.That(look, Is.Not.Null);
+                var top = desk.GetComponent<SpriteRenderer>().bounds;
+                Assert.That(look.transform.position.y, Is.GreaterThan(desk.transform.position.y + 0.8f), "the pass is not on the desk top");
+                Assert.That(top.Contains(new Vector3(look.transform.position.x, look.transform.position.y, top.center.z)), Is.True);
+                Physics2D.SyncTransforms();
+                var from = (Vector2)pass.transform.position + Vector2.down;
+                var blocked = Physics2D.RaycastAll(from, Vector2.up, 1f)
+                    .Any(h => !h.collider.isTrigger && !h.collider.transform.IsChildOf(pass.transform));
+                Assert.That(blocked, Is.False, "the desk blocks the pass from the interactor");
             });
         }
 
@@ -119,7 +265,7 @@ namespace BreakoutIsle.Tests
                 var all = scene.GetRootGameObjects();
                 var guards = all.SelectMany(r => r.GetComponentsInChildren<Gameplay.GuardBrain>(true)).ToList();
                 var dogs = all.SelectMany(r => r.GetComponentsInChildren<Gameplay.PoliceDogBrain>(true)).ToList();
-                Assert.That(guards.Count, Is.EqualTo(6));
+                Assert.That(guards.Count, Is.EqualTo(8), "six police plus the two station reserves");
                 Assert.That(dogs.Count, Is.EqualTo(1));
                 Assert.That(all.SelectMany(r => r.GetComponentsInChildren<Gameplay.CivilianWitness>(true)).Count(), Is.GreaterThanOrEqualTo(5));
                 foreach (var brain in guards.Cast<Component>().Concat(dogs))
@@ -175,6 +321,11 @@ namespace BreakoutIsle.Tests
                 var c = queue.Dequeue();
                 foreach (var d in Cardinal)
                     if (walkable.Contains(c + d) && seen.Add(c + d)) queue.Enqueue(c + d);
+                foreach (var door in Level09Layout.Doors)
+                {
+                    if (c == door.Outside && seen.Add(door.Inside)) queue.Enqueue(door.Inside);
+                    if (c == door.Inside && seen.Add(door.Outside)) queue.Enqueue(door.Outside);
+                }
             }
             return seen;
         }

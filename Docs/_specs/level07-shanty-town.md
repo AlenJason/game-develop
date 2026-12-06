@@ -45,30 +45,40 @@ R0 Bãi xe (START) ─C2─ R2 Hẻm rác ──C6── R6 Nhà hoang ──C7�
 
 ### Lưới tile (toạ độ ô, inclusive; 1 ô = 1 m)
 
+Tiệm cầm đồ nhìn từ ngoài là căn nhà `pawn_house` (khá giả hơn xóm ổ chuột: mái ngói, tường vữa, tủ kính trưng đồ) đứng
+trên R8; nội thất R4 + C8 + R5 nằm ngoài map (vòng tường riêng 67..76, 15..34). Hai cửa bấm E (`DoorPortal`,
+`Level07Layout.Doors`): cửa trước R8 (41,20) ↔ R4 (71,16), cửa sau C7 (47,31) ↔ R5 (75,30). Camera tự giữ trong vùng nội
+thất khi Rook ở trong (`PixelCameraFollow.rooms`).
+
 Map 50×36 ô, biên `x 0..49, y 0..35` bọc tường biên.
 
 | ID | Tên (hiện trên bản đồ) | Rect `x, y` | Sàn | Tường quanh |
 |---|---|---|---|---|
-| R0 | Bãi xe — `BÃI XE` | 2..11, 2..9 | `asphalt`, điểm `asphalt_cracked`/`asphalt_puddle` | `corrugated_wall` |
-| R1 | Sân phơi đồ — `SÂN PHƠI` | 2..11, 16..25 | `dirt_alley`, điểm `cobblestone_puddle` | `brick_wall` |
+| R0 | Bãi xe — `BÃI XE` | 2..11, 2..9 + 12..15, 5..9 (chữ L, sân trước nhà gạch) | `asphalt`, điểm `asphalt_cracked`/`asphalt_puddle` | dãy nhà ổ chuột `slum_*` (ô tường = va chạm vô hình) |
+| R1 | Sân phơi đồ — `SÂN PHƠI` | 2..12, 16..25 | `dirt_alley`, điểm `cobblestone_puddle` | `brick_wall` |
 | R2 | Hẻm rác — `HẺM RÁC` | 18..27, 2..8 | `dirt_alley`, điểm `asphalt_drain` | `brick_wall` |
-| R3 | Quảng trường — `QUẢNG TRƯỜNG` | 18..31, 14..24 | `cobblestone`, điểm `cobblestone_puddle` | `brick_wall` |
-| R4 | Tiệm cầm đồ — `TIỆM CẦM ĐỒ` | 38..45, 16..23 | `wood_planks` | `brick_wall` |
-| R5 | Kho sau tiệm — `KHO` | 38..45, 28..33 | `wood_planks`, điểm `concrete` | `brick_wall` |
-| R6 | Nhà hoang — `NHÀ HOANG` | 36..45, 2..9 | `concrete_cracked`, điểm `concrete_oil_stain` | `corrugated_wall` |
-| R7 | Lối xuống cống — `CỐNG` | 20..28, 29..33 | `asphalt`, `asphalt_drain` | `brick_wall` |
+| R3 | Quảng trường — `QUẢNG TRƯỜNG` | 14..37, 17..24 (phố chợ dài, hai lề sạp đối diện, không nhà xung quanh) | `cobblestone`, điểm `cobblestone_puddle` | `brick_wall` |
+| R4 | Tiệm cầm đồ — `TIỆM CẦM ĐỒ` (nội thất) | 68..75, 16..23 (ngoài map, dịch +30 ô) | `wood_planks` | `brick_wall` |
+| R5 | Kho sau tiệm — `KHO` (nội thất) | 68..75, 28..33 (ngoài map, dịch +30 ô) | `concrete` | `brick_wall` |
+| R6 | Nhà hoang — `NHÀ HOANG` | 36..45, 2..9 + 30..35, 5..9 (sân trước nhà 2 tầng) | `concrete_cracked`, điểm `concrete_oil_stain` | dãy nhà ổ chuột `slum_*` (ô tường = va chạm vô hình; cột x = 46 giữ gạch vì là tường hành lang C7) |
+| R7 | Lối xuống cống — `CỐNG` | 20..28, 30..34 + 29..31, 32..34 | `asphalt`, `asphalt_drain` | `brick_wall` |
+| R8 | Phố trước tiệm — `TIỆM CẦM ĐỒ` | 40..45, 17..20 | `cobblestone` | mặt tiền `pawn_house` (cửa E ở ô 41,21) + hàng rào tôn |
 
 | ID | Nối | Rect `x, y` | Sàn |
 |---|---|---|---|
 | C1 | R0 ↔ R1 | 6..7, 10..15 | `dirt_alley` |
-| C2 | R0 ↔ R2 | 12..17, 5..6 | `asphalt` |
-| C3 | R1 ↔ R3 | 12..17, 20..21 | `dirt_alley` |
-| C4 | R2 ↔ R3 | 22..23, 9..13 | `dirt_alley` |
-| C5 | R3 ↔ R4 (cửa trước) | 32..37, 19..20 | `cobblestone` |
-| C6 | R2 ↔ R6 | 28..35, 5..6 | `dirt_alley` |
-| C7 | R6 ↔ R5 (hẻm sau, chữ L) | 46..48, 5..6 + 47..48, 7..31 + 46, 30..31 | `dirt_alley` |
-| C8 | R4 ↔ R5 (cửa trong) | 41..42, 24..27 | `wood_planks` |
-| C9 | R3 ↔ R7 | 23..24, 25..28 | `asphalt` |
+| C2 | R0 ↔ R2 | 16..17, 5..6 | `asphalt` |
+| C3 | R1 ↔ R3 | 13, 20..21 | `dirt_alley` |
+| C4 | R2 ↔ R3 | 22..23, 9..16 | `dirt_alley` |
+| C5 | R3 ↔ R8 (phố vào tiệm) | 38..39, 17..20 | `cobblestone` |
+| C6 | R2 ↔ R6 | 28..29, 5..8 + 29, 9 | `dirt_alley` |
+| C7 | R6 ↔ R5 (hẻm sau, chữ L; cuối hẻm là cửa sau `pawn_backdoor`, E ở ô 47,32) | 46..48, 5..6 + 47..48, 7..31 | `dirt_alley` |
+| C8 | R4 ↔ R5 (cửa trong, nội thất) | 71..72, 24..27 | `wood_planks` |
+| C9 | R3 ↔ R7 | 23..24, 25..29 | `asphalt` |
+
+Ranh giới (theo `Docs/Nguyên tắc tạo map.md`): chỉ R4, R5 và C8 giữ tường gạch (nhà thật). Khu ngoài trời có nhà
+`slum_*` làm ranh giới; ô tường nằm dưới nhà thành tường vô hình, chỗ còn lại là hàng rào tôn `corrugated_wall`. Room
+mở rộng tới sát mặt tiền nhà, hành lang chỉ là hẻm ngắn giữa hai dãy. Builder báo lỗi nếu mái nhà che ô đi được.
 
 Quy tắc dựng (khớp `LevelKit`):
 
@@ -90,7 +100,7 @@ kịch bản · **[Trống]** không có gì ngoài che chắn/ánh sáng.
 | R0 Bãi xe | START · [Trốn] | Spawn `city-07-start` ~ (5, 4). `crate_stack`, `oil_drum_00/01` làm che chắn. `dumpster` = nơi trốn. Đèn `street_lamp` 1 cái. | Không |
 | R1 Sân phơi | [Đồ] · [Sự kiện] | `clothesline_00` (có quần áo) → đổi sang `clothesline_01` (trống) sau khi lấy. Pickup `civilian_clothes` → objective 1, **đổi outfit sang `civilian`**. Vùng tối góc tây bắc. | 1 người dân đứng phơi đồ |
 | R2 Hẻm rác | [Trốn] · [Đồ] | 2× `dumpster` (nơi trốn), `oil_drum`. Support: `tin_can`, `stone`. Vùng tối dọc tường nam. | 1 cảnh sát tuần tra R2 ↔ C4 |
-| R3 Quảng trường | [Sự kiện] | `market_stall_00/01`, 2× `street_lamp` (vùng sáng), `bollard`. Support: `glass_bottle`. Là ngã tư chính: thấy được cửa tiệm và lối cống. | 1 cảnh sát tuần tra vòng quanh sạp; 2 người dân |
+| R3 Quảng trường | [Sự kiện] | Phố chợ: 12 sạp hai lề đối diện (lề bắc `market_stall_00/01`, lề nam `market_stall_back_00/01` quay quầy ra đường), người bán sau quầy, 2× `street_lamp`. Support: `glass_bottle`. Là ngã tư chính: thấy được cửa tiệm và lối cống. | 1 cảnh sát đi bắc–nam qua khe giữa hai cụm sạp (C4 ↔ C9); 12 người bán + 4 nhóm khách |
 | R4 Tiệm cầm đồ | [Sự kiện] · [Đồ] | `pawn_counter` + **chủ tiệm** đứng sau quầy. Điểm tiếng động (thùng hàng góc đông bắc). Khi chủ tiệm rời quầy → objective 2, chìa `pawnshop_safe_key` (icon `brass_key`) sau quầy lấy được → objective 3. Không có nơi trốn. | Chủ tiệm |
 | R5 Kho sau tiệm | [Sự kiện] · [Đồ] | `pawn_safe_00` → `pawn_safe_01` khi mở; dùng chìa → `cipher_note` → objective 4, **checkpoint `after-cipher`** tại cửa C8. `crate_stack` che chắn. | Không |
 | R6 Nhà hoang | [Trống] | Chỉ `crate_stack`, `oil_drum` và vùng tối phủ gần cả phòng. Support: `energy_drink` (phần thưởng cho đường vòng). | Không |

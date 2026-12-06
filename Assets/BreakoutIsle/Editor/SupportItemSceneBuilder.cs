@@ -86,7 +86,7 @@ namespace BreakoutIsle.Editor
                 Profile("stone", "stone", SupportNoisePolicy.NearestGuard, 6f),
                 Profile("tin_can", "tin_can", SupportNoisePolicy.NearestGuard, 6f),
                 Profile("glass_bottle", "glass_bottle", SupportNoisePolicy.AllGuards, 10f),
-                Profile("firecracker", "firecracker", SupportNoisePolicy.AllGuards, 12f, 3f),
+                Burst(Profile("firecracker", "firecracker", SupportNoisePolicy.AllGuards, 12f, 3f), "throw.firecracker", "firecracker_burst"),
                 Profile("meat", "meat", SupportNoisePolicy.None, 0f, 0f, true)
             };
         }
@@ -104,6 +104,19 @@ namespace BreakoutIsle.Editor
             };
         }
 
+        /// <summary>The bang and the burst frames (Art/FX/&lt;effect&gt;, Tools/draw_firecracker_burst.py) of an item that goes off.</summary>
+        private static SupportItemProfile Burst(SupportItemProfile profile, string sound, string effect)
+        {
+            var folder = Root + "/Art/FX/" + effect + "/";
+            var manifest = JsonUtility.FromJson<EffectManifest>(System.IO.File.ReadAllText(folder + "effect.json"));
+            profile.landingSound = sound;
+            profile.burstFrames = System.Array.ConvertAll(manifest.frames, f => SpriteAt(folder + f));
+            return profile;
+        }
+
+        [System.Serializable]
+        private sealed class EffectManifest { public string[] frames; }
+
         private static void SetProfiles(SupportItemController controller, SupportItemProfile[] profiles)
         {
             var serialized = new SerializedObject(controller);
@@ -118,6 +131,11 @@ namespace BreakoutIsle.Editor
                 entry.FindPropertyRelative("noiseRadius").floatValue = profiles[i].noiseRadius;
                 entry.FindPropertyRelative("fuseSeconds").floatValue = profiles[i].fuseSeconds;
                 entry.FindPropertyRelative("attractsDogs").boolValue = profiles[i].attractsDogs;
+                entry.FindPropertyRelative("landingSound").stringValue = profiles[i].landingSound ?? string.Empty;
+                var frames = entry.FindPropertyRelative("burstFrames");
+                var burst = profiles[i].burstFrames ?? new Sprite[0];
+                frames.arraySize = burst.Length;
+                for (var f = 0; f < burst.Length; f++) frames.GetArrayElementAtIndex(f).objectReferenceValue = burst[f];
             }
             serialized.ApplyModifiedPropertiesWithoutUndo();
         }

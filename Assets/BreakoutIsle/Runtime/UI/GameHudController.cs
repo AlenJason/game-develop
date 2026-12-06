@@ -518,6 +518,7 @@ namespace BreakoutIsle.UI
                 case "brass_key": return "Chìa đồng";
                 case "wire_cutters": return "Kìm cắt";
                 case "shovel": return "Xẻng";
+                case "pickaxe": return "Cuốc chim";
                 case "map_fragment": return "Mảnh bản đồ";
                 case "cipher_note": return "Mật thư";
                 case "civilian_clothes": return "Quần áo thường";
@@ -529,6 +530,7 @@ namespace BreakoutIsle.UI
                 case "energy_drink": return "Nước tăng lực";
                 case "boat_key": return "Chìa khóa thuyền";
                 case "port_pass": return "Thẻ cảng";
+                case "pier_gate_key": return "Chìa khóa cổng cầu tàu";
                 case "laundry_chest_key": return "Chìa khóa hòm giặt";
                 case "yard_gate_key": return "Chìa khóa cổng sân tù";
                 case "map_fragment_a": return "Mảnh bản đồ A";

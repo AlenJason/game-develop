@@ -8,11 +8,12 @@ using UnityEngine.TestTools;
 
 namespace BreakoutIsle.Tests
 {
-    /// <summary>Level 8 valves: a wrong order closes every opened valve with a clank, and the right order still opens the barrier.</summary>
+    /// <summary>Level 8 valves: a wrong order closes every opened valve with a clank, and the right order shuts off the
+    /// tunnel pipe so its door can be opened.</summary>
     public sealed class Level08ValveTests
     {
         [UnityTest, Timeout(120000)]
-        public IEnumerator WrongValve_ClosesOpenedValves_ThenCorrectOrderOpensBarrier()
+        public IEnumerator WrongValve_ClosesOpenedValves_ThenCorrectOrderStopsPipeWater()
         {
             const string scene = "Level08_Sewer";
             if (!Application.CanStreamedLevelBeLoaded(scene)) Assert.Ignore(scene + " is not in the build yet.");
@@ -26,7 +27,8 @@ namespace BreakoutIsle.Tests
             var session = Object.FindAnyObjectByType<LevelSession>();
             session.Inventory.AddQuestItem("cipher_note");
             var circle = GameObject.Find("Valve Circle").GetComponent<SpriteRenderer>();
-            var barrier = GameObject.Find("Sewer Barrier").GetComponent<GateInteractable>();
+            var flowing = GameObject.Find("Tunnel Pipe (flowing)");
+            Assert.That(GameObject.Find("Tunnel Pipe (dry)"), Is.Null, "The dry pipe stays hidden while water runs.");
             var noises = new List<Vector2>();
             void OnNoise(Vector2 p, float r) { if (r >= 10f) noises.Add(p); }
             NoiseSystem.Emitted += OnNoise;
@@ -34,20 +36,25 @@ namespace BreakoutIsle.Tests
             {
                 Assert.That(session.CompleteObjective("valve_a_opened"), Is.True);
                 yield return new WaitForSeconds(0.8f);
-                Assert.That(circle.sprite.name, Does.Contain("valve_03"));
+                Assert.That(circle.sprite.name, Does.Contain("valve_pipe_03"));
 
                 Assert.That(session.CompleteObjective("valve_c_opened"), Is.False);
                 yield return null;
-                Assert.That(circle.sprite.name, Does.Contain("valve_00"), "Opened valves must close on a wrong order.");
+                Assert.That(circle.sprite.name, Does.Contain("valve_pipe_00"), "Opened valves must close on a wrong order.");
                 Assert.That(noises.Count, Is.EqualTo(1));
                 Assert.That(Vector2.Distance(noises[0], GameObject.Find("Valve Square").transform.position), Is.LessThan(0.1f));
-                Assert.That(barrier.IsOpen, Is.False);
+                Assert.That(flowing.activeSelf, Is.True);
 
                 Assert.That(session.CompleteObjective("valve_a_opened"), Is.True);
                 Assert.That(session.CompleteObjective("valve_b_opened"), Is.True);
                 Assert.That(session.CompleteObjective("valve_c_opened"), Is.True);
                 yield return null;
-                Assert.That(barrier.IsOpen, Is.True, "Three valves in order should raise the barrier.");
+                Assert.That(flowing.activeSelf, Is.False, "Three valves in order should stop the water.");
+                Assert.That(GameObject.Find("Tunnel pipe stream"), Is.Null);
+                Assert.That(GameObject.Find("Tunnel Pipe (dry)"), Is.Not.Null);
+                Assert.That(session.CompleteObjective("pipe_door_opened"), Is.True);
+                yield return null;
+                Assert.That(GameObject.Find("Tunnel Pipe (open)"), Is.Not.Null, "The pipe door should open once the water stops.");
             }
             finally
             {
