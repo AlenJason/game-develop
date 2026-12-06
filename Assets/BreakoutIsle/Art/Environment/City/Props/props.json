@@ -2440,6 +2440,534 @@
       ],
       "anchor": "feet",
       "source": "Tools/kitbash_station_interior.py"
+    },
+    {
+      "id": "cstack_f20_1a",
+      "file": "cstack_f20_1a.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_2a",
+      "file": "cstack_f20_2a.png",
+      "size": [
+        97,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_2b",
+      "file": "cstack_f20_2b.png",
+      "size": [
+        97,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_3a",
+      "file": "cstack_f20_3a.png",
+      "size": [
+        97,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f20_3b",
+      "file": "cstack_f20_3b.png",
+      "size": [
+        97,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_1a",
+      "file": "cstack_f40_1a.png",
+      "size": [
+        160,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_2a",
+      "file": "cstack_f40_2a.png",
+      "size": [
+        161,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_2b",
+      "file": "cstack_f40_2b.png",
+      "size": [
+        161,
+        107
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0374
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_3a",
+      "file": "cstack_f40_3a.png",
+      "size": [
+        161,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_3b",
+      "file": "cstack_f40_3b.png",
+      "size": [
+        161,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_f40_step",
+      "file": "cstack_f40_step.png",
+      "size": [
+        161,
+        147
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0272
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_1a",
+      "file": "cstack_e_1a.png",
+      "size": [
+        54,
+        111
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.036
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_2a",
+      "file": "cstack_e_2a.png",
+      "size": [
+        54,
+        151
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0265
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_2b",
+      "file": "cstack_e_2b.png",
+      "size": [
+        54,
+        151
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0265
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_3a",
+      "file": "cstack_e_3a.png",
+      "size": [
+        54,
+        191
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0209
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cstack_e_3b",
+      "file": "cstack_e_3b.png",
+      "size": [
+        54,
+        191
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0209
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_red",
+      "file": "cbox_red.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_teal",
+      "file": "cbox_teal.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_blue",
+      "file": "cbox_blue.png",
+      "size": [
+        96,
+        67
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0597
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_00",
+      "file": "crane_panel_00.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_01",
+      "file": "crane_panel_01.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_02",
+      "file": "crane_panel_02.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_panel_03",
+      "file": "crane_panel_03.png",
+      "size": [
+        48,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_hook_cable",
+      "file": "crane_hook_cable.png",
+      "size": [
+        96,
+        236
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0169
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "cbox_blue_end",
+      "file": "cbox_blue_end.png",
+      "size": [
+        66,
+        175
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0229
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "crane_hook_cable_v",
+      "file": "crane_hook_cable_v.png",
+      "size": [
+        66,
+        300
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0133
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "lift_shadow_v",
+      "file": "lift_shadow_v.png",
+      "size": [
+        64,
+        132
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0303
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pickaxe_leaning",
+      "file": "pickaxe_leaning.png",
+      "size": [
+        30,
+        53
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0755
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "lift_shadow",
+      "file": "lift_shadow.png",
+      "size": [
+        96,
+        30
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.1333
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_00",
+      "file": "pier_gate_side_00.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_01",
+      "file": "pier_gate_side_01.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_02",
+      "file": "pier_gate_side_02.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "pier_gate_side_03",
+      "file": "pier_gate_side_03.png",
+      "size": [
+        26,
+        115
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0348
+      ],
+      "anchor": "bottom_center",
+      "role": "building",
+      "occlusionPolicy": "ysort"
     }
   ],
   "animations": {

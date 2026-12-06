@@ -530,6 +530,7 @@ namespace BreakoutIsle.UI
                 case "energy_drink": return "Nước tăng lực";
                 case "boat_key": return "Chìa khóa thuyền";
                 case "port_pass": return "Thẻ cảng";
+                case "pier_gate_key": return "Chìa khóa cổng cầu tàu";
                 case "laundry_chest_key": return "Chìa khóa hòm giặt";
                 case "yard_gate_key": return "Chìa khóa cổng sân tù";
                 case "map_fragment_a": return "Mảnh bản đồ A";

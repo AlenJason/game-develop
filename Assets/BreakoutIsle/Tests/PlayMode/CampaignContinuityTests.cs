@@ -40,6 +40,7 @@ namespace BreakoutIsle.Tests
                 Assert.That(session.Progress.CompletedIds.Count, Is.EqualTo(0), sceneName + " should start with no objectives completed.");
                 var transition = Object.FindAnyObjectByType<CampaignTransitionService>();
                 transition.ChapterCompleted += _ => chapterCompleted = true;
+                transition.CampaignCompleted += () => chapterCompleted = true;   // the final level ends the game
                 var pilot = QaAutopilot.Attach(Object.FindAnyObjectByType<PlayerInteractor>().gameObject, QaRoutes.For(sceneName));
                 var started = Time.unscaledTime;
                 while (SceneManager.GetActiveScene().name == sceneName && !chapterCompleted && Time.unscaledTime - started < 400f)
@@ -52,7 +53,7 @@ namespace BreakoutIsle.Tests
                 yield return null;
             }
 
-            Assert.That(chapterCompleted, Is.True, "Finishing the last built level should end the playable chapter.");
+            Assert.That(chapterCompleted, Is.True, "Finishing the last built level should end the playable chapter (or the campaign).");
             var victory = GameObject.Find("Victory Screen");
             Assert.That(victory != null && victory.activeInHierarchy, Is.True, "The chapter-complete screen should be visible.");
             Time.timeScale = 1f;

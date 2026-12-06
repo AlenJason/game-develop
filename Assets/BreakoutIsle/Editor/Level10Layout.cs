@@ -8,24 +8,25 @@ namespace BreakoutIsle.Editor
 {
     /// <summary>
     /// Level 10 (harbor) room-and-corridor layout, in tile cells (inclusive). Shared by Level10SceneBuilder and the layout
-    /// tests; mirrors Docs/_specs/level10-harbor.md. The harbor gate seals C2 until objective 1, the blocking container
-    /// seals the mouth of C4 into R5 until objective 3, and the pier water is not walkable.
+    /// tests; mirrors Docs/_specs/level10-harbor.md and level10-quest-rework.md. The harbor gate seals C2 until objective 1,
+    /// the blocking container seals the mouth of C4 into R5 until the crane lifts it (objective 2), the pier gate seals
+    /// C7 into R7 until objective 5, and the pier water is not walkable.
     /// </summary>
     public static class Level10Layout
     {
-        public static readonly Cells Bounds = new Cells(0, 0, 55, 39);
+        public static readonly Cells Bounds = new Cells(0, 0, 63, 39);
 
         public static readonly Room[] Rooms =
         {
             new Room("R0", "Harbor road", "ĐƯỜNG VÀO", new Cells(2, 2, 12, 8)),
-            new Room("R1", "Gate post", "TRẠM CỔNG", new Cells(18, 2, 28, 8)),
+            new Room("R1", "Gate post", "TRẠM CỔNG", new Cells(18, 2, 27, 8)),
             new Room("R2", "Container yard A", "BÃI A", new Cells(16, 14, 32, 26)),
             new Room("R3", "Courier office", "KÝ GỬI", new Cells(2, 16, 10, 24)),
             new Room("R4", "Crane cabin", "CẦN CẨU", new Cells(30, 2, 38, 8)),
             new Room("R5", "Container yard B", "BÃI B", new Cells(38, 14, 52, 26)),
             new Room("R6", "Warehouse", "NHÀ KHO", new Cells(16, 31, 30, 37)),
-            new Room("R7", "Pier", "CẦU TÀU", new Cells(36, 31, 52, 37)),
-            new Room("R8", "Workers' shed", "LÁN", new Cells(2, 31, 10, 37)),
+            new Room("R7", "Pier", "CẦU TÀU", new Cells(36, 31, 60, 37)),
+            new Room("R8", "Police post", "ĐỒN CS", new Cells(2, 31, 10, 37)),
         };
 
         public static readonly Corridor[] Corridors =
@@ -42,10 +43,13 @@ namespace BreakoutIsle.Editor
         };
 
         /// <summary>Pier water along the north of R7 (not walkable).</summary>
-        public static readonly Cells Water = new Cells(36, 36, 52, 37);
+        public static readonly Cells Water = new Cells(36, 36, 60, 37);
 
         /// <summary>Harbor gate across the top of R1 at the mouth of C2 (closed until harbor_access_opened).</summary>
         public static readonly Cells Gate = new Cells(22, 8, 23, 8);
+
+        /// <summary>Pier gate on R7's west column at the mouth of C7 (closed until pier_gate_opened).</summary>
+        public static readonly Cells PierGate = new Cells(36, 33, 36, 34);
 
         /// <summary>Blocking container inside R5 at the mouth of C4 (in place until container_route_opened).</summary>
         public static readonly Cells Blocker = new Cells(38, 18, 39, 21);
@@ -65,7 +69,7 @@ namespace BreakoutIsle.Editor
             return null;
         }
 
-        public static HashSet<Vector2Int> WalkableCells(bool gateOpen = true, bool containerMoved = true)
+        public static HashSet<Vector2Int> WalkableCells(bool gateOpen = true, bool containerMoved = true, bool pierGateOpen = true)
         {
             var cells = new HashSet<Vector2Int>();
             foreach (var r in Rooms) foreach (var c in r.Area.All()) cells.Add(c);
@@ -73,6 +77,7 @@ namespace BreakoutIsle.Editor
             cells.RemoveWhere(Water.Contains);
             if (!gateOpen) cells.RemoveWhere(Gate.Contains);
             if (!containerMoved) cells.RemoveWhere(Blocker.Contains);
+            if (!pierGateOpen) cells.RemoveWhere(PierGate.Contains);
             return cells;
         }
 
