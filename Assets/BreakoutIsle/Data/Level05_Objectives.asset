@@ -25,7 +25,7 @@ MonoBehaviour:
     consumeRequiredItem: 0
     rewardQuestItemId: 
   - id: watchtower_chest_key_found
-    description: "T\xECm ch\xECa kh\xF3a h\xF2m \u1EDF ch\xF2i canh"
+    description: "L\xEAn ch\xF2i canh t\xECm ch\xECa kh\xF3a h\xF2m"
     prerequisiteId: dam_gate_lowered
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
