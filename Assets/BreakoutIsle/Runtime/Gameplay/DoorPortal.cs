@@ -19,7 +19,7 @@ namespace BreakoutIsle.Gameplay
 
         public bool CanInteract(PlayerInteractor player) => player != null && isActiveAndEnabled;
 
-        public void Interact(PlayerInteractor player)
+        public bool Interact(PlayerInteractor player)
         {
             var body = player.GetComponent<Rigidbody2D>();
             if (body != null)
@@ -29,6 +29,7 @@ namespace BreakoutIsle.Gameplay
             }
             player.transform.position = new Vector3(destination.x, destination.y, player.transform.position.z);
             Physics2D.SyncTransforms();
+            return true;
         }
     }
 }

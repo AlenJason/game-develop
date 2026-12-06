@@ -53,6 +53,9 @@ namespace BreakoutIsle.Gameplay
     public sealed class GuardBrain : MonoBehaviour
     {
         private static readonly List<GuardBrain> Active = new List<GuardBrain>();
+        private const float WaypointTolerance = 0.01f;
+        private const float PathRefreshInterval = 0.2f;
+        private const float BlockedMoveTimeout = 0.6f;
 
         [SerializeField] private PlayerStealthState player;
         [SerializeField] private Transform[] patrolPoints;
@@ -68,6 +71,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private GuardVisionIndicator visionIndicator;
 
         private Rigidbody2D _body;
+        private CapsuleCollider2D _capsule;
         private Vector2 _baselinePosition;
         private int _patrolIndex;
         private Vector2 _forward = Vector2.down;
@@ -86,6 +90,9 @@ namespace BreakoutIsle.Gameplay
         private float _pathRefreshTimer;
         private float _moveSpeed;
         private bool _hasMoveGoal;
+        private bool _wasMoving;
+        private Vector2 _previousMovePosition;
+        private float _blockedTime;
         private float _visionBonusTimer;
         private float _captureAnimationTimer;
 
@@ -117,6 +124,8 @@ namespace BreakoutIsle.Gameplay
             _baselinePosition = _body.position;
             _body.gravityScale = 0f;
             _body.freezeRotation = true;
+            _body.interpolation = RigidbodyInterpolation2D.Interpolate;
+            _capsule = GetComponent<CapsuleCollider2D>();
             if (spriteRenderer == null)
                 spriteRenderer = GetComponent<SpriteRenderer>();
             if (animator == null)
@@ -165,10 +174,12 @@ namespace BreakoutIsle.Gameplay
                 case GuardState.Suspicious:
                 case GuardState.Alert:
                     UpdateAwareness(seesPlayer, distance);
-                    if (State == GuardState.Patrol || State == GuardState.Alert)
-                        Patrol();
-                    else if (State == GuardState.Suspicious)
+                    if (State == GuardState.Suspicious)
+                    {
                         MoveToward(_investigatePosition, patrolSpeed);
+                        if (!seesPlayer && (_pathIndex >= _path.Count || _blockedTime >= BlockedMoveTimeout))
+                            SetState(GuardState.Patrol);
+                    }
                     break;
                 case GuardState.Chase:
                     UpdateChase(seesPlayer, distance);
@@ -193,20 +204,35 @@ namespace BreakoutIsle.Gameplay
 
         private void FixedUpdate()
         {
-            if (!_hasMoveGoal || _pathIndex >= _path.Count || _moveSpeed <= 0f || _body == null)
+            if (player == null || player.IsCaptured)
                 return;
-            var waypoint = _path[_pathIndex];
-            var delta = waypoint - _body.position;
-            if (delta.sqrMagnitude <= 0.04f)
+
+            var position = _body.position;
+            if (_wasMoving && (position - _previousMovePosition).sqrMagnitude < 0.000025f)
             {
-                _pathIndex++;
-                if (_pathIndex >= _path.Count) return;
-                waypoint = _path[_pathIndex];
-                delta = waypoint - _body.position;
+                _blockedTime += Time.fixedDeltaTime;
+                if (_blockedTime >= PathRefreshInterval && _pathRefreshTimer <= 0f)
+                    _hasMoveGoal = false;
             }
-            if (delta.sqrMagnitude <= 0.0001f) return;
+            else
+                _blockedTime = 0f;
+            _wasMoving = false;
+
+            if (State == GuardState.Patrol || State == GuardState.Alert)
+                Patrol();
+
+            if (_pathIndex >= _path.Count || _moveSpeed <= 0f)
+                return;
+            while (_pathIndex < _path.Count &&
+                (position - _path[_pathIndex]).sqrMagnitude <= WaypointTolerance * WaypointTolerance)
+                _pathIndex++;
+            if (_pathIndex >= _path.Count)
+                return;
+            var delta = _path[_pathIndex] - position;
             _forward = delta.normalized;
-            _body.MovePosition(_body.position + _forward * (_moveSpeed * Time.fixedDeltaTime));
+            _previousMovePosition = position;
+            _wasMoving = true;
+            _body.MovePosition(Vector2.MoveTowards(position, _path[_pathIndex], _moveSpeed * Time.fixedDeltaTime));
         }
 
         private void UpdateAwareness(bool seesPlayer, float distance)
@@ -227,8 +253,6 @@ namespace BreakoutIsle.Gameplay
             }
 
             _detection = Mathf.MoveTowards(_detection, 0f, Time.deltaTime * 0.5f);
-            if (State == GuardState.Suspicious && Vector2.Distance(transform.position, _investigatePosition) < 0.36f)
-                SetState(GuardState.Patrol);
             if (State == GuardState.Alert)
             {
                 _alertTime -= Time.deltaTime;
@@ -309,29 +333,38 @@ namespace BreakoutIsle.Gameplay
                 StopMoving();
                 return;
             }
-            var point = patrolPoints[_patrolIndex];
-            if (point == null)
-            {
-                StopMoving();
+            if (!_hasMoveGoal && _pathRefreshTimer > 0f)
                 return;
-            }
-            MoveToward(point.position, patrolSpeed);
-            if (Vector2.Distance(transform.position, point.position) < 0.36f)
+
+            for (var i = 0; i < patrolPoints.Length; i++)
+            {
+                var point = patrolPoints[_patrolIndex];
+                if (point != null && _blockedTime < BlockedMoveTimeout &&
+                    Vector2.Distance(_body.position, point.position) > WaypointTolerance)
+                {
+                    MoveToward(point.position, patrolSpeed, patrol: true);
+                    if (_pathIndex < _path.Count)
+                        return;
+                }
+                _blockedTime = 0f;
                 _patrolIndex = (_patrolIndex + 1) % patrolPoints.Length;
+            }
+            StopMoving();
+            _pathRefreshTimer = PathRefreshInterval;
         }
 
-        private void MoveToward(Vector2 destination, float speed)
+        private void MoveToward(Vector2 destination, float speed, bool patrol = false)
         {
             _moveSpeed = speed;
-            _hasMoveGoal = true;
-            if (_pathRefreshTimer > 0f && (destination - _plannedGoal).sqrMagnitude < 0.16f)
+            var goalChange = (destination - _plannedGoal).sqrMagnitude;
+            if ((_hasMoveGoal && goalChange <= WaypointTolerance * WaypointTolerance) ||
+                (!patrol && _pathRefreshTimer > 0f && goalChange < 0.16f))
                 return;
             _plannedGoal = destination;
-            _pathRefreshTimer = 0.2f;
+            _pathRefreshTimer = PathRefreshInterval;
             _pathIndex = 0;
-            GuardPathfinding.FindPath(_body.position, destination, lineOfSightObstacles | movementObstacles, _path);
-            if (_path.Count == 0)
-                _hasMoveGoal = false;
+            _hasMoveGoal = GuardPathfinding.FindPath(_body.position, destination,
+                lineOfSightObstacles | movementObstacles, _capsule, _path);
         }
 
         private void StopMoving()
@@ -341,6 +374,8 @@ namespace BreakoutIsle.Gameplay
             _pathIndex = 0;
             _pathRefreshTimer = 0f;
             _moveSpeed = 0f;
+            _blockedTime = 0f;
+            _wasMoving = false;
             if (_body != null) _body.linearVelocity = Vector2.zero;
         }
 
@@ -526,6 +561,7 @@ namespace BreakoutIsle.Gameplay
         {
             if (State == state)
                 return;
+            StopMoving();
             State = state;
             StateChanged?.Invoke(state);
         }

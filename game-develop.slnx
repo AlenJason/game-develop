@@ -1,0 +1,6 @@
+﻿<Solution>
+  <Project Path="BreakoutIsle.Editor.csproj" />
+  <Project Path="BreakoutIsle.Runtime.csproj" />
+  <Project Path="BreakoutIsle.EditModeTests.csproj" />
+  <Project Path="BreakoutIsle.PlayModeTests.csproj" />
+</Solution>

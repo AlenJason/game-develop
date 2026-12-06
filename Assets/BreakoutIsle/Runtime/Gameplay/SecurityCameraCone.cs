@@ -9,10 +9,12 @@ namespace BreakoutIsle.Gameplay
         private const int RayCount = 36;
         [SerializeField] private SecurityCamera securityCamera;
         [SerializeField] private LayerMask obstacleMask;
+        private readonly Vector3[] _vertices = new Vector3[RayCount + 2];
+        private readonly RaycastHit2D[] _nearestHit = new RaycastHit2D[1];
+        private ContactFilter2D _obstacleFilter;
         private Mesh _mesh;
         private MeshRenderer _renderer;
         private Material _material;
-        private float _refreshTimer;
 
         public void Configure(SecurityCamera camera, LayerMask obstacles)
         {
@@ -25,8 +27,21 @@ namespace BreakoutIsle.Gameplay
             if (securityCamera == null) securityCamera = GetComponentInParent<SecurityCamera>();
             _mesh = new Mesh { name = "Wall-clipped security camera view" };
             _mesh.MarkDynamic();
+            var triangles = new int[RayCount * 3];
+            for (var i = 0; i < RayCount; i++)
+            {
+                var index = i * 3;
+                triangles[index] = 0;
+                triangles[index + 1] = i + 1;
+                triangles[index + 2] = i + 2;
+            }
+            _mesh.vertices = _vertices;
+            _mesh.triangles = triangles;
+            _obstacleFilter.SetLayerMask(obstacleMask);
+            _obstacleFilter.useTriggers = false;
             GetComponent<MeshFilter>().sharedMesh = _mesh;
             _renderer = GetComponent<MeshRenderer>();
+            _renderer.enabled = false;
             _renderer.sortingLayerName = "Actors";
             _renderer.sortingOrder = -75;
             _renderer.shadowCastingMode = ShadowCastingMode.Off;
@@ -34,7 +49,11 @@ namespace BreakoutIsle.Gameplay
             var shader = Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default");
             if (shader != null)
             {
-                _material = new Material(shader) { name = "Security camera view tint" };
+                _material = new Material(shader)
+                {
+                    name = "Security camera view tint",
+                    color = new Color(0.9f, 0.62f, 0.16f, 0.18f)
+                };
                 _renderer.sharedMaterial = _material;
             }
         }
@@ -46,11 +65,8 @@ namespace BreakoutIsle.Gameplay
                 if (_renderer != null) _renderer.enabled = false;
                 return;
             }
-            _renderer.enabled = true;
-            _refreshTimer -= Time.deltaTime;
-            if (_refreshTimer > 0f) return;
-            _refreshTimer = 0.1f;
             RebuildCone();
+            _renderer.enabled = true;
         }
 
         private void RebuildCone()
@@ -58,34 +74,20 @@ namespace BreakoutIsle.Gameplay
             var localForward = securityCamera.LocalForward;
             var range = securityCamera.DetectionRange;
             var angle = securityCamera.FieldOfViewDegrees;
+            var origin = securityCamera.SightOrigin;
+            var localOffset = (Vector2)transform.InverseTransformPoint(origin);
             var startAngle = Mathf.Atan2(localForward.y, localForward.x) * Mathf.Rad2Deg - angle * 0.5f;
-            var vertices = new Vector3[RayCount + 2];
-            var triangles = new int[RayCount * 3];
-            vertices[0] = Vector3.zero;
             for (var i = 0; i <= RayCount; i++)
             {
                 var degrees = startAngle + angle * i / RayCount;
                 var radians = degrees * Mathf.Deg2Rad;
                 var localDirection = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians));
                 var worldDirection = (Vector2)transform.TransformDirection(localDirection);
-                var distance = range;
-                foreach (var hit in Physics2D.RaycastAll(transform.position, worldDirection, range, obstacleMask))
-                    if (hit.collider != null && !hit.collider.isTrigger && hit.distance < distance)
-                        distance = hit.distance;
-                vertices[i + 1] = localDirection * distance;
-                if (i < RayCount)
-                {
-                    var index = i * 3;
-                    triangles[index] = 0;
-                    triangles[index + 1] = i + 1;
-                    triangles[index + 2] = i + 2;
-                }
+                var hit = Physics2D.Raycast(origin, worldDirection, _obstacleFilter, _nearestHit, range);
+                _vertices[i + 1] = localOffset + localDirection * (hit > 0 ? _nearestHit[0].distance : range);
             }
-            _mesh.Clear();
-            _mesh.vertices = vertices;
-            _mesh.triangles = triangles;
+            _mesh.vertices = _vertices;
             _mesh.RecalculateBounds();
-            if (_material != null) _material.color = new Color(0.9f, 0.62f, 0.16f, 0.18f);
         }
 
         private void OnDestroy()

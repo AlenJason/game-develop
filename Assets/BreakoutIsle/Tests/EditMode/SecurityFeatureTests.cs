@@ -120,6 +120,9 @@ namespace BreakoutIsle.Tests
             });
             var player = CreatePlayer(session);
             var chestObject = NewObject("quest-chest", false);
+            chestObject.transform.position = new Vector2(100f, 101f);
+            chestObject.AddComponent<CircleCollider2D>().radius = 0.5f;
+            player.transform.position = new Vector2(100f, 100f);
             var renderer = chestObject.AddComponent<SpriteRenderer>();
             var chest = chestObject.AddComponent<AnimatedQuestChest>();
             var frame = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 2, 2), new Vector2(0.5f, 0.5f));
@@ -130,14 +133,23 @@ namespace BreakoutIsle.Tests
             SetField(chest, "spriteRenderer", renderer);
             SetField(chest, "openFrames", new[] { frame });
             chestObject.SetActive(true);
+            Physics2D.SyncTransforms();
 
-            chest.Interact(player);
+            var successes = 0;
+            var direction = Vector2.zero;
+            player.Interacted += _ => successes++;
+            player.InteractionSucceeded += (_, facing) => direction = facing;
+            player.TryInteract();
             Assert.That(chest.IsOpened, Is.False);
             Assert.That(session.Progress.IsCompleted("open_chest"), Is.False);
+            Assert.That(successes, Is.Zero);
+            Assert.That(direction, Is.EqualTo(Vector2.zero));
 
             session.Inventory.AddQuestItem("laundry_chest_key");
-            chest.Interact(player);
+            player.TryInteract();
             Assert.That(chest.IsOpened, Is.True);
+            Assert.That(successes, Is.EqualTo(1));
+            Assert.That(direction, Is.EqualTo(Vector2.up));
             Assert.That(session.Inventory.HasQuestItem("laundry_chest_key"), Is.False);
             Assert.That(session.Inventory.HasQuestItem("yard_gate_key"), Is.True);
             Assert.That(chest.CaptureWorldState().state, Is.EqualTo("open"));

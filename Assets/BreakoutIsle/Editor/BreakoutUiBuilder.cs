@@ -60,6 +60,7 @@ namespace BreakoutIsle.Editor
         public Vector2 miniMapContentSize = new Vector2(121f, 61f);
         public Vector2 fullMapContentPosition = new Vector2(10f, 13f);
         public Vector2 fullMapContentSize = new Vector2(154f, 130f);
+        public bool useReadableFloorplan;
         public bool showDiscoveredHidingSpots = true;
         public float miniHidingMarkerSize = 4f;
         public float fullHidingMarkerSize = 6f;
@@ -78,26 +79,33 @@ namespace BreakoutIsle.Editor
 
         public static LevelMapLayout CreateLevel02MapLayout(Vector2 exitPosition)
         {
+            var corridor = new Color(0.52f, 0.61f, 0.69f);
             return new LevelMapLayout
             {
+                useReadableFloorplan = true,
                 levelTitle = "NHÀ TÙ · MÀN 02/10",
                 miniMapTitle = "SƠ ĐỒ KHU VỰC",
                 mapTitle = "SƠ ĐỒ NHÀ TÙ · MÀN 02/10",
                 worldBounds = new Rect(2f, 2f, 42f, 26f),
-                miniMapContentPosition = new Vector2(19.25f, 14f),
-                miniMapContentSize = new Vector2(98.5f, 61f),
+                miniMapContentPosition = new Vector2(22.5f, 10f),
+                miniMapContentSize = new Vector2(92f, 57f),
                 fullMapContentPosition = new Vector2(10f, 31.5f),
                 fullMapContentSize = new Vector2(154f, 95.3f),
                 regions = new[]
                 {
-                    new LevelMapRegion("Cafeteria", new Rect(2f, 2f, 16f, 11f), new Color(0.88f, 0.58f, 0.28f), "NHÀ ĂN"),
-                    new LevelMapRegion("Laundry", new Rect(21f, 2f, 15f, 11f), new Color(0.46f, 0.64f, 0.69f), "GIẶT"),
-                    new LevelMapRegion("Engineering", new Rect(2f, 16f, 9f, 11f), new Color(0.54f, 0.63f, 0.48f), "CƠ KHÍ"),
-                    new LevelMapRegion("Yard approach", new Rect(30f, 8f, 13f, 10f), new Color(0.78f, 0.70f, 0.45f), "LỐI RA")
+                    new LevelMapRegion("Engineering hall", new Rect(8f, 14f, 5f, 2f), corridor),
+                    new LevelMapRegion("Laundry passage", new Rect(19f, 6f, 3f, 4f), corridor),
+                    new LevelMapRegion("Yard gate passage", new Rect(37f, 12f, 1f, 3f), corridor),
+                    new LevelMapRegion("Cafeteria", new Rect(2f, 2f, 17f, 12f), new Color(0.88f, 0.58f, 0.28f), "NHÀ ĂN"),
+                    new LevelMapRegion("Laundry", new Rect(22f, 2f, 15f, 12f), new Color(0.46f, 0.64f, 0.69f), "GIẶT"),
+                    new LevelMapRegion("Engineering", new Rect(2f, 16f, 11f, 12f), new Color(0.54f, 0.63f, 0.48f), "KỸ THUẬT"),
+                    new LevelMapRegion("Yard approach", new Rect(38f, 12f, 6f, 3f), new Color(0.78f, 0.70f, 0.45f))
                 },
                 markers = new[]
                 {
-                    new LevelMapMarker("Exit marker", exitPosition, new Color(1f, 0.48f, 0.27f), "RA", 10f)
+                    new LevelMapMarker("Exit marker", exitPosition, new Color(1f, 0.48f, 0.27f), "RA", 8f),
+                    new LevelMapMarker("Main power marker", new Vector2(5f, 21f), new Color(0.89f, 0.97f, 1f), "", 5f),
+                    new LevelMapMarker("Chest marker", new Vector2(10.5f, 5.5f), new Color(0.89f, 0.97f, 1f), "", 5f)
                 }
             };
         }
@@ -186,6 +194,7 @@ namespace BreakoutIsle.Editor
             CreateText(mini.transform, "Minimap Heading", mapLayout.miniMapTitle, 11, new Vector2(0.5f, 1), new Vector2(0, -7), new Vector2(128, 16)).alignment = TextAnchor.MiddleCenter;
             var miniContent = BuildMapContent(mini.transform, player.transform, mapLayout, true);
             var miniMarker = CreateMapMarker(miniContent, "Rook marker", new Color(1f, 0.82f, 0.25f));
+            if (mapLayout.useReadableFloorplan) AddMapOutline(miniMarker.gameObject);
             var miniTracker = canvasRoot.AddComponent<MinimapPlayerMarker>();
             miniTracker.Bind(miniContent, miniMarker, player.transform, mapLayout.worldBounds);
             EditorUtility.SetDirty(miniTracker);
@@ -194,6 +203,7 @@ namespace BreakoutIsle.Editor
             objectivePanel.GetComponent<Image>().raycastTarget = true;
             var objectiveText = CreateText(objectivePanel.transform, "Objective Checklist", "", 15, new Vector2(0, 1), new Vector2(24, -38), new Vector2(275, 150));
             objectiveText.alignment = TextAnchor.UpperLeft;
+            if (mapLayout.useReadableFloorplan) objectiveText.horizontalOverflow = HorizontalWrapMode.Wrap;
             var inventoryText = CreateText(objectivePanel.transform, "Quest and Support Items", "", 10, new Vector2(0, 0), new Vector2(20, 16), new Vector2(270, 40));
             inventoryText.alignment = TextAnchor.LowerLeft;
             var mapTitle = CreateText(objectivePanel.transform, "Map Title", mapLayout.mapTitle, 16, new Vector2(1, 1), new Vector2(-100, -34), new Vector2(170, 24));
@@ -202,6 +212,7 @@ namespace BreakoutIsle.Editor
             var mapArea = CreateImage(objectivePanel.transform, "Map Area", panelSprite, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-18, -3), new Vector2(174, 158), Image.Type.Sliced);
             var fullMapContent = BuildMapContent(mapArea.transform, player.transform, mapLayout, false);
             var fullMapMarker = CreateMapMarker(fullMapContent, "Rook map marker", new Color(1f, 0.82f, 0.25f));
+            if (mapLayout.useReadableFloorplan) AddMapOutline(fullMapMarker.gameObject);
             var fullMapTracker = canvasRoot.AddComponent<MinimapPlayerMarker>();
             fullMapTracker.Bind(fullMapContent, fullMapMarker, player.transform, mapLayout.worldBounds);
             EditorUtility.SetDirty(fullMapTracker);
@@ -367,32 +378,35 @@ namespace BreakoutIsle.Editor
             system.GetComponent<InputSystemUIInputModule>().AssignDefaultActions();
         }
 
-        public static LevelMapLayout CreateLevel01MapLayout()
+        public static LevelMapLayout CreateLevel01MapLayout(Vector2? exitPosition = null)
         {
             var layout = new LevelMapLayout
             {
+                useReadableFloorplan = true,
                 levelTitle = "NHÀ TÙ · MÀN 01/10",
                 miniMapTitle = "SƠ ĐỒ KHU VỰC",
                 mapTitle = "SƠ ĐỒ NHÀ TÙ",
-                worldBounds = new Rect(2f, 2f, 36f, 20f),
+                worldBounds = Rect.MinMaxRect(2f, 2f, Level01SceneBuilder.ExitTunnelEndX, 22f),
                 regions = new[]
                 {
-                    new LevelMapRegion("Cell block", new Rect(2, 2, 6, 7), new Color(0.95f, 0.63f, 0.25f), "BUỒNG"),
-                    new LevelMapRegion("Vent route", new Rect(9, 2, 9, 5), new Color(0.42f, 0.57f, 0.67f), "ỐNG GIÓ"),
-                    new LevelMapRegion("Main corridor", new Rect(8, 7, 18, 2), new Color(0.63f, 0.70f, 0.72f), "HÀNH LANG"),
-                    new LevelMapRegion("West corridor", new Rect(20, 6, 4, 3), new Color(0.63f, 0.70f, 0.72f)),
-                    new LevelMapRegion("Guard office", new Rect(23, 10, 11, 7), new Color(0.48f, 0.58f, 0.63f), "VĂN PHÒNG"),
-                    new LevelMapRegion("Exit wing", new Rect(33, 12, 5, 2), new Color(0.84f, 0.68f, 0.37f), "CỬA RA")
+                    new LevelMapRegion("Cell block", new Rect(2, 2, 7, 8), new Color(0.95f, 0.63f, 0.25f), "BUỒNG"),
+                    new LevelMapRegion("Vent entry", new Rect(7, 10, 2, 1), new Color(0.62f, 0.78f, 0.83f)),
+                    new LevelMapRegion("Vent duct", new Rect(7, 11, 13, 1), new Color(0.62f, 0.78f, 0.83f)),
+                    new LevelMapRegion("Vent outlet", new Rect(18, 10, 2, 1), new Color(0.62f, 0.78f, 0.83f)),
+                    new LevelMapRegion("Dark route", new Rect(10, 2, 9, 5), new Color(0.42f, 0.57f, 0.67f), "LỐI TỐI"),
+                    new LevelMapRegion("Main corridor", new Rect(10, 7, 17, 3), new Color(0.63f, 0.70f, 0.72f), "HÀNH LANG"),
+                    new LevelMapRegion("West corridor", new Rect(20, 6, 4, 1), new Color(0.63f, 0.70f, 0.72f)),
+                    new LevelMapRegion("Guard office", new Rect(23, 10, 12, 8), new Color(0.48f, 0.58f, 0.63f), "VĂN PHÒNG"),
+                    new LevelMapRegion("Exit wing", Rect.MinMaxRect(35, 12, Level01SceneBuilder.ExitTunnelEndX, 15),
+                        new Color(0.84f, 0.68f, 0.37f))
+                },
+                markers = new[]
+                {
+                    new LevelMapMarker("Exit marker", exitPosition ?? Level01SceneBuilder.ExitTriggerPosition, new Color(1f, 0.48f, 0.27f), "RA", 8f),
+                    new LevelMapMarker("Vent entry marker", new Vector2(8f, 10.5f), new Color(0.89f, 0.97f, 1f), "", 4f),
+                    new LevelMapMarker("Vent outlet marker", new Vector2(19f, 10.5f), new Color(0.89f, 0.97f, 1f), "", 4f)
                 }
             };
-
-            var gate = UnityEngine.Object.FindObjectOfType<GateInteractable>(true);
-            var exitObject = gate != null ? gate.gameObject : GameObject.Find("Prison Exit");
-            if (exitObject != null)
-                layout.markers = new[]
-                {
-                    new LevelMapMarker("Exit marker", exitObject.transform.position, new Color(1f, 0.48f, 0.27f), "RA", 10f)
-                };
             return layout;
         }
 
@@ -425,20 +439,26 @@ namespace BreakoutIsle.Editor
             var content = minimap
                 ? CreateMapContent(parent, "Minimap floorplan", layout.miniMapContentPosition, layout.miniMapContentSize)
                 : CreateMapContent(parent, "Level Map Content", layout.fullMapContentPosition, layout.fullMapContentSize);
+            PopulateMapContent(content, player, layout, minimap);
+            return content;
+        }
+
+        private static void PopulateMapContent(RectTransform content, Transform player, LevelMapLayout layout, bool minimap)
+        {
             foreach (var region in layout.regions)
             {
                 if (region == null) continue;
-                AddMapRegion(content, region, layout.worldBounds, minimap ? string.Empty : region.label);
+                AddMapRegion(content, region, layout.worldBounds, minimap ? string.Empty : region.label,
+                    layout.useReadableFloorplan);
             }
             foreach (var marker in layout.markers)
             {
                 if (marker == null) continue;
-                AddMapMarker(content, marker, layout.worldBounds, minimap);
+                AddMapMarker(content, marker, layout.worldBounds, minimap, layout.useReadableFloorplan);
             }
             if (layout.showDiscoveredHidingSpots)
                 AddDiscoveredHidingPoints(content, player, layout.worldBounds,
                     minimap ? layout.miniHidingMarkerSize : layout.fullHidingMarkerSize);
-            return content;
         }
 
         private static RectTransform CreateMapContent(Transform parent, string name, Vector2 position, Vector2 size)
@@ -453,7 +473,7 @@ namespace BreakoutIsle.Editor
             return rect;
         }
 
-        private static void AddMapRegion(RectTransform parent, LevelMapRegion region, Rect bounds, string label)
+        private static void AddMapRegion(RectTransform parent, LevelMapRegion region, Rect bounds, string label, bool readable)
         {
             var clippedMin = new Vector2(
                 Mathf.Clamp(region.worldRect.xMin, bounds.xMin, bounds.xMax),
@@ -466,18 +486,32 @@ namespace BreakoutIsle.Editor
             var height = parent.sizeDelta.y;
             var min = new Vector2((clippedMin.x - bounds.xMin) / bounds.width, (clippedMin.y - bounds.yMin) / bounds.height);
             var size = new Vector2((clippedMax.x - clippedMin.x) / bounds.width * width, (clippedMax.y - clippedMin.y) / bounds.height * height);
-            var regionImage = CreateImage(parent, region.name, LoadSprite(SkinPath + "button.png"), min, Vector2.zero,
+            var sprite = readable ? null : LoadSprite(SkinPath + "button.png");
+            var regionImage = CreateImage(parent, region.name, sprite, min, Vector2.zero,
                 Vector2.zero, size, Image.Type.Simple);
-            regionImage.color = region.color;
+            regionImage.color = readable
+                ? Color.Lerp(region.color, new Color(0.08f, 0.12f, 0.19f), 0.36f)
+                : region.color;
             regionImage.raycastTarget = false;
             if (!string.IsNullOrEmpty(label))
             {
-                var text = CreateText(regionImage.transform, region.name + " Label", label, 7, new Vector2(0.5f, 0.5f), Vector2.zero, size - new Vector2(2, 2));
+                var labelSize = size - new Vector2(2f, 2f);
+                if (readable) labelSize.x = Mathf.Max(22f, labelSize.x);
+                var text = CreateText(regionImage.transform, region.name + " Label", label, 7,
+                    new Vector2(0.5f, 0.5f), Vector2.zero, labelSize);
                 text.alignment = TextAnchor.MiddleCenter;
+                if (readable)
+                {
+                    text.horizontalOverflow = HorizontalWrapMode.Wrap;
+                    text.resizeTextForBestFit = true;
+                    text.resizeTextMinSize = 5;
+                    text.resizeTextMaxSize = 7;
+                    AddMapOutline(text.gameObject);
+                }
             }
         }
 
-        private static void AddMapMarker(RectTransform parent, LevelMapMarker markerDefinition, Rect bounds, bool minimap)
+        private static void AddMapMarker(RectTransform parent, LevelMapMarker markerDefinition, Rect bounds, bool minimap, bool readable)
         {
             if (!bounds.Contains(markerDefinition.worldPosition)) return;
             var normalized = NormalizeMapPosition(bounds, markerDefinition.worldPosition);
@@ -485,11 +519,24 @@ namespace BreakoutIsle.Editor
             marker.anchorMin = marker.anchorMax = normalized;
             var markerSize = markerDefinition.size * (minimap ? 0.8f : 1f);
             marker.sizeDelta = new Vector2(markerSize, markerSize);
+            if (readable) AddMapOutline(marker.gameObject);
             if (minimap || string.IsNullOrWhiteSpace(markerDefinition.label)) return;
-            var label = CreateText(marker, markerDefinition.name + " Label", markerDefinition.label, 8,
-                new Vector2(0, 0.5f), new Vector2(markerDefinition.size * 0.5f + 2f, 0), new Vector2(23, 12));
-            label.alignment = TextAnchor.MiddleLeft;
-            label.color = new Color(1f, 0.82f, 0.55f);
+            var showLeft = readable && normalized.x > 0.8f;
+            var label = CreateText(marker, markerDefinition.name + " Label", markerDefinition.label, readable ? 7 : 8,
+                new Vector2(readable && !showLeft ? 1f : 0f, 0.5f),
+                new Vector2(readable ? (showLeft ? -2f : 2f) : markerDefinition.size * 0.5f + 2f, 0f),
+                new Vector2(23, 12));
+            if (showLeft) label.rectTransform.pivot = new Vector2(1f, 0.5f);
+            label.alignment = showLeft ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
+            label.color = readable ? markerDefinition.color : new Color(1f, 0.82f, 0.55f);
+            if (readable) AddMapOutline(label.gameObject);
+        }
+
+        private static void AddMapOutline(GameObject target)
+        {
+            var outline = target.AddComponent<Outline>();
+            outline.effectColor = new Color(0.04f, 0.07f, 0.11f, 0.95f);
+            outline.effectDistance = new Vector2(1f, -1f);
         }
 
         private static RectTransform CreateMapMarker(RectTransform parent, string name, Color color)

@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "props": [
+    {
+      "id": "early_levels_breaker_00",
+      "file": "breaker_00.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "early_levels_breaker_01",
+      "file": "breaker_01.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "early_levels_breaker_02",
+      "file": "breaker_02.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "early_levels_breaker_03",
+      "file": "breaker_03.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "mount",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    }
+  ]
+}

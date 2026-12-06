@@ -68,7 +68,7 @@ namespace BreakoutIsle.Editor
             Floor = MakeTilemap(grid, "Floor", "World", "Ground", -100, false);
             Decor = MakeTilemap(grid, "Ground Detail", "World", "Ground", -90, false);
             Water = MakeTilemap(grid, "Deep Water", "World", "Ground", -95, true);
-            Walls = MakeTilemap(grid, "Walls and sight blockers", "Vision", "Actors", -500, true);
+            Walls = MakeTilemap(grid, "Walls and sight blockers", "Vision", "Props", -500, true);
             _backgroundColor = background;
         }
 
@@ -487,6 +487,16 @@ namespace BreakoutIsle.Editor
             return pickup;
         }
 
+        internal static void PlacePickupContact(QuestPickup pickup, Vector2 worldContact)
+        {
+            // Put the query and its sight ray on the reachable side of the furniture.
+            var offset = (Vector2)pickup.transform.InverseTransformPoint(worldContact);
+            pickup.GetComponent<CircleCollider2D>().offset = offset;
+            var serialized = new SerializedObject(pickup);
+            serialized.FindProperty("interactionOffset").vector2Value = offset;
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+        }
+
         public SupportItemPickup SupportPickup(string name, string itemId, Vector2 position, string stableId)
         {
             var go = Icon(name, itemId, position);
@@ -568,6 +578,8 @@ namespace BreakoutIsle.Editor
             return chest;
         }
 
+        public const string EarlyPrisonBreakerTheme = "Prison/EarlyLevels";
+
         public PowerSwitchInteractable PowerSwitch(string name, string theme, string poweredSprite, string unpoweredSprite, Vector2 position,
             string stableId, string objectiveId, string prompt, params MonoBehaviour[] consumers)
         {
@@ -580,6 +592,9 @@ namespace BreakoutIsle.Editor
             Set(visual, "spriteRenderer", go.GetComponent<SpriteRenderer>());
             Set(visual, "poweredSprite", SpriteAt(PropPath(theme, poweredSprite)));
             Set(visual, "unpoweredSprite", SpriteAt(PropPath(theme, unpoweredSprite)));
+            if ((theme == "Prison" || theme == EarlyPrisonBreakerTheme) &&
+                poweredSprite == "breaker_00" && unpoweredSprite == "breaker_03")
+                ConfigurePrisonBreakerFrames(visual, theme);
             var power = go.AddComponent<PowerSwitchInteractable>();
             Set(power, "persistentId", stableId);
             Set(power, "objectiveId", objectiveId);
@@ -590,6 +605,12 @@ namespace BreakoutIsle.Editor
             SetArray(power, "linkedConsumers", all.ToArray());
             Set(power, "baselinePowered", true);
             return power;
+        }
+
+        public static void ConfigurePrisonBreakerFrames(PowerSwitchVisual visual, string theme)
+        {
+            Set(visual, "transitionEarly", SpriteAt(PropPath(theme, "breaker_01")));
+            Set(visual, "transitionLate", SpriteAt(PropPath(theme, "breaker_02")));
         }
 
         /// <summary>Wall-mounted security camera (Prison camera sprite) that sweeps and reports the player to guards.

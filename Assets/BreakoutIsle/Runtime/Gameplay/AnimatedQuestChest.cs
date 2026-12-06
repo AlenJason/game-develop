@@ -29,10 +29,11 @@ namespace BreakoutIsle.Gameplay
 
         public bool CanInteract(PlayerInteractor player) => !_opened && player != null && player.Session != null;
 
-        public void Interact(PlayerInteractor player)
+        public bool Interact(PlayerInteractor player)
         {
-            if (!CanInteract(player) || !player.Session.CompleteObjective(objectiveId)) return;
+            if (!CanInteract(player) || !player.Session.CompleteObjective(objectiveId)) return false;
             Open();
+            return true;
         }
 
         public WorldEntityRecord CaptureWorldState() => new WorldEntityRecord

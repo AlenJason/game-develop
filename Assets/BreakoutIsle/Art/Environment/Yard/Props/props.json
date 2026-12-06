@@ -6,12 +6,12 @@
       "file": "fence_cut_00.png",
       "size": [
         96,
-        32
+        47
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.65957447
       ],
       "anchor": "center",
       "role": "authored_extra",
@@ -22,12 +22,12 @@
       "file": "fence_cut_01.png",
       "size": [
         96,
-        32
+        47
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.65957447
       ],
       "anchor": "center",
       "role": "authored_extra",
@@ -38,12 +38,12 @@
       "file": "fence_cut_02.png",
       "size": [
         96,
-        32
+        47
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.65957447
       ],
       "anchor": "center",
       "role": "authored_extra",
@@ -54,12 +54,12 @@
       "file": "fence_cut_03.png",
       "size": [
         96,
-        32
+        47
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.5
+        0.65957447
       ],
       "anchor": "center",
       "role": "authored_extra",
@@ -127,7 +127,9 @@
       ],
       "anchor": "feet",
       "role": "authored_extra",
-      "occlusionPolicy": "normal"
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
     },
     {
       "id": "workbench",
@@ -143,7 +145,153 @@
       ],
       "anchor": "feet",
       "role": "authored_extra",
-      "occlusionPolicy": "normal"
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "watchtower_level03",
+      "file": "watchtower_level03.png",
+      "size": [
+        96,
+        128
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0156
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "generator_unit",
+      "file": "generator_unit.png",
+      "size": [
+        87,
+        65
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.51724138,
+        0.26153846
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "lumber_rack",
+      "file": "lumber_rack.png",
+      "size": [
+        64,
+        48
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.04166667
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "service_pallet",
+      "file": "service_pallet.png",
+      "size": [
+        72,
+        55
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.03636364
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "storm_drain",
+      "file": "storm_drain.png",
+      "size": [
+        48,
+        24
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "tire_ruts",
+      "file": "tire_ruts.png",
+      "size": [
+        108,
+        72
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "verge_scrub",
+      "file": "verge_scrub.png",
+      "size": [
+        52,
+        26
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "anchor": "center",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/yard-props-raw.png"
+    },
+    {
+      "id": "workshop_crates",
+      "file": "workshop_crates.png",
+      "size": [
+        64,
+        64
+      ],
+      "pixelsPerUnit": 32,
+      "pivot": [
+        0.5,
+        0.0625
+      ],
+      "anchor": "feet",
+      "role": "authored_extra",
+      "occlusionPolicy": "normal",
+      "art_source": "host_image",
+      "source": "ArtSource/Environment/Yard/Level03/workshop_crates_raw.png"
     }
   ]
 }

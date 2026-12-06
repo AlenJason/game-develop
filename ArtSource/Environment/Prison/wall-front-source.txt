@@ -1,0 +1,3 @@
+Source: ImageGen, front-facing brickwork panel from the prison masonry material sheet.
+The game's blue-gray prison wall and floor sprites were used as pixel-scale and palette references.
+This panel is used for the south-facing brick facade on horizontal walls.

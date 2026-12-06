@@ -19,26 +19,29 @@ MonoBehaviour:
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: wire_cutters
   - id: tower_power_a_off
-    description: "G\u1EA1t c\u1EA7n \u0111i\u1EC7n t\u1EAFt \u0111\xE8n pha th\xE1p canh A"
+    description: "T\u1EAFt \u0111\xE8n pha A \u1EDF nh\xE0 m\xE1y \u0111i\u1EC7n (t\xF9y ch\u1ECDn)"
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
+    optional: 1
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
   - id: tower_power_b_off
-    description: "G\u1EA1t c\u1EA7n \u0111i\u1EC7n t\u1EAFt \u0111\xE8n pha th\xE1p canh B"
+    description: "T\u1EAFt \u0111\xE8n pha B \u1EDF x\u01B0\u1EDFng m\u1ED9c (t\xF9y ch\u1ECDn)"
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
+    optional: 1
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
@@ -47,10 +50,9 @@ MonoBehaviour:
   - id: fence_cut
     description: "C\u1EAFt h\xE0ng r\xE0o l\u01B0\u1EDBi"
     prerequisiteId: 
-    requiredCompletedObjectiveIds:
-    - tower_power_a_off
-    - tower_power_b_off
+    requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: wire_cutters
@@ -61,6 +63,7 @@ MonoBehaviour:
     prerequisiteId: fence_cut
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 

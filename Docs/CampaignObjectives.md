@@ -2,7 +2,7 @@
 
 This document maps the ten level chains in `GameDesignOriginal.txt` onto the current `LevelObjectiveSet` / `ObjectiveStepDefinition` model. It is an authoring plan; it does not claim that all ten ScriptableObject assets or scenes exist yet.
 
-Each level uses its own objective IDs. Quest item IDs are also level-scoped unless listed under **Campaign carry**. `requiredCompletedObjectiveIds` expresses an all-of gate, `canCompleteOutOfOrder` is for independent pickups or switches, and `sequenceGroupId` / `sequenceIndex` is reserved for the ordered sewer valves. Item gates are placed on the action that consumes the item.
+Each level uses its own objective IDs. Quest item IDs are also level-scoped unless listed under **Campaign carry**. `requiredCompletedObjectiveIds` expresses an all-of gate, `canCompleteOutOfOrder` is for independent pickups or switches, `optional` marks an objective that never blocks the main chain or campaign completion, and `sequenceGroupId` / `sequenceIndex` is reserved for the ordered sewer valves. Item gates are placed on the action that consumes the item.
 
 ## Level chains
 
@@ -17,9 +17,9 @@ Each level uses its own objective IDs. Quest item IDs are also level-scoped unle
 |  | `yard_gate_key_found` | Chest action requires and consumes `laundry_chest_key`; rewards `yard_gate_key` | Checkpoint after chest |
 |  | `yard_gate_opened` | Exit action requires and consumes `yard_gate_key` | Level 2 complete |
 | 3 — Yard and towers | `wirecutters_found` | Pick up `wirecutters` | — |
-|  | `tower_power_a_off` | Operate first switch; `canCompleteOutOfOrder` | — |
-|  | `tower_power_b_off` | Operate second switch; `canCompleteOutOfOrder` | All-of gate below |
-|  | `fence_cut` | Fence action requires and consumes `wirecutters`, and requires both tower switch IDs | — |
+|  | `tower_power_a_off` | Optional: operate first switch; `canCompleteOutOfOrder` | Searchlight A turns off |
+|  | `tower_power_b_off` | Optional: operate second switch; `canCompleteOutOfOrder` | Searchlight B turns off |
+|  | `fence_cut` | Timed fence action requires and consumes `wirecutters` on completion | — |
 |  | `wall_climbed` | Climb action requires `fence_cut` | Level 3 complete |
 | 4 — Forest edge | `map_piece_a_found`, `map_piece_b_found`, `map_piece_c_found` | Three separate pickups; all `canCompleteOutOfOrder` | — |
 |  | `burial_site_revealed` | Requires all three map piece IDs | — |
@@ -65,7 +65,7 @@ Each level uses its own objective IDs. Quest item IDs are also level-scoped unle
 ## Authoring checks
 
 - Use unique nonempty objective and world entity IDs within each level.
-- Make all independent pickups/switches `canCompleteOutOfOrder`; gate the following objective on every required ID.
+- Make all independent pickups/switches `canCompleteOutOfOrder`; gate the following objective on every required ID. Use `optional` for side objectives that must not block campaign completion.
 - Give the three sewer valves one group ID and exact indices 0–2. Test wrong-order reset before authoring the sewer scene.
 - Make an item requirement and consumption explicit on the gate/chest/action, not on the preceding pickup. Chest rewards belong on the chest objective.
 - Assign checkpoint IDs to authored safe anchors and request saves only after the corresponding world action has committed.

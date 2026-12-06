@@ -56,6 +56,37 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
+        public void OptionalObjectivesDoNotBlockMainProgressOrRaiseCampaignCompletionTwice()
+        {
+            var definition = CreateSet(
+                new ObjectiveStepDefinition { id = "main-a" },
+                new ObjectiveStepDefinition { id = "main-b", prerequisiteId = "main-a" },
+                new ObjectiveStepDefinition { id = "tower-a", canCompleteOutOfOrder = true, optional = true },
+                new ObjectiveStepDefinition { id = "tower-b", canCompleteOutOfOrder = true, optional = true });
+            var sessionObject = new GameObject("optional-objective-session");
+            sessionObject.SetActive(false);
+            _objects.Add(sessionObject);
+            var session = sessionObject.AddComponent<LevelSession>();
+            SetReference(session, "objectives", definition);
+            sessionObject.SetActive(true);
+            session.InitializeRuntimeState();
+            var questCompletedCount = 0;
+            session.QuestCompleted += () => questCompletedCount++;
+
+            Assert.That(session.Progress.Current.id, Is.EqualTo("main-a"));
+            Assert.That(session.CompleteObjective("tower-b"), Is.True);
+            Assert.That(session.Progress.Current.id, Is.EqualTo("main-a"));
+            Assert.That(session.CompleteObjective("main-a"), Is.True);
+            Assert.That(session.Progress.Current.id, Is.EqualTo("main-b"));
+            Assert.That(session.CompleteObjective("main-b"), Is.True);
+            Assert.That(session.Progress.Current, Is.Null);
+            Assert.That(questCompletedCount, Is.EqualTo(1));
+            Assert.That(session.CompleteObjective("tower-a"), Is.True);
+            Assert.That(questCompletedCount, Is.EqualTo(1));
+            Assert.That(session.Progress.CanRestoreCompleted(new[] { "main-a", "main-b" }), Is.True);
+        }
+
+        [Test]
         public void WrongValveResetsSequenceWithoutConsumingInventory()
         {
             var definition = CreateSet(

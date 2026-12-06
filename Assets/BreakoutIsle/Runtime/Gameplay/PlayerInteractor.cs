@@ -8,7 +8,12 @@ namespace BreakoutIsle.Gameplay
         string StableId { get; }
         string Prompt { get; }
         bool CanInteract(PlayerInteractor player);
-        void Interact(PlayerInteractor player);
+        bool Interact(PlayerInteractor player);
+    }
+
+    public interface IInteractionContact
+    {
+        Vector2 InteractionContact { get; }
     }
 
     public sealed class PlayerInteractor : MonoBehaviour
@@ -21,10 +26,12 @@ namespace BreakoutIsle.Gameplay
         private PlayerInputReader _input;
         private PlayerStealthState _stealthState;
         private IPlayerInteractable _current;
+        private string _currentPrompt = string.Empty;
         public LevelSession Session => session;
         public IPlayerInteractable Current => _current;
         public event Action<string> PromptChanged;
         public event Action<string> Interacted;
+        public event Action<IPlayerInteractable, Vector2> InteractionSucceeded;
 
         private void Awake()
         {
@@ -39,26 +46,40 @@ namespace BreakoutIsle.Gameplay
 
         private void Update()
         {
-            var next = FindClosestInteractable();
-            if (ReferenceEquals(next, _current)) return;
-            _current = next;
-            PromptChanged?.Invoke(_current != null ? _current.Prompt : string.Empty);
+            _current = FindClosestInteractable();
+            var prompt = _current?.Prompt ?? string.Empty;
+            if (_current is HidingSpot && _stealthState != null && _stealthState.IsHidden)
+                prompt = "Rời chỗ ẩn nấp";
+            if (prompt == _currentPrompt) return;
+            _currentPrompt = prompt;
+            PromptChanged?.Invoke(prompt);
         }
 
         public void TryInteract()
         {
             var target = FindClosestInteractable();
-            if (target != null && target.CanInteract(this))
-            {
-                target.Interact(this);
-                Interacted?.Invoke(target.StableId);
-            }
+            if (target == null) return;
+            var contact = target is IInteractionContact authored
+                ? authored.InteractionContact
+                : (Vector2)((MonoBehaviour)target).transform.position;
+            var direction = contact - (Vector2)transform.position;
+            if (!target.Interact(this)) return;
+            InteractionSucceeded?.Invoke(target, direction);
+            Interacted?.Invoke(target.StableId);
         }
 
         private IPlayerInteractable FindClosestInteractable()
         {
-            if (_stealthState != null && _stealthState.IsCaptured)
-                return null;
+            if (_stealthState != null)
+            {
+                if (_stealthState.IsCaptured || _stealthState.IsChangingHidingSpot)
+                    return null;
+                if (_stealthState.IsHidden)
+                {
+                    var spot = _stealthState.CurrentHidingSpot;
+                    return spot != null && spot.CanInteract(this) ? spot : null;
+                }
+            }
             var mask = interactionMask.value == 0 ? Physics2D.AllLayers : interactionMask.value;
             var colliders = Physics2D.OverlapCircleAll(transform.position, interactionRange, mask);
             var playerColliders = GetComponentsInChildren<Collider2D>();
@@ -68,8 +89,12 @@ namespace BreakoutIsle.Gameplay
             foreach (var behaviour in collider.GetComponentsInParent<MonoBehaviour>())
             {
                 if (!(behaviour is IPlayerInteractable candidate) || !candidate.CanInteract(this)) continue;
-                var targetPosition = behaviour.transform.position;
+                var targetPosition = candidate is IInteractionContact authored
+                    ? authored.InteractionContact
+                    : (Vector2)behaviour.transform.position;
                 var distance = ((Vector2)targetPosition - (Vector2)transform.position).sqrMagnitude;
+                if (candidate is GateInteractable timedGate && timedGate.RequiresContactRange && distance > interactionRange * interactionRange)
+                    continue;
                 if (distance >= bestDistance || IsOccluded(targetPosition, collider, behaviour.transform, playerColliders)) continue;
                 best = candidate;
                 bestDistance = distance;

@@ -149,6 +149,7 @@ namespace BreakoutIsle.Editor
             controller.AddParameter("MoveMode", AnimatorControllerParameterType.Float);
             controller.AddParameter("FacingX", AnimatorControllerParameterType.Float);
             controller.AddParameter("FacingY", AnimatorControllerParameterType.Float);
+            controller.AddParameter(PlayerActionAnimator.CrawlSpeedParameter, AnimatorControllerParameterType.Float);
 
             var locomotion = new BlendTree
             {
@@ -173,6 +174,11 @@ namespace BreakoutIsle.Editor
                 {
                     var actionState = stateMachine.AddState(PlayerActionAnimator.StateName(actionName, pair.Key));
                     actionState.motion = pair.Value;
+                    if (actionName == "crawl")
+                    {
+                        actionState.speedParameter = PlayerActionAnimator.CrawlSpeedParameter;
+                        actionState.speedParameterActive = true;
+                    }
                 }
             }
             EditorUtility.SetDirty(controller);

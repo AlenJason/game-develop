@@ -18,6 +18,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private LineRenderer beamLine;
         [SerializeField] private PlayerStealthState player;
 
+        [SerializeField, Min(0)] private int initialSweepPoint;
         private int _target = 1;
         private float _cooldown;
         private bool _powered = true;
@@ -25,12 +26,32 @@ namespace BreakoutIsle.Gameplay
         public bool IsPowered => _powered;
         public float Radius => radius;
         public Vector2 BeamPosition => beam != null ? (Vector2)beam.position : (Vector2)transform.position;
+        public bool Covers(Vector2 position) => _powered && (position - BeamPosition).sqrMagnitude <= radius * radius;
         public event System.Action<Vector2> PlayerSpotted;
 
         private void Awake()
         {
             if (player == null) player = FindAnyObjectByType<PlayerStealthState>();
-            if (beam != null && sweepPoints.Length > 0 && sweepPoints[0] != null) beam.position = sweepPoints[0].position;
+            if (sweepPoints.Length > 0)
+            {
+                initialSweepPoint = Mathf.Clamp(initialSweepPoint, 0, sweepPoints.Length - 1);
+                _target = (initialSweepPoint + 1) % sweepPoints.Length;
+                if (beam != null && sweepPoints[initialSweepPoint] != null)
+                    beam.position = sweepPoints[initialSweepPoint].position;
+            }
+        }
+
+        public void ConfigureSweep(Vector2[] points, float sweepSpeed, float detectionRadius, int startingPoint)
+        {
+            if (points == null || points.Length < 2 || sweepPoints == null || sweepPoints.Length != points.Length)
+                throw new System.ArgumentException("Sweep points must match the spotlight's authored point count.", nameof(points));
+            for (var i = 0; i < points.Length; i++)
+                if (sweepPoints[i] != null) sweepPoints[i].position = points[i];
+            speed = Mathf.Max(0.1f, sweepSpeed);
+            radius = Mathf.Max(0.1f, detectionRadius);
+            initialSweepPoint = Mathf.Clamp(startingPoint, 0, points.Length - 1);
+            _target = (initialSweepPoint + 1) % points.Length;
+            if (beam != null) beam.position = sweepPoints[initialSweepPoint].position;
         }
 
         public void SetPowered(bool powered)

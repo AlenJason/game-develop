@@ -77,7 +77,8 @@ Quy tắc: **nền tối, độ bão hoà thấp; nhân vật và vật tương 
 
 1. Sinh ảnh lớn bằng AI (`built-in image_gen`) trên nền **magenta `#FF00FF`**, theo lưới ô cố định. Prompt lưu tại `ArtSource/**/prompt-used.txt`, bản bị loại lưu `prompt-*-rejected.txt`.
 2. Script trong `Tools/` (`process_character_assets.py`, `export_*_assets.py`, `extract_*_tiles.py`) tách nền, cắt ô, thu nhỏ về kích thước runtime, ghi `unity-import-settings.json` + `action.json`.
-3. Một số props được **vẽ bằng code** (`Tools/draw_extra_props.py`, Pillow): watchtower, workbench, climb_crates, fence_cut, fence_tile, spotlight_pool, truck, skiff, dam_wall, tripwire, electric_fence, bridge_gate, dig spot, ranger_sign, spark.
+3. Một số props được **vẽ bằng code** (`Tools/draw_extra_props.py`, Pillow), gồm watchtower dùng ở đầm lầy, fence_cut, fence_tile, spotlight_pool, truck, skiff, dam_wall, tripwire, electric_fence, bridge_gate, dig spot, ranger_sign và spark.
+4. Bộ props sân tù Level 03 dùng atlas AI có alpha thật. Ảnh nguồn và prompt ở `ArtSource/Environment/Yard/Level03/`. Bộ này gồm tháp canh, bàn mộc, thùng leo, máy phát và các chi tiết trang trí của sân.
 
 ## Phát hiện lệch chuẩn
 

@@ -27,17 +27,18 @@ namespace BreakoutIsle.Gameplay
 
         public bool CanInteract(PlayerInteractor player) => !_collected && player != null && player.Session != null;
 
-        public void Interact(PlayerInteractor player)
+        public bool Interact(PlayerInteractor player)
         {
-            if (player == null || player.Session == null) return;
+            if (!CanInteract(player)) return false;
             var motor = player.GetComponent<PlayerMotor>();
             if (!CanTake(requiresSneak, motor != null && motor.IsSneaking))
             {
                 player.Session.ShowMessage(notSneakingMessage);   // ponytail: no detection yet, the owner reaction comes later
-                return;
+                return false;
             }
-            if (!player.Session.TryAddSupportItem(itemId, out _)) return;
+            if (!player.Session.TryAddSupportItem(itemId, out _)) return false;
             SetCollected(true);
+            return true;
         }
 
         public static bool CanTake(bool requiresSneak, bool sneaking) => !requiresSneak || sneaking;

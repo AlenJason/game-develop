@@ -2,6 +2,13 @@
   "version": 1,
   "props": [
     {
+      "id": "level02_camera_head",
+      "file": "Level02/camera_head.png",
+      "size": [32, 28],
+      "pixelsPerUnit": 32,
+      "pivot": [0.75, 0.25]
+    },
+    {
       "id": "bed",
       "file": "bed.png",
       "size": [
@@ -28,6 +35,13 @@
         0.5,
         0.0625
       ]
+    },
+    {
+      "id": "office_keycard",
+      "file": "office_keycard.png",
+      "size": [22, 16],
+      "pixelsPerUnit": 32,
+      "pivot": [0.5, 0.5]
     },
     {
       "id": "locker_closed",
@@ -111,6 +125,76 @@
       "pivot": [
         0.5,
         0.0625
+      ]
+    },
+    {
+      "id": "prison_cell_door_rail",
+      "file": "prison_cell_door_rail.png",
+      "size": [
+        12,
+        32
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_00",
+      "file": "prison_exit_shutter_00.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_01",
+      "file": "prison_exit_shutter_01.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_02",
+      "file": "prison_exit_shutter_02.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
+      ]
+    },
+    {
+      "id": "prison_exit_shutter_03",
+      "file": "prison_exit_shutter_03.png",
+      "size": [
+        14,
+        96
+      ],
+      "pixelsPerUnit": 32,
+      "anchor": "center",
+      "pivot": [
+        0.5,
+        0.5
       ]
     },
     {
@@ -345,7 +429,7 @@
         64
       ],
       "pixelsPerUnit": 32,
-      "anchor": "center",
+      "anchor": "mount",
       "pivot": [
         0.5,
         0.5
@@ -359,9 +443,9 @@
         64
       ],
       "pixelsPerUnit": 32,
-      "anchor": "center",
+      "anchor": "mount",
       "pivot": [
-        0.5,
+        0.25,
         0.5
       ]
     },
@@ -373,10 +457,10 @@
         64
       ],
       "pixelsPerUnit": 32,
-      "anchor": "center",
+      "anchor": "mount",
       "pivot": [
         0.5,
-        0.5
+        0.671875
       ]
     },
     {
@@ -387,10 +471,10 @@
         64
       ],
       "pixelsPerUnit": 32,
-      "anchor": "center",
+      "anchor": "mount",
       "pivot": [
-        0.5,
-        0.5
+        0.25,
+        0.671875
       ]
     },
     {
@@ -527,6 +611,16 @@
         "gate_01",
         "gate_02",
         "gate_03"
+      ],
+      "fps": 8,
+      "loop": false
+    },
+    "prison_exit_shutter": {
+      "frames": [
+        "prison_exit_shutter_00",
+        "prison_exit_shutter_01",
+        "prison_exit_shutter_02",
+        "prison_exit_shutter_03"
       ],
       "fps": 8,
       "loop": false

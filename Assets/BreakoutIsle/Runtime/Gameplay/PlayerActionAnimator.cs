@@ -8,6 +8,9 @@ namespace BreakoutIsle.Gameplay
     [DisallowMultipleComponent]
     public sealed class PlayerActionAnimator : MonoBehaviour
     {
+        public const string CrawlSpeedParameter = "CrawlSpeed";
+        private static readonly int CrawlSpeedHash = Animator.StringToHash(CrawlSpeedParameter);
+
         [Serializable]
         public struct ActionDefinition
         {
@@ -24,7 +27,6 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private LevelSession session;
         [SerializeField] private PlayerStealthState stealth;
         [SerializeField] private SupportItemController supportItems;
-        [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private ActionDefinition[] actions = Array.Empty<ActionDefinition>();
 
         private readonly Dictionary<string, ActionDefinition> _byName = new Dictionary<string, ActionDefinition>(StringComparer.Ordinal);
@@ -45,7 +47,6 @@ namespace BreakoutIsle.Gameplay
             animator = targetAnimator;
             motor = playerMotor;
             input = playerInput;
-            spriteRenderer = targetAnimator != null ? targetAnimator.GetComponent<SpriteRenderer>() : null;
             actions = definitions ?? Array.Empty<ActionDefinition>();
             RebuildLookup();
             SubscribeGameplayEvents();
@@ -71,10 +72,12 @@ namespace BreakoutIsle.Gameplay
         public bool PlayAction(string action, Vector2 direction, bool blockGameplayInput = true, bool returnToLocomotion = true)
         {
             if (!TryGetDefinition(action, out var definition) || animator == null) return false;
+            if (direction.sqrMagnitude < 0.0001f && motor != null) direction = motor.FacingDirection;
             var stateHash = LayerStateHash(StateName(action, DirectionName(direction)));
             if (!animator.HasState(0, stateHash)) return false;
 
             CancelCurrentAction(true);
+            motor?.SetFacing(direction);
             BeginAction(action, stateHash, blockGameplayInput);
             _actionStartedFrame = Time.frameCount;
             var duration = Mathf.Max(0.01f, definition.frameCount / (float)Mathf.Max(1, definition.fps));
@@ -91,6 +94,23 @@ namespace BreakoutIsle.Gameplay
 
             CancelCurrentAction(true);
             BeginAction(action, stateHash, blockGameplayInput);
+            return true;
+        }
+
+        internal bool UpdateCrawl()
+        {
+            const string action = "crawl";
+            if (animator == null || motor == null) return false;
+            if (CurrentAction == action)
+            {
+                var stateHash = LayerStateHash(StateName(action, DirectionName(motor.FacingDirection)));
+                var previous = animator.GetCurrentAnimatorStateInfo(0);
+                if (previous.fullPathHash != stateHash)
+                    animator.Play(stateHash, 0, Mathf.Repeat(previous.normalizedTime, 1f));
+            }
+            else if (CurrentAction != null || !PlayLoop(action)) return false;
+
+            animator.SetFloat(CrawlSpeedHash, motor.IsMoving && motor.HasMoveInput ? 1f : 0f);
             return true;
         }
 
@@ -123,8 +143,6 @@ namespace BreakoutIsle.Gameplay
                 CurrentAction = null;
                 RestoreGameplayInput();
             }
-            if (action == "hide-enter" && stealth != null && stealth.IsHidden && spriteRenderer != null)
-                spriteRenderer.enabled = false;
             ActionCompleted?.Invoke(action);
         }
 
@@ -157,8 +175,6 @@ namespace BreakoutIsle.Gameplay
                 if (animator.HasState(0, locomotionHash)) animator.Play(locomotionHash, 0, 0f);
             }
             RestoreGameplayInput();
-            if (CurrentAction == "hide-enter" && stealth != null && stealth.IsHidden && spriteRenderer != null)
-                spriteRenderer.enabled = false;
             IsPlayingAction = false;
             CurrentAction = null;
         }
@@ -183,7 +199,7 @@ namespace BreakoutIsle.Gameplay
         private void SubscribeGameplayEvents()
         {
             if (_subscribed) return;
-            if (interactor != null) interactor.Interacted += OnInteracted;
+            if (interactor != null) interactor.InteractionSucceeded += OnInteractionSucceeded;
             if (stealth != null) stealth.Captured += OnCaptured;
             if (supportItems != null) supportItems.ProjectileLaunched += OnProjectileLaunched;
             _subscribed = true;
@@ -192,43 +208,20 @@ namespace BreakoutIsle.Gameplay
         private void UnsubscribeGameplayEvents()
         {
             if (!_subscribed) return;
-            if (interactor != null) interactor.Interacted -= OnInteracted;
+            if (interactor != null) interactor.InteractionSucceeded -= OnInteractionSucceeded;
             if (stealth != null) stealth.Captured -= OnCaptured;
             if (supportItems != null) supportItems.ProjectileLaunched -= OnProjectileLaunched;
             _subscribed = false;
         }
 
-        private void OnInteracted(string stableId)
+        private void OnInteractionSucceeded(IPlayerInteractable target, Vector2 direction)
         {
             // An interactable may already have started a specific action (climb, dig) this frame.
-            if (IsPlayingAction && _actionStartedFrame == Time.frameCount) return;
-            if (stableId == "vent-access")
-            {
-                if (session != null && session.Progress != null && session.Progress.IsCompleted("open-vent"))
-                    PlayAction("pry");
-                else
-                    PlayAction("interact");
-                return;
-            }
-
-            if (stableId == "cell-locker" || stableId == "office-locker" || IsHidingSpot(stableId))
-            {
-                var entering = stealth != null && stealth.IsHidden;
-                if (entering && spriteRenderer != null) spriteRenderer.enabled = true;
-                if (!PlayAction(entering ? "hide-enter" : "hide-exit") && entering && spriteRenderer != null)
-                    spriteRenderer.enabled = false;
-                return;
-            }
-
-            PlayAction("interact");
-        }
-
-        private static bool IsHidingSpot(string stableId)
-        {
-            if (string.IsNullOrEmpty(stableId)) return false;
-            foreach (var spot in FindObjectsByType<HidingSpot>())
-                if (spot.StableId == stableId) return true;
-            return false;
+            if (target is HidingSpot or GateInteractable { RequiresContactRange: true } ||
+                IsPlayingAction && _actionStartedFrame == Time.frameCount) return;
+            var isVent = target.StableId == "vent-access" || target.StableId == "vent-route-gate";
+            var action = isVent && session?.Progress?.IsCompleted("open-vent") == true ? "pry" : "interact";
+            PlayAction(action, direction);
         }
 
         private void OnProjectileLaunched(Vector2 direction) => PlayAction("throw", direction, blockGameplayInput: false);
