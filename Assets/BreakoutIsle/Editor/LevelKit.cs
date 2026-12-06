@@ -580,6 +580,90 @@ namespace BreakoutIsle.Editor
 
         public const string EarlyPrisonBreakerTheme = "Prison/EarlyLevels";
 
+        /// <summary>
+        /// Dense, impassable woodland over the inclusive cell rectangle: the cells leave <see cref="Walkable"/> (so
+        /// <see cref="SurroundWithWalls"/> rings them with solid, sight-blocking tiles) and are planted with jittered,
+        /// non-solid tree props so the block reads as forest rather than a wall. Call after <see cref="Room"/>.
+        /// </summary>
+        public void Thicket(int left, int bottom, int right, int top, Tile ground, int seed, string[] sprites, string theme = "Forest", float spacing = 1.7f)
+        {
+            for (var y = bottom; y <= top; y++)
+            for (var x = left; x <= right; x++)
+            {
+                var cell = new Vector3Int(x, y, 0);
+                Walkable.Remove(cell);
+                Floor.SetTile(cell, ground);
+            }
+            var rnd = new System.Random(seed);
+            var row = 0;
+            // Trees stand on their feet and their canopies rise ~3 cells, so plant only up to two cells below the top
+            // edge: the canopy then fills the block without spilling over the walkable ground north of it.
+            var lastRow = Mathf.Max(bottom + 0.2f, top - 1.1f);
+            for (var y = bottom + 0.2f; y <= lastRow + 0.01f; y += spacing * 0.7f, row++)
+            for (var x = left + 0.5f + (row % 2) * spacing * 0.5f; x <= right + 0.6f; x += spacing)
+            {
+                var p = new Vector2(x + (float)(rnd.NextDouble() - 0.5) * 0.7f, y + (float)(rnd.NextDouble() - 0.5) * 0.5f);
+                Prop("Thicket Tree", theme, sprites[rnd.Next(sprites.Length)], p, false);
+            }
+        }
+
+        /// <summary>
+        /// Swaps every <paramref name="wallTile"/> cell on <see cref="Walls"/> for an invisible solid tile and paints
+        /// <paramref name="ground"/> under it. The walls tilemap sorts above y-sorted props, so visible boundary tiles
+        /// would cut tree canopies standing near a thicket or the map edge; invisible ones still block movement and sight.
+        /// </summary>
+        public void HideWalls(Tile wallTile, Tile ground)
+        {
+            var invisible = InvisibleSolidTile();
+            foreach (var pos in Walls.cellBounds.allPositionsWithin)
+            {
+                if (Walls.GetTile(pos) != wallTile) continue;
+                Walls.SetTile(pos, invisible);
+                if (Floor.GetTile(pos) == null) Floor.SetTile(pos, ground);
+            }
+            Walls.RefreshAllTiles();
+            Floor.RefreshAllTiles();
+        }
+
+        /// <summary>Swaps a chest's closed sprite and open animation for a themed set (prefix_00..03).</summary>
+        public static void ReskinChest(AnimatedQuestChest chest, string theme, string framePrefix)
+        {
+            var frames = new Sprite[4];
+            for (var i = 0; i < 4; i++)
+            {
+                frames[i] = SpriteAt(PropPath(theme, framePrefix + i.ToString("00")));
+                if (frames[i] == null) throw new InvalidOperationException("Missing chest frame " + framePrefix + i);
+            }
+            chest.GetComponent<SpriteRenderer>().sprite = frames[0];
+            SetArray(chest, "openFrames", frames);
+        }
+
+        /// <summary>Smooth value noise in [0,1] for painting ground in natural patches instead of per-cell speckle.</summary>
+        public static float Patch(int x, int y, int seed, float scale = 4f)
+        {
+            var fx = x / scale;
+            var fy = y / scale;
+            var x0 = Mathf.FloorToInt(fx);
+            var y0 = Mathf.FloorToInt(fy);
+            var tx = Mathf.SmoothStep(0f, 1f, fx - x0);
+            var ty = Mathf.SmoothStep(0f, 1f, fy - y0);
+            var a = Mathf.Lerp(Hash01(x0, y0, seed), Hash01(x0 + 1, y0, seed), tx);
+            var b = Mathf.Lerp(Hash01(x0, y0 + 1, seed), Hash01(x0 + 1, y0 + 1, seed), tx);
+            return Mathf.Lerp(a, b, ty);
+        }
+
+        /// <summary>Well-mixed per-cell hash in [0,1] (no diagonal banding).</summary>
+        public static float Hash01(int x, int y, int seed)
+        {
+            unchecked
+            {
+                var h = (uint)(x * 374761393 + y * 668265263 + seed * 144269504);
+                h = (h ^ (h >> 13)) * 1274126177u;
+                h ^= h >> 16;
+                return (h & 0xFFFFFF) / (float)0x1000000;
+            }
+        }
+
         public PowerSwitchInteractable PowerSwitch(string name, string theme, string poweredSprite, string unpoweredSprite, Vector2 position,
             string stableId, string objectiveId, string prompt, params MonoBehaviour[] consumers)
         {
