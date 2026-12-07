@@ -15,7 +15,7 @@ MonoBehaviour:
   levelId: forest-06
   steps:
   - id: electric_fence_disabled
-    description: "Ng\u1EAFt c\u1EA7u dao h\xE0ng r\xE0o \u0111i\u1EC7n"
+    description: "Ng\u1EAFt c\u1EA7u dao h\xE0ng r\xE0o \u0111i\u1EC7n trong nh\xE0 m\xE1y"
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
