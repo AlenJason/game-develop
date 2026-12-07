@@ -48,7 +48,7 @@ Nguyên tắc chung:
 
 - [ ] Phase 4: Sinh AI 22 sprite
   - [x] Task 1: Cây và gỗ: `pine_tree`, `swamp_tree`, `dead_tree`, `log_pile`, `swamp_log`.
-  - [ ] Task 2: Nhà và công trình: `command_tent`, `ranger_office`, `woodcutter_cabin`, `fishing_hut`, `generator_shed`, `swamp_watchtower`, `big_generator`.
+  - [x] Task 2: Nhà và công trình: `command_tent`, `ranger_office`, `woodcutter_cabin`, `fishing_hut`, `generator_shed`, `swamp_watchtower`, `big_generator`.
   - [ ] Task 3: Nội thất: `camp_cot`, `map_table`, `ranger_desk`, `ranger_cabinet_closed/open` (sinh cùng sheet để khớp nhau), `supply_shelf`, `weapon_rack`, `wood_stove`.
   - [ ] Task 4: `supply_crates`, `water_barrels`.
   - [ ] Checkpoint 1: audit pass cho cả 22 sprite, ảnh so sánh từng nhóm; bạn duyệt.
