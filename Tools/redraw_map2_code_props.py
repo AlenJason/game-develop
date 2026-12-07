@@ -175,6 +175,103 @@ def dam_valve():
         save(sp, f"dam_valve_{f:02d}")
 
 
+# ---------------------------------------------------------------- thân đập Level05 (576×96, chân y=93)
+def dam_wall():
+    """Thân đập bê tông chắn ngang phòng R2 (ô x 2–19): hồ chứa nằm sau (tile nước sâu), cửa xả ở ô 16–17 trên
+    hành lang C4 xả nước sủi bọt xuống kênh nước nông. Sprite đặt tại (11, 34), pivot chân như bản cũ."""
+    W, H = 576, 96
+    sp = Sprite(W, H, seed=61)
+    SX0, SX1 = 448, 511                               # cửa xả: ô thế giới 16–17
+    LIP, TOP, FACE, BASE = 20, 23, 34, 86             # mép sau, mặt đỉnh, mặt đập, chân đập
+    pil = [x for x in range(0, W, 96)] + [W - 10]
+    in_sluice = lambda x: SX0 - 4 <= x <= SX1 + 4
+    for x in range(W):
+        for y in range(LIP, BASE + 1):
+            if y < TOP:                                   # mép sau ướt, sát mặt nước hồ
+                sp.put(x, y, "stone", 0.32 + 0.1 * (y - LIP) + 0.05 * hash01(x // 3, 1))
+            elif y < FACE:                                # mặt đỉnh: sáng, khe co giãn mỗi 48 px
+                s = 0.64 - 0.14 * (y - TOP) / (FACE - TOP) - 0.08 * x / W + (0.06 if y == TOP else 0)
+                s -= 0.22 if x % 48 == 0 else 0
+                sp.put(x, y, "concrete", s + 0.06 * (hash01(x // 2, y // 2, 2) - 0.5))
+            else:                                         # mặt đập: khối bê tông xếp lớp, tối và ướt dần xuống chân
+                v = (y - FACE) / (BASE - FACE)
+                row = (y - FACE) // 10
+                seam = (y - FACE) % 10 == 0 or (x + (16 if row % 2 else 0)) % 32 == 0
+                s = 0.42 - 0.24 * v - 0.06 * x / W - (0.16 if seam else 0) + (0.08 if y == FACE else 0)
+                s += 0.07 * (hash01(x // 3, y // 3, 5) - 0.5)
+                mat = "concrete"
+                if v > 0.72 and hash01(x // 4, y // 3, 9) < (v - 0.6) * 1.6:
+                    mat, s = "moss", 0.3 + 0.35 * hash01(x, y)
+                sp.put(x, y, mat, s)
+    for px_ in pil:                                       # trụ đỡ nhô ra: cạnh trái sáng, cạnh phải tối
+        if in_sluice(px_) or in_sluice(px_ + 10):
+            continue
+        for x in range(px_, px_ + 10):
+            for y in range(TOP - 2, BASE + 1):
+                u = (x - px_) / 9
+                s = 0.56 - 0.3 * u - 0.24 * max(0, y - FACE) / (BASE - FACE) + (0.1 if y < FACE else 0)
+                sp.put(x, y, "concrete", s + 0.05 * (hash01(x, y // 2, 3) - 0.5))
+    for wx in range(40, W - 20, 64):                      # lỗ thoát nước + vệt ướt chảy xuống
+        if in_sluice(wx) or in_sluice(wx + 4) or any(p <= wx + 4 and wx <= p + 10 for p in pil):
+            continue
+        sp.fill(lambda x, y: wx <= x <= wx + 3 and 52 <= y <= 54, lambda x, y: 0.05, "dark")
+        for y in range(55, BASE - 2):
+            for x in (wx + 1, wx + 2):
+                if hash01(x, y // 4, wx) < 0.85:
+                    sp.put(x, y, "stone", 0.18 + 0.08 * hash01(y))
+    # lan can sắt trên mép trước mặt đỉnh
+    for x in range(W):
+        if not in_sluice(x):
+            sp.put(x, TOP + 2, "metal", 0.62 - 0.1 * x / W)
+            if x % 24 == 4:
+                for y in range(TOP + 2, FACE):
+                    sp.put(x, y, "metal", 0.55); sp.put(x + 1, y, "metal", 0.3)
+    # cửa xả: hốc tối, cửa phai sắt nâng lửng, nước tràn sủi bọt
+    sp.fill(lambda x, y: SX0 <= x <= SX1 and LIP <= y <= BASE, lambda x, y: 0.04 + 0.04 * (x - SX0) / 64, "dark")
+    for side in (SX0 - 4, SX1 + 1):                       # khung bê tông hai bên cửa
+        sp.fill(lambda x, y, side=side: side <= x <= side + 3 and LIP - 2 <= y <= BASE,
+                lambda x, y, side=side: 0.62 - 0.1 * (x - side) - 0.2 * max(0, y - FACE) / 52, "concrete")
+    GATE = 62
+    for y in range(TOP, GATE):                            # cửa phai: gân dọc
+        for x in range(SX0 + 1, SX1):
+            rib = (x - SX0) % 8 in (0, 1)
+            s = 0.5 - 0.2 * (y - TOP) / (GATE - TOP) + (0.18 if rib else 0) - 0.08 * (x - SX0) / 64
+            sp.put(x, y, "metal", s)
+    for x in range(SX0 + 1, SX1):                         # mép dưới cửa phai gỉ
+        sp.put(x, GATE, "rust", 0.5); sp.put(x, GATE + 1, "rust", 0.3)
+    for y in range(GATE + 2, H):                          # dòng nước xả: sọc bọt dọc, sáng dần khi rơi
+        for x in range(SX0 + 1, SX1):
+            t = (y - GATE) / (H - GATE)
+            streak = hash01(x // 2, 7) * 0.5 + 0.5 * math.sin(x * 0.9 + y * 0.35)
+            s = 0.38 + 0.3 * t + 0.28 * streak
+            if y >= BASE - 2:
+                s += 0.12 * hash01(x, y)
+            sp.put(x, y, "spill", s)
+    for y in range(BASE - 1, H):                          # vũng bọt dưới chân cửa xả, loang ra hai bên
+        for x in range(SX0 - 12, SX1 + 13):
+            u, v = (x + 0.5 - 480) / 42, (y + 0.5 - (H - 1)) / 8
+            if u * u + v * v <= 1:
+                sp.put(x, y, "spill", 0.55 + 0.4 * hash01(x // 2, y) - 0.2 * abs(u))
+    sp.no_outline.add("spill")
+    # khung nâng cửa: hai cột sắt, xà ngang, bánh răng, thanh răng xuống cửa phai
+    for cx in (SX0 + 2, SX1 - 2):
+        sp.cyl_v(cx, 2, LIP, 2.2, "metal", lit=0.6)
+    sp.cyl_h(SX0, SX1 + 1, 4, 2.4, "metal", lit=0.62)
+    sp.ellipse(480, 12, 7, 7, "rust", lit=0.62)
+    sp.ellipse(480, 12, 2.5, 2.5, "metal", lit=0.8)
+    for k in range(8):
+        a = k * math.pi / 4
+        sp.put(round(480 + math.cos(a) * 7.5), round(12 + math.sin(a) * 7.5), "rust", 0.45)
+    for y in range(18, TOP):
+        sp.put(480, y, "metal", 0.7); sp.put(481, y, "metal", 0.4)
+    # cỏ dương xỉ ở chân đập (tránh cửa xả)
+    for i, x in enumerate(range(20, W - 16, 58)):
+        if not SX0 - 24 <= x <= SX1 + 24:
+            sp.moss(x + int(hash01(i) * 14), BASE - 1, 9, 3, 300 + i)
+            sp.tuft(x + int(hash01(i, 2) * 20), H - 2, 12, 200 + i, spread=4, blades=7)
+    sp.render().save(OUT / "dam_wall.png")
+
+
 # ---------------------------------------------------------------- rương rừng (64×64, chân y=63)
 def forest_chest():
     """Rương gỗ góc 3/4: thân (mặt trước) + nắp (mặt trên khi đóng). Mở: nắp dựng dần ra sau, lộ lòng rương."""
@@ -316,7 +413,7 @@ def campfire():
     save(sp, "campfire")
 
 
-ALL = dict(ranger_gate=ranger_gate, rope_bridge_gate=rope_bridge_gate, fence_breaker=fence_breaker,
+ALL = dict(dam_wall=dam_wall, ranger_gate=ranger_gate, rope_bridge_gate=rope_bridge_gate, fence_breaker=fence_breaker,
            dam_valve=dam_valve, forest_chest=forest_chest, lily_pads=lily_pads, flag_pole=flag_pole,
            lantern_post=lantern_post, wire_fence_tile=wire_fence_tile, campfire=campfire)
 

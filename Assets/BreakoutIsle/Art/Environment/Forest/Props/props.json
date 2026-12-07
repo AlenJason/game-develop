@@ -417,13 +417,13 @@
       "id": "dam_wall",
       "file": "dam_wall.png",
       "size": [
-        96,
-        64
+        576,
+        96
       ],
       "pixelsPerUnit": 32,
       "pivot": [
         0.5,
-        0.0312
+        0.0208
       ],
       "anchor": "feet",
       "role": "authored_extra",

@@ -1055,7 +1055,7 @@ def write_manifests():
 
 
 if __name__ == "__main__":
-    # 25 props cơ chế/đồ nhỏ đã chuyển sang Tools/redraw_map2_code_props.py (style props AI cũ).
+    # 25 props cơ chế/đồ nhỏ và dam_wall đã chuyển sang Tools/redraw_map2_code_props.py (style props AI cũ).
     electric_fence()
     pine_tree()
     dead_tree()
@@ -1064,7 +1064,6 @@ if __name__ == "__main__":
     supply_crates()
     bridge_planks_tile()
     swamp_watchtower()
-    dam_wall()
     swamp_log()
     generator_shed()
     ranger_desk()
