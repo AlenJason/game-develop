@@ -15,7 +15,7 @@ Nguyên tắc chung:
   - [x] Task 2: `Tools/check_canopy_seams.py`: ghép mọi cặp tile canopy kề nhau hợp lệ theo mã góc, báo cạnh không liền.
   - [x] Checkpoint 1: chạy trên bộ cũ thì 12 sprite AI chuẩn đều pass; chạy trên 107 sprite hiện tại thì báo lệch đúng như bảng D1–D7.
 
-- [ ] Phase 1: Vẽ lại 60 tile tán cây bằng code
+- [x] Phase 1: Vẽ lại 60 tile tán cây bằng code
   - [x] Task 1: Viết lại `Tools/draw_forest_canopy.py`:
     - palette lá cũ (`#1b2b34` → `#789a80`), dùng ramp 6–7 bậc;
     - chùm lá răng cưa nhiều lớp, sáng trên-trái, lỗ tối giữa các chùm;
