@@ -997,7 +997,7 @@ def station_tiles():
             px(img, x, y + (1 if (x // 4) % 2 else 0), ramp(IRON)[3])
             if x % 6 == 3:
                 px(img, x - 1, y - 1, ramp(IRON)[4]); px(img, x + 1, y + 1, ramp(IRON)[1])
-    save(img, FOREST / "wire_fence_tile.png")
+    # wire_fence_tile.png: giờ do Tools/redraw_map2_code_props.py vẽ (Docs/_plans/map2-art-redraw.md)
 
 
 # ---------------------------------------------------------------- import manifests
@@ -1055,29 +1055,20 @@ def write_manifests():
 
 
 if __name__ == "__main__":
-    rope_bridge_gate()
-    ranger_gate()
+    # 25 props cơ chế/đồ nhỏ và dam_wall đã chuyển sang Tools/redraw_map2_code_props.py (style props AI cũ).
     electric_fence()
-    forest_chest()
     pine_tree()
     dead_tree()
     swamp_tree()
-    campfire()
     log_pile()
     supply_crates()
-    lantern_post()
     bridge_planks_tile()
     swamp_watchtower()
-    dam_valve()
-    dam_wall()
-    lily_pads()
     swamp_log()
     generator_shed()
-    fence_breaker()
     ranger_desk()
     ranger_cabinet()
     cargo_truck()
-    flag_pole()
     water_barrels()
     station_tiles()
     write_manifests()

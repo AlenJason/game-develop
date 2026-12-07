@@ -79,12 +79,17 @@ Quy tắc: **nền tối, độ bão hoà thấp; nhân vật và vật tương 
 2. Script trong `Tools/` (`process_character_assets.py`, `export_*_assets.py`, `extract_*_tiles.py`) tách nền, cắt ô, thu nhỏ về kích thước runtime, ghi `unity-import-settings.json` + `action.json`.
 3. Một số props được **vẽ bằng code** (`Tools/draw_extra_props.py`, Pillow), gồm watchtower dùng ở đầm lầy, fence_cut, fence_tile, spotlight_pool, truck, skiff, dam_wall, tripwire, electric_fence, bridge_gate, dig spot, ranger_sign và spark.
 4. Bộ props sân tù Level 03 dùng atlas AI có alpha thật. Ảnh nguồn và prompt ở `ArtSource/Environment/Yard/Level03/`. Bộ này gồm tháp canh, bàn mộc, thùng leo, máy phát và các chi tiết trang trí của sân.
+5. **Map 2 (Level 04–06), vẽ lại theo style props AI cũ** ([plan](../_plans/map2-art-redraw.md), [spec](map2-art-redraw.md)):
+   - 60 tile tán rừng: `Tools/draw_forest_canopy.py` (dual-grid, kết cấu chùm lá tuần hoàn 64 px). Kiểm nối bằng `Tools/check_canopy_seams.py`.
+   - 25 props cơ chế/đồ nhỏ + `dam_wall`: vẽ bằng code qua `Tools/forest_props_kit.py` (ramp vật liệu đo từ props AI cũ, độ sáng liên tục, khối 3/4, viền charcoal xanh-tím, búi dương xỉ và rêu ở chân). Script: `Tools/redraw_map2_code_props.py`.
+   - 22 cây, nhà, nội thất: AI (Figma `generate_image`), xuất bằng `Tools/export_map2_ai_props.py` (khớp chân và canvas cũ, tăng bão hoà ×1.4, thêm viền charcoal). Prompt và ảnh gốc: `ArtSource/Environment/Forest/Map2/`. Cặp trạng thái (tủ đóng/mở) sinh trong cùng một ảnh và xuất với `--same-scale`.
+   - Cổng QC: `python3 Tools/audit_forest_style.py --group props|canopy|reference` (số màu, viền, độ sáng, bão hoà, hướng sáng, chân frame). So sánh: `art-style/map2_*_redraw.png`.
 
 ## Phát hiện lệch chuẩn
 
 | # | Vấn đề | Bằng chứng | Mức độ |
 |---|---|---|---|
-| F1 | **Props vẽ bằng code lệch style** so với props AI: phẳng, texture nhiễu lấm tấm, gần như không đổ bóng 3/4; `truck`, `skiff` vẽ **side view**, `watchtower` nhìn chính diện | `art-style/style_compare.png` hàng dưới vs hàng trên | Cao — dễ thấy trong màn 3–6 |
+| F1 | **Props vẽ bằng code lệch style** *(Map 2 đã xử lý: xem Quy trình mục 5)* so với props AI: phẳng, texture nhiễu lấm tấm, gần như không đổ bóng 3/4; `truck`, `skiff` vẽ **side view**, `watchtower` nhìn chính diện | `art-style/style_compare.png` hàng dưới vs hàng trên | Cao — dễ thấy trong màn 3–6 |
 | F2 | Không dùng bảng màu giới hạn: tile 32×32 có **664–943 màu khác nhau** (gần 1 màu/pixel); nhân vật ~18–20k màu mỗi sheet | Đếm màu unique | Trung bình — hình vẫn đẹp ở tỉ lệ game, nhưng khó chỉnh màu đồng loạt / khó vẽ tay bổ sung cho khớp |
 | F3 | **Mép mềm (alpha bán trong suốt)**: ~30–35% pixel nhìn thấy của nhân vật, ~40% của icon có alpha < 255. Phần lớn alpha ≥ 224 nhưng vẫn có dải 0–200 ở viền | Histogram alpha | Thấp–Trung bình — với filter Point có thể tạo viền nhoè/quầng khi đặt trên nền sáng |
 | F4 | Vệt **ám tím ở viền** (dư magenta khi tách nền): 4.6–7.6% pixel nhân vật, 4.4% icon có R,B > G rõ rệt | Đo màu viền | Thấp — chủ yếu trộn với viền tối, khó thấy trên nền tối |
@@ -138,7 +143,7 @@ Có thể kiểm bằng script Python/Pillow như khi viết spec này:
 
 ## Open Questions
 
-1. F1: vẽ lại 15 props code-drawn bằng AI cho đồng bộ, hay giữ vì đã chạy được trong màn 3–6?
+1. F1: vẽ lại 15 props code-drawn bằng AI cho đồng bộ, hay giữ vì đã chạy được trong màn 3–6? *Map 2 đã chọn: kết hợp AI (cây, nhà, nội thất) + code theo ramp đo từ bộ AI (cơ chế nhiều frame, đồ nhỏ, tile).*
 2. Có muốn khoá **bảng màu giới hạn** (ví dụ 32–48 màu/theme) và lượng tử hoá asset mới về bảng đó không? Lợi: đồng bộ, dễ vẽ tay. Hại: tốn công, có thể làm xấu asset AI.
 3. Map 3 có cần Rook đồ thường làm `crawl`/`pry`/`climb` không (F5)?
 4. Người dân Map 3: dùng chung khung 64×64, pivot, FPS như Guard? Bao nhiêu kiểu ngoại hình (kế hoạch ghi ≥ 3)?
