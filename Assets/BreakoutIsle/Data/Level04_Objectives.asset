@@ -58,7 +58,7 @@ MonoBehaviour:
     consumeRequiredItem: 0
     rewardQuestItemId: 
   - id: shovel_found
-    description: "L\u1EA5y x\u1EBBng \u1EDF l\u1EC1u c\u1EA3nh s\xE1t"
+    description: "L\u1EA5y x\u1EBBng trong l\u1EC1u ch\u1EC9 huy"
     prerequisiteId: burial_site_revealed
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
