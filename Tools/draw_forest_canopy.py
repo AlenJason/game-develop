@@ -91,7 +91,7 @@ def canopy_texture():
                             continue
                         t = d / edge
                         light = (-dx * 0.75 - dy) / r            # trên-trái sáng
-                        v = 6.0 + 2.6 * light - 2.0 * t ** 2 + 0.6 * c["lift"] - 1.2 * c["olive"]
+                        v = 5.5 + 2.6 * light - 2.0 * t ** 2 + 0.6 * c["lift"] - 1.2 * c["olive"]
                         v += leaflet(x, y) * (1.0 if light > -0.3 else 0.5)
                         if t > 0.9:                              # mép chùm: tối hơn 1–2 bậc, tách chùm khỏi chùm phía sau
                             v = min(v - 1.5, 4.0) - (1 if light < 0 else 0)
