@@ -54,7 +54,7 @@ Nguyên tắc chung:
   - [x] Checkpoint 1: audit pass cho cả 22 sprite, ảnh so sánh từng nhóm; bạn duyệt.
 
 - [ ] Phase 5: Ghép vào game và nghiệm thu
-  - [ ] Task 1: Chụp overview Level04–06 bằng Unity batchmode. Kiểm vật tương tác vẫn nổi trên nền, tán cây ghép liền mạch, nhà và cây đúng chỗ.
+  - [x] Task 1: Chụp overview Level04–06 bằng Unity batchmode. Kiểm vật tương tác vẫn nổi trên nền, tán cây ghép liền mạch, nhà và cây đúng chỗ.
   - [ ] Task 2: Chạy EditMode và PlayMode tests.
   - [ ] Task 3: Cập nhật ảnh `asset_overview` của Map 2 và ghi các quyết định vào `art-style.md`.
   - [ ] Checkpoint 1: bạn duyệt overview; mở PR vào `main`.
