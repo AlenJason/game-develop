@@ -40,7 +40,7 @@ Nguyên tắc chung:
 
 - [ ] Phase 3: Quy trình AI
   - [x] Task 1: Tạo file Figma (file "Breakout Isle – Map 2 AI props"; prompt lưu ở `ArtSource/Environment/Forest/Map2/*/prompt-used.txt`) làm nơi sinh ảnh. Viết prompt mẫu theo giọng các prompt cũ: magenta padding, crisp 16-bit clusters, charcoal outline, upper-left light, top-down 3/4. Thêm ảnh `broadleaf_tree` và `tent` làm tham chiếu style trong prompt.
-  - [ ] Task 2: `Tools/export_map2_ai_props.py`:
+  - [x] Task 2: `Tools/export_map2_ai_props.py`:
     - tách nền magenta và dọn viền ám tím (F4);
     - cắt ô atlas, thu nhỏ bằng nearest/box rồi giữ cụm pixel;
     - đặt vào đúng canvas cũ, đáy-giữa khớp anchor cũ.
