@@ -21,7 +21,7 @@ Nguyên tắc chung:
     - chùm lá răng cưa nhiều lớp, sáng trên-trái, lỗ tối giữa các chùm;
     - mép biên tán theo chùm lá, viền charcoal ~47.
   - [x] Task 2: Sinh lại 60 tile `canopy_*` với 4 biến thể nhiễu, giữ nguyên mã góc.
-  - [ ] Checkpoint 1: audit pass, seam check pass, ảnh so sánh với lá `broadleaf_tree`; bạn duyệt.
+  - [x] Checkpoint 1: audit pass, seam check pass, ảnh so sánh với lá `broadleaf_tree`; bạn duyệt.
 
 - [ ] Phase 2: Vẽ lại 25 props bằng code (cơ chế và đồ nhỏ)
   - [ ] Task 1: Dựng thư viện vẽ chung trong `Tools/draw_map2_props.py`:
