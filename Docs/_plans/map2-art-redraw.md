@@ -44,7 +44,7 @@ Nguyên tắc chung:
     - tách nền magenta và dọn viền ám tím (F4);
     - cắt ô atlas, thu nhỏ bằng nearest/box rồi giữ cụm pixel;
     - đặt vào đúng canvas cũ, đáy-giữa khớp anchor cũ.
-  - [ ] Checkpoint 1: thử với 1 sprite (`log_pile`) đi hết quy trình, audit pass; bạn duyệt chất lượng trước khi tốn credit cho phần còn lại.
+  - [x] Checkpoint 1: thử với 1 sprite (`log_pile`) — bạn bỏ bước thử, cho sinh luôn cả 22 sprite đi hết quy trình, audit pass; bạn duyệt chất lượng trước khi tốn credit cho phần còn lại.
 
 - [ ] Phase 4: Sinh AI 22 sprite
   - [ ] Task 1: Cây và gỗ: `pine_tree`, `swamp_tree`, `dead_tree`, `log_pile`, `swamp_log`.
