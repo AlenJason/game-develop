@@ -45,6 +45,10 @@ namespace BreakoutIsle.Editor
         public static bool InBed(Vector2Int c) => Mathf.Pow((c.x - 24.5f) / 10.2f, 2f) + Mathf.Pow((c.y - 17.5f) / 7.8f, 2f) < 1f;
         private static bool IsPier(Vector2Int c) => c.x >= 48 && c.x <= 49 && c.y >= 8 && c.y <= 11;
         private static bool IsLake(Vector2Int c) => c.x >= 45 && c.x <= 54 && c.y >= 2 && c.y <= 11 && !IsPier(c);
+        /// <summary>Reservoir behind the dam wall (row 34) across the north of R2.</summary>
+        private static bool IsReservoir(Vector2Int c) => c.x >= 2 && c.x <= 19 && c.y >= 35 && c.y <= 38;
+        /// <summary>Spillway: shallow water from the dam's sluice (cells 16–17) down C4 into the swamp bed.</summary>
+        private static bool IsSpillway(Vector2Int c) => (c.x == 16 || c.x == 17) && c.y >= 23 && c.y <= 34;
         private static bool IsPath(Vector2Int c) =>
             c.y == 4 && c.x >= 3 && c.x <= 38 || c.x == 5 && c.y >= 5 && c.y <= 30 || c.y == 33 && c.x >= 18 && c.x <= 38 || c.x == 17 && c.y >= 25 && c.y <= 32 ||
             c.x == 46 && c.y >= 15 && c.y <= 30 || c.y == 15 && c.x >= 41 && c.x <= 49;
@@ -67,13 +71,15 @@ namespace BreakoutIsle.Editor
             for (var y = 2; y <= 11; y++)
             for (var x = 45; x <= 54; x++)
                 if (IsLake(new Vector2Int(x, y))) kit.WaterRect(x, y, x, y, deep);
+            for (var y = 35; y <= 38; y++) kit.WaterRect(2, y, 19, y, deep);
             for (var y = 8; y <= 11; y++) { kit.Floor.SetTile(new Vector3Int(48, y, 0), bridgeL); kit.Floor.SetTile(new Vector3Int(49, y, 0), bridgeR); }
             kit.Room(Tower.Left, Tower.Bottom, Tower.Right, Tower.Top, (x, y) => planks);
 
             var area = new RectInt(0, 0, 56, 40);
             PaintGround(kit, area, c =>
             {
-                if (c.x < 0 || c.y < 0 || c.x > 55 || c.y > 39 || IsLake(c) || IsPier(c)) return 0;
+                if (c.x < 0 || c.y < 0 || c.x > 55 || c.y > 39 || IsLake(c) || IsPier(c) || IsReservoir(c)) return 0;
+                if (IsSpillway(c)) return Shallow;
                 var id = Map.AreaAt(c);
                 if (id == null) return DarkGrass;
                 if (id == "R4") return Shallow;
@@ -81,13 +87,13 @@ namespace BreakoutIsle.Editor
                 if (IsPath(c)) return id == "R2" || id == "C7" ? Moss : Path;
                 switch (id)
                 {
-                    case "R2": return c.y >= 34 ? Moss : Patchy(c, Grass, 52);
+                    case "R2": return c.y >= 33 ? Moss : Patchy(c, Grass, 52);
                     case "R1": case "C3": return LevelKit.Patch(c.x, c.y, 53, 3f) > 0.6f ? Mud : DarkGrass;
                     case "R6": return LevelKit.Patch(c.x, c.y, 54, 3f) > 0.66f ? Mud : Grass;
                     default: return LevelKit.Patch(c.x, c.y, 55, 3f) > 0.72f ? Mud : Patchy(c, Grass, 56);
                 }
             });
-            PaintCanopy(kit, area, c => c.x >= 0 && c.y >= 0 && c.x <= 55 && c.y <= 39 && !walk.Contains(c) && !IsLake(c));
+            PaintCanopy(kit, area, c => c.x >= 0 && c.y >= 0 && c.x <= 55 && c.y <= 39 && !walk.Contains(c) && !IsLake(c) && !IsReservoir(c));
             kit.SurroundWithWalls(boundary, new Rect(0, 0, 72, 40));
             kit.HideWalls(boundary, grassDark);
 
@@ -107,8 +113,10 @@ namespace BreakoutIsle.Editor
             kit.Ambience("ambience.forest");
             kit.CameraBounds(new Rect(0f, 0f, 56f, 40f));
 
-            // Dam and valve (R2). Lowering the gate drains the swamp bed.
-            kit.Prop("Dam Wall", "Forest", "dam_wall", new Vector2(10f, 36.2f), true, new Vector2(3f, 1f), new Vector2(0f, 0.6f));
+            // Dam (R2): the wall holds the reservoir back; its sluice spills into the spillway down to the bed. The valve
+            // beside the sluice lowers the gate and drains the swamp bed.
+            kit.Prop("Dam Wall", "Forest", "dam_wall", new Vector2(11f, 34f), true, new Vector2(18f, 1f), new Vector2(0f, 0.5f));
+            kit.Surface("Spillway", new Vector2(17f, 29f), new Vector2(2f, 12f), true, 0.8f);
             var waterLevel = new GameObject("Swamp Water Level").AddComponent<WaterLevelController>();
             var sunkenChest = kit.Chest("Sunken Chest", new Vector2(24.5f, 17.5f), "sunken-chest", "skiff_key_found", "Mở hòm lấy chìa khóa xuồng");
             LevelKit.ReskinChest(sunkenChest, "Forest", "forest_chest_");
@@ -118,7 +126,7 @@ namespace BreakoutIsle.Editor
                 floating.Add(kit.Prop("Swamp Lily Pads", "Forest", "lily_pads", lily, false));
             LevelKit.SetArray(waterLevel, "highWater", floating.ToArray());
             LevelKit.SetArray(waterLevel, "lowWater", new[] { sunkenChest.gameObject, bedMud });
-            kit.PowerSwitch("Dam Valve", "Forest", "dam_valve_00", "dam_valve_03", new Vector2(15.5f, 34.2f), "dam-valve", "dam_gate_lowered",
+            kit.PowerSwitch("Dam Valve", "Forest", "dam_valve_00", "dam_valve_03", new Vector2(15.3f, 33.2f), "dam-valve", "dam_gate_lowered",
                 "Gạt cần cửa đập", waterLevel);
             kit.PointLight("Dam lamp", new Vector2(13f, 33f), 4f, 0.7f, new Color(1f, 0.82f, 0.5f));
 
@@ -171,12 +179,12 @@ namespace BreakoutIsle.Editor
                 var p = new Vector2(1 + (float)rnd.NextDouble() * 54, 1 + (float)rnd.NextDouble() * 38);
                 var c = new Vector2Int(Mathf.FloorToInt(p.x), Mathf.FloorToInt(p.y));
                 var id = Map.AreaAt(c);
-                if (!walk.Contains(c) || id == "R4" || InBed(c) || IsPath(c) || IsPier(c)) continue;
+                if (!walk.Contains(c) || id == "R4" || InBed(c) || IsPath(c) || IsPier(c) || IsReservoir(c) || IsSpillway(c) || c.y == 34 && id == "R2") continue;
                 kit.Dressing("Dressing", "Forest", dressing[rnd.Next(dressing.Length)], p);
             }
             kit.DarkZone(new Vector2(6f, 19f), new Vector2(8f, 12f), "West fen fog");
             kit.DarkZone(new Vector2(36f, 17f), new Vector2(3f, 3f), "Stream fog");
-            kit.DarkZone(new Vector2(4f, 35f), new Vector2(4f, 5f), "Dam shadow");
+            kit.DarkZone(new Vector2(4f, 32f), new Vector2(4f, 3f), "Dam shadow");
             kit.DarkZone(new Vector2(17f, 27f), new Vector2(3f, 3f), "Dam path shade");
             kit.DarkZone(new Vector2(45.6f, 25.6f), new Vector2(2f, 4f), "Tower shadow");
 
@@ -187,7 +195,7 @@ namespace BreakoutIsle.Editor
             kit.Dog("Swamp Dog", new Vector2(28f, 33.5f), new[] { new Vector2(21f, 33.5f), new Vector2(36.6f, 33.5f) });
             kit.Dog("Trail Dog", new Vector2(24f, 4f), new[] { new Vector2(15f, 4f), new Vector2(36f, 4f) });
             kit.SupportPickup("Swamp Meat", "meat", new Vector2(6f, 6f), "swamp-meat-1");
-            kit.SupportPickup("Swamp Meat 2", "meat", new Vector2(18f, 36.6f), "swamp-meat-2");
+            kit.SupportPickup("Swamp Meat 2", "meat", new Vector2(9f, 32.6f), "swamp-meat-2");
             kit.SupportPickup("Swamp Stone", "stone", new Vector2(8f, 22f), "swamp-stone");
             kit.SupportPickup("Swamp Meat 3", "meat", new Vector2(40.4f, 28f), "swamp-meat-3");
 
@@ -202,7 +210,7 @@ namespace BreakoutIsle.Editor
             var layout = Map.MapLayout("ĐẦM LẦY · MÀN 05/10", tints, new[]
             {
                 new LevelMapMarker("Skiff marker", new Vector2(51.6f, 9.4f), new Color(1f, 0.48f, 0.27f), "XUỒNG", 10f),
-                new LevelMapMarker("Valve marker", new Vector2(15.5f, 34.2f), new Color(1f, 0.85f, 0.3f), "VAN", 8f)
+                new LevelMapMarker("Valve marker", new Vector2(15.3f, 33.2f), new Color(1f, 0.85f, 0.3f), "VAN", 8f)
             });
             kit.Finish(layout, "room-and-corridor swamp: dam valve drains the bed, key inside the stilted watchtower, sunken chest, skiff at the pier, two dogs, four patrols, mud and scent-washing stream.");
         }
