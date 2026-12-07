@@ -29,7 +29,7 @@ Nguyên tắc chung:
     - khối 3/4 (mặt trên sáng, mặt trước tối);
     - texture theo cụm, viền charcoal.
   - [x] Task 2: `ranger_gate_00–03`, `rope_bridge_gate_00–03`: cùng khung, cùng anchor.
-  - [ ] Task 3: `fence_breaker_00–03`, `dam_valve_00–03`, `forest_chest_00–03`.
+  - [x] Task 3: `fence_breaker_00–03`, `dam_valve_00–03`, `forest_chest_00–03`.
   - [ ] Task 4: `lily_pads`, `flag_pole`, `lantern_post`, `wire_fence_tile`, `campfire`.
   - [ ] Checkpoint 1: audit pass, frame cùng anchor (script kiểm), ảnh so sánh; bạn duyệt.
 
