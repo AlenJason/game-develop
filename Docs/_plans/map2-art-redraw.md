@@ -51,7 +51,7 @@ Nguyên tắc chung:
   - [x] Task 2: Nhà và công trình: `command_tent`, `ranger_office`, `woodcutter_cabin`, `fishing_hut`, `generator_shed`, `swamp_watchtower`, `big_generator`.
   - [x] Task 3: Nội thất: `camp_cot`, `map_table`, `ranger_desk`, `ranger_cabinet_closed/open` (sinh cùng sheet để khớp nhau), `supply_shelf`, `weapon_rack`, `wood_stove`.
   - [x] Task 4: `supply_crates`, `water_barrels`.
-  - [ ] Checkpoint 1: audit pass cho cả 22 sprite, ảnh so sánh từng nhóm; bạn duyệt.
+  - [x] Checkpoint 1: audit pass cho cả 22 sprite, ảnh so sánh từng nhóm; bạn duyệt.
 
 - [ ] Phase 5: Ghép vào game và nghiệm thu
   - [ ] Task 1: Chụp overview Level04–06 bằng Unity batchmode. Kiểm vật tương tác vẫn nổi trên nền, tán cây ghép liền mạch, nhà và cây đúng chỗ.
