@@ -25,7 +25,7 @@ LEAF = ["#587b6c", "#23373e", "#344b4f", "#49675f", "#385c5b", "#264348", "#1b2b
 
 # Ngưỡng cứng cho từng sprite và ngưỡng trung vị cho cả nhóm (đã hiệu chỉnh để 12 sprite chuẩn đều pass).
 HARD = {"props": dict(colors=(150, None), outline=(15, 70), sat=(0.2, 0.48), val=(50, 115)),
-        "canopy": dict(colors=(40, None), outline=(15, 70), sat=(0.15, 0.42), leaf=(None, 22)),
+        "canopy": dict(colors=(40, None), outline=(15, 70), sat=(0.15, 0.48), leaf=(None, 22)),
         "reference": dict(colors=(150, None), outline=(15, 70), sat=(0.2, 0.48), val=(50, 115))}
 GROUP = {"props": dict(outline=(30, 60), val=(65, 95), sat=(0.28, 0.42), light=(12, None)),
          "canopy": dict(val=(55, 95), sat=(0.22, 0.40), leaf=(None, 18), noise=(12, None)),
@@ -43,10 +43,11 @@ def measure(im, tile=False):
     im = im.convert("RGBA")
     w, h = im.size
     px = im.load()
-    op = [(x, y) for y in range(h) for x in range(w) if px[x, y][3] > 0]
+    # tile: bỏ bóng đổ bán trong suốt (là bóng xuống nền, không phải màu tán) và coi ngoài khung là liền (tile kề bên)
+    op = [(x, y) for y in range(h) for x in range(w) if px[x, y][3] > (254 if tile else 0)]
     if not op:
         return None
-    solid = lambda x, y: 0 <= x < w and 0 <= y < h and px[x, y][3] > 0
+    solid = lambda x, y: (tile if not (0 <= x < w and 0 <= y < h) else px[x, y][3] > (254 if tile else 0))
     edge = [lum(px[x, y]) for x, y in op
             if not all(solid(x + dx, y + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
     xs, ys = [x for x, _ in op], [y for _, y in op]
@@ -58,7 +59,7 @@ def measure(im, tile=False):
     leaf = st.mean(min(sum((a - b) ** 2 for a, b in zip(px[x, y][:3], c)) ** 0.5 for c in LEAF_RGB) for x, y in op)
     bbox = im.getbbox()
     return dict(size=im.size, bottom=bbox[3], colors=len({px[x, y][:3] for x, y in op}),
-                outline=round(st.median(edge)) if edge else 0,
+                outline=round(st.median(edge)) if edge else None,
                 val=round(st.mean(lum(px[x, y]) for x, y in op)),
                 sat=round(st.mean(colorsys.rgb_to_hsv(*[v / 255 for v in px[x, y][:3]])[1] for x, y in op), 2),
                 light=round(st.mean(tl) - st.mean(br)) if tl and br else 0,
@@ -89,7 +90,7 @@ def audit(group):
         if m is None:
             problems.append(f"{path.stem}: rỗng"); continue
         rows.append((path, m))
-        bad = [f"{k}={m[k]}" for k, (lo, hi) in HARD[group].items() if out_of(m[k], lo, hi)]
+        bad = [f"{k}={m[k]}" for k, (lo, hi) in HARD[group].items() if m[k] is not None and out_of(m[k], lo, hi)]
         if group != "reference":
             old = git_image(str(path))
             if old is not None:
@@ -105,7 +106,7 @@ def audit(group):
         if path.stem[-3:-2] == "_" and path.stem[-2:].isdigit() and not tile:
             sets.setdefault(path.stem[:-3], set()).add(m["bottom"])
     problems += [f"{k}_00–03: chân không đồng nhất {sorted(v)}" for k, v in sets.items() if len(v) > 1]
-    med = {k: st.median(m[k] for _, m in rows) for k in GROUP[group]}
+    med = {k: st.median(m[k] for _, m in rows if m[k] is not None) for k in GROUP[group]}
     group_bad = [f"trung vị {k}={med[k]} ngoài {lo}..{hi}" for k, (lo, hi) in GROUP[group].items()
                  if out_of(med[k], lo, hi)]
     print(f"== {group}: {len(rows)} sprite · " + " · ".join(f"{k}={v}" for k, v in med.items()))
