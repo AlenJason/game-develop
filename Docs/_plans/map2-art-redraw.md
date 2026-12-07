@@ -12,7 +12,7 @@ Nguyên tắc chung:
 
 - [ ] Phase 0: Công cụ đo và mốc ban đầu
   - [x] Task 1: `Tools/audit_forest_style.py`: đo số màu, outline, độ sáng, bão hoà, hướng sáng, nhiễu, alpha, canvas, anchor. So với ngưỡng trong spec và in sprite nào lệch. Thêm `--compare` để xuất ảnh cũ/mới cạnh nhau.
-  - [ ] Task 2: `Tools/check_canopy_seams.py`: ghép mọi cặp tile canopy kề nhau hợp lệ theo mã góc, báo cạnh không liền.
+  - [x] Task 2: `Tools/check_canopy_seams.py`: ghép mọi cặp tile canopy kề nhau hợp lệ theo mã góc, báo cạnh không liền.
   - [ ] Checkpoint 1: chạy trên bộ cũ thì 12 sprite AI chuẩn đều pass; chạy trên 107 sprite hiện tại thì báo lệch đúng như bảng D1–D7.
 
 - [ ] Phase 1: Vẽ lại 60 tile tán cây bằng code
