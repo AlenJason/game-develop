@@ -109,7 +109,7 @@ namespace BreakoutIsle.Editor
 
             // R2 pine stand: trees inside the room give cover; other rooms get a few lone trees.
             foreach (var t in new[] { new Vector2(21f, 13f), new Vector2(29.5f, 12.6f), new Vector2(22.5f, 19f), new Vector2(29f, 20.5f), new Vector2(27f, 15.5f),
-                         new Vector2(20.4f, 16.4f), new Vector2(9.6f, 8f), new Vector2(12.2f, 15f), new Vector2(8.8f, 23.2f), new Vector2(52.4f, 7.6f),
+                         new Vector2(21.4f, 16.4f), new Vector2(9.6f, 8f), new Vector2(13.2f, 15f), new Vector2(8.8f, 23.2f), new Vector2(52.4f, 7.6f),
                          new Vector2(44f, 30.6f), new Vector2(17.5f, 30.6f) })
                 Tree(kit, t);
             Dress(kit, walk, 210, 4);

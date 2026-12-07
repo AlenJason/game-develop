@@ -137,7 +137,7 @@ namespace BreakoutIsle.Tests
             const string clipsPath = "Assets/BreakoutIsle/Animations/RookPrison/Clips";
             var controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(controllerPath);
             Assert.That(controller, Is.Not.Null);
-            CollectionAssert.AreEquivalent(new[] { "MoveMode", "FacingX", "FacingY" }, controller.parameters.Select(parameter => parameter.name));
+            CollectionAssert.AreEquivalent(new[] { "MoveMode", "FacingX", "FacingY", "CrawlSpeed" }, controller.parameters.Select(parameter => parameter.name));
 
             var directionTrees = AssetDatabase.LoadAllAssetsAtPath(controllerPath)
                 .OfType<BlendTree>()

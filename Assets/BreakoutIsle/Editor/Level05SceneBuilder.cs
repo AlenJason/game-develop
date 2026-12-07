@@ -145,7 +145,7 @@ namespace BreakoutIsle.Editor
             kit.Reveal("dam_gate_lowered", new[] { key.gameObject }, null, "watchtower_chest_key_found");
 
             // Fishing hut and the skiff tied at the end of the pier.
-            Building(kit, "Fishing Hut", "fishing_hut", new Vector2Int(51, 16), 4f, 1.6f, 1.6f, enterable: false);
+            Building(kit, "Fishing Hut", "fishing_hut", new Vector2Int(50, 16), 4f, 1.6f, 1.6f, enterable: false);
             // The skiff floats beside the pier; its rope is tied to the mooring post at the pier end (the interaction).
             kit.LowProp("Skiff", "Forest", "skiff", new Vector2(51.6f, 9.4f), new Vector2(2.6f, 0.6f), new Vector2(0f, -0.1f));
             var mooring = kit.Prop("Skiff Mooring Post", "Forest", "lantern_post", new Vector2(49.7f, 8.6f), false);
