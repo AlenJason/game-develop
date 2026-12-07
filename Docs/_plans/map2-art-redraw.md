@@ -55,6 +55,6 @@ Nguyên tắc chung:
 
 - [ ] Phase 5: Ghép vào game và nghiệm thu
   - [x] Task 1: Chụp overview Level04–06 bằng Unity batchmode. Kiểm vật tương tác vẫn nổi trên nền, tán cây ghép liền mạch, nhà và cây đúng chỗ.
-  - [ ] Task 2: Chạy EditMode và PlayMode tests.
-  - [ ] Task 3: Cập nhật ảnh `asset_overview` của Map 2 và ghi các quyết định vào `art-style.md`.
+  - [x] Task 2: Chạy EditMode và PlayMode tests. (EditMode 136/137, PlayMode 56/67 + 6 bỏ qua. Các lỗi còn lại có sẵn trên `main` 23bc22c: `RookAnimatorUsesEightDirectionLocomotionAndActionClips` chưa biết tham số `CrawlSpeed`; `Stealth_Level04/05/07/07_BackDoor/09` bị bắt ở cùng bước khi chạy trên `main`.)
+  - [ ] Task 3: Cập nhật ảnh `asset_overview` của Map 2 và ghi các quyết định vào `art-style.md`. (Ảnh so sánh lưu thành `art-style/map2_*_redraw.png`; `asset_overview.png` đang bị xoá ở máy bạn nên không đụng tới.)
   - [ ] Checkpoint 1: bạn duyệt overview; mở PR vào `main`.
