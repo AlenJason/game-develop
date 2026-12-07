@@ -20,7 +20,7 @@ Nguyên tắc chung:
     - palette lá cũ (`#1b2b34` → `#789a80`), dùng ramp 6–7 bậc;
     - chùm lá răng cưa nhiều lớp, sáng trên-trái, lỗ tối giữa các chùm;
     - mép biên tán theo chùm lá, viền charcoal ~47.
-  - [ ] Task 2: Sinh lại 60 tile `canopy_*` với 4 biến thể nhiễu, giữ nguyên mã góc.
+  - [x] Task 2: Sinh lại 60 tile `canopy_*` với 4 biến thể nhiễu, giữ nguyên mã góc.
   - [ ] Checkpoint 1: audit pass, seam check pass, ảnh so sánh với lá `broadleaf_tree`; bạn duyệt.
 
 - [ ] Phase 2: Vẽ lại 25 props bằng code (cơ chế và đồ nhỏ)
