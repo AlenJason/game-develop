@@ -23,7 +23,7 @@ Nguyên tắc chung:
   - [x] Task 2: Sinh lại 60 tile `canopy_*` với 4 biến thể nhiễu, giữ nguyên mã góc.
   - [x] Checkpoint 1: audit pass, seam check pass, ảnh so sánh với lá `broadleaf_tree`; bạn duyệt.
 
-- [ ] Phase 2: Vẽ lại 25 props bằng code (cơ chế và đồ nhỏ)
+- [x] Phase 2: Vẽ lại 25 props bằng code (cơ chế và đồ nhỏ)
   - [x] Task 1: Dựng thư viện vẽ chung `Tools/forest_props_kit.py` (`draw_map2_props.py` thôi vẽ 25 file này):
     - ramp vật liệu đo từ bộ cũ: gỗ xám-rêu, đá, kim loại, vải olive;
     - khối 3/4 (mặt trên sáng, mặt trước tối);
