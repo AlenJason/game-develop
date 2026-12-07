@@ -31,7 +31,7 @@ Nguyên tắc chung:
   - [x] Task 2: `ranger_gate_00–03`, `rope_bridge_gate_00–03`: cùng khung, cùng anchor.
   - [x] Task 3: `fence_breaker_00–03`, `dam_valve_00–03`, `forest_chest_00–03`.
   - [x] Task 4: `lily_pads`, `flag_pole`, `lantern_post`, `wire_fence_tile`, `campfire`.
-  - [ ] Checkpoint 1: audit pass, frame cùng anchor (script kiểm), ảnh so sánh; bạn duyệt.
+  - [x] Checkpoint 1: audit pass, frame cùng anchor (script kiểm), ảnh so sánh; bạn duyệt.
 
 - [ ] Phase 3: Quy trình AI
   - [ ] Task 1: Tạo file Figma làm nơi sinh ảnh. Viết prompt mẫu theo giọng các prompt cũ: magenta padding, crisp 16-bit clusters, charcoal outline, upper-left light, top-down 3/4. Thêm ảnh `broadleaf_tree` và `tent` làm tham chiếu style trong prompt.
