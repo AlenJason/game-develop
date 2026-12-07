@@ -210,9 +210,10 @@ namespace BreakoutIsle.QA
             new Go(V(3.2f, 24f), sneak: true, label: "quay về trảng cỏ"),
             new Go(V(3.2f, 18f), sneak: true),
             new WaitFor(() => { var g = FindGuard("Clearing Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
-                g.Forward.y > 0.5f && g.transform.position.y > 21.5f; }, "canh lính trảng cỏ đi lên phía bắc", 40f),
+                g.Forward.y < -0.5f && g.transform.position.y < 18.4f; }, "canh lính trảng cỏ đi xuống phía nam", 40f),
+            // Lính đi đủ tuyến 14.6↔24.6: lẻn sau lưng khi lính đi xuống, rồi đi nhanh vào hành lang trước khi lính quay lên.
             new Go(V(9f, 18f), sneak: true),
-            new Go(V(16.5f, 18f), sneak: true, label: "sang rừng thông"),
+            new Go(V(16.5f, 18f), label: "sang rừng thông"),
             new WaitFor(() => { var g = FindGuard("Pine Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
                 g.transform.position.x > 28f; }, "canh lính rừng thông ở phía đông", 40f),
             new Go(V(22f, 17f), sneak: true),
@@ -256,9 +257,10 @@ namespace BreakoutIsle.QA
             new Go(V(19.6f, 18f), sneak: true),
             new Go(V(15f, 18f), sneak: true, label: "về trảng cỏ"),
             new WaitFor(() => { var g = FindGuard("Clearing Patrol"); return g != null && g.State == Gameplay.GuardState.Patrol &&
-                g.Forward.y > 0.5f && g.transform.position.y > 21.5f; }, "canh lính trảng cỏ đi lên phía bắc", 40f),
-            new Go(V(9f, 18.4f), sneak: true),
-            new Go(V(4.4f, 18.6f), sneak: true, label: "tới chỗ đào"),
+                g.Forward.y > 0.5f && g.transform.position.y > 19.5f && g.transform.position.y < 20.3f; }, "canh lính trảng cỏ vừa đi lên phía bắc", 40f),
+            // Đi nhanh qua sau lưng lính; khi lính quay xuống, Rook đã ra ngoài tầm 6 ô.
+            new Go(V(9f, 18.4f)),
+            new Go(V(4.4f, 18.6f), label: "tới chỗ đào"),
             new Interact("buried_chest_dug", "đào hòm"),
             new Wait(0.5f, "hòm trồi lên"),
             new Interact("bridge_key_found", "mở hòm lấy chìa khóa cầu"),
@@ -422,11 +424,17 @@ namespace BreakoutIsle.QA
             new Go(V(37.6f, 20.1f), label: "ra cửa tiệm"),
             new WaitClear(new[] { V(31.4f, 20.6f), V(24f, 20.6f), V(24f, 23.6f) }, 6f, label: "chờ lính quảng trường"),
             new Go(V(31.4f, 20.6f), sneak: true),
+            // Lính quảng trường đi đủ tuyến 17.6↔23.9: đợi lính đi xuống rồi qua khe sạp sau lưng lính.
+            new WaitFor(() => Heading("Square Patrol", 0f, -1f, maxY: 22.6f), "chờ lính quảng trường đi xuống", 20f),
+            new Go(V(26f, 20.6f)),
             new Go(V(24f, 20.6f), sneak: true, label: "theo lối giữa hai dãy sạp"),
             new Go(V(24f, 23.6f), sneak: true, label: "tới lối lên cống"),
-            new Go(V(24f, 29.6f), sneak: true),
-            new WaitClear(V(24.5f, 33.5f), 5f, label: "chờ lính gác cống quay đi"),
-            new Go(V(24.5f, 33.5f), sneak: true, label: "tới nắp cống"),
+            // Dải duy nhất trong hẻm nằm ngoài tầm cả lính quảng trường lẫn lính gác cống (đo bằng raycast tầm nhìn).
+            new Go(V(23.7f, 28.5f), sneak: true, label: "nấp trong hẻm lên cống"),
+            // Lính gác cống đi đủ tuyến 21.4↔26.2 ngay trước nắp: lên ngay khi lính vừa quay sang đông,
+            // mở nắp (phía nam nắp) sau lưng lính trước khi lính tới đầu đông quay lại.
+            new WaitFor(() => Heading("Sewer Watch", 1f, 0f, maxX: 22f), "chờ lính gác cống vừa quay sang đông", 20f),
+            new Go(V(24.1f, 31.7f), sneak: true, label: "tới nắp cống"),
             new Interact("city_transition_opened", "mở nắp cống và chui xuống")
         };
         /// <summary>Level 7 back-door route: laundry yard → trash alley → abandoned house → back alley into the store,
@@ -474,11 +482,17 @@ namespace BreakoutIsle.QA
             new Go(V(37.6f, 20.1f), label: "ra cửa tiệm"),
             new WaitClear(new[] { V(31.4f, 20.6f), V(24f, 20.6f), V(24f, 23.6f) }, 6f, label: "chờ lính quảng trường"),
             new Go(V(31.4f, 20.6f), sneak: true),
+            // Lính quảng trường đi đủ tuyến 17.6↔23.9: đợi lính đi xuống rồi qua khe sạp sau lưng lính.
+            new WaitFor(() => Heading("Square Patrol", 0f, -1f, maxY: 22.6f), "chờ lính quảng trường đi xuống", 20f),
+            new Go(V(26f, 20.6f)),
             new Go(V(24f, 20.6f), sneak: true, label: "theo lối giữa hai dãy sạp"),
             new Go(V(24f, 23.6f), sneak: true, label: "tới lối lên cống"),
-            new Go(V(24f, 29.6f), sneak: true),
-            new WaitClear(V(24.5f, 33.5f), 5f, label: "chờ lính gác cống quay đi"),
-            new Go(V(24.5f, 33.5f), sneak: true, label: "tới nắp cống"),
+            // Dải duy nhất trong hẻm nằm ngoài tầm cả lính quảng trường lẫn lính gác cống (đo bằng raycast tầm nhìn).
+            new Go(V(23.7f, 28.5f), sneak: true, label: "nấp trong hẻm lên cống"),
+            // Lính gác cống đi đủ tuyến 21.4↔26.2 ngay trước nắp: lên ngay khi lính vừa quay sang đông,
+            // mở nắp (phía nam nắp) sau lưng lính trước khi lính tới đầu đông quay lại.
+            new WaitFor(() => Heading("Sewer Watch", 1f, 0f, maxX: 22f), "chờ lính gác cống vừa quay sang đông", 20f),
+            new Go(V(24.1f, 31.7f), sneak: true, label: "tới nắp cống"),
             new Interact("city_transition_opened", "mở nắp cống và chui xuống")
         };
 
@@ -612,14 +626,17 @@ namespace BreakoutIsle.QA
             new Go(V(21.0f, 5.6f)),
             new Go(V(16.2f, 4.9f), label: "quay về lối lên"),
             new Go(V(5.5f, 4.9f)),
-            new Go(V(5.5f, 13.6f), label: "lên hẻm sang dãy sạp"),
-            new WaitFor(() => Heading("Stalls Watch", 0f, 1f), "chờ lính dãy sạp quay lên", 20f),
-            new Go(V(6.6f, 15.4f), sneak: true),
-            new Go(V(7f, 18.8f), sneak: true, label: "vào lối giữa hai dãy sạp"),
+            new Go(V(5.5f, 12.6f), label: "lên hẻm sang dãy sạp"),
+            new Go(V(6.6f, 12.6f)),
+            // Lính chỉ đi 18.5↔20: qua khe tường lúc lính sắp quay lên, lên khỏi nón nhìn trước khi lính quay xuống.
+            new WaitFor(() => Heading("Stalls Watch", 0f, -1f, maxY: 19.2f), "chờ lính dãy sạp sắp quay lên", 20f),
+            new Go(V(6.6f, 15.4f)),
+            new Go(V(7f, 18.8f), label: "vào lối giữa hai dãy sạp"),
             new Go(V(12.5f, 19f), label: "tới pháo"),
             new Interact(label: "nhặt pháo"),
             new Go(V(16.5f, 19.5f), label: "vào hẻm sang quảng trường"),
-            new WaitFor(() => Heading("Square Patrol", 0f, 1f, minX: 29.5f, maxY: 19f), "chờ lính quảng trường lên mép đông", 30f),
+            // Lính đi vòng quảng trường: bám sau lưng khi lính vừa đi sang đông ở mép nam.
+            new WaitFor(() => Heading("Square Patrol", 1f, 0f, maxX: 24.5f, maxY: 18f), "chờ lính quảng trường đi sang đông ở mép nam", 30f),
             new Go(V(19.6f, 16.2f), label: "xuống góc tây nam quảng trường"),
             ThrowItem("firecracker", V(20.5f, 22f), "ném pháo về góc tây bắc, kéo lính và đám đông"),
             new Go(V(32.8f, 16.2f)),
@@ -629,14 +646,17 @@ namespace BreakoutIsle.QA
             new Go(V(42.5f, 20.3f)),
             new Interact(label: "vào đồn (E)"),
             new Go(V(74.9f, 17.3f), label: "vòng phía đông đồn"),
-            new Go(V(74.9f, 20.9f)),
+            // Lính trực bàn quay giữa bàn và tường, nhìn tới x≈75.5: đi theo x=76, ngoài nón nhìn.
+            new Go(V(76f, 18.5f)),
+            new Go(V(76f, 20.9f)),
             new Go(V(76.6f, 20.9f), label: "băng qua đồn"),
             new Go(V(78.6f, 20.9f), label: "vào phòng hồ sơ"),
             new Go(V(79.75f, 21.7f), label: "tới bàn hồ sơ"),
             new Interact("port_pass_found", "lấy thẻ cảng"),
             new Mark("after-pass"),
             new Go(V(76.6f, 20.9f), label: "ra lại đồn"),
-            new Go(V(74.9f, 20.9f)),
+            new Go(V(76f, 20.9f)),
+            new Go(V(76f, 18.5f)),
             new Go(V(74.9f, 17.3f)),
             new Go(V(72.5f, 16.5f), label: "tới cửa đồn"),
             new Interact(label: "ra phố (E)"),
