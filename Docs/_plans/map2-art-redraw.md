@@ -47,7 +47,7 @@ Nguyên tắc chung:
   - [x] Checkpoint 1: thử với 1 sprite (`log_pile`) — bạn bỏ bước thử, cho sinh luôn cả 22 sprite đi hết quy trình, audit pass; bạn duyệt chất lượng trước khi tốn credit cho phần còn lại.
 
 - [ ] Phase 4: Sinh AI 22 sprite
-  - [ ] Task 1: Cây và gỗ: `pine_tree`, `swamp_tree`, `dead_tree`, `log_pile`, `swamp_log`.
+  - [x] Task 1: Cây và gỗ: `pine_tree`, `swamp_tree`, `dead_tree`, `log_pile`, `swamp_log`.
   - [ ] Task 2: Nhà và công trình: `command_tent`, `ranger_office`, `woodcutter_cabin`, `fishing_hut`, `generator_shed`, `swamp_watchtower`, `big_generator`.
   - [ ] Task 3: Nội thất: `camp_cot`, `map_table`, `ranger_desk`, `ranger_cabinet_closed/open` (sinh cùng sheet để khớp nhau), `supply_shelf`, `weapon_rack`, `wood_stove`.
   - [ ] Task 4: `supply_crates`, `water_barrels`.
