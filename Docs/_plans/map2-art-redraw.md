@@ -36,7 +36,7 @@ Nguyên tắc chung:
 - [ ] Phase 2b: Bố trí lại đập nước Level05 (phòng R2) cho ra đập thật
   - [x] Task 1: Vẽ lại `dam_wall` thành thân đập dài 18 ô (576×96): mặt đỉnh, mặt đập bê tông, cửa xả trên hành lang C4, nước tràn sủi bọt.
   - [x] Task 2: `Level05SceneBuilder`: hồ chứa nước sâu sau đập (y 35–38), thân đập chắn ngang y 34, kênh xả nước nông x 16–17 chảy xuống lòng đầm; van dời sát cửa xả; dựng lại scene.
-  - [ ] Checkpoint 1: chụp overview Level05, chạy `ValveStabilityTests`; bạn duyệt.
+  - [x] Checkpoint 1: chụp overview Level05, chạy `ValveStabilityTests`; bạn duyệt.
 
 - [x] Phase 3: Quy trình AI
   - [x] Task 1: Tạo file Figma (file "Breakout Isle – Map 2 AI props"; prompt lưu ở `ArtSource/Environment/Forest/Map2/*/prompt-used.txt`) làm nơi sinh ảnh. Viết prompt mẫu theo giọng các prompt cũ: magenta padding, crisp 16-bit clusters, charcoal outline, upper-left light, top-down 3/4. Thêm ảnh `broadleaf_tree` và `tent` làm tham chiếu style trong prompt.
