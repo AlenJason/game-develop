@@ -1,0 +1,55 @@
+# Plan: Vẽ lại 47 props rừng mới và 60 tile tán cây của Map 2
+
+Spec: [`Docs/_specs/map2-art-redraw.md`](../_specs/map2-art-redraw.md). Branch: `plan/map2-art-redraw`.
+
+Nguyên tắc chung:
+
+- Mỗi sprite giữ nguyên tên file, canvas, anchor và `.meta`. Chỉ thay nội dung PNG.
+- Mỗi nhóm đều đi qua cùng một cổng kiểm tra trước khi tick: script đo style (Phase 0), ảnh so sánh cũ/mới, và bạn duyệt bằng mắt.
+- Prompt AI thực tế được lưu vào `ArtSource/Environment/Forest/Map2/<nhóm>/prompt-used.txt`, ảnh gốc lưu `raw.png`, theo đúng quy ước của `art-style.md`.
+
+## Các phase
+
+- [ ] Phase 0: Công cụ đo và mốc ban đầu
+  - [ ] Task 1: `Tools/audit_forest_style.py`: đo số màu, outline, độ sáng, bão hoà, hướng sáng, nhiễu, alpha, canvas, anchor. So với ngưỡng trong spec và in sprite nào lệch. Thêm `--compare` để xuất ảnh cũ/mới cạnh nhau.
+  - [ ] Task 2: `Tools/check_canopy_seams.py`: ghép mọi cặp tile canopy kề nhau hợp lệ theo mã góc, báo cạnh không liền.
+  - [ ] Checkpoint 1: chạy trên bộ cũ thì 12 sprite AI chuẩn đều pass; chạy trên 107 sprite hiện tại thì báo lệch đúng như bảng D1–D7.
+
+- [ ] Phase 1: Vẽ lại 60 tile tán cây bằng code
+  - [ ] Task 1: Viết lại `Tools/draw_forest_canopy.py`:
+    - palette lá cũ (`#1b2b34` → `#789a80`), dùng ramp 6–7 bậc;
+    - chùm lá răng cưa nhiều lớp, sáng trên-trái, lỗ tối giữa các chùm;
+    - mép biên tán theo chùm lá, viền charcoal ~47.
+  - [ ] Task 2: Sinh lại 60 tile `canopy_*` với 4 biến thể nhiễu, giữ nguyên mã góc.
+  - [ ] Checkpoint 1: audit pass, seam check pass, ảnh so sánh với lá `broadleaf_tree`; bạn duyệt.
+
+- [ ] Phase 2: Vẽ lại 25 props bằng code (cơ chế và đồ nhỏ)
+  - [ ] Task 1: Dựng thư viện vẽ chung trong `Tools/draw_map2_props.py`:
+    - ramp vật liệu đo từ bộ cũ: gỗ xám-rêu, đá, kim loại, vải olive;
+    - khối 3/4 (mặt trên sáng, mặt trước tối);
+    - texture theo cụm, viền charcoal.
+  - [ ] Task 2: `ranger_gate_00–03`, `rope_bridge_gate_00–03`: cùng khung, cùng anchor.
+  - [ ] Task 3: `fence_breaker_00–03`, `dam_valve_00–03`, `forest_chest_00–03`.
+  - [ ] Task 4: `lily_pads`, `flag_pole`, `lantern_post`, `wire_fence_tile`, `campfire`.
+  - [ ] Checkpoint 1: audit pass, frame cùng anchor (script kiểm), ảnh so sánh; bạn duyệt.
+
+- [ ] Phase 3: Quy trình AI
+  - [ ] Task 1: Tạo file Figma làm nơi sinh ảnh. Viết prompt mẫu theo giọng các prompt cũ: magenta padding, crisp 16-bit clusters, charcoal outline, upper-left light, top-down 3/4. Thêm ảnh `broadleaf_tree` và `tent` làm tham chiếu style trong prompt.
+  - [ ] Task 2: `Tools/export_map2_ai_props.py`:
+    - tách nền magenta và dọn viền ám tím (F4);
+    - cắt ô atlas, thu nhỏ bằng nearest/box rồi giữ cụm pixel;
+    - đặt vào đúng canvas cũ, đáy-giữa khớp anchor cũ.
+  - [ ] Checkpoint 1: thử với 1 sprite (`log_pile`) đi hết quy trình, audit pass; bạn duyệt chất lượng trước khi tốn credit cho phần còn lại.
+
+- [ ] Phase 4: Sinh AI 22 sprite
+  - [ ] Task 1: Cây và gỗ: `pine_tree`, `swamp_tree`, `dead_tree`, `log_pile`, `swamp_log`.
+  - [ ] Task 2: Nhà và công trình: `command_tent`, `ranger_office`, `woodcutter_cabin`, `fishing_hut`, `generator_shed`, `swamp_watchtower`, `big_generator`.
+  - [ ] Task 3: Nội thất: `camp_cot`, `map_table`, `ranger_desk`, `ranger_cabinet_closed/open` (sinh cùng sheet để khớp nhau), `supply_shelf`, `weapon_rack`, `wood_stove`.
+  - [ ] Task 4: `supply_crates`, `water_barrels`.
+  - [ ] Checkpoint 1: audit pass cho cả 22 sprite, ảnh so sánh từng nhóm; bạn duyệt.
+
+- [ ] Phase 5: Ghép vào game và nghiệm thu
+  - [ ] Task 1: Chụp overview Level04–06 bằng Unity batchmode. Kiểm vật tương tác vẫn nổi trên nền, tán cây ghép liền mạch, nhà và cây đúng chỗ.
+  - [ ] Task 2: Chạy EditMode và PlayMode tests.
+  - [ ] Task 3: Cập nhật ảnh `asset_overview` của Map 2 và ghi các quyết định vào `art-style.md`.
+  - [ ] Checkpoint 1: bạn duyệt overview; mở PR vào `main`.
