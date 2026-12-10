@@ -19,69 +19,90 @@ MonoBehaviour:
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: port_pass
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: pickaxe_found
     description: "L\u1EA5y cu\u1ED1c chim \u1EDF v\u0103n ph\xF2ng k\xFD g\u1EEDi"
     prerequisiteId: harbor_access_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: pickaxe
+    blockedMessage: 
+    completedMessage: 
   - id: container_route_opened
     description: "\u0110i\u1EC1u khi\u1EC3n c\u1EA7n c\u1EA9u nh\u1EA5c container ch\u1EB7n l\u1ED1i b\xE3i B"
     prerequisiteId: harbor_access_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: boat_key_found
     description: "D\xF9ng cu\u1ED1c chim cu\u1ED1c \u0111\u1EA5t \u1EDF b\xE3i B l\u1EA5y g\xF3i h\xE0ng \u2013 ch\xECa ca n\xF4"
     prerequisiteId: container_route_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: pickaxe
     consumeRequiredItem: 0
     rewardQuestItemId: boat_key
+    blockedMessage: 
+    completedMessage: 
   - id: pier_gate_key_found
     description: "L\u1EBBn v\xE0o \u0111\u1ED3n c\u1EA3nh s\xE1t l\u1EA5y ch\xECa kho\xE1 c\u1ED5ng c\u1EA7u t\xE0u"
     prerequisiteId: harbor_access_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 1
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: pier_gate_key
+    blockedMessage: 
+    completedMessage: 
   - id: pier_gate_opened
     description: "M\u1EDF c\u1ED5ng c\u1EA7u t\xE0u"
     prerequisiteId: pier_gate_key_found
     requiredCompletedObjectiveIds:
     - boat_key_found
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: pier_gate_key
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: boat_escape_started
     description: "Ch\u1EA1y t\u1EDBi ca n\xF4, m\u1EDF kho\xE1 tr\u01B0\u1EDBc khi h\u1EBFt gi\u1EDD"
     prerequisiteId: pier_gate_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: boat_key
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 

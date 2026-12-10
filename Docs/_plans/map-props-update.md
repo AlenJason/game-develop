@@ -17,7 +17,7 @@ có sẵn (layer `Vision`, khung chân); đồ nhỏ/treo tường/đặt trên 
   - [x] Task 3: 10 scene builder gọi `LevelPropDressing.Add`
   - [x] Task 4: Level01 dời 4 món có sẵn theo `MOVES` (tủ trốn phòng giam kéo theo điểm nấp)
 - [ ] Phase 3: Sinh lại scene và kiểm tra
-  - [ ] Task 5: chạy builder sinh lại 10 scene
+  - [x] Task 5: chạy builder sinh lại 10 scene
   - [ ] Task 6: chụp overview từ Unity, so với bản vẽ
   - [ ] Checkpoint 2: EditMode tests pass
 - [ ] Phase 4: Merge `plan/map-props-update` → `main` và push

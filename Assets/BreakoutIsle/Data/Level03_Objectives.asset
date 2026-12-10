@@ -25,6 +25,8 @@ MonoBehaviour:
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: wire_cutters
+    blockedMessage: 
+    completedMessage: 
   - id: tower_power_a_off
     description: "T\u1EAFt \u0111\xE8n pha A \u1EDF nh\xE0 m\xE1y \u0111i\u1EC7n (t\xF9y ch\u1ECDn)"
     prerequisiteId: 
@@ -36,6 +38,8 @@ MonoBehaviour:
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: tower_power_b_off
     description: "T\u1EAFt \u0111\xE8n pha B \u1EDF x\u01B0\u1EDFng m\u1ED9c (t\xF9y ch\u1ECDn)"
     prerequisiteId: 
@@ -47,6 +51,8 @@ MonoBehaviour:
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: fence_cut
     description: "C\u1EAFt h\xE0ng r\xE0o l\u01B0\u1EDBi"
     prerequisiteId: 
@@ -58,6 +64,8 @@ MonoBehaviour:
     requiredQuestItemId: wire_cutters
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: wall_climbed
     description: "Tr\xE8o t\u01B0\u1EDDng ra b\xECa r\u1EEBng"
     prerequisiteId: fence_cut
@@ -69,3 +77,5 @@ MonoBehaviour:
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
