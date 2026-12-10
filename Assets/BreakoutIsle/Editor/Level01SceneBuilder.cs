@@ -261,6 +261,7 @@ namespace BreakoutIsle.Editor
             PrisonGround.ApplyIndoor(floorMap, wallMap, 1);
             PrisonWallVisuals.Build(wallMap, hasVent: true);
             PrisonGateMounts.Apply(1);
+            LevelPropDressing.Add("Level01_Prison");
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
