@@ -20,4 +20,4 @@ có sẵn (layer `Vision`, khung chân); đồ nhỏ/treo tường/đặt trên 
   - [x] Task 5: chạy builder sinh lại 10 scene
   - [x] Task 6: chụp overview từ Unity, so với bản vẽ
   - [x] Checkpoint 2: EditMode tests pass — 137/137 sau khi merge `origin/main` (test `CrawlSpeed` đã được sửa ở main) và build lại 10 scene
-- [ ] Phase 4: Merge `plan/map-props-update` → `main` và push
+- [x] Phase 4: Merge `plan/map-props-update` → `main` và push
