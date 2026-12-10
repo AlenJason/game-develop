@@ -13,7 +13,7 @@ có sẵn (layer `Vision`, khung chân); đồ nhỏ/treo tường/đặt trên 
   - [x] Task 1: chép PNG props mới vào `Art/Environment/<Prison|Forest|City>/Props/Added/` + mục `props.json` (32 PPU, pivot chân)
   - [ ] Checkpoint 1: Unity import được, pivot đúng chân
 - [ ] Phase 2: Code đặt props
-  - [ ] Task 2: `Tools/export_level_dressing.py` sinh `LevelPropDressing.cs` từ bản vẽ
+  - [x] Task 2: `Tools/export_level_dressing.py` sinh `LevelPropDressing.cs` từ bản vẽ
   - [ ] Task 3: 10 scene builder gọi `LevelPropDressing.Add`
   - [ ] Task 4: Level01 dời 4 món có sẵn theo `MOVES` (tủ trốn phòng giam kéo theo điểm nấp)
 - [ ] Phase 3: Sinh lại scene và kiểm tra
