@@ -156,14 +156,7 @@ RED = (232, 64, 56)
 CYAN = (90, 210, 230)
 
 # Dời đồ có sẵn trên bản vẽ (chưa sửa scene): level → {tên GameObject: (x, y) chân mới}.
-MOVES = {
-    "Level01_Prison": {
-        "Cell Locker": (2.7, 3.55),                        # sát tường trái (trước cách tường 1 ô)
-        "Vent Cover - Rolled Bedding": (15.0, 9.36),       # hết chồng lên bó vải
-        "Office Waiting Bench": (24.35, 16.5),             # từ giữa văn phòng lên góc trên-trái
-        "Office Service Laundry Bundle": (13.8, 2.25),    # đồ giặt về kho tạp vụ
-    },
-}
+MOVES = {}   # Level01 đã dời thật trong Level01SceneBuilder (plan map-props-update)
 
 
 def classify(name):

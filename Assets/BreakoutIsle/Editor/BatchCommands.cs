@@ -96,6 +96,13 @@ namespace BreakoutIsle.Editor
             Level07SceneBuilder.Build(); Level08SceneBuilder.Build(); Level09SceneBuilder.Build(); Level10SceneBuilder.Build();
             ConfigureCampaign();
         });
+        public static void CaptureAllLevels() => Run(() =>
+        {
+            var dir = System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs";
+            foreach (var scene in new[] { "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard", "Level04_ForestEdge", "Level05_Swamp",
+                         "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor" })
+                SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/" + scene + ".unity", System.IO.Path.Combine(dir, scene + "_overview.png"), 24);
+        });
         public static void BuildMap2() => Run(() => { Level04SceneBuilder.Build(); Level05SceneBuilder.Build(); Level06SceneBuilder.Build(); ConfigureCampaign(); });
         public static void ConfigureCampaignOnly() => Run(ConfigureCampaign);
 
