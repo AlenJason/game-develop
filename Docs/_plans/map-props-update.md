@@ -15,7 +15,7 @@ có sẵn (layer `Vision`, khung chân); đồ nhỏ/treo tường/đặt trên 
 - [ ] Phase 2: Code đặt props
   - [x] Task 2: `Tools/export_level_dressing.py` sinh `LevelPropDressing.cs` từ bản vẽ
   - [x] Task 3: 10 scene builder gọi `LevelPropDressing.Add`
-  - [ ] Task 4: Level01 dời 4 món có sẵn theo `MOVES` (tủ trốn phòng giam kéo theo điểm nấp)
+  - [x] Task 4: Level01 dời 4 món có sẵn theo `MOVES` (tủ trốn phòng giam kéo theo điểm nấp)
 - [ ] Phase 3: Sinh lại scene và kiểm tra
   - [ ] Task 5: chạy builder sinh lại 10 scene
   - [ ] Task 6: chụp overview từ Unity, so với bản vẽ
