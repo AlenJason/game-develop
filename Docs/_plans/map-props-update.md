@@ -19,5 +19,5 @@ có sẵn (layer `Vision`, khung chân); đồ nhỏ/treo tường/đặt trên 
 - [x] Phase 3: Sinh lại scene và kiểm tra
   - [x] Task 5: chạy builder sinh lại 10 scene
   - [x] Task 6: chụp overview từ Unity, so với bản vẽ
-  - [x] Checkpoint 2: EditMode tests pass — 136/137; còn `PlayerInputAssetTests.RookAnimatorUsesEightDirectionLocomotionAndActionClips` fail sẵn từ trước nhánh này (controller ở `4e80a5a` đã có tham số `CrawlSpeed`, test chưa cập nhật)
+  - [x] Checkpoint 2: EditMode tests pass — 137/137 sau khi merge `origin/main` (test `CrawlSpeed` đã được sửa ở main) và build lại 10 scene
 - [ ] Phase 4: Merge `plan/map-props-update` → `main` và push

@@ -308,6 +308,8 @@ def render(scene_path):
         x, y, ang, sx, sy, active, ui = world(r["go"])
         if not active or ui:
             continue
+        if gos.get(r["go"], ("",))[0].startswith("New Prop - "):
+            continue   # đã vào scene (LevelPropDressing) — bản vẽ tự vẽ lớp PROPOSED + vòng vàng
         x, y = moves.get(gos.get(r["go"], ("",))[0], (x, y))
         sp = load_sprite(*r["sprite"])
         if sp:
