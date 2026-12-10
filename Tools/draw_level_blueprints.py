@@ -92,9 +92,9 @@ PROPOSED = {
     ],
     "Level08_Sewer": [("work_lamp", 21.5, 36), ("work_lamp", 22.5, 22),
         ("sandbag_pile", 44.5, 28.05),
-        ("hazard_barrier", 32.5, 16.05),
+        ("hazard_barrier", 19.0, 16.1),
         ("cable_drum", 5.0, 24.1),
-        ("sandbag_pile", 17.0, 5.1),  # thêm bản 2
+        ("sandbag_pile", 38.0, 8.1),  # thêm bản 2
         ("hazard_barrier", 4.0, 7.1),  # thêm bản 2
     ],
     "Level09_NightMarket": [("vending_machine", 6.5, 23.1), ("vending_machine", 28.0, 23.1), # máy dãy trên bỏ: tiệm tạp hoá đã có máy; chỗ trống duy nhất là mép đường trơ trọi

@@ -16,8 +16,8 @@ có sẵn (layer `Vision`, khung chân); đồ nhỏ/treo tường/đặt trên 
   - [x] Task 2: `Tools/export_level_dressing.py` sinh `LevelPropDressing.cs` từ bản vẽ
   - [x] Task 3: 10 scene builder gọi `LevelPropDressing.Add`
   - [x] Task 4: Level01 dời 4 món có sẵn theo `MOVES` (tủ trốn phòng giam kéo theo điểm nấp)
-- [ ] Phase 3: Sinh lại scene và kiểm tra
+- [x] Phase 3: Sinh lại scene và kiểm tra
   - [x] Task 5: chạy builder sinh lại 10 scene
   - [x] Task 6: chụp overview từ Unity, so với bản vẽ
-  - [ ] Checkpoint 2: EditMode tests pass
+  - [x] Checkpoint 2: EditMode tests pass — 136/137; còn `PlayerInputAssetTests.RookAnimatorUsesEightDirectionLocomotionAndActionClips` fail sẵn từ trước nhánh này (controller ở `4e80a5a` đã có tham số `CrawlSpeed`, test chưa cập nhật)
 - [ ] Phase 4: Merge `plan/map-props-update` → `main` và push

@@ -95,9 +95,9 @@ namespace BreakoutIsle.Editor
                 new Entry("New Prop - Work Lamp 1", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/work_lamp.png", new Vector2(21.5f, 36f), true, new Vector2(0.95f, 0.6f)),
                 new Entry("New Prop - Work Lamp 2", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/work_lamp.png", new Vector2(22.5f, 22f), true, new Vector2(0.95f, 0.6f)),
                 new Entry("New Prop - Sandbag Pile 1", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/sandbag_pile.png", new Vector2(44.5f, 28.05f), true, new Vector2(1.33f, 0.34f)),
-                new Entry("New Prop - Hazard Barrier 1", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/hazard_barrier.png", new Vector2(32.5f, 16.05f), true, new Vector2(1.35f, 0.55f)),
+                new Entry("New Prop - Hazard Barrier 1", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/hazard_barrier.png", new Vector2(19.0f, 16.1f), true, new Vector2(1.35f, 0.55f)),
                 new Entry("New Prop - Cable Drum 1", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/cable_drum.png", new Vector2(5.0f, 24.1f), true, new Vector2(1.1f, 0.46f)),
-                new Entry("New Prop - Sandbag Pile 2", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/sandbag_pile.png", new Vector2(17.0f, 5.1f), true, new Vector2(1.33f, 0.34f)),
+                new Entry("New Prop - Sandbag Pile 2", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/sandbag_pile.png", new Vector2(38.0f, 8.1f), true, new Vector2(1.33f, 0.34f)),
                 new Entry("New Prop - Hazard Barrier 2", "Assets/BreakoutIsle/Art/Environment/City/Props/Added/hazard_barrier.png", new Vector2(4.0f, 7.1f), true, new Vector2(1.35f, 0.55f)),
             },
             ["Level09_NightMarket"] = new[]
