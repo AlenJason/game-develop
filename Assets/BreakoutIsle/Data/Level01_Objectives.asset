@@ -19,38 +19,50 @@ MonoBehaviour:
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: spoon
+    blockedMessage: 
+    completedMessage: 
   - id: open-vent
     description: Pry open the vent
     prerequisiteId: find-spoon
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: spoon
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: find-keycard
     description: Take the guard's keycard
     prerequisiteId: open-vent
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: keycard
+    blockedMessage: 
+    completedMessage: 
   - id: escape
     description: Use the keycard at the exit
     prerequisiteId: find-keycard
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: keycard
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 

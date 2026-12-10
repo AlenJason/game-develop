@@ -22,6 +22,12 @@ namespace BreakoutIsle.Editor
         public static void BuildLevel05() => Run(Level05SceneBuilder.Build);
         public static void BuildLevel06() => Run(Level06SceneBuilder.Build);
         public static void BuildSwitch0607() => Run(() => { Switch0607SceneBuilder.Build(); ConfigureCampaign(); });
+        [MenuItem("Breakout Isle/Play From Start")]
+        public static void PlayBootstrap()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/BreakoutIsle/Scenes/Bootstrap.unity");
+            EditorApplication.update += EnterPlayWhenIdle;
+        }
         [MenuItem("Breakout Isle/Play Switch 06-07")]
         public static void PlaySwitch0607()
         {
@@ -83,6 +89,20 @@ namespace BreakoutIsle.Editor
         }
         public static void CaptureLevel10() =>
             SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/Level10_Harbor.unity", System.IO.Path.Combine(System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs", "level10_overview.png"), 24);
+        public static void BuildAllLevels() => Run(() =>
+        {
+            Level01SceneBuilder.Build(); Level02SceneBuilder.Build(); Level03SceneBuilder.Build();
+            Level04SceneBuilder.Build(); Level05SceneBuilder.Build(); Level06SceneBuilder.Build();
+            Level07SceneBuilder.Build(); Level08SceneBuilder.Build(); Level09SceneBuilder.Build(); Level10SceneBuilder.Build();
+            ConfigureCampaign();
+        });
+        public static void CaptureAllLevels() => Run(() =>
+        {
+            var dir = System.Environment.GetEnvironmentVariable("CAPTURE_DIR") ?? "Logs";
+            foreach (var scene in new[] { "Level01_Prison", "Level02_DiningLaundry", "Level03_PrisonYard", "Level04_ForestEdge", "Level05_Swamp",
+                         "Level06_RangerStation", "Level07_ShantyTown", "Level08_Sewer", "Level09_NightMarket", "Level10_Harbor" })
+                SceneOverviewCapture.Capture(LevelKit.Root + "/Scenes/" + scene + ".unity", System.IO.Path.Combine(dir, scene + "_overview.png"), 24);
+        });
         public static void BuildMap2() => Run(() => { Level04SceneBuilder.Build(); Level05SceneBuilder.Build(); Level06SceneBuilder.Build(); ConfigureCampaign(); });
         public static void ConfigureCampaignOnly() => Run(ConfigureCampaign);
 

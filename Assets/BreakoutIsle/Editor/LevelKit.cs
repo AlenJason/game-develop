@@ -939,6 +939,7 @@ namespace BreakoutIsle.Editor
             Player.GetComponent<PlayerActionAnimator>().BindGameplayEvents(Player.GetComponent<PlayerInteractor>(), Session,
                 Player.GetComponent<PlayerStealthState>(), supportItems);
             BreakoutUiBuilder.BuildLevelHud(Player, Session, Coordinator, layout);
+            LevelPropDressing.Add(System.IO.Path.GetFileNameWithoutExtension(ScenePath));
             EditorSceneManager.MarkSceneDirty(Scene);
             EditorSceneManager.SaveScene(Scene, ScenePath);
             EnsureBuildScene(ScenePath);

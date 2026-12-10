@@ -19,28 +19,37 @@ MonoBehaviour:
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: port_pass_found
     description: "L\u1EA5y th\u1EBB ra v\xE0o b\u1EBFn c\u1EA3ng trong ph\xF2ng h\u1ED3 s\u01A1"
     prerequisiteId: market_cameras_disabled
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: port_pass
+    blockedMessage: 
+    completedMessage: 
   - id: harbor_gate_opened
     description: "D\xF9ng th\u1EBB m\u1EDF c\u1ED5ng ra b\u1EBFn c\u1EA3ng"
     prerequisiteId: port_pass_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: port_pass
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 

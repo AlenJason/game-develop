@@ -19,38 +19,50 @@ MonoBehaviour:
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: watchtower_chest_key_found
     description: "L\xEAn ch\xF2i canh t\xECm ch\xECa kh\xF3a h\xF2m"
     prerequisiteId: dam_gate_lowered
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: swamp_chest_key
+    blockedMessage: 
+    completedMessage: 
   - id: skiff_key_found
     description: "M\u1EDF h\xF2m d\u01B0\u1EDBi l\xF2ng \u0111\u1EA7m l\u1EA5y ch\xECa kh\xF3a xu\u1ED3ng"
     prerequisiteId: watchtower_chest_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: swamp_chest_key
     consumeRequiredItem: 1
     rewardQuestItemId: skiff_key
+    blockedMessage: 
+    completedMessage: 
   - id: skiff_exit_opened
     description: "L\xEAn xu\u1ED3ng tho\xE1t kh\u1ECFi \u0111\u1EA7m l\u1EA7y"
     prerequisiteId: skiff_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: skiff_key
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 

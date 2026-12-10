@@ -17,7 +17,7 @@ GameObject:
   - component: {fileID: 5257978568775831438}
   - component: {fileID: 1878765288061891091}
   - component: {fileID: 256159642150819448}
-  - component: {fileID: 8107006640063534464}
+  - component: {fileID: 512928044041665465}
   m_Layer: 6
   m_Name: RookPlayer
   m_TagString: Untagged
@@ -226,6 +226,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0ee7acb5d83dfde46b6687f16625304d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.PlayerMotor
+  useInitialSpawnFacing: 0
+  initialSpawnPosition: {x: 0, y: 0}
+  initialSpawnFacing: {x: 0, y: -1}
 --- !u!114 &256159642150819448
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +248,6 @@ MonoBehaviour:
   session: {fileID: 0}
   stealth: {fileID: 0}
   supportItems: {fileID: 0}
-  spriteRenderer: {fileID: 147708909623763079}
   actions:
   - action: interact
     frameCount: 4
@@ -279,7 +281,7 @@ MonoBehaviour:
     frameCount: 6
     fps: 10
     loop: 0
---- !u!114 &8107006640063534464
+--- !u!114 &512928044041665465
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -153,6 +153,7 @@ namespace BreakoutIsle.Editor
             PrisonWallVisuals.Build(wallMap, PrisonYardPassage.FenceArt(PrisonYardPassage.LaundryGate));
             PrisonGateMounts.Apply(2);
             PrisonWayfinding.DressLaundryRoute();
+            LevelPropDressing.Add("Level02_DiningLaundry");
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);

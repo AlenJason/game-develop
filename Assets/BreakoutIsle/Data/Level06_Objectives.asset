@@ -19,38 +19,50 @@ MonoBehaviour:
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: station_gate_key_found
     description: "L\u1EA5y ch\xECa kh\xF3a c\u1ED5ng trong v\u0103n ph\xF2ng tr\u1EA1m"
     prerequisiteId: electric_fence_disabled
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: station_gate_key
+    blockedMessage: 
+    completedMessage: 
   - id: station_gate_opened
     description: "M\u1EDF c\u1ED5ng tr\u1EA1m ki\u1EC3m l\xE2m"
     prerequisiteId: station_gate_key_found
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: station_gate_key
     consumeRequiredItem: 1
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 
   - id: truck_escape_started
     description: "Tr\u1ED1n v\xE0o th\xF9ng xe t\u1EA3i ch\u1EDF h\xE0ng"
     prerequisiteId: station_gate_opened
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
+    optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: 
+    blockedMessage: 
+    completedMessage: 

@@ -211,8 +211,8 @@ namespace BreakoutIsle.Editor
             BuildVentPassage(session);
             BuildLockedCellDoor();
             BuildVentCover();
-            var locker = MakeProp("Cell Locker", "locker_closed", new Vector2(3.15f, 3.55f), true);
-            AddHidingSpot(locker, "cell-locker", new Vector2(3.15f, 2.7f));
+            var locker = MakeProp("Cell Locker", "locker_closed", new Vector2(2.7f, 3.55f), true);   // sát tường trái
+            AddHidingSpot(locker, "cell-locker", new Vector2(2.7f, 2.7f));
             var deskFootprint = new Vector2(2.35f, 0.75f);
             MakeProp("Cell Desk", "desk", new Vector2(3.2f, 8.1f), true, footprint: deskFootprint);
             MakeProp("Prisoner Bedding", "blanket_roll", new Vector2(3.55f, 6.15f), false);
@@ -221,7 +221,7 @@ namespace BreakoutIsle.Editor
             AddEnvironmentDressing(floorMap);
 
             var guardDesk = MakeProp("Guard Desk", "desk", new Vector2(30.0f, 15.0f), true, footprint: deskFootprint);
-            MakeProp("Office Service Laundry Bundle", "laundry_bundle", new Vector2(34.1f, 16.5f), false, Props + "Dressing/");
+            MakeProp("Office Service Laundry Bundle", "laundry_bundle", new Vector2(13.8f, 2.25f), false, Props + "Dressing/");   // về kho tạp vụ
             var key = new GameObject("Office Keycard");
             AddPickup(key, "office-keycard", "keycard", "find-keycard", "Lấy thẻ từ");
             PlaceOfficeKeycard(guardDesk, key);
@@ -261,6 +261,7 @@ namespace BreakoutIsle.Editor
             PrisonGround.ApplyIndoor(floorMap, wallMap, 1);
             PrisonWallVisuals.Build(wallMap, hasVent: true);
             PrisonGateMounts.Apply(1);
+            LevelPropDressing.Add("Level01_Prison");
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
             EnsureBuildScene(ScenePath);
@@ -346,7 +347,7 @@ namespace BreakoutIsle.Editor
             PlaceFurniture("Dark Route - Pipe Manifold", "service_pipe_manifold", new Vector2(10.65f, 3.15f), new Vector2(1.42f, 0.48f));
             PlaceFurniture("Utility Alcove - Pipe Manifold", "service_pipe_manifold", new Vector2(22.55f, 6.25f), new Vector2(1.42f, 0.48f));
             PlaceFurniture("Office Records Cabinet", "records_cabinet", new Vector2(26.25f, 16.45f), new Vector2(0.74f, 0.55f));
-            PlaceFurniture("Office Waiting Bench", "waiting_bench", new Vector2(26.5f, 12.8f), new Vector2(1.59f, 0.65f));
+            PlaceFurniture("Office Waiting Bench", "waiting_bench", new Vector2(24.35f, 16.5f), new Vector2(1.59f, 0.65f));   // góc trên-trái văn phòng
 
             PlaceClutter("Utility Alcove - Pail", "bucket", new Vector2(21.18f, 6.47f));
             PlaceClutter("Cell - Cleaning Rag", "rag", new Vector2(7.1f, 3.6f));
@@ -574,7 +575,7 @@ namespace BreakoutIsle.Editor
             solid.offset = new Vector2(0f, 0.276f);
             AddHidingSpot(crates, "vent-crate-cover", new Vector2(17.05f, 8.62f), isLocker: false, triggerSize: 0.69f);
             MakeProp("Vent Cover - Cloth Bundle", "laundry_bundle", new Vector2(15.95f, 9.18f), false, Props + "Dressing/");
-            MakeProp("Vent Cover - Rolled Bedding", "blanket_roll", new Vector2(15.53f, 9.36f), false);
+            MakeProp("Vent Cover - Rolled Bedding", "blanket_roll", new Vector2(15.0f, 9.36f), false);   // tách khỏi bó vải
         }
 
         private static SpriteRenderer VentWallSprite(Transform parent, string name, string spriteName, int order)

@@ -2968,6 +2968,134 @@
       "anchor": "bottom_center",
       "role": "building",
       "occlusionPolicy": "ysort"
+    },
+    {
+      "id": "added_cable_drum",
+      "file": "Added/cable_drum.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_clay_stove",
+      "file": "Added/clay_stove.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_fish_crates",
+      "file": "Added/fish_crates.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_gas_cylinders",
+      "file": "Added/gas_cylinders.png",
+      "size": [64, 96],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.020833]
+    },
+    {
+      "id": "added_hazard_barrier",
+      "file": "Added/hazard_barrier.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_ice_cooler",
+      "file": "Added/ice_cooler.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_pallet_jack",
+      "file": "Added/pallet_jack.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_plastic_stools",
+      "file": "Added/plastic_stools.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_produce_baskets",
+      "file": "Added/produce_baskets.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_rain_barrel",
+      "file": "Added/rain_barrel.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_rope_coil",
+      "file": "Added/rope_coil.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_sandbag_pile",
+      "file": "Added/sandbag_pile.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_street_food_cart",
+      "file": "Added/street_food_cart.png",
+      "size": [96, 96],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.020833]
+    },
+    {
+      "id": "added_vending_machine",
+      "file": "Added/vending_machine.png",
+      "size": [64, 96],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.020833]
+    },
+    {
+      "id": "added_water_jars",
+      "file": "Added/water_jars.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_work_lamp",
+      "file": "Added/work_lamp.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
     }
   ],
   "animations": {

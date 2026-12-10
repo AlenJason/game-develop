@@ -602,6 +602,86 @@
         0.5,
         0.0625
       ]
+    },
+    {
+      "id": "added_basketball_hoop",
+      "file": "Added/basketball_hoop.png",
+      "size": [64, 96],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.020833]
+    },
+    {
+      "id": "added_drying_rack",
+      "file": "Added/drying_rack.png",
+      "size": [96, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_dumbbell_rack",
+      "file": "Added/dumbbell_rack.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_food_trolley",
+      "file": "Added/food_trolley.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_guard_coat_rack",
+      "file": "Added/guard_coat_rack.png",
+      "size": [64, 96],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.020833]
+    },
+    {
+      "id": "added_laundry_hamper",
+      "file": "Added/laundry_hamper.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_mop_bucket",
+      "file": "Added/mop_bucket.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_reception_counter",
+      "file": "Added/reception_counter.png",
+      "size": [96, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_steel_chair",
+      "file": "Added/steel_chair.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_weight_bench",
+      "file": "Added/weight_bench.png",
+      "size": [96, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
     }
   ],
   "animations": {

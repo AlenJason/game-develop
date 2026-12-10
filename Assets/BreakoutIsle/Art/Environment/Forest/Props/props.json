@@ -1324,6 +1324,78 @@
       "anchor": "feet",
       "role": "authored_extra",
       "occlusionPolicy": "normal"
+    },
+    {
+      "id": "added_chopping_block",
+      "file": "Added/chopping_block.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_cooking_tripod",
+      "file": "Added/cooking_tripod.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_fish_trap",
+      "file": "Added/fish_trap.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_hand_pump",
+      "file": "Added/hand_pump.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_jerry_cans",
+      "file": "Added/jerry_cans.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_mooring_post",
+      "file": "Added/mooring_post.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_picnic_table",
+      "file": "Added/picnic_table.png",
+      "size": [96, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_sawhorse",
+      "file": "Added/sawhorse.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
+    },
+    {
+      "id": "added_wheelbarrow",
+      "file": "Added/wheelbarrow.png",
+      "size": [64, 64],
+      "pixelsPerUnit": 32,
+      "anchor": "feet",
+      "pivot": [0.5, 0.03125]
     }
   ],
   "animations": {
