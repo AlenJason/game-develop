@@ -726,6 +726,33 @@ namespace BreakoutIsle.Editor
         public SecurityCamera SecurityCameraAt(string name, Vector2 position, float zRotation) =>
             SecurityCameraAt(name, position, zRotation, VisionMask, Player.GetComponent<PlayerStealthState>());
 
+        private const int WallSortPrecision = 100;   // YSortRenderer's default precision
+
+        /// <summary>
+        /// A security camera mounted on a wall: the camera itself (vision origin, sweep pivot, view cone) stands on the floor
+        /// cell under the wall, so its sight never starts inside the wall collider; its sprite becomes a static, smaller
+        /// bracket camera on the wall at <paramref name="mountY"/>, lens turned towards the view (the sprite looks west).
+        /// </summary>
+        public SecurityCamera WallCameraAt(string name, Vector2 origin, float zRotation, float mountY)
+        {
+            var camera = SecurityCameraAt(name, origin, zRotation);
+            var source = camera.GetComponent<SpriteRenderer>();
+            var mount = new GameObject(name + " (wall mount)");
+            mount.transform.position = new Vector3(origin.x, mountY, 0f);
+            mount.transform.localScale = Vector3.one * 0.6f;
+            var sprite = mount.AddComponent<SpriteRenderer>();
+            sprite.sprite = source.sprite;
+            sprite.sharedMaterial = source.sharedMaterial;
+            sprite.sortingLayerName = source.sortingLayerName;
+            sprite.flipX = zRotation > 180f;
+            // Sort as if it stood just in front of the wall's foot (origin is 0.1 below it), not up at mountY behind the
+            // house: otherwise the facade it hangs on draws over it once play starts and only the view cone shows.
+            Set(mount.AddComponent<YSortRenderer>(), "orderOffset", Mathf.RoundToInt((mountY - origin.y) * WallSortPrecision) - 5);
+            UnityEngine.Object.DestroyImmediate(camera.GetComponent<YSortRenderer>());
+            UnityEngine.Object.DestroyImmediate(source);
+            return camera;
+        }
+
         public HidingSpot Hiding(GameObject go, string stableId, Vector2 exitPosition, string prompt = "Ẩn nấp")
         {
             go.layer = LayerMask.NameToLayer("Hiding");

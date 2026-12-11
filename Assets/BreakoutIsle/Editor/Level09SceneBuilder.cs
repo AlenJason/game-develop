@@ -330,13 +330,13 @@ namespace BreakoutIsle.Editor
             var cameras = new MonoBehaviour[]
             {
                 // Each on the house front (or the station's tall north wall) above the room's top row.
-                WallCamera(kit, "Camera Stalls North", new Vector2(4.5f, 25.9f), 180f, 27.2f),
-                WallCamera(kit, "Camera Stalls East", new Vector2(13.4f, 25.9f), 135f, 27.2f),
-                WallCamera(kit, "Camera Square North-West", new Vector2(19.6f, 25.9f), 225f, 27.2f),
-                WallCamera(kit, "Camera Square North-East", new Vector2(33.4f, 25.9f), 135f, 27.2f),
+                kit.WallCameraAt("Camera Stalls North", new Vector2(4.5f, 25.9f), 180f, 27.2f),
+                kit.WallCameraAt("Camera Stalls East", new Vector2(13.4f, 25.9f), 135f, 27.2f),
+                kit.WallCameraAt("Camera Square North-West", new Vector2(19.6f, 25.9f), 225f, 27.2f),
+                kit.WallCameraAt("Camera Square North-East", new Vector2(33.4f, 25.9f), 135f, 27.2f),
                 // Either side of the station house door, both aimed at its step: no way in while they are powered.
-                DoorCamera(WallCamera(kit, "Camera Station Door West", new Vector2(40.4f, 20.9f), 250f, 22.4f)),
-                DoorCamera(WallCamera(kit, "Camera Station Door East", new Vector2(44.6f, 20.9f), 110f, 22.4f)),
+                DoorCamera(kit.WallCameraAt("Camera Station Door West", new Vector2(40.4f, 20.9f), 250f, 22.4f)),
+                DoorCamera(kit.WallCameraAt("Camera Station Door East", new Vector2(44.6f, 20.9f), 110f, 22.4f)),
             };
             // The breaker box hangs on the power plant's tall north wall: its foot on R11's top row, the box drawn on the
             // panel face on a steel backplate with conduits up to the wall top (Tools/draw_power_walls.py).
@@ -353,32 +353,6 @@ namespace BreakoutIsle.Editor
             return camera;
         }
 
-        /// <summary>
-        /// A security camera mounted on a wall: the camera itself (vision origin, sweep pivot, view cone) stands on the floor
-        /// cell under the wall, so its sight never starts inside the wall collider; its sprite becomes a static, smaller
-        /// bracket camera on the wall at <paramref name="mountY"/>, lens turned towards the view (the sprite looks west).
-        /// </summary>
-        private const int WallSortPrecision = 100;   // YSortRenderer's default precision
-
-        private static SecurityCamera WallCamera(LevelKit kit, string name, Vector2 origin, float zRotation, float mountY)
-        {
-            var camera = kit.SecurityCameraAt(name, origin, zRotation);
-            var source = camera.GetComponent<SpriteRenderer>();
-            var mount = new GameObject(name + " (wall mount)");
-            mount.transform.position = new Vector3(origin.x, mountY, 0f);
-            mount.transform.localScale = Vector3.one * 0.6f;
-            var sprite = mount.AddComponent<SpriteRenderer>();
-            sprite.sprite = source.sprite;
-            sprite.sharedMaterial = source.sharedMaterial;
-            sprite.sortingLayerName = source.sortingLayerName;
-            sprite.flipX = zRotation > 180f;
-            // Sort as if it stood just in front of the wall's foot (origin is 0.1 below it), not up at mountY behind the
-            // house: otherwise the facade it hangs on draws over it once play starts and only the view cone shows.
-            LevelKit.Set(mount.AddComponent<YSortRenderer>(), "orderOffset", Mathf.RoundToInt((mountY - origin.y) * WallSortPrecision) - 5);
-            UnityEngine.Object.DestroyImmediate(camera.GetComponent<YSortRenderer>());
-            UnityEngine.Object.DestroyImmediate(source);
-            return camera;
-        }
 
         // ------------------------------------------------------------------ room content (spec "Nội dung từng room")
         private static void PlaceRoomContent(LevelKit kit)
