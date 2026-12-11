@@ -43,7 +43,7 @@ PROPOSED = {
         ("env:Prison/Props/Level02/linen_shelf", 12.4, 2.1),
         ("mop_bucket", 14.75, 2.0),
         ("env:Prison/Props/Level02/detergent_cabinet", 16.6, 2.05),
-        ("env:Prison/Props/Level02/utility_boiler", 18.25, 4.3),
+        ("env:Prison/Props/Level02/utility_boiler", 18.4, 2.05),
         # văn phòng cai ngục
         ("env:Prison/Props/Level01/records_cabinet", 27.2, 16.45),
         ("env:City/Props/water_cooler", 34.2, 16.4),
@@ -52,39 +52,39 @@ PROPOSED = {
         ("env:City/Props/waste_bin", 31.75, 14.85),
         # phòng giam: khay cơm trên bàn
         ("env:Prison/Props/Dressing/mess_tray", 3.75, 8.55),
-        ("reception_counter", 26.4, 13.0),
+        ("reception_counter", 29.6, 10.1),
         ("steel_chair", 28.2, 15.15),
         ("guard_coat_rack", 23.7, 10.4),
     ],
-    "Level02_DiningLaundry": [("mop_bucket", 42.5, 15), ("mop_bucket", 3.5, 2.05),
-        ("food_trolley", 3.5, 16.05),
+    "Level02_DiningLaundry": [("mop_bucket", 22.5, 2.05), ("mop_bucket", 3.5, 2.05),
+        ("food_trolley", 6.5, 16.05),
         ("laundry_hamper", 36.0, 3.1),
         ("drying_rack", 34.5, 5.4),
         ("food_trolley", 12.0, 26.1),  # thêm bản 2
         ("laundry_hamper", 23.0, 13.1),  # thêm bản 2
     ],
-    "Level03_PrisonYard": [("weight_bench", 29.5, 17), ("weight_bench", 11.5, 17),
+    "Level03_PrisonYard": [("weight_bench", 35.5, 4.0), ("weight_bench", 31.5, 4.0),
         ("dumbbell_rack", 3.5, 2.05),
         ("basketball_hoop", 41.5, 2.05),
-        ("dumbbell_rack", 41.5, 12.1),  # thêm bản 2
+        ("dumbbell_rack", 38.5, 4.1),  # thêm bản 2
     ],
-    "Level04_ForestEdge": [("chopping_block", 14.5, 4), ("chopping_block", 38.5, 4),
+    "Level04_ForestEdge": [("chopping_block", 5.5, 31.4), ("chopping_block", 47.7, 16.5),
         ("wheelbarrow", 13.0, 30.1),
-        ("cooking_tripod", 16.5, 35.05),
+        ("cooking_tripod", 44.1, 16.3),
         ("sawhorse", 49.5, 24.05),
-        ("sawhorse", 37.0, 31.1),  # thêm bản 2
+        ("sawhorse", 47.9, 18.4),  # thêm bản 2
     ],
-    "Level05_Swamp": [("hand_pump", 43.0, 30.1),
-        ("fish_trap", 8.5, 8.1),
-        ("mooring_post", 45.5, 12.05),
+    "Level05_Swamp": [("hand_pump", 47.4, 18.0),
+        ("fish_trap", 51.5, 7.1),
+        ("mooring_post", 50.2, 9.7),
     ],
-    "Level06_RangerStation": [("hand_pump", 36.5, 36), ("chopping_block", 7.5, 5),
+    "Level06_RangerStation": [("hand_pump", 28.5, 18.7), ("chopping_block", 52.3, 29.3),
         ("jerry_cans", 63.5, 13.05),
-        ("picnic_table", 23.5, 28.05),
-        ("jerry_cans", 44.5, 6.1),  # thêm bản 2
+        ("picnic_table", 25.2, 16.0),
+        ("jerry_cans", 39.6, 36.5),  # thêm bản 2
         ("picnic_table", 6.5, 35.1),  # thêm bản 2
     ],
-    "Level07_ShantyTown": [("rain_barrel", 5.5, 19), ("rain_barrel", 22.5, 7),
+    "Level07_ShantyTown": [("rain_barrel", 2.5, 17.9), ("rain_barrel", 17.0, 9.1),
         ("plastic_stools", 42.7, 19.3),
         ("clay_stove", 45.0, 19.1),
         ("water_jars", 4.5, 24.1),
@@ -92,7 +92,7 @@ PROPOSED = {
     ],
     "Level08_Sewer": [("work_lamp", 21.5, 36), ("work_lamp", 22.5, 22),
         ("sandbag_pile", 44.5, 28.05),
-        ("hazard_barrier", 19.0, 16.1),
+        ("hazard_barrier", 27.1, 21.0),
         ("cable_drum", 5.0, 24.1),
         ("sandbag_pile", 38.0, 8.1),  # thêm bản 2
         ("hazard_barrier", 4.0, 7.1),  # thêm bản 2
@@ -100,10 +100,10 @@ PROPOSED = {
     "Level09_NightMarket": [("vending_machine", 6.5, 23.1), ("vending_machine", 28.0, 23.1), # máy dãy trên bỏ: tiệm tạp hoá đã có máy; chỗ trống duy nhất là mép đường trơ trọi
         ("street_food_cart", 29.5, 20.1),
         ("ice_cooler", 31.8, 20.1),
-        ("produce_baskets", 12.0, 21.1),
+        ("produce_baskets", 12.0, 24.9),
     ],
-    "Level10_Harbor": [("fish_crates", 38.5, 34), ("fish_crates", 56.5, 34), ("fish_crates", 32.5, 7),
-        ("rope_coil", 17.5, 14.05),
+    "Level10_Harbor": [("fish_crates", 38.5, 34), ("fish_crates", 56.5, 34), ("fish_crates", 49.2, 32.2),
+        ("rope_coil", 59.4, 33.9),
         ("pallet_jack", 39.5, 14.05),
         ("gas_cylinders", 29.5, 31.05),
         ("rope_coil", 47.5, 35.1),  # thêm bản 2

@@ -1,0 +1,89 @@
+{
+  "scene": "Level07_ShantyTown",
+  "props": [
+    {
+      "name": "New Prop - Rain Barrel 1",
+      "prop": "rain_barrel",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/rain_barrel.png",
+      "position": [
+        2.5,
+        17.9
+      ],
+      "solid": true,
+      "footprint": [
+        1.0,
+        0.51
+      ]
+    },
+    {
+      "name": "New Prop - Rain Barrel 2",
+      "prop": "rain_barrel",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/rain_barrel.png",
+      "position": [
+        17.0,
+        9.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.0,
+        0.51
+      ]
+    },
+    {
+      "name": "New Prop - Plastic Stools 1",
+      "prop": "plastic_stools",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/plastic_stools.png",
+      "position": [
+        42.7,
+        19.3
+      ],
+      "solid": true,
+      "footprint": [
+        1.1,
+        0.34
+      ]
+    },
+    {
+      "name": "New Prop - Clay Stove 1",
+      "prop": "clay_stove",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/clay_stove.png",
+      "position": [
+        45.0,
+        19.1
+      ],
+      "solid": true,
+      "footprint": [
+        0.62,
+        0.54
+      ]
+    },
+    {
+      "name": "New Prop - Water Jars 1",
+      "prop": "water_jars",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/water_jars.png",
+      "position": [
+        4.5,
+        24.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.23,
+        0.43
+      ]
+    },
+    {
+      "name": "New Prop - Water Jars 2",
+      "prop": "water_jars",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/water_jars.png",
+      "position": [
+        31.0,
+        33.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.23,
+        0.43
+      ]
+    }
+  ]
+}

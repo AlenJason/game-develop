@@ -1,0 +1,75 @@
+{
+  "scene": "Level09_NightMarket",
+  "props": [
+    {
+      "name": "New Prop - Vending Machine 1",
+      "prop": "vending_machine",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/vending_machine.png",
+      "position": [
+        6.5,
+        23.1
+      ],
+      "solid": true,
+      "footprint": [
+        0.9,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Vending Machine 2",
+      "prop": "vending_machine",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/vending_machine.png",
+      "position": [
+        28.0,
+        23.1
+      ],
+      "solid": true,
+      "footprint": [
+        0.9,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Street Food Cart 1",
+      "prop": "street_food_cart",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/street_food_cart.png",
+      "position": [
+        29.5,
+        20.1
+      ],
+      "solid": true,
+      "footprint": [
+        2.08,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Ice Cooler 1",
+      "prop": "ice_cooler",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/ice_cooler.png",
+      "position": [
+        31.8,
+        20.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.2,
+        0.41
+      ]
+    },
+    {
+      "name": "New Prop - Produce Baskets 1",
+      "prop": "produce_baskets",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/produce_baskets.png",
+      "position": [
+        12.0,
+        24.9
+      ],
+      "solid": false,
+      "footprint": [
+        1.18,
+        0.3
+      ]
+    }
+  ]
+}
