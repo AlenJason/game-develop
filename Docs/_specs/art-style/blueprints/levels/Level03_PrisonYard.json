@@ -1,0 +1,75 @@
+{
+  "scene": "Level03_PrisonYard",
+  "props": [
+    {
+      "name": "New Prop - Weight Bench 1",
+      "prop": "weight_bench",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/weight_bench.png",
+      "position": [
+        35.5,
+        4.0
+      ],
+      "solid": true,
+      "footprint": [
+        1.75,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Weight Bench 2",
+      "prop": "weight_bench",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/weight_bench.png",
+      "position": [
+        31.5,
+        4.0
+      ],
+      "solid": true,
+      "footprint": [
+        1.75,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Dumbbell Rack 1",
+      "prop": "dumbbell_rack",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/dumbbell_rack.png",
+      "position": [
+        3.5,
+        2.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.25,
+        0.36
+      ]
+    },
+    {
+      "name": "New Prop - Basketball Hoop 1",
+      "prop": "basketball_hoop",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/basketball_hoop.png",
+      "position": [
+        41.5,
+        2.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.25,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Dumbbell Rack 2",
+      "prop": "dumbbell_rack",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/dumbbell_rack.png",
+      "position": [
+        38.5,
+        4.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.25,
+        0.36
+      ]
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "scene": "Level10_Harbor",
+  "props": [
+    {
+      "name": "New Prop - Fish Crates 1",
+      "prop": "fish_crates",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/fish_crates.png",
+      "position": [
+        38.5,
+        34
+      ],
+      "solid": true,
+      "footprint": [
+        1.4,
+        0.49
+      ]
+    },
+    {
+      "name": "New Prop - Fish Crates 2",
+      "prop": "fish_crates",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/fish_crates.png",
+      "position": [
+        56.5,
+        34
+      ],
+      "solid": true,
+      "footprint": [
+        1.4,
+        0.49
+      ]
+    },
+    {
+      "name": "New Prop - Fish Crates 3",
+      "prop": "fish_crates",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/fish_crates.png",
+      "position": [
+        49.2,
+        32.2
+      ],
+      "solid": true,
+      "footprint": [
+        1.4,
+        0.49
+      ]
+    },
+    {
+      "name": "New Prop - Rope Coil 1",
+      "prop": "rope_coil",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/rope_coil.png",
+      "position": [
+        59.4,
+        33.9
+      ],
+      "solid": false,
+      "footprint": [
+        1.35,
+        0.3
+      ]
+    },
+    {
+      "name": "New Prop - Pallet Jack 1",
+      "prop": "pallet_jack",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/pallet_jack.png",
+      "position": [
+        39.5,
+        14.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.45,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Gas Cylinders 1",
+      "prop": "gas_cylinders",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/gas_cylinders.png",
+      "position": [
+        29.5,
+        31.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.28,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Rope Coil 2",
+      "prop": "rope_coil",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/rope_coil.png",
+      "position": [
+        47.5,
+        35.1
+      ],
+      "solid": false,
+      "footprint": [
+        1.35,
+        0.3
+      ]
+    },
+    {
+      "name": "New Prop - Pallet Jack 2",
+      "prop": "pallet_jack",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/pallet_jack.png",
+      "position": [
+        3.0,
+        7.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.45,
+        0.6
+      ]
+    }
+  ]
+}

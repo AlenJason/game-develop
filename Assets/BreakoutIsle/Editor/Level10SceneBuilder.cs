@@ -259,7 +259,10 @@ namespace BreakoutIsle.Editor
             pickTrigger.offset = new Vector2(0f, 0.2f);
             Solid(kit, "Office Crates", "crate_stack", new Vector2(8.6f, 23.4f));
             Dumpster(kit, "city-10-dumpster-office", new Vector2(8.4f, 16.6f), new Vector2(8.4f, 17.8f));
-            kit.SecurityCameraAt("Camera Courier Office", new Vector2(9.6f, 24.6f), 135f);
+            // Hangs on the container face over the room's north wall (sight starts on the floor row below it), looking
+            // down towards the pickaxe and the room's middle; a wide sweep reaches from the pickaxe to the back dumpster.
+            var officeCamera = kit.WallCameraAt("Camera Courier Office", new Vector2(8.1f, 24.9f), 160f, 26.2f);
+            LevelKit.Set(officeCamera, "sweepArcDegrees", 90f);
             kit.PointLight("Office lamp", new Vector2(5f, 21f), 4.5f, 0.8f, LampColor);
 
             // R4 Crane cabin — the control box hangs on the container face over R4's top row (like the level 9 breaker):

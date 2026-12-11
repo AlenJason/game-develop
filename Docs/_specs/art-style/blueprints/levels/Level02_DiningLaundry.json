@@ -1,0 +1,103 @@
+{
+  "scene": "Level02_DiningLaundry",
+  "props": [
+    {
+      "name": "New Prop - Mop Bucket 1",
+      "prop": "mop_bucket",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/mop_bucket.png",
+      "position": [
+        22.5,
+        2.05
+      ],
+      "solid": true,
+      "footprint": [
+        0.9,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Mop Bucket 2",
+      "prop": "mop_bucket",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/mop_bucket.png",
+      "position": [
+        3.5,
+        2.05
+      ],
+      "solid": true,
+      "footprint": [
+        0.9,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Food Trolley 1",
+      "prop": "food_trolley",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/food_trolley.png",
+      "position": [
+        6.5,
+        16.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.12,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Laundry Hamper 1",
+      "prop": "laundry_hamper",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/laundry_hamper.png",
+      "position": [
+        36.0,
+        3.1
+      ],
+      "solid": true,
+      "footprint": [
+        0.95,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Drying Rack 1",
+      "prop": "drying_rack",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/drying_rack.png",
+      "position": [
+        34.5,
+        5.4
+      ],
+      "solid": true,
+      "footprint": [
+        2.2,
+        0.53
+      ]
+    },
+    {
+      "name": "New Prop - Food Trolley 2",
+      "prop": "food_trolley",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/food_trolley.png",
+      "position": [
+        12.0,
+        26.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.12,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Laundry Hamper 2",
+      "prop": "laundry_hamper",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/laundry_hamper.png",
+      "position": [
+        23.0,
+        13.1
+      ],
+      "solid": true,
+      "footprint": [
+        0.95,
+        0.6
+      ]
+    }
+  ]
+}

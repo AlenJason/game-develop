@@ -1,0 +1,47 @@
+{
+  "scene": "Level05_Swamp",
+  "props": [
+    {
+      "name": "New Prop - Hand Pump 1",
+      "prop": "hand_pump",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/hand_pump.png",
+      "position": [
+        47.4,
+        18.0
+      ],
+      "solid": true,
+      "footprint": [
+        1.15,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Fish Trap 1",
+      "prop": "fish_trap",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/fish_trap.png",
+      "position": [
+        51.5,
+        7.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.23,
+        0.31
+      ]
+    },
+    {
+      "name": "New Prop - Mooring Post 1",
+      "prop": "mooring_post",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/mooring_post.png",
+      "position": [
+        50.2,
+        9.7
+      ],
+      "solid": true,
+      "footprint": [
+        1.1,
+        0.6
+      ]
+    }
+  ]
+}
