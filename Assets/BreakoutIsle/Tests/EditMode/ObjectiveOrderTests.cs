@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using BreakoutIsle.Gameplay;
+using System.Linq;
 using NUnit.Framework;
+using UnityEditor;
 using UnityEngine;
 
 namespace BreakoutIsle.Tests
@@ -121,6 +123,26 @@ namespace BreakoutIsle.Tests
             Assert.That(QuestText.BlockedReason(progress, progress.Find("door")), Is.EqualTo("Cửa kẹt."), "own message wins");
             progress.TryComplete("power");
             Assert.That(QuestText.BlockedReason(progress, chest), Is.Null);
+        }
+
+        // Free (doable any time) objectives per level, as approved in Docs/_specs/objective-order.md.
+        [TestCase("Level01_Objectives", "find-spoon")]
+        [TestCase("Level02_Objectives", "power_cut")]
+        [TestCase("Level03_Objectives", "wirecutters_found", "tower_power_a_off", "tower_power_b_off")]
+        [TestCase("Level04_Objectives", "map_piece_a_found", "map_piece_b_found", "map_piece_c_found")]
+        [TestCase("Level05_Objectives", "dam_gate_lowered")]
+        [TestCase("Level06_Objectives", "electric_fence_disabled")]
+        [TestCase("Level07_Objectives", "civilian_clothes_found")]
+        [TestCase("Level08_Objectives", "pickaxe_found")]
+        [TestCase("Level09_Objectives", "market_cameras_disabled")]
+        [TestCase("Level10_Objectives")]
+        [TestCase("Switch0607_Objectives", "city_edge_reached")]
+        public void LevelAsset_IsValid_AndHasTheApprovedFreeObjectives(string asset, params string[] free)
+        {
+            var set = AssetDatabase.LoadAssetAtPath<LevelObjectiveSet>("Assets/BreakoutIsle/Data/" + asset + ".asset");
+            Assert.That(set, Is.Not.Null, asset);
+            Assert.DoesNotThrow(() => new ObjectiveProgress(set, new QuestInventory()), "requirements validate");
+            Assert.That(set.steps.Where(ObjectiveProgress.IsFree).Select(step => step.id), Is.EquivalentTo(free));
         }
 
         private ObjectiveProgress Progress(out QuestInventory inventory, params ObjectiveStepDefinition[] steps)
