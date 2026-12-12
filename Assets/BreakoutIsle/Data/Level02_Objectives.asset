@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: power_cut
     description: "T\u1EAFt \u0111i\u1EC7n \u1EDF ph\xF2ng k\u1EF9 thu\u1EADt"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -32,9 +29,6 @@ MonoBehaviour:
     description: "T\xECm ch\xECa kh\xF3a h\xF2m trong ph\xF2ng gi\u1EB7t"
     requires:
     - power_cut
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -47,9 +41,6 @@ MonoBehaviour:
     description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa kh\xF3a c\u1ED5ng s\xE2n"
     requires:
     - laundry_chest_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -62,9 +53,6 @@ MonoBehaviour:
     description: "Qua ph\xF2ng gi\u1EB7t, m\u1EDF c\u1ED5ng s\xE2n"
     requires:
     - yard_gate_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

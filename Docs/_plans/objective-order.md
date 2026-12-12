@@ -84,7 +84,7 @@ Các quyết định bạn đã chọn:
 - [ ] Phase 2: Dữ liệu
   - [x] Task 2.1: Dời 11 asset và builder Màn 1 sang `requires` (`requires = prerequisiteId ∪
     requiredCompletedObjectiveIds`). Sửa fixture trong `Tests/EditMode/QuestSaveProgressTests.cs`. Hành vi chưa đổi.
-  - [ ] Task 2.2: Xoá `prerequisiteId`, `requiredCompletedObjectiveIds`, `canCompleteOutOfOrder` cùng code tương thích.
+  - [x] Task 2.2: Xoá `prerequisiteId`, `requiredCompletedObjectiveIds`, `canCompleteOutOfOrder` cùng code tương thích.
     Sau bước này grep trong `Runtime/`, `Editor/`, `Tests/`, `Data/` phải không còn kết quả nào.
   - [ ] Task 2.3: Test cho cả 11 asset: load được, qua validate, và tập nhiệm vụ Tự do của từng màn khớp bảng trong spec
     (chưa tính các dòng ⚠).

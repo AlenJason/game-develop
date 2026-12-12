@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: find-spoon
     description: Find the hidden spoon
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -32,9 +29,6 @@ MonoBehaviour:
     description: Pry open the vent
     requires:
     - find-spoon
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -47,9 +41,6 @@ MonoBehaviour:
     description: Take the guard's keycard
     requires:
     - open-vent
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -62,9 +53,6 @@ MonoBehaviour:
     description: Use the keycard at the exit
     requires:
     - find-keycard
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

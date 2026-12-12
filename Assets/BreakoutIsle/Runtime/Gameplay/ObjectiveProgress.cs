@@ -82,14 +82,10 @@ namespace BreakoutIsle.Gameplay
         public string MissingItem(ObjectiveStepDefinition step) =>
             !string.IsNullOrEmpty(step.requiredQuestItemId) && !_inventory.HasQuestItem(step.requiredQuestItemId) ? step.requiredQuestItemId : null;
 
-        // ponytail: also reads the legacy prerequisite fields until the assets are migrated to `requires`.
         private static IEnumerable<string> Requires(ObjectiveStepDefinition step)
         {
-            if (step.requires != null)
-                foreach (var id in step.requires) if (!string.IsNullOrEmpty(id)) yield return id;
-            if (!string.IsNullOrEmpty(step.prerequisiteId)) yield return step.prerequisiteId;
-            if (step.requiredCompletedObjectiveIds != null)
-                foreach (var id in step.requiredCompletedObjectiveIds) if (!string.IsNullOrEmpty(id)) yield return id;
+            if (step.requires == null) yield break;
+            foreach (var id in step.requires) if (!string.IsNullOrEmpty(id)) yield return id;
         }
 
         public bool TryComplete(string objectiveId)
@@ -235,8 +231,6 @@ namespace BreakoutIsle.Gameplay
             }
             foreach (var step in _definition.steps)
             {
-                if (!string.IsNullOrEmpty(step.prerequisiteId) && (string.IsNullOrWhiteSpace(step.prerequisiteId) || !ids.Contains(step.prerequisiteId)))
-                    throw new ArgumentException("Objective prerequisite references an unknown objective.", nameof(_definition));
                 foreach (var requiredId in Requires(step))
                 {
                     if (!ids.Contains(requiredId)) throw new ArgumentException("Objective requirement references an unknown objective.", nameof(_definition));

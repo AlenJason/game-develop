@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: harbor_access_opened
     description: "Qu\u1EB9t th\u1EBB m\u1EDF c\u1ED5ng c\u1EA3ng"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -32,9 +29,6 @@ MonoBehaviour:
     description: "L\u1EA5y cu\u1ED1c chim \u1EDF v\u0103n ph\xF2ng k\xFD g\u1EEDi"
     requires:
     - harbor_access_opened
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -47,9 +41,6 @@ MonoBehaviour:
     description: "\u0110i\u1EC1u khi\u1EC3n c\u1EA7n c\u1EA9u nh\u1EA5c container ch\u1EB7n l\u1ED1i b\xE3i B"
     requires:
     - harbor_access_opened
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -62,9 +53,6 @@ MonoBehaviour:
     description: "D\xF9ng cu\u1ED1c chim cu\u1ED1c \u0111\u1EA5t \u1EDF b\xE3i B l\u1EA5y g\xF3i h\xE0ng \u2013 ch\xECa ca n\xF4"
     requires:
     - container_route_opened
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -77,9 +65,6 @@ MonoBehaviour:
     description: "L\u1EBBn v\xE0o \u0111\u1ED3n c\u1EA3nh s\xE1t l\u1EA5y ch\xECa kho\xE1 c\u1ED5ng c\u1EA7u t\xE0u"
     requires:
     - harbor_access_opened
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -93,9 +78,6 @@ MonoBehaviour:
     requires:
     - pier_gate_key_found
     - boat_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -108,9 +90,6 @@ MonoBehaviour:
     description: "Ch\u1EA1y t\u1EDBi ca n\xF4, m\u1EDF kho\xE1 tr\u01B0\u1EDBc khi h\u1EBFt gi\u1EDD"
     requires:
     - pier_gate_opened
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

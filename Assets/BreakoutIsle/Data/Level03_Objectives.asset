@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: wirecutters_found
     description: "L\u1EA5y k\xECm c\u1EAFt \u1EDF x\u01B0\u1EDFng m\u1ED9c"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -31,9 +28,6 @@ MonoBehaviour:
   - id: tower_power_a_off
     description: "T\u1EAFt \u0111\xE8n pha A \u1EDF nh\xE0 m\xE1y \u0111i\u1EC7n (t\xF9y ch\u1ECDn)"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 1
     sequenceGroupId: 
     sequenceIndex: 0
@@ -45,9 +39,6 @@ MonoBehaviour:
   - id: tower_power_b_off
     description: "T\u1EAFt \u0111\xE8n pha B \u1EDF x\u01B0\u1EDFng m\u1ED9c (t\xF9y ch\u1ECDn)"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 1
     sequenceGroupId: 
     sequenceIndex: 0
@@ -59,9 +50,6 @@ MonoBehaviour:
   - id: fence_cut
     description: "C\u1EAFt h\xE0ng r\xE0o l\u01B0\u1EDBi"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -74,9 +62,6 @@ MonoBehaviour:
     description: "Tr\xE8o t\u01B0\u1EDDng ra b\xECa r\u1EEBng"
     requires:
     - fence_cut
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

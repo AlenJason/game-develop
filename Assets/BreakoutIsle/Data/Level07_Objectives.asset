@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: civilian_clothes_found
     description: "L\u1EA5y b\u1ED9 qu\u1EA7n \xE1o th\u01B0\u1EDDng tr\xEAn d\xE2y ph\u01A1i"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -32,9 +29,6 @@ MonoBehaviour:
     description: "\u0110\xE1nh l\u1EA1c h\u01B0\u1EDBng ch\u1EE7 ti\u1EC7m c\u1EA7m \u0111\u1ED3"
     requires:
     - civilian_clothes_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -47,9 +41,6 @@ MonoBehaviour:
     description: "L\u1EA5y ch\xECa kh\xF3a k\xE9t sau qu\u1EA7y"
     requires:
     - pawnshop_owner_distracted
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -62,9 +53,6 @@ MonoBehaviour:
     description: "M\u1EDF k\xE9t l\u1EA5y t\u1EDD ghi ch\xFA m\u1EADt m\xE3"
     requires:
     - pawnshop_safe_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -77,9 +65,6 @@ MonoBehaviour:
     description: "Mang t\u1EDD m\u1EADt m\xE3 xu\u1ED1ng n\u1EAFp c\u1ED1ng"
     requires:
     - cipher_note_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

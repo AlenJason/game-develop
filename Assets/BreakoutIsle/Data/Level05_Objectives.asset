@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: dam_gate_lowered
     description: "G\u1EA1t c\u1EA7n c\u1EEDa \u0111\u1EADp \u0111\u1EC3 h\u1EA1 m\u1EF1c n\u01B0\u1EDBc"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -32,9 +29,6 @@ MonoBehaviour:
     description: "L\xEAn ch\xF2i canh t\xECm ch\xECa kh\xF3a h\xF2m"
     requires:
     - dam_gate_lowered
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -47,9 +41,6 @@ MonoBehaviour:
     description: "M\u1EDF h\xF2m d\u01B0\u1EDBi l\xF2ng \u0111\u1EA7m l\u1EA5y ch\xECa kh\xF3a xu\u1ED3ng"
     requires:
     - watchtower_chest_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -62,9 +53,6 @@ MonoBehaviour:
     description: "L\xEAn xu\u1ED3ng tho\xE1t kh\u1ECFi \u0111\u1EA7m l\u1EA7y"
     requires:
     - skiff_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

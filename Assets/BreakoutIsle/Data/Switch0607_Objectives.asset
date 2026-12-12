@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: city_edge_reached
     description: "\u0110i theo con \u0111\u01B0\u1EDDng \u0111\xE1 t\u1EDBi r\xECa th\xE0nh ph\u1ED1"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 

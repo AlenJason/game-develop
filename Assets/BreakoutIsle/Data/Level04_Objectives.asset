@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: map_piece_a_found
     description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 A"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -31,9 +28,6 @@ MonoBehaviour:
   - id: map_piece_b_found
     description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 B"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -45,9 +39,6 @@ MonoBehaviour:
   - id: map_piece_c_found
     description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 C"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -62,9 +53,6 @@ MonoBehaviour:
     - map_piece_a_found
     - map_piece_b_found
     - map_piece_c_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -77,9 +65,6 @@ MonoBehaviour:
     description: "L\u1EA5y x\u1EBBng trong l\u1EC1u ch\u1EC9 huy"
     requires:
     - burial_site_revealed
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -92,9 +77,6 @@ MonoBehaviour:
     description: "\u0110\xE0o h\xF2m b\u1ECB ch\xF4n"
     requires:
     - shovel_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -107,9 +89,6 @@ MonoBehaviour:
     description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa kh\xF3a c\u1EA7u treo"
     requires:
     - buried_chest_dug
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -122,9 +101,6 @@ MonoBehaviour:
     description: "M\u1EDF c\u1ED5ng c\u1EA7u treo"
     requires:
     - bridge_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

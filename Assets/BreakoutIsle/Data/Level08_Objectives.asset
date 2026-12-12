@@ -17,9 +17,6 @@ MonoBehaviour:
   - id: valve_a_opened
     description: "G\u1EA1t van \u25CF (th\u1EE9 nh\u1EA5t) \u1EDF k\xEAnh \u0111\xF4ng"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: sewer-valves
     sequenceIndex: 0
@@ -31,9 +28,6 @@ MonoBehaviour:
   - id: valve_b_opened
     description: "G\u1EA1t van \u25B2 (th\u1EE9 hai) \u1EDF k\xEAnh t\xE2y"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: sewer-valves
     sequenceIndex: 1
@@ -45,9 +39,6 @@ MonoBehaviour:
   - id: valve_c_opened
     description: "G\u1EA1t van \u25A0 (th\u1EE9 ba) \u1EDF ph\xF2ng b\u01A1m"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: sewer-valves
     sequenceIndex: 2
@@ -59,9 +50,6 @@ MonoBehaviour:
   - id: pickaxe_found
     description: "L\u1EA5y cu\u1ED1c chim \u1EDF ph\xF2ng b\u1EA3o tr\xEC"
     requires: []
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -74,9 +62,6 @@ MonoBehaviour:
     description: "M\u1EDF c\u1EEDa \u1ED1ng c\u1ED1ng khi n\u01B0\u1EDBc \u0111\xE3 ng\u1EEBng"
     requires:
     - valve_c_opened
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -90,9 +75,6 @@ MonoBehaviour:
     requires:
     - pickaxe_found
     - pipe_door_opened
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -105,9 +87,6 @@ MonoBehaviour:
     description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa \u1ED1ng x\u1EA3"
     requires:
     - buried_chest_dug
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -120,9 +99,6 @@ MonoBehaviour:
     description: "M\u1EDF song s\u1EAFt \u1ED1ng x\u1EA3 l\xEAn ch\u1EE3"
     requires:
     - market_exit_key_found
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
