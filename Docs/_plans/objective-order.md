@@ -98,7 +98,7 @@ Các quyết định bạn đã chọn:
     route nào đổi.
   - [x] Checkpoint 3: EditMode pass. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
 
-- [ ] Phase 4: Giao diện tab nhiệm vụ
+- [x] Phase 4: Giao diện tab nhiệm vụ
   - [x] Task 4.1: `ObjectiveChecklistText.Build`:
     - Phần "LÀM BẤT CỨ LÚC NÀO" bị ẩn khi màn không có nhiệm vụ Tự do.
     - Phần "CHUỖI NHIỆM VỤ" đánh số 1, 2, 3…
@@ -109,7 +109,7 @@ Các quyết định bạn đã chọn:
     File: `Runtime/UI/ObjectiveChecklistText.cs` (mới), `GameHudController.cs`, `ObjectiveOrderTests.cs`.
   - [x] Task 4.2: Kiểm tra tay: chụp tab nhiệm vụ ở Màn 2 và Màn 10, gửi bạn duyệt. Nếu chữ tràn khung thì chỉnh cỡ chữ
     hoặc khung trong `BreakoutUiBuilder.cs` và trong scene.
-  - [ ] Checkpoint 4: toàn bộ EditMode và PlayMode pass (`Level03Patrols` là lỗi có sẵn từ trước, ghi chú riêng). Bạn
+  - [x] Checkpoint 4: toàn bộ EditMode và PlayMode pass (`Level03Patrols` là lỗi có sẵn từ trước, ghi chú riêng). Bạn
     duyệt giao diện.
 
 Mỗi checkbox được tick ngay khi việc đó xong và đã test. Hook `phase-push` chạy test, rồi mình commit và push lên
