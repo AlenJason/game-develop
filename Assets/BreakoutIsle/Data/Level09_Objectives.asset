@@ -27,8 +27,7 @@ MonoBehaviour:
     completedMessage: 
   - id: port_pass_found
     description: "L\u1EA5y th\u1EBB ra v\xE0o b\u1EBFn c\u1EA3ng trong ph\xF2ng h\u1ED3 s\u01A1"
-    requires:
-    - market_cameras_disabled
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -41,6 +40,7 @@ MonoBehaviour:
     description: "D\xF9ng th\u1EBB m\u1EDF c\u1ED5ng ra b\u1EBFn c\u1EA3ng"
     requires:
     - port_pass_found
+    - market_cameras_disabled
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

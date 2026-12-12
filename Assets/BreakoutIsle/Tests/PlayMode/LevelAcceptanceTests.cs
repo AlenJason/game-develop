@@ -238,7 +238,7 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
-        public IEnumerator Level02ExplainsQuestPrerequisitesAndKeepsChestReachable()
+        public IEnumerator Level02LaundryKeyIsFree_AndChestOpensAfterThePowerCut()
         {
             SceneManager.LoadScene("Level02_DiningLaundry");
             yield return null;
@@ -259,9 +259,10 @@ namespace BreakoutIsle.Tests
             foreach (var name in new[] { "Laundry Chest Key", "Cafeteria Stone", "Laundry Tin Can" })
                 Assert.That(GameObject.Find(name).GetComponent<CircleCollider2D>().isTrigger, Is.True, name);
 
+            // The laundry key is a free objective: it can be picked up before the power is cut.
             InteractAt(new Vector2(27f, 4.05f));
-            Assert.That(messages, Does.Contain("Hãy tắt cầu dao chính ở phòng kỹ thuật trước."));
-            Assert.That(session.Inventory.HasQuestItem("laundry_chest_key"), Is.False);
+            Assert.That(session.Inventory.HasQuestItem("laundry_chest_key"), Is.True);
+            Assert.That(session.Progress.IsCompleted("laundry_chest_key_found"), Is.True);
 
             InteractAt(new Vector2(5f, 20.35f));
             Assert.That(session.Progress.IsCompleted("power_cut"), Is.True);
@@ -270,11 +271,6 @@ namespace BreakoutIsle.Tests
             var recess = GameObject.Find("Cafeteria Storage Recess").GetComponent<BoxCollider2D>();
             Assert.That(recess.isTrigger, Is.False);
             Assert.That(recess.OverlapPoint(new Vector2(10.5f, 5.9f)), Is.True);
-            InteractAt(new Vector2(10.5f, 4.55f));
-            Assert.That(messages, Does.Contain("Cần chìa khóa hòm trong phòng giặt."));
-            Assert.That(session.Progress.IsCompleted("yard_gate_key_found"), Is.False);
-
-            InteractAt(new Vector2(27f, 4.05f));
             InteractAt(new Vector2(10.5f, 4.55f));
             Assert.That(session.Inventory.HasQuestItem("yard_gate_key"), Is.True);
             Assert.That(Object.FindAnyObjectByType<AnimatedQuestChest>().IsOpened, Is.True);

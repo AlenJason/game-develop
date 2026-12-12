@@ -122,8 +122,8 @@ Quy ước:
 | 1 | find-keycard | sau open-vent (thẻ nằm sau lỗ thông gió) |
 | 1 | escape | cần vật: thẻ từ |
 | 2 | power_cut | Tự do |
-| 2 | laundry_chest_key_found | ⚠ **Tự do** — đã kiểm: chìa luôn hiện trên sàn phòng giặt, không có cổng hay `Reveal` nào chặn (`Level02SceneBuilder.cs:211`) |
-| 2 | yard_gate_key_found | sau power_cut (cắt điện thì hòm mới hiện ra) + cần vật: chìa khóa hòm |
+| 2 | laundry_chest_key_found | **Tự do** (đã duyệt) — đã kiểm: chìa luôn hiện trên sàn phòng giặt, không có cổng hay `Reveal` nào chặn (`Level02SceneBuilder.cs:211`) |
+| 2 | yard_gate_key_found | sau power_cut (cắt điện thì hòm mới hiện ra) và laundry_chest_key_found + cần vật: chìa khóa hòm |
 | 2 | yard_gate_opened | cần vật: chìa khóa cổng sân |
 | 3 | wirecutters_found | Tự do |
 | 3 | tower_power_a_off, tower_power_b_off | Tự do, tùy chọn |
@@ -155,8 +155,8 @@ Quy ước:
 | 8 | market_exit_key_found | sau buried_chest_dug |
 | 8 | sewer_exit_opened | cần vật: chìa ống xả |
 | 9 | market_cameras_disabled | Tự do |
-| 9 | port_pass_found | ⚠ **Tự do** — đã kiểm: thẻ nằm trên bàn phòng hồ sơ, không có cổng hay `Reveal` (`Level09SceneBuilder.cs:438`); camera chỉ làm việc lẻn vào khó hơn |
-| 9 | harbor_gate_opened | cần vật: thẻ bến cảng |
+| 9 | port_pass_found | **Tự do** (đã duyệt) — đã kiểm: thẻ nằm trên bàn phòng hồ sơ, không có cổng hay `Reveal` (`Level09SceneBuilder.cs:438`); camera chỉ làm việc lẻn vào khó hơn |
+| 9 | harbor_gate_opened | sau port_pass_found và market_cameras_disabled (tắt camera vẫn bắt buộc để xong màn) + cần vật: thẻ bến cảng |
 | 10 | harbor_access_opened | cần vật: thẻ bến cảng |
 | 10 | pickaxe_found, container_route_opened, pier_gate_key_found | sau harbor_access_opened (nằm sau cổng cảng) |
 | 10 | boat_key_found | sau container_route_opened + cần vật: cuốc chim |

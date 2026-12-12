@@ -27,19 +27,19 @@ MonoBehaviour:
     completedMessage: "Kh\xF3a h\xF2m \u1EDF nh\xE0 \u0103n \u0111\xE3 nh\u1EA3. T\xECm ch\xECa h\xF2m trong ph\xF2ng gi\u1EB7t."
   - id: laundry_chest_key_found
     description: "T\xECm ch\xECa kh\xF3a h\xF2m trong ph\xF2ng gi\u1EB7t"
-    requires:
-    - power_cut
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: laundry_chest_key
-    blockedMessage: "H\xE3y t\u1EAFt c\u1EA7u dao ch\xEDnh \u1EDF ph\xF2ng k\u1EF9 thu\u1EADt tr\u01B0\u1EDBc."
+    blockedMessage: 
     completedMessage: 
   - id: yard_gate_key_found
     description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa kh\xF3a c\u1ED5ng s\xE2n"
     requires:
+    - power_cut
     - laundry_chest_key_found
     optional: 0
     sequenceGroupId: 

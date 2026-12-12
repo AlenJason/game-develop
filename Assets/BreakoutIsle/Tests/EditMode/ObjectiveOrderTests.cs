@@ -127,14 +127,14 @@ namespace BreakoutIsle.Tests
 
         // Free (doable any time) objectives per level, as approved in Docs/_specs/objective-order.md.
         [TestCase("Level01_Objectives", "find-spoon")]
-        [TestCase("Level02_Objectives", "power_cut")]
+        [TestCase("Level02_Objectives", "power_cut", "laundry_chest_key_found")]
         [TestCase("Level03_Objectives", "wirecutters_found", "tower_power_a_off", "tower_power_b_off")]
         [TestCase("Level04_Objectives", "map_piece_a_found", "map_piece_b_found", "map_piece_c_found")]
         [TestCase("Level05_Objectives", "dam_gate_lowered")]
         [TestCase("Level06_Objectives", "electric_fence_disabled")]
         [TestCase("Level07_Objectives", "civilian_clothes_found")]
         [TestCase("Level08_Objectives", "pickaxe_found")]
-        [TestCase("Level09_Objectives", "market_cameras_disabled")]
+        [TestCase("Level09_Objectives", "market_cameras_disabled", "port_pass_found")]
         [TestCase("Level10_Objectives")]
         [TestCase("Switch0607_Objectives", "city_edge_reached")]
         public void LevelAsset_IsValid_AndHasTheApprovedFreeObjectives(string asset, params string[] free)
