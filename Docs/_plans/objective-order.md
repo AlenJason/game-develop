@@ -91,7 +91,7 @@ Các quyết định bạn đã chọn:
   - [x] Checkpoint 2: EditMode pass. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
 
 - [ ] Phase 3: Kiểm tra 5 dòng ⚠
-  - [ ] Task 3.1: Xem trong builder hoặc scene, kèm overview, xem cổng nào đang chặn: Màn 2 chìa phòng giặt, Màn 4 xẻng,
+  - [x] Task 3.1: Xem trong builder hoặc scene, kèm overview, xem cổng nào đang chặn: Màn 2 chìa phòng giặt, Màn 4 xẻng,
     Màn 5 chòi canh, Màn 6 văn phòng trạm, Màn 9 phòng hồ sơ. Ghi kết quả vào bảng trong spec, gửi bạn và **chờ bạn
     duyệt**.
   - [ ] Task 3.2: Áp các dòng bạn duyệt thành Tự do: sửa asset, cập nhật test phân loại (2.3), và sửa `QaRoutes.cs` nếu

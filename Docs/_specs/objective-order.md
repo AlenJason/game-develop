@@ -122,7 +122,7 @@ Quy ước:
 | 1 | find-keycard | sau open-vent (thẻ nằm sau lỗ thông gió) |
 | 1 | escape | cần vật: thẻ từ |
 | 2 | power_cut | Tự do |
-| 2 | laundry_chest_key_found | ⚠ **Tự do** (hiện đang phải sau power_cut, nhưng chìa nằm sẵn trên sàn phòng giặt) |
+| 2 | laundry_chest_key_found | ⚠ **Tự do** — đã kiểm: chìa luôn hiện trên sàn phòng giặt, không có cổng hay `Reveal` nào chặn (`Level02SceneBuilder.cs:211`) |
 | 2 | yard_gate_key_found | sau power_cut (cắt điện thì hòm mới hiện ra) + cần vật: chìa khóa hòm |
 | 2 | yard_gate_opened | cần vật: chìa khóa cổng sân |
 | 3 | wirecutters_found | Tự do |
@@ -131,16 +131,16 @@ Quy ước:
 | 3 | wall_climbed | sau fence_cut |
 | 4 | map_piece_a/b/c_found | Tự do (3 nhiệm vụ) |
 | 4 | burial_site_revealed | sau cả 3 mảnh bản đồ |
-| 4 | shovel_found | ⚠ hiện sau burial_site_revealed; giữ nguyên nếu xẻng chỉ hiện ra sau khi ghép bản đồ, ngược lại thì Tự do |
+| 4 | shovel_found | sau burial_site_revealed — đã kiểm: xẻng chỉ hiện sau khi ghép bản đồ (`kit.Reveal`, `Level04SceneBuilder.cs:169`), giữ nguyên |
 | 4 | buried_chest_dug | sau burial_site_revealed + cần vật: xẻng |
 | 4 | bridge_key_found | sau buried_chest_dug |
 | 4 | bridge_exit_opened | cần vật: chìa khóa cầu treo |
 | 5 | dam_gate_lowered | Tự do |
-| 5 | watchtower_chest_key_found | ⚠ hiện sau dam_gate_lowered; Tự do nếu chòi canh lên được khi nước chưa hạ |
+| 5 | watchtower_chest_key_found | sau dam_gate_lowered — đã kiểm: chìa chỉ hiện sau khi hạ cửa đập (`kit.Reveal`, `Level05SceneBuilder.cs:145`), giữ nguyên |
 | 5 | skiff_key_found | sau dam_gate_lowered (hòm nằm dưới nước) + cần vật: chìa khóa hòm |
 | 5 | skiff_exit_opened | cần vật: chìa khóa xuồng |
 | 6 | electric_fence_disabled | Tự do |
-| 6 | station_gate_key_found | ⚠ hiện sau electric_fence_disabled; Tự do nếu văn phòng trạm không nằm sau hàng rào điện |
+| 6 | station_gate_key_found | sau electric_fence_disabled — đã kiểm: văn phòng nằm trong khu trạm, chỉ vào được qua khe hàng rào điện đã ngắt, giữ nguyên |
 | 6 | station_gate_opened | cần vật: chìa khóa cổng trạm |
 | 6 | truck_escape_started | sau station_gate_opened |
 | 7 | civilian_clothes_found | Tự do |
@@ -155,7 +155,7 @@ Quy ước:
 | 8 | market_exit_key_found | sau buried_chest_dug |
 | 8 | sewer_exit_opened | cần vật: chìa ống xả |
 | 9 | market_cameras_disabled | Tự do |
-| 9 | port_pass_found | ⚠ hiện sau market_cameras_disabled; Tự do nếu phòng hồ sơ vào được khi camera còn bật |
+| 9 | port_pass_found | ⚠ **Tự do** — đã kiểm: thẻ nằm trên bàn phòng hồ sơ, không có cổng hay `Reveal` (`Level09SceneBuilder.cs:438`); camera chỉ làm việc lẻn vào khó hơn |
 | 9 | harbor_gate_opened | cần vật: thẻ bến cảng |
 | 10 | harbor_access_opened | cần vật: thẻ bến cảng |
 | 10 | pickaxe_found, container_route_opened, pier_gate_key_found | sau harbor_access_opened (nằm sau cổng cảng) |
