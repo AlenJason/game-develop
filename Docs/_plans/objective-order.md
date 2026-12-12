@@ -66,7 +66,7 @@ Các quyết định bạn đã chọn:
     - `IsLevelComplete` bỏ qua nhiệm vụ tuỳ chọn.
 
     File: `ObjectiveStepDefinition.cs`, `ObjectiveProgress.cs`, `ObjectiveOrderTests.cs`.
-  - [ ] Task 1.2: Luật hoàn thành mới cho `TryComplete`, luật restore mới cho `CanRestoreCompleted`, và các kiểm tra mới
+  - [x] Task 1.2: Luật hoàn thành mới cho `TryComplete`, luật restore mới cho `CanRestoreCompleted`, và các kiểm tra mới
     trong `ValidateDefinition`. Test:
     - nhiệm vụ Tự do làm lệch thứ tự được,
     - restore chấp nhận save lệch thứ tự hợp lệ và từ chối save thiếu `requires`,

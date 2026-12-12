@@ -69,6 +69,44 @@ namespace BreakoutIsle.Tests
             Assert.That(progress.IsLevelComplete, Is.True);
         }
 
+        [Test]
+        public void FreeObjectives_CompleteInAnyOrder_RegardlessOfListPosition()
+        {
+            var progress = Progress(out _,
+                new ObjectiveStepDefinition { id = "first" },
+                new ObjectiveStepDefinition { id = "second" },
+                new ObjectiveStepDefinition { id = "last", requires = new[] { "first", "second" } });
+            Assert.That(progress.TryComplete("last"), Is.False, "chained step waits for its requirements");
+            Assert.That(progress.TryComplete("second"), Is.True, "a free step later in the list is doable first");
+            Assert.That(progress.TryComplete("first"), Is.True);
+            Assert.That(progress.TryComplete("last"), Is.True);
+        }
+
+        [Test]
+        public void Restore_AcceptsFreeStepsDoneOutOfListOrder_RejectsMissingRequirements()
+        {
+            var progress = Progress(out _,
+                new ObjectiveStepDefinition { id = "a" },
+                new ObjectiveStepDefinition { id = "b" },
+                new ObjectiveStepDefinition { id = "c", requires = new[] { "a" } });
+            Assert.That(progress.CanRestoreCompleted(new[] { "b" }), Is.True);
+            Assert.That(progress.CanRestoreCompleted(new[] { "b", "c" }), Is.False, "c without a");
+            Assert.That(progress.CanRestoreCompleted(new[] { "a", "c" }), Is.True);
+        }
+
+        [Test]
+        public void Validate_RejectsUnknownSelfAndCyclicRequirements_AndRequirementsOnPuzzleSteps()
+        {
+            Assert.Throws<System.ArgumentException>(() => Progress(out _, new ObjectiveStepDefinition { id = "a", requires = new[] { "ghost" } }));
+            Assert.Throws<System.ArgumentException>(() => Progress(out _, new ObjectiveStepDefinition { id = "a", requires = new[] { "a" } }));
+            Assert.Throws<System.ArgumentException>(() => Progress(out _,
+                new ObjectiveStepDefinition { id = "a", requires = new[] { "b" } },
+                new ObjectiveStepDefinition { id = "b", requires = new[] { "a" } }));
+            Assert.Throws<System.ArgumentException>(() => Progress(out _,
+                new ObjectiveStepDefinition { id = "a" },
+                new ObjectiveStepDefinition { id = "v", sequenceGroupId = "valves", requires = new[] { "a" } }));
+        }
+
         private ObjectiveProgress Progress(out QuestInventory inventory, params ObjectiveStepDefinition[] steps)
         {
             var set = ScriptableObject.CreateInstance<LevelObjectiveSet>();

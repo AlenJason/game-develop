@@ -97,8 +97,6 @@ namespace BreakoutIsle.Gameplay
             var step = Find(objectiveId);
             if (step == null || _completed.Contains(step.id))
                 return false;
-            if (string.IsNullOrEmpty(step.sequenceGroupId) && !step.optional && !step.canCompleteOutOfOrder && Current != step)
-                return false;
             if (!string.IsNullOrEmpty(step.sequenceGroupId) && !ReferenceEquals(step, NextSequenceStep(step.sequenceGroupId)))
             {
                 ResetSequence(step.sequenceGroupId);
@@ -144,20 +142,17 @@ namespace BreakoutIsle.Gameplay
                     else if (missingSeen) return false;
                 }
             }
-            if (objectiveIds.Count > 0 && !AllPriorOrderedStepsComplete(candidate)) return false;
             return true;
         }
 
-        private bool AllPriorOrderedStepsComplete(HashSet<string> candidate)
+        private void VisitForCycle(ObjectiveStepDefinition step, Dictionary<string, int> state)
         {
-            var foundIncomplete = false;
-            foreach (var step in _definition.steps)
-            {
-                if (step.optional || step.canCompleteOutOfOrder || !string.IsNullOrEmpty(step.sequenceGroupId)) continue;
-                if (!candidate.Contains(step.id)) foundIncomplete = true;
-                else if (foundIncomplete) return false;
-            }
-            return true;
+            state.TryGetValue(step.id, out var mark);
+            if (mark == 2) return;
+            if (mark == 1) throw new ArgumentException("Objective requirements form a cycle through " + step.id + ".", nameof(_definition));
+            state[step.id] = 1;
+            foreach (var id in Requires(step)) VisitForCycle(Find(id), state);
+            state[step.id] = 2;
         }
 
         private bool HasPrerequisites(ObjectiveStepDefinition step, HashSet<string> completed = null)
@@ -243,8 +238,15 @@ namespace BreakoutIsle.Gameplay
                 if (!string.IsNullOrEmpty(step.prerequisiteId) && (string.IsNullOrWhiteSpace(step.prerequisiteId) || !ids.Contains(step.prerequisiteId)))
                     throw new ArgumentException("Objective prerequisite references an unknown objective.", nameof(_definition));
                 foreach (var requiredId in Requires(step))
+                {
                     if (!ids.Contains(requiredId)) throw new ArgumentException("Objective requirement references an unknown objective.", nameof(_definition));
+                    if (requiredId == step.id) throw new ArgumentException("Objective " + step.id + " requires itself.", nameof(_definition));
+                }
+                if (!string.IsNullOrEmpty(step.sequenceGroupId) && Requires(step).GetEnumerator().MoveNext())
+                    throw new ArgumentException("Order-puzzle objective " + step.id + " cannot also have requirements.", nameof(_definition));
             }
+            var state = new Dictionary<string, int>(StringComparer.Ordinal);   // 1 = visiting, 2 = done
+            foreach (var step in _definition.steps) VisitForCycle(step, state);
         }
     }
 }
