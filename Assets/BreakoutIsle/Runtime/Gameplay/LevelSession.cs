@@ -43,7 +43,7 @@ namespace BreakoutIsle.Gameplay
                 InventoryChanged?.Invoke();
                 ObjectiveCompleted?.Invoke(step.id);
                 if (!string.IsNullOrWhiteSpace(step.completedMessage)) ShowMessage(step.completedMessage);
-                if (!step.optional && Progress.Current == null) QuestCompleted?.Invoke();
+                if (!step.optional && Progress.IsLevelComplete) QuestCompleted?.Invoke();
             };
             Progress.ObjectiveReset += id => ObjectiveReset?.Invoke(id);
             Progress.SequenceReset += (group, id) =>
@@ -72,7 +72,7 @@ namespace BreakoutIsle.Gameplay
             // A broken sequence has its own feedback (SequenceResetFeedback); do not overwrite it.
             if (!_sequenceJustReset)
             {
-                var message = Progress?.Find(objectiveId)?.blockedMessage;
+                var message = QuestText.BlockedReason(Progress, Progress?.Find(objectiveId));
                 ShowMessage(string.IsNullOrWhiteSpace(message) ? "Requirements are not met." : message);
             }
             return false;

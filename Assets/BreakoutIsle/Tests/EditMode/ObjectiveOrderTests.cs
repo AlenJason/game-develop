@@ -107,6 +107,22 @@ namespace BreakoutIsle.Tests
                 new ObjectiveStepDefinition { id = "v", sequenceGroupId = "valves", requires = new[] { "a" } }));
         }
 
+        [Test]
+        public void BlockedReason_NamesTheMissingItemOrTheObjectiveToDoFirst()
+        {
+            var progress = Progress(out var inventory,
+                new ObjectiveStepDefinition { id = "power", description = "Tắt điện" },
+                new ObjectiveStepDefinition { id = "chest", requires = new[] { "power" }, requiredQuestItemId = "laundry_chest_key" },
+                new ObjectiveStepDefinition { id = "door", requires = new[] { "power" }, blockedMessage = "Cửa kẹt." });
+            var chest = progress.Find("chest");
+            Assert.That(QuestText.BlockedReason(progress, chest), Is.EqualTo("Cần: Chìa khóa hòm giặt"));
+            inventory.AddQuestItem("laundry_chest_key");
+            Assert.That(QuestText.BlockedReason(progress, chest), Is.EqualTo("Cần làm trước: Tắt điện"));
+            Assert.That(QuestText.BlockedReason(progress, progress.Find("door")), Is.EqualTo("Cửa kẹt."), "own message wins");
+            progress.TryComplete("power");
+            Assert.That(QuestText.BlockedReason(progress, chest), Is.Null);
+        }
+
         private ObjectiveProgress Progress(out QuestInventory inventory, params ObjectiveStepDefinition[] steps)
         {
             var set = ScriptableObject.CreateInstance<LevelObjectiveSet>();

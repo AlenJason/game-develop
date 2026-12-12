@@ -74,7 +74,7 @@ Các quyết định bạn đã chọn:
     - test van Màn 8 cũ vẫn pass.
 
     File: `ObjectiveProgress.cs`, `ObjectiveOrderTests.cs`.
-  - [ ] Task 1.3: `LevelSession` và `CampaignTransitionService` dùng `IsLevelComplete`. Câu báo khoá có lý do. Tách
+  - [x] Task 1.3: `LevelSession` và `CampaignTransitionService` dùng `IsLevelComplete`. Câu báo khoá có lý do. Tách
     `QuestItemNames`. Test câu báo khoá.
 
     File: `LevelSession.cs`, `CampaignTransitionService.cs`, `QuestItemNames.cs` (mới), `GameHudController.cs`,
