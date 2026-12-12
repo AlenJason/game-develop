@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level10_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: city-10
+  mainQuestTitle: "Tr\u1ed1n tho\u00e1t b\u1eb1ng ca n\u00f4"
   steps:
   - id: harbor_access_opened
     description: "Qu\u1EB9t th\u1EBB m\u1EDF c\u1ED5ng c\u1EA3ng"

@@ -4,50 +4,39 @@ using BreakoutIsle.Gameplay;
 
 namespace BreakoutIsle.UI
 {
-    /// <summary>Text of the objectives tab: free objectives first (any order), then the numbered chain, each marked
-    /// ✓ done, □ doable now or ✕ locked with what is still missing.</summary>
+    /// <summary>Text of the objectives tab: free objectives as check boxes (□ / ✓), then the level's main quest by name
+    /// with its chained objectives as numbered steps; finished steps are greyed and ticked.</summary>
     public static class ObjectiveChecklistText
     {
-        public static string Build(ObjectiveProgress progress, IReadOnlyList<ObjectiveStepDefinition> steps)
+        private const string DoneColor = "#8C8C8C";
+
+        public static string Build(ObjectiveProgress progress, LevelObjectiveSet set)
         {
-            if (progress == null || steps == null) return string.Empty;
-            var free = new StringBuilder();
-            var chain = new StringBuilder();
-            var number = 0;
-            foreach (var step in steps)
+            if (progress == null || set == null || set.steps == null) return string.Empty;
+            var text = new StringBuilder("NHIỆM VỤ\n");
+            var chain = new List<ObjectiveStepDefinition>();
+            foreach (var step in set.steps)
             {
-                if (ObjectiveProgress.IsFree(step))
-                    free.Append("  ").Append(Line(progress, step, null));
-                else
-                    chain.Append("  ").Append(Line(progress, step, ++number));
+                if (!ObjectiveProgress.IsFree(step)) { chain.Add(step); continue; }
+                text.Append(progress.IsCompleted(step.id) ? "✓  " : "□  ").Append(Name(step)).Append('\n');
             }
-            var text = new StringBuilder();
-            if (free.Length > 0) text.Append("LÀM BẤT CỨ LÚC NÀO\n").Append(free);
-            if (chain.Length > 0) text.Append("CHUỖI NHIỆM VỤ\n").Append(chain);
+            if (chain.Count > 0)
+            {
+                var title = string.IsNullOrWhiteSpace(set.mainQuestTitle) ? "Nhiệm vụ chính" : set.mainQuestTitle;
+                text.Append(title).Append(":\n");
+                for (var i = 0; i < chain.Count; i++)
+                {
+                    var line = "    " + (i + 1) + ". " + Name(chain[i]);
+                    text.Append(progress.IsCompleted(chain[i].id) ? "<color=" + DoneColor + ">" + line + "  ✓</color>" : line).Append('\n');
+                }
+            }
             return text.ToString().TrimEnd();
         }
 
-        private static string Line(ObjectiveProgress progress, ObjectiveStepDefinition step, int? number)
+        private static string Name(ObjectiveStepDefinition step)
         {
-            var status = progress.Status(step.id);
-            var line = new StringBuilder(status == ObjectiveStatus.Completed ? "✓ " : status == ObjectiveStatus.Available ? "□ " : "✕ ");
-            if (number.HasValue) line.Append(number.Value).Append(". ");
             var name = QuestText.Objective(step);
-            line.Append(name);
-            if (step.optional && !name.Contains("tùy chọn")) line.Append(" (tùy chọn)");
-            if (status == ObjectiveStatus.Locked)
-            {
-                var needs = new List<string>();
-                var item = progress.MissingItem(step);
-                foreach (var id in progress.MissingObjectives(step))
-                {
-                    var missing = progress.Find(id);
-                    if (item == null || missing.rewardQuestItemId != item) needs.Add(QuestText.Objective(missing));   // the item says it
-                }
-                if (item != null) needs.Add(QuestText.Item(item));
-                line.Append(" — cần: ").Append(string.Join(", ", needs));
-            }
-            return line.Append('\n').ToString();
+            return step.optional && !name.Contains("tùy chọn") ? name + " (tùy chọn)" : name;
         }
     }
 }

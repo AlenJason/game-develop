@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level05_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: forest-05
+  mainQuestTitle: "Tho\u00e1t kh\u1ecfi \u0111\u1ea7m l\u1ea7y b\u1eb1ng xu\u1ed3ng"
   steps:
   - id: dam_gate_lowered
     description: "G\u1EA1t c\u1EA7n c\u1EEDa \u0111\u1EADp \u0111\u1EC3 h\u1EA1 m\u1EF1c n\u01B0\u1EDBc"

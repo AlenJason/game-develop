@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level01_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: prison-01
+  mainQuestTitle: "Tho\u00e1t kh\u1ecfi khu giam qua l\u1ed7 th\u00f4ng gi\u00f3"
   steps:
   - id: find-spoon
     description: Find the hidden spoon

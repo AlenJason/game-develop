@@ -147,30 +147,33 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void Checklist_ListsFreeObjectivesFirst_ThenTheNumberedChain_WithWhatIsMissing()
+        public void Checklist_TicksFreeObjectives_AndNumbersTheMainQuestSteps()
         {
             var set = AssetDatabase.LoadAssetAtPath<LevelObjectiveSet>("Assets/BreakoutIsle/Data/Level02_Objectives.asset");
             var inventory = new QuestInventory();
             var progress = new ObjectiveProgress(set, inventory);
             Assert.That(progress.TryComplete("power_cut"), Is.True);
+            Assert.That(progress.TryComplete("laundry_chest_key_found"), Is.True);
+            inventory.AddQuestItem("laundry_chest_key");
+            Assert.That(progress.TryComplete("yard_gate_key_found"), Is.True);
 
-            Assert.That(ObjectiveChecklistText.Build(progress, set.steps), Is.EqualTo(
-                "LÀM BẤT CỨ LÚC NÀO\n" +
-                "  ✓ Tắt điện ở phòng kỹ thuật\n" +
-                "  □ Tìm chìa khóa hòm trong phòng giặt\n" +
-                "CHUỖI NHIỆM VỤ\n" +
-                "  ✕ 1. Mở hòm lấy chìa khóa cổng sân — cần: Chìa khóa hòm giặt\n" +
-                "  ✕ 2. Qua phòng giặt, mở cổng sân — cần: Chìa khóa cổng sân tù"));
+            Assert.That(ObjectiveChecklistText.Build(progress, set), Is.EqualTo(
+                "NHIỆM VỤ\n" +
+                "✓  Tắt điện ở phòng kỹ thuật\n" +
+                "✓  Tìm chìa khóa hòm trong phòng giặt\n" +
+                "Mở cổng ra sân tù bằng chìa trong hòm:\n" +
+                "<color=#8C8C8C>    1. Mở hòm lấy chìa khóa cổng sân  ✓</color>\n" +
+                "    2. Qua phòng giặt, mở cổng sân"));
         }
 
         [Test]
-        public void Checklist_HidesTheFreeSection_WhenALevelHasNoFreeObjective()
+        public void Checklist_WithoutFreeObjectives_ShowsOnlyTheMainQuest()
         {
             var set = AssetDatabase.LoadAssetAtPath<LevelObjectiveSet>("Assets/BreakoutIsle/Data/Level10_Objectives.asset");
-            var text = ObjectiveChecklistText.Build(new ObjectiveProgress(set, new QuestInventory()), set.steps);
-            Assert.That(text, Does.Not.Contain("LÀM BẤT CỨ LÚC NÀO"));
-            Assert.That(text, Does.StartWith("CHUỖI NHIỆM VỤ\n  ✕ 1. Quẹt thẻ mở cổng cảng — cần: Thẻ cảng"));
-            Assert.That(text, Does.Contain("  ✕ 7. "));
+            var text = ObjectiveChecklistText.Build(new ObjectiveProgress(set, new QuestInventory()), set);
+            Assert.That(text, Does.StartWith("NHIỆM VỤ\nTrốn thoát bằng ca nô:\n    1. Quẹt thẻ mở cổng cảng\n"));
+            Assert.That(text, Does.Contain("    7. "));
+            Assert.That(text, Does.Not.Contain("□"));
         }
 
         private ObjectiveProgress Progress(out QuestInventory inventory, params ObjectiveStepDefinition[] steps)

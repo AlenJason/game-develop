@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level06_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: forest-06
+  mainQuestTitle: "Tr\u1ed1n l\u00ean xe t\u1ea3i ch\u1edf h\u00e0ng"
   steps:
   - id: electric_fence_disabled
     description: "Ng\u1EAFt c\u1EA7u dao h\xE0ng r\xE0o \u0111i\u1EC7n trong nh\xE0 m\xE1y"

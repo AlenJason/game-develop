@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level08_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: city-08
+  mainQuestTitle: "Tho\u00e1t l\u00ean ch\u1ee3 qua \u1ed1ng x\u1ea3"
   steps:
   - id: valve_a_opened
     description: "G\u1EA1t van \u25CF (th\u1EE9 nh\u1EA5t) \u1EDF k\xEAnh \u0111\xF4ng"

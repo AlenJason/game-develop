@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level04_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: forest-04
+  mainQuestTitle: "Qua c\u1ea7u treo b\u1eb1ng ch\u00eca trong h\u00f2m ch\u00f4n"
   steps:
   - id: map_piece_a_found
     description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 A"

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level03_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: prison-03
+  mainQuestTitle: "V\u01b0\u1ee3t r\u00e0o l\u01b0\u1edbi ra b\u00eca r\u1eebng"
   steps:
   - id: wirecutters_found
     description: "L\u1EA5y k\xECm c\u1EAFt \u1EDF x\u01B0\u1EDFng m\u1ED9c"

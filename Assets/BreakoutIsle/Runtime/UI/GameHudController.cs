@@ -446,7 +446,7 @@ namespace BreakoutIsle.UI
         private void RefreshObjectives()
         {
             if (session == null || session.Objectives == null || objectivesText == null) return;
-            objectivesText.text = ObjectiveChecklistText.Build(session.Progress, session.Objectives.steps);
+            objectivesText.text = ObjectiveChecklistText.Build(session.Progress, session.Objectives);
         }
 
         private void RefreshInventory()

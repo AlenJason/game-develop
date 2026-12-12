@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: Level07_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: city-07
+  mainQuestTitle: "Xu\u1ed1ng c\u1ed1ng b\u1eb1ng t\u1edd m\u1eadt m\u00e3"
   steps:
   - id: civilian_clothes_found
     description: "L\u1EA5y b\u1ED9 qu\u1EA7n \xE1o th\u01B0\u1EDDng tr\xEAn d\xE2y ph\u01A1i"
