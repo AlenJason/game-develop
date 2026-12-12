@@ -81,14 +81,14 @@ Các quyết định bạn đã chọn:
     `ObjectiveOrderTests.cs`.
   - [x] Checkpoint 1: EditMode pass hết. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
 
-- [ ] Phase 2: Dữ liệu
+- [x] Phase 2: Dữ liệu
   - [x] Task 2.1: Dời 11 asset và builder Màn 1 sang `requires` (`requires = prerequisiteId ∪
     requiredCompletedObjectiveIds`). Sửa fixture trong `Tests/EditMode/QuestSaveProgressTests.cs`. Hành vi chưa đổi.
   - [x] Task 2.2: Xoá `prerequisiteId`, `requiredCompletedObjectiveIds`, `canCompleteOutOfOrder` cùng code tương thích.
     Sau bước này grep trong `Runtime/`, `Editor/`, `Tests/`, `Data/` phải không còn kết quả nào.
   - [x] Task 2.3: Test cho cả 11 asset: load được, qua validate, và tập nhiệm vụ Tự do của từng màn khớp bảng trong spec
     (chưa tính các dòng ⚠).
-  - [ ] Checkpoint 2: EditMode pass. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
+  - [x] Checkpoint 2: EditMode pass. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
 
 - [ ] Phase 3: Kiểm tra 5 dòng ⚠
   - [ ] Task 3.1: Xem trong builder hoặc scene, kèm overview, xem cổng nào đang chặn: Màn 2 chìa phòng giặt, Màn 4 xẻng,
