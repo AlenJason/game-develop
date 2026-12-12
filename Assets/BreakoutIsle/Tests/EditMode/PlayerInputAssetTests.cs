@@ -18,7 +18,7 @@ namespace BreakoutIsle.Tests
             var asset = AssetDatabase.LoadAssetAtPath<InputActionAsset>(AssetPath);
             Assert.That(asset, Is.Not.Null, $"Missing input action asset at {AssetPath}.");
             var player = asset.FindActionMap("Player", throwIfNotFound: true);
-            var expectedActions = new[] { "Move", "Sprint", "Sneak", "Interact", "Throw", "Pause", "Objectives", "SelectSlot1", "SelectSlot2", "SelectSlot3" };
+            var expectedActions = new[] { "Move", "Sprint", "Sneak", "Interact", "Throw", "CancelThrow", "Pause", "Objectives", "SelectSlot1", "SelectSlot2", "SelectSlot3" };
             CollectionAssert.AreEquivalent(expectedActions, player.actions.Select(action => action.name));
 
             AssertBinding(player, "Move", "<Keyboard>/w");
@@ -29,6 +29,8 @@ namespace BreakoutIsle.Tests
             AssertBinding(player, "Sprint", "<Keyboard>/leftShift");
             AssertBinding(player, "Interact", "<Keyboard>/e");
             AssertBinding(player, "Throw", "<Mouse>/leftButton");
+            AssertBinding(player, "CancelThrow", "<Keyboard>/x");
+            AssertBinding(player, "CancelThrow", "<Mouse>/rightButton");
             AssertBinding(player, "Pause", "<Keyboard>/escape");
             AssertBinding(player, "Objectives", "<Keyboard>/tab");
         }

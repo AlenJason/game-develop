@@ -73,6 +73,7 @@ namespace BreakoutIsle.Gameplay
             if (inputReader == null) return;
             inputReader.ThrowPressed += BeginAim;
             inputReader.ThrowReleased += ReleaseAim;
+            inputReader.ThrowCancelPressed += CancelAim;
             inputReader.PausePressed += CancelAim;
             inputReader.ObjectivesPressed += CancelAim;
         }
@@ -83,6 +84,7 @@ namespace BreakoutIsle.Gameplay
             {
                 inputReader.ThrowPressed -= BeginAim;
                 inputReader.ThrowReleased -= ReleaseAim;
+                inputReader.ThrowCancelPressed -= CancelAim;
                 inputReader.PausePressed -= CancelAim;
                 inputReader.ObjectivesPressed -= CancelAim;
             }
