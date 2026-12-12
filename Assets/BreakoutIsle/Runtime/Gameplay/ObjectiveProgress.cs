@@ -3,6 +3,8 @@ using System.Collections.Generic;
 
 namespace BreakoutIsle.Gameplay
 {
+    public enum ObjectiveStatus { Locked, Available, Completed }
+
     public sealed class ObjectiveProgress
     {
         private readonly LevelObjectiveSet _definition;
@@ -37,6 +39,58 @@ namespace BreakoutIsle.Gameplay
         }
 
         public bool IsCompleted(string objectiveId) => _completed.Contains(objectiveId);
+
+        /// <summary>Every non-optional objective is done.</summary>
+        public bool IsLevelComplete
+        {
+            get
+            {
+                if (_definition.steps != null)
+                    foreach (var step in _definition.steps)
+                        if (!step.optional && !_completed.Contains(step.id)) return false;
+                return true;
+            }
+        }
+
+        /// <summary>Needs nothing: no earlier objective, no item and not part of an order puzzle.</summary>
+        public static bool IsFree(ObjectiveStepDefinition step) =>
+            step != null && !Requires(step).GetEnumerator().MoveNext() &&
+            string.IsNullOrEmpty(step.requiredQuestItemId) && string.IsNullOrEmpty(step.sequenceGroupId);
+
+        public ObjectiveStatus Status(string objectiveId)
+        {
+            var step = Find(objectiveId) ?? throw new ArgumentException("Unknown objective " + objectiveId, nameof(objectiveId));
+            if (_completed.Contains(step.id)) return ObjectiveStatus.Completed;
+            return MissingObjectives(step).Count == 0 && MissingItem(step) == null ? ObjectiveStatus.Available : ObjectiveStatus.Locked;
+        }
+
+        /// <summary>Objectives still to do before this one: unmet requirements, or the earlier step of its order puzzle.</summary>
+        public List<string> MissingObjectives(ObjectiveStepDefinition step)
+        {
+            var missing = new List<string>();
+            foreach (var id in Requires(step))
+                if (!_completed.Contains(id) && !missing.Contains(id)) missing.Add(id);
+            if (!string.IsNullOrEmpty(step.sequenceGroupId))
+            {
+                var next = NextSequenceStep(step.sequenceGroupId);
+                if (next != null && !ReferenceEquals(next, step) && !missing.Contains(next.id)) missing.Add(next.id);
+            }
+            return missing;
+        }
+
+        /// <summary>The quest item this objective needs and Rook does not carry, or null.</summary>
+        public string MissingItem(ObjectiveStepDefinition step) =>
+            !string.IsNullOrEmpty(step.requiredQuestItemId) && !_inventory.HasQuestItem(step.requiredQuestItemId) ? step.requiredQuestItemId : null;
+
+        // ponytail: also reads the legacy prerequisite fields until the assets are migrated to `requires`.
+        private static IEnumerable<string> Requires(ObjectiveStepDefinition step)
+        {
+            if (step.requires != null)
+                foreach (var id in step.requires) if (!string.IsNullOrEmpty(id)) yield return id;
+            if (!string.IsNullOrEmpty(step.prerequisiteId)) yield return step.prerequisiteId;
+            if (step.requiredCompletedObjectiveIds != null)
+                foreach (var id in step.requiredCompletedObjectiveIds) if (!string.IsNullOrEmpty(id)) yield return id;
+        }
 
         public bool TryComplete(string objectiveId)
         {
@@ -108,11 +162,8 @@ namespace BreakoutIsle.Gameplay
 
         private bool HasPrerequisites(ObjectiveStepDefinition step, HashSet<string> completed = null)
         {
-            bool Contains(string id) => string.IsNullOrEmpty(id) || (completed != null ? completed.Contains(id) : _completed.Contains(id));
-            if (!Contains(step.prerequisiteId)) return false;
-            if (step.requiredCompletedObjectiveIds == null) return true;
-            foreach (var id in step.requiredCompletedObjectiveIds)
-                if (!Contains(id)) return false;
+            foreach (var id in Requires(step))
+                if (completed != null ? !completed.Contains(id) : !_completed.Contains(id)) return false;
             return true;
         }
 
@@ -153,7 +204,7 @@ namespace BreakoutIsle.Gameplay
             return groups.Values;
         }
 
-        internal ObjectiveStepDefinition Find(string objectiveId)
+        public ObjectiveStepDefinition Find(string objectiveId)
         {
             if (_definition.steps == null)
                 return null;
@@ -191,9 +242,8 @@ namespace BreakoutIsle.Gameplay
             {
                 if (!string.IsNullOrEmpty(step.prerequisiteId) && (string.IsNullOrWhiteSpace(step.prerequisiteId) || !ids.Contains(step.prerequisiteId)))
                     throw new ArgumentException("Objective prerequisite references an unknown objective.", nameof(_definition));
-                if (step.requiredCompletedObjectiveIds != null)
-                    foreach (var requiredId in step.requiredCompletedObjectiveIds)
-                        if (!ids.Contains(requiredId)) throw new ArgumentException("Objective requirement references an unknown objective.", nameof(_definition));
+                foreach (var requiredId in Requires(step))
+                    if (!ids.Contains(requiredId)) throw new ArgumentException("Objective requirement references an unknown objective.", nameof(_definition));
             }
         }
     }

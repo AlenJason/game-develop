@@ -58,7 +58,7 @@ Các quyết định bạn đã chọn:
     phiên này.
 
 - [ ] Phase 1: Lõi logic (viết test trước)
-  - [ ] Task 1.1: Thêm `requires`, `ObjectiveStatus`, `Status`, `MissingFor`, `IsFree`, `IsLevelComplete` (phụ thuộc
+  - [x] Task 1.1: Thêm `requires`, `ObjectiveStatus`, `Status`, `MissingFor`, `IsFree`, `IsLevelComplete` (phụ thuộc
     thực tế gộp cả trường cũ). Test mới trong `Tests/EditMode/ObjectiveOrderTests.cs`:
     - nhiệm vụ Tự do có trạng thái `Available` ngay,
     - nhiệm vụ có `requires` bị `Locked` và liệt kê đúng điều còn thiếu,
