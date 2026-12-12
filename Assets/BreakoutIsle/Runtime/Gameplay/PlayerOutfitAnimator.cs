@@ -80,6 +80,7 @@ namespace BreakoutIsle.Gameplay
 
         public static bool IsPrisonOnlyAction(string action) =>
             string.Equals(action, "pry", StringComparison.Ordinal) ||
+            string.Equals(action, "trapped", StringComparison.Ordinal) ||
             string.Equals(action, "crawl", StringComparison.Ordinal) ||
             string.Equals(action, "climb", StringComparison.Ordinal);
 

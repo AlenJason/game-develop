@@ -148,7 +148,7 @@ namespace BreakoutIsle.Tests
 
             var clipGuids = AssetDatabase.FindAssets("t:AnimationClip", new[] { clipsPath });
             var directions = new[] { "S", "SW", "W", "NW", "N", "NE", "E", "SE" };
-            var actionNames = new[] { "idle", "walk", "run", "sneak", "interact", "pry", "crawl", "hide-enter", "hide-exit", "caught", "climb", "throw" };
+            var actionNames = new[] { "idle", "walk", "run", "sneak", "interact", "pry", "crawl", "hide-enter", "hide-exit", "caught", "climb", "throw", "trapped" };
             var expectedClipNames = actionNames.SelectMany(action => directions.Select(direction => action + "_" + direction)).ToArray();
             var clipNames = clipGuids
                 .Select(guid => AssetDatabase.GUIDToAssetPath(guid))

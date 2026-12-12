@@ -156,6 +156,52 @@ namespace BreakoutIsle.FeatureDrafts.ForestGameplay
             Assert.That(wireCollider.enabled, Is.True);
         }
 
+        [Test]
+        public void EscapeMeter_FillsWithPresses_DrainsWhenReleased()
+        {
+            var meter = new EscapeMeter();
+            for (var i = 0; i < 7; i++) meter.Press();
+            Assert.That(meter.IsFull, Is.False, "seven presses are one short");
+            meter.Tick(1f);
+            Assert.That(meter.Value, Is.EqualTo(7f / 8f - EscapeMeter.DrainPerSecond).Within(0.0001f), "letting go drains the bar");
+            meter.Tick(10f);
+            Assert.That(meter.Value, Is.Zero, "the bar never drops below empty");
+            for (var i = 0; i < 8; i++) meter.Press();
+            Assert.That(meter.IsFull, Is.True);
+            meter.Tick(1f);
+            Assert.That(meter.IsFull, Is.True, "a full bar stays full while it flashes");
+        }
+
+        [Test]
+        public void ThrownItem_SpringsTheTrapItLandsOn_HiddenOrNot()
+        {
+            var trapRoot = NewObject("item-sprung-trap", false);
+            trapRoot.transform.position = new Vector3(5f, 5f, 0f);
+            var sprite = trapRoot.AddComponent<SpriteRenderer>();
+            var trigger = trapRoot.AddComponent<CircleCollider2D>();
+            var trap = trapRoot.AddComponent<BearTrapHazard>();
+            SetField(trap, "persistentId", "item-trap");
+            SetField(trap, "hiddenTrapSprite", sprite);
+            SetField(trap, "trapTrigger", trigger);
+            trapRoot.SetActive(true);
+            Assert.That(trap.CaptureWorldState().state, Is.EqualTo("hidden"));
+
+            Assert.That(BearTrapHazard.SpringAt(new Vector2(7f, 5f)), Is.False, "a landing two units away misses");
+            Assert.That(BearTrapHazard.SpringAt(new Vector2(5.2f, 5f)), Is.True);
+            Assert.That(trap.CaptureWorldState().state, Is.EqualTo("triggered"));
+            Assert.That(sprite.enabled, Is.True, "the snap reveals a hidden trap");
+            Assert.That(trigger.enabled, Is.False, "a sprung trap cannot catch Rook");
+            Assert.That(BearTrapHazard.SpringAt(new Vector2(5f, 5f)), Is.False, "it only springs once");
+        }
+
+        [Test]
+        public void RadioStatic_FullUpClose_SilentFarAway()
+        {
+            Assert.That(BreakoutIsle.Audio.RadioChatter.Falloff(1f, 1.5f, 7f), Is.EqualTo(1f));
+            Assert.That(BreakoutIsle.Audio.RadioChatter.Falloff(4.25f, 1.5f, 7f), Is.EqualTo(0.5f).Within(0.001f));
+            Assert.That(BreakoutIsle.Audio.RadioChatter.Falloff(9f, 1.5f, 7f), Is.Zero);
+        }
+
         private GameObject NewObject(string name, bool active = true)
         {
             var gameObject = new GameObject(name);

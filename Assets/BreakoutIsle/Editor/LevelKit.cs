@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using BreakoutIsle.Audio;
 using BreakoutIsle.Gameplay;
 using UnityEditor;
@@ -251,7 +252,7 @@ namespace BreakoutIsle.Editor
             Set(component, "musicEventId", music);
         }
 
-        public GuardBrain Guard(string name, Vector2 position, Vector2[] route, bool flashlight = false, float visionRange = 6f, float patrolSpeed = 2.5f)
+        public GuardBrain Guard(string name, Vector2 position, Vector2[] route, bool flashlight = false, float visionRange = 4.5f, float patrolSpeed = 2.5f)
         {
             var go = new GameObject(name);
             go.transform.position = position;
@@ -810,6 +811,8 @@ namespace BreakoutIsle.Editor
             Set(hazard, "persistentId", stableId);
             Set(hazard, "hiddenTrapSprite", renderer);
             Set(hazard, "trapTrigger", trigger);
+            SetArray(hazard, "frames", new[] { "bear_trap_00", "bear_trap_01", "bear_trap_02", "bear_trap_03" }
+                .Select(frame => SpriteAt(PropPath("Forest", frame))).ToArray());
             var t = go.AddComponent<BearTrapTrigger>();
             Set(t, "hazard", hazard);
             Set(t, "trapCollider", trigger);

@@ -1422,7 +1422,7 @@ MonoBehaviour:
   movementObstacles:
     serializedVersion: 2
     m_Bits: 256
-  visionRange: 6
+  visionRange: 4.5
   visionAngle: 90
   patrolSpeed: 2.5
   chaseSpeed: 5.5
@@ -2250,7 +2250,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 40
   m_PointLightOuterAngle: 80
   m_PointLightInnerRadius: 0.5
-  m_PointLightOuterRadius: 6
+  m_PointLightOuterRadius: 4.5
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -3782,7 +3782,7 @@ MonoBehaviour:
   movementObstacles:
     serializedVersion: 2
     m_Bits: 256
-  visionRange: 6
+  visionRange: 4.5
   visionAngle: 90
   patrolSpeed: 2.5
   chaseSpeed: 5.5
@@ -10049,7 +10049,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 40
   m_PointLightOuterAngle: 80
   m_PointLightInnerRadius: 0.5
-  m_PointLightOuterRadius: 6
+  m_PointLightOuterRadius: 4.5
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1
@@ -11136,7 +11136,7 @@ MonoBehaviour:
   movementObstacles:
     serializedVersion: 2
     m_Bits: 256
-  visionRange: 6
+  visionRange: 4.5
   visionAngle: 90
   patrolSpeed: 2.5
   chaseSpeed: 5.5
@@ -72980,7 +72980,7 @@ MonoBehaviour:
   m_PointLightInnerAngle: 40
   m_PointLightOuterAngle: 80
   m_PointLightInnerRadius: 0.5
-  m_PointLightOuterRadius: 6
+  m_PointLightOuterRadius: 4.5
   m_ShapeLightParametricSides: 5
   m_ShapeLightParametricAngleOffset: 0
   m_ShapeLightParametricRadius: 1

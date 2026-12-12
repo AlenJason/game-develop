@@ -91,6 +91,7 @@ namespace BreakoutIsle.Gameplay
             if (spriteRenderer != null) spriteRenderer.color = Color.white;
             if (!string.IsNullOrEmpty(_profile.landingSound) && Audio.AudioService.Instance != null)
                 Audio.AudioService.Instance.PlayAt(_profile.landingSound, _groundPosition);
+            BearTrapHazard.SpringAt(_groundPosition);   // anything landing on a trap springs it; the snap draws guards
             if (_profile.attractsDogs)
             {
                 var source = GetComponent<MeatDistractionSource>();

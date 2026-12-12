@@ -1,3 +1,5 @@
+using System.Linq;
+using BreakoutIsle.Audio;
 using BreakoutIsle.Gameplay;
 using UnityEditor;
 using UnityEngine;
@@ -88,6 +90,7 @@ namespace BreakoutIsle.Editor
             InstallPlaque("Watchtower B plaque", "B", new Vector2(35.50f, 14.74f), TowerBColor);
             kit.LowProp("Generator unit", "Yard", "generator_unit", new Vector2(47.68f, 11.19f), new Vector2(2f, 0.55f), new Vector2(0f, 0.31f));
             PlaceServicePallet(kit, "Shed Service Supplies", new Vector2(47.8f, 8.1f));
+            PlaceRadioGuard(new Vector2(46f, 8.6f));
             kit.Prop("Shed Linen Bundle", "Prison", "Dressing/laundry_bundle", new Vector2(44.9f, 12.65f), false);
             kit.LowProp("Workshop lumber crate", "Yard", "workshop_crates", new Vector2(5.62f, 4.17f), new Vector2(1.48f, 0.52f), new Vector2(0f, 0.30f));
             kit.PointLight("Shed lamp", new Vector2(46f, 11f), 4f, 0.7f, new Color(1f, 0.85f, 0.55f));
@@ -137,11 +140,10 @@ namespace BreakoutIsle.Editor
             LevelKit.Set(climb, "traversalLanding", Anchor(crates.transform, "Climb beyond the wall", new Vector2(38f, 20.06f)));
             kit.AutoAdvance("wall_climbed", 0f, "Đã thoát khỏi nhà tù! Tiến vào bìa rừng…");
 
-            // Guards patrol in pairs across the yard, one inside the shed and one along the fence.
+            // Guards patrol in pairs across the yard and one along the fence; the generator shed is unguarded.
             kit.Guard("Yard Pair A1", new Vector2(24f, 6.5f), new[] { new Vector2(17f, 6.5f), new Vector2(29f, 6.5f) });
             kit.Guard("Yard Pair A2", new Vector2(24f, 8f), new[] { new Vector2(17f, 8f), new Vector2(29f, 8f) });
             kit.Guard("Yard Pair B1", new Vector2(33f, 10f), new[] { new Vector2(33f, 10f), new Vector2(33f, 3.5f), new Vector2(38f, 3.5f) });
-            kit.Guard("Shed Guard", new Vector2(46f, 8.6f), new[] { new Vector2(44.6f, 8.6f), new Vector2(47.8f, 8.6f) }, visionRange: 5f);
             kit.Guard("Fence Walker", new Vector2(20f, 16.5f), new[] { new Vector2(10f, 16.5f), new Vector2(41f, 16.5f) }, flashlight: true);
 
             kit.Checkpoint("after-tower-a", new Vector2(41f, 11f), "tower_power_a_off");
@@ -205,6 +207,30 @@ namespace BreakoutIsle.Editor
                 (23.2f, 15.6f, 0.83f), (27.0f, 18.3f, 1.1f), (33.9f, 17.85f, 0.94f),
                 (41.6f, 18.25f, 1.08f), (36.3f, 20.5f, 0.95f), (40.4f, 20.65f, 0.90f)
             });
+        }
+
+        /// <summary>The generator-shed guard stands absorbed in his walkie-talkie: a solid set piece with no sight or
+        /// hearing (not a GuardBrain), looping radio static around him.</summary>
+        private static void PlaceRadioGuard(Vector2 position)
+        {
+            var go = new GameObject("Radio Guard");
+            go.transform.position = position;
+            var frames = AssetDatabase.LoadAllAssetsAtPath(LevelKit.Root + "/Art/Characters/Guard/radio/radio.png")
+                .OfType<Sprite>().OrderBy(sprite => sprite.name).ToArray();
+            if (frames.Length != 4) throw new System.InvalidOperationException("Radio guard sheet must hold 4 sliced frames; reimport it.");
+            var renderer = go.AddComponent<SpriteRenderer>();
+            renderer.sprite = frames[0];
+            renderer.sortingLayerName = "Actors";
+            go.AddComponent<YSortRenderer>();
+            var loop = go.AddComponent<LoopingSprite>();
+            LevelKit.SetArray(loop, "frames", frames);
+            LevelKit.Set(loop, "framesPerSecond", 6);
+            var body = go.AddComponent<CapsuleCollider2D>();
+            body.size = new Vector2(0.48f, 0.62f);
+            body.offset = new Vector2(0f, 0.32f);
+            go.AddComponent<AudioSource>();
+            var radio = go.AddComponent<RadioChatter>();
+            LevelKit.Set(radio, "clip", AssetDatabase.LoadAssetAtPath<AudioClip>(LevelKit.Root + "/Audio/Ambience/radio_static.wav"));
         }
 
         private static GameObject PlaceServicePallet(LevelKit kit, string name, Vector2 position)

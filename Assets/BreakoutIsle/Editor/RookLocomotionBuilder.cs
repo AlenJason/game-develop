@@ -31,7 +31,7 @@ namespace BreakoutIsle.Editor
         public static void Build()
         {
             var locomotionActionNames = new[] { "idle", "walk", "run", "sneak" };
-            var actionNames = new[] { "interact", "pry", "crawl", "hide-enter", "hide-exit", "caught", "climb", "throw" };
+            var actionNames = new[] { "interact", "pry", "crawl", "hide-enter", "hide-exit", "caught", "climb", "throw", "trapped" };
             var clipsByAction = new Dictionary<string, Dictionary<string, AnimationClip>>();
             var actionDefinitions = new List<PlayerActionAnimator.ActionDefinition>();
             var clipsFolder = OutputPath + "/Clips";

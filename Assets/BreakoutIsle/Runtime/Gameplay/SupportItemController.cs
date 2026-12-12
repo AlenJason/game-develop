@@ -114,7 +114,7 @@ namespace BreakoutIsle.Gameplay
         private void BeginAim()
         {
             if (session == null || session.Inventory == null ||
-                (_stealthState != null && _stealthState.IsCaptured)) return;
+                (_stealthState != null && _stealthState.IsCaptured) || BearTrapEscape.Holds(this)) return;
             var slot = session.SelectedSupportSlot;
             var items = session.Inventory.SupportItems;
             if (slot < 0 || slot >= items.Count || string.IsNullOrWhiteSpace(items[slot])) return;

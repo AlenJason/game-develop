@@ -30272,7 +30272,7 @@ MonoBehaviour:
   movementObstacles:
     serializedVersion: 2
     m_Bits: 256
-  visionRange: 6
+  visionRange: 4.5
   visionAngle: 90
   patrolSpeed: 1.8
   chaseSpeed: 5.5
@@ -31130,7 +31130,7 @@ MonoBehaviour:
   movementObstacles:
     serializedVersion: 2
     m_Bits: 256
-  visionRange: 6
+  visionRange: 4.5
   visionAngle: 90
   patrolSpeed: 2.5
   chaseSpeed: 5.5
@@ -43088,7 +43088,7 @@ MonoBehaviour:
   movementObstacles:
     serializedVersion: 2
     m_Bits: 256
-  visionRange: 6
+  visionRange: 4.5
   visionAngle: 90
   patrolSpeed: 2.5
   chaseSpeed: 5.5
@@ -44454,7 +44454,7 @@ MonoBehaviour:
   movementObstacles:
     serializedVersion: 2
     m_Bits: 256
-  visionRange: 6
+  visionRange: 4.5
   visionAngle: 90
   patrolSpeed: 2.5
   chaseSpeed: 5.5

@@ -74,6 +74,7 @@ namespace BreakoutIsle.Gameplay
             {
                 if (_stealthState.IsCaptured || _stealthState.IsChangingHidingSpot)
                     return null;
+                if (BearTrapEscape.Holds(this)) return null;   // E mashes the escape bar instead
                 if (_stealthState.IsHidden)
                 {
                     var spot = _stealthState.CurrentHidingSpot;

@@ -124,11 +124,18 @@ namespace BreakoutIsle.QA
             new Go(V(18.4f, 3.2f), label: "men tường nam"),
             new Go(V(18.6f, 6.3f), label: "lách sang lối phòng giặt"),
             new WaitFor(() => { var g = FindGuard("Laundry Guard"); return g != null && g.State == Gameplay.GuardState.Patrol &&
-                g.transform.position.x > 32f && g.Forward.y > 0.5f; }, "canh lính phòng giặt rẽ lên cạnh đông", 40f),
-            new Go(V(22.5f, 6.4f), label: "sang phòng giặt"),
-            new Go(V(26.6f, 5.8f), label: "tới chìa khóa hòm"),
+                g.transform.position.y < 6f && g.transform.position.x > 29.5f && g.Forward.x > 0.5f; },
+                "canh lính phòng giặt đi về phía đông ở cạnh nam", 40f),
+            // The yard watch paces x = 25.2 between y 2.4 and 4.4, standing 1.5 s at each end. Walk the row y = 7.6 (out of
+            // his sight and earshot), then grab the key while he stands at the bottom facing the south wall.
+            new Go(V(22.5f, 7.6f), label: "sang phòng giặt"),
+            new Go(V(26.8f, 7.6f), label: "đi phía trên chìa khóa, ngoài tầm lính canh"),
+            new WaitFor(() => { var g = FindGuard("Yard Watch"); return g == null ||
+                g.transform.position.y < 2.6f && g.Forward.y < -0.5f; }, "chờ lính canh chìa xuống đáy, quay mặt vào tường", 8f),
+            new Go(V(26.8f, 5.8f), label: "xuống chìa khóa hòm"),
             new Interact("laundry_chest_key_found", "nhặt chìa khóa hòm"),
-            new Go(V(22.5f, 6.4f), label: "quay lại"),
+            new Go(V(26.8f, 7.6f), label: "lùi lên"),
+            new Go(V(22.5f, 7.6f), label: "quay lại"),
             new Go(V(18.6f, 6.3f)),
             new Go(V(18.4f, 3.2f)),
             WaitForCafeteriaGuard(),
@@ -143,8 +150,8 @@ namespace BreakoutIsle.QA
             new WaitFor(() => { var g = FindGuard("Laundry Guard"); return g != null && g.State == Gameplay.GuardState.Patrol &&
                 g.transform.position.y > 11f && g.Forward.x < -0.5f && g.transform.position.x > 30f; },
                 "canh lính phòng giặt đi về phía tây ở cạnh bắc", 40f),
-            new Go(V(22.5f, 6.8f), label: "băng nửa nam phòng giặt"),
-            new Go(V(36.35f, 7f), label: "sang sát tường phải"),
+            new Go(V(22.5f, 7.6f), label: "băng nửa nam phòng giặt"),
+            new Go(V(36.35f, 7.6f), label: "sang sát tường phải (ngoài tầm lính canh chìa)"),
             new Go(V(36.35f, 12.4f), label: "men tường tới cổng sân"),
             new Go(V(36.6f, 13.5f), label: "đứng trước cổng"),
             new WaitClear(V(40f, 14f), 2.5f, label: "chờ lính gác sân quay đi"),
@@ -184,9 +191,11 @@ namespace BreakoutIsle.QA
             new Go(V(42.2f, 11.6f), sneak: true, label: "rời nhà máy"),
             new WaitClear(new[] { V(33f, 12.5f), V(29f, 12.5f) }, 5f, label: "chờ lính sân đi xuống phía nam"),
             new Go(V(27f, 12.85f), sneak: true, label: "nấp sau hàng rào"),
-            new WaitFor(() => { var g = FindGuard("Fence Walker"); return g == null ||
-                (g.State == Gameplay.GuardState.Patrol && g.Forward.x < -0.5f && g.transform.position.x < 23f); },
-                "chờ lính tuần ngoài rào đi xa", 30f),
+            // Yard Pair B1's north leg ends near the weak fence: cut only while it walks south or along the south wall.
+            new WaitFor(() => { var g = FindGuard("Fence Walker"); var b = FindGuard("Yard Pair B1"); return (g == null ||
+                (g.State == Gameplay.GuardState.Patrol && g.Forward.x < -0.5f && g.transform.position.x < 23f)) &&
+                (b == null || b.transform.position.y < 4f || Heading("Yard Pair B1", 0f, -1f)); },
+                "chờ lính tuần ngoài rào đi xa và lính sân quay xuống nam", 30f),
             new Go(V(30.5f, 12.85f), label: "tới chỗ rào yếu"),
             new Interact("fence_cut", "cắt hàng rào"),
             new Mark("after-fence"),

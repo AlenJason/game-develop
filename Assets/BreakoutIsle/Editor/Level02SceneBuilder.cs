@@ -225,9 +225,11 @@ namespace BreakoutIsle.Editor
             Set(exitTrigger, "transitionService", transition);
 
             var obstacleMask = (1 << LayerMask.NameToLayer("Vision")) | (1 << LayerMask.NameToLayer("Hiding"));
-            // Keep the yard watch inside the laundry loop, clear of the north aisle and the gate approach.
-            var yardWatch = CreateGuard("Yard Watch", new Vector2(26.5f, 10f),
-                new[] { new Vector2(26.5f, 10f), new Vector2(28f, 10f) }, obstacleMask, guardController);
+            // The yard watch paces up and down beside the laundry key, standing 1.5 s at each end: slip past while he
+            // waits facing the south wall.
+            var yardWatch = CreateGuard("Yard Watch", new Vector2(25.2f, 2.4f),
+                new[] { new Vector2(25.2f, 2.4f), new Vector2(25.2f, 4.4f) }, obstacleMask, guardController);
+            Set(yardWatch, "waypointPauseSeconds", 1.5f);
             Set(yardWatch, "visionRange", 3f);
             var laundryGuard = CreateGuard("Laundry Guard", new Vector2(25f, 5.5f),
                 new[] { new Vector2(24f, 5.5f), new Vector2(32.5f, 5.5f), new Vector2(32.5f, 11.5f), new Vector2(24f, 11.5f) },

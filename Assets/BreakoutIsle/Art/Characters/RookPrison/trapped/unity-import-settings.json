@@ -1,0 +1,91 @@
+{
+  "action": "trapped",
+  "sheet": "trapped.png",
+  "directionOrder": [
+    "S",
+    "SW",
+    "W",
+    "NW",
+    "N",
+    "NE",
+    "E",
+    "SE"
+  ],
+  "frameCount": 4,
+  "fps": 8,
+  "loop": true,
+  "cellSizePx": 64,
+  "pixelsPerUnit": 32,
+  "pivot": {
+    "x": 0.5,
+    "y": 0.0625
+  },
+  "spriteImport": {
+    "textureType": "Sprite (2D and UI)",
+    "spriteMode": "Multiple",
+    "filterMode": "Point",
+    "mipmaps": false,
+    "compression": "None",
+    "meshType": "Full Rect",
+    "slice": {
+      "widthPx": 64,
+      "heightPx": 64,
+      "rowOrder": "top-to-bottom",
+      "columnOrder": "left-to-right"
+    }
+  },
+  "frames": {
+    "S": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "SW": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "W": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "NW": [
+      12,
+      13,
+      14,
+      15
+    ],
+    "N": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "NE": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "E": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "SE": [
+      28,
+      29,
+      30,
+      31
+    ]
+  },
+  "source": {
+    "derivedFrom": "pry/pry.png columns 2,3,4,3",
+    "generator": "Tools/draw_trapped_struggle.py"
+  }
+}

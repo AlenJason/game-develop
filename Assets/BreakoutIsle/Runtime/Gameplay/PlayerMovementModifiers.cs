@@ -13,6 +13,7 @@ public sealed class PlayerMovementModifiers : MonoBehaviour
 
         private readonly Dictionary<int, Surface> _surfaces = new Dictionary<int, Surface>();
         private float _rootedUntil;
+        private bool _held;
 
         public bool IsInWater
         {
@@ -28,7 +29,7 @@ public sealed class PlayerMovementModifiers : MonoBehaviour
         {
             get
             {
-                if (Time.time < _rootedUntil) return 0f;
+                if (_held || Time.time < _rootedUntil) return 0f;
                 var multiplier = 1f;
                 foreach (var surface in _surfaces.Values)
                     multiplier = Mathf.Min(multiplier, surface.speedMultiplier);
@@ -41,11 +42,14 @@ public sealed class PlayerMovementModifiers : MonoBehaviour
 
         public void RemoveSurface(int zoneId) => _surfaces.Remove(zoneId);
         public void ApplyRoot(float durationSeconds) => _rootedUntil = Mathf.Max(_rootedUntil, Time.time + Mathf.Max(0f, durationSeconds));
+        /// <summary>Holds Rook in place until released (a sprung bear trap).</summary>
+        public void SetHeld(bool held) => _held = held;
 
         public void ResetTransientState()
         {
             _surfaces.Clear();
             _rootedUntil = 0f;
+            _held = false;
             RefreshActiveSurfaces();
         }
 
