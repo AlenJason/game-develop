@@ -107,7 +107,7 @@ Các quyết định bạn đã chọn:
     `RefreshObjectives` gọi hàm này. Test EditMode kiểm tra nội dung chữ cho Màn 2 và Màn 10.
 
     File: `Runtime/UI/ObjectiveChecklistText.cs` (mới), `GameHudController.cs`, `ObjectiveOrderTests.cs`.
-  - [ ] Task 4.2: Kiểm tra tay: chụp tab nhiệm vụ ở Màn 2 và Màn 10, gửi bạn duyệt. Nếu chữ tràn khung thì chỉnh cỡ chữ
+  - [x] Task 4.2: Kiểm tra tay: chụp tab nhiệm vụ ở Màn 2 và Màn 10, gửi bạn duyệt. Nếu chữ tràn khung thì chỉnh cỡ chữ
     hoặc khung trong `BreakoutUiBuilder.cs` và trong scene.
   - [ ] Checkpoint 4: toàn bộ EditMode và PlayMode pass (`Level03Patrols` là lỗi có sẵn từ trước, ghi chú riêng). Bạn
     duyệt giao diện.

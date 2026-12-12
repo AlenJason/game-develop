@@ -204,7 +204,11 @@ namespace BreakoutIsle.Editor
             objectivePanel.GetComponent<Image>().raycastTarget = true;
             var objectiveText = CreateText(objectivePanel.transform, "Objective Checklist", "", 15, new Vector2(0, 1), new Vector2(24, -38), new Vector2(275, 150));
             objectiveText.alignment = TextAnchor.UpperLeft;
-            if (mapLayout.useReadableFloorplan) objectiveText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            // Long objective lines (with "— cần: …") wrap and shrink to fit beside the map.
+            objectiveText.horizontalOverflow = HorizontalWrapMode.Wrap;
+            objectiveText.resizeTextForBestFit = true;
+            objectiveText.resizeTextMinSize = 9;
+            objectiveText.resizeTextMaxSize = 15;
             var inventoryText = CreateText(objectivePanel.transform, "Quest and Support Items", "", 10, new Vector2(0, 0), new Vector2(20, 16), new Vector2(270, 40));
             inventoryText.alignment = TextAnchor.LowerLeft;
             var mapTitle = CreateText(objectivePanel.transform, "Map Title", mapLayout.mapTitle, 16, new Vector2(1, 1), new Vector2(-100, -34), new Vector2(170, 24));

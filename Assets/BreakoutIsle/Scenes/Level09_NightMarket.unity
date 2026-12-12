@@ -155585,13 +155585,13 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 15
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 9
+    m_MaxSize: 15
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "NHI\u1EC6M V\u1EE4\n\u25A1  G\u1EA1t c\u1EA7u dao \u1EDF h\u1EBBm \u0111i\u1EC7n \u0111\u1EC3 t\u1EAFt camera khu ch\u1EE3\n\u25A1  L\u1EA5y th\u1EBB ra v\xE0o b\u1EBFn c\u1EA3ng trong ph\xF2ng h\u1ED3 s\u01A1\n\u25A1  D\xF9ng th\u1EBB m\u1EDF c\u1ED5ng ra b\u1EBFn c\u1EA3ng"

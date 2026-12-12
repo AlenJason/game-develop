@@ -36723,13 +36723,13 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 15
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 9
+    m_MaxSize: 15
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "NHI\u1EC6M V\u1EE4\n\u25A1  L\u1EA5y b\u1ED9 qu\u1EA7n \xE1o th\u01B0\u1EDDng tr\xEAn d\xE2y ph\u01A1i\n\u25A1  \u0110\xE1nh l\u1EA1c h\u01B0\u1EDBng ch\u1EE7 ti\u1EC7m c\u1EA7m \u0111\u1ED3\n\u25A1  L\u1EA5y ch\xECa kh\xF3a k\xE9t sau qu\u1EA7y\n\u25A1  M\u1EDF k\xE9t l\u1EA5y t\u1EDD ghi ch\xFA m\u1EADt m\xE3\n\u25A1  Mang t\u1EDD m\u1EADt m\xE3 xu\u1ED1ng n\u1EAFp c\u1ED1ng"

@@ -61533,13 +61533,13 @@ MonoBehaviour:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
     m_FontSize: 15
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
+    m_BestFit: 1
+    m_MinSize: 9
+    m_MaxSize: 15
     m_Alignment: 0
     m_AlignByGeometry: 0
     m_RichText: 1
-    m_HorizontalOverflow: 1
+    m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
   m_Text: "NHI\u1EC6M V\u1EE4\n\u25A1  Ng\u1EAFt c\u1EA7u dao h\xE0ng r\xE0o \u0111i\u1EC7n trong nh\xE0 m\xE1y\n\u25A1  L\u1EA5y ch\xECa kh\xF3a c\u1ED5ng trong v\u0103n ph\xF2ng tr\u1EA1m\n\u25A1  M\u1EDF c\u1ED5ng tr\u1EA1m ki\u1EC3m l\xE2m\n\u25A1  Tr\u1ED1n v\xE0o th\xF9ng xe t\u1EA3i ch\u1EDF h\xE0ng"
