@@ -2206,8 +2206,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 67, y: -33}
-  m_SizeDelta: {x: 132, y: 6}
+  m_AnchoredPosition: {x: 67, y: -34}
+  m_SizeDelta: {x: 136, y: 6}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!1 &152166533
 GameObject:
@@ -7797,8 +7797,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 64, y: -30}
-  m_SizeDelta: {x: 138, y: 10}
+  m_AnchoredPosition: {x: 64, y: -29}
+  m_SizeDelta: {x: 142, y: 10}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &536407285
 MonoBehaviour:
@@ -23229,8 +23229,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 10, y: -50}
-  m_SizeDelta: {x: 188, y: 14}
+  m_AnchoredPosition: {x: 12, y: -42}
+  m_SizeDelta: {x: 194, y: 12}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1082774241
 MonoBehaviour:
@@ -23254,7 +23254,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 11
+    m_FontSize: 10
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -25993,8 +25993,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 10, y: -28}
-  m_SizeDelta: {x: 49, y: 14}
+  m_AnchoredPosition: {x: 12, y: -28}
+  m_SizeDelta: {x: 50, y: 12}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1399337473
 MonoBehaviour:
@@ -28486,7 +28486,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 12, y: -10}
-  m_SizeDelta: {x: 218, y: 68}
+  m_SizeDelta: {x: 218, y: 64}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1728029968
 MonoBehaviour:
@@ -28640,8 +28640,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 10, y: -4}
-  m_SizeDelta: {x: 188, y: 20}
+  m_AnchoredPosition: {x: 12, y: -9}
+  m_SizeDelta: {x: 194, y: 16}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1760468456
 MonoBehaviour:
@@ -28665,7 +28665,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 13
+    m_FontSize: 12
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10

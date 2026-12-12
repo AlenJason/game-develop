@@ -176,17 +176,18 @@ namespace BreakoutIsle.Editor
             var warningSprite = LoadSprite(SkinPath + "warning.png");
             var controller = canvasRoot.AddComponent<GameHudController>();
 
-            var top = CreateImage(canvasRoot.transform, "HUD Panel", panelSprite, new Vector2(0, 1), new Vector2(0, 1), new Vector2(12, -10), new Vector2(218, 68), Image.Type.Sliced);
+            // Rows sit inside the panel's 8 px sliced border: title, stamina caption + bar (shared centre line), state.
+            var top = CreateImage(canvasRoot.transform, "HUD Panel", panelSprite, new Vector2(0, 1), new Vector2(0, 1), new Vector2(12, -10), new Vector2(218, 64), Image.Type.Sliced);
             top.raycastTarget = true;
-            var heading = CreateText(top.transform, "Level Heading", mapLayout.levelTitle, 15, new Vector2(0, 1), new Vector2(10, -4), new Vector2(188, 20));
-            if (mapLayout.levelTitle.Length > 16) heading.fontSize = 13;
+            var heading = CreateText(top.transform, "Level Heading", mapLayout.levelTitle, 14, new Vector2(0, 1), new Vector2(12, -9), new Vector2(194, 16));
+            if (mapLayout.levelTitle.Length > 16) heading.fontSize = 12;
             heading.color = new Color(1f, 0.78f, 0.36f);
-            var staminaCaption = CreateText(top.transform, "Stamina Caption", "THỂ LỰC", 10, new Vector2(0, 1), new Vector2(10, -28), new Vector2(49, 14));
-            var staminaTrack = CreateImage(top.transform, "Stamina Track", buttonSprite, new Vector2(0, 1), new Vector2(0, 1), new Vector2(64, -30), new Vector2(138, 10), Image.Type.Sliced);
+            var staminaCaption = CreateText(top.transform, "Stamina Caption", "THỂ LỰC", 10, new Vector2(0, 1), new Vector2(12, -28), new Vector2(50, 12));
+            var staminaTrack = CreateImage(top.transform, "Stamina Track", buttonSprite, new Vector2(0, 1), new Vector2(0, 1), new Vector2(64, -29), new Vector2(142, 10), Image.Type.Sliced);
             staminaTrack.color = new Color(0.14f, 0.18f, 0.20f, 1f);
-            var staminaMeter = CreateImage(top.transform, "Stamina Fill", null, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(67, -33), new Vector2(132, 6), Image.Type.Simple);
+            var staminaMeter = CreateImage(top.transform, "Stamina Fill", null, new Vector2(0, 1), new Vector2(0, 0.5f), new Vector2(67, -34), new Vector2(136, 6), Image.Type.Simple);
             staminaMeter.color = new Color(0.27f, 0.78f, 0.56f, 1f);
-            var alert = CreateText(top.transform, "Stealth State", "ĐI NHẸ", 11, new Vector2(0, 1), new Vector2(10, -50), new Vector2(188, 14));
+            var alert = CreateText(top.transform, "Stealth State", "ĐI NHẸ", 10, new Vector2(0, 1), new Vector2(12, -42), new Vector2(194, 12));
             alert.color = new Color(0.58f, 0.9f, 0.75f);
 
             var mini = CreateImage(canvasRoot.transform, "Minimap Panel", panelSprite, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-12, -10), new Vector2(137, 95), Image.Type.Sliced);
