@@ -99,7 +99,7 @@ Các quyết định bạn đã chọn:
   - [x] Checkpoint 3: EditMode pass. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
 
 - [ ] Phase 4: Giao diện tab nhiệm vụ
-  - [ ] Task 4.1: `ObjectiveChecklistText.Build`:
+  - [x] Task 4.1: `ObjectiveChecklistText.Build`:
     - Phần "LÀM BẤT CỨ LÚC NÀO" bị ẩn khi màn không có nhiệm vụ Tự do.
     - Phần "CHUỖI NHIỆM VỤ" đánh số 1, 2, 3…
     - Ký hiệu ✓ □ ✕, kèm "— cần: …" và "(tùy chọn)".

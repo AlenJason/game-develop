@@ -446,15 +446,7 @@ namespace BreakoutIsle.UI
         private void RefreshObjectives()
         {
             if (session == null || session.Objectives == null || objectivesText == null) return;
-            var builder = new StringBuilder("NHIỆM VỤ\n");
-            var steps = session.Objectives.steps;
-            if (steps == null) return;
-            foreach (var step in steps)
-            {
-                var complete = session.Progress != null && session.Progress.IsCompleted(step.id);
-                builder.Append(complete ? "✓  " : "□  ").Append(QuestText.Objective(step)).Append('\n');
-            }
-            objectivesText.text = builder.ToString().TrimEnd();
+            objectivesText.text = ObjectiveChecklistText.Build(session.Progress, session.Objectives.steps);
         }
 
         private void RefreshInventory()

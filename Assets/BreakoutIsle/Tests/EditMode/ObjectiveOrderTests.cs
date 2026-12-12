@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using BreakoutIsle.Gameplay;
+using BreakoutIsle.UI;
 using System.Linq;
 using NUnit.Framework;
 using UnityEditor;
@@ -143,6 +144,33 @@ namespace BreakoutIsle.Tests
             Assert.That(set, Is.Not.Null, asset);
             Assert.DoesNotThrow(() => new ObjectiveProgress(set, new QuestInventory()), "requirements validate");
             Assert.That(set.steps.Where(ObjectiveProgress.IsFree).Select(step => step.id), Is.EquivalentTo(free));
+        }
+
+        [Test]
+        public void Checklist_ListsFreeObjectivesFirst_ThenTheNumberedChain_WithWhatIsMissing()
+        {
+            var set = AssetDatabase.LoadAssetAtPath<LevelObjectiveSet>("Assets/BreakoutIsle/Data/Level02_Objectives.asset");
+            var inventory = new QuestInventory();
+            var progress = new ObjectiveProgress(set, inventory);
+            Assert.That(progress.TryComplete("power_cut"), Is.True);
+
+            Assert.That(ObjectiveChecklistText.Build(progress, set.steps), Is.EqualTo(
+                "LÀM BẤT CỨ LÚC NÀO\n" +
+                "  ✓ Tắt điện ở phòng kỹ thuật\n" +
+                "  □ Tìm chìa khóa hòm trong phòng giặt\n" +
+                "CHUỖI NHIỆM VỤ\n" +
+                "  ✕ 1. Mở hòm lấy chìa khóa cổng sân — cần: Chìa khóa hòm giặt\n" +
+                "  ✕ 2. Qua phòng giặt, mở cổng sân — cần: Chìa khóa cổng sân tù"));
+        }
+
+        [Test]
+        public void Checklist_HidesTheFreeSection_WhenALevelHasNoFreeObjective()
+        {
+            var set = AssetDatabase.LoadAssetAtPath<LevelObjectiveSet>("Assets/BreakoutIsle/Data/Level10_Objectives.asset");
+            var text = ObjectiveChecklistText.Build(new ObjectiveProgress(set, new QuestInventory()), set.steps);
+            Assert.That(text, Does.Not.Contain("LÀM BẤT CỨ LÚC NÀO"));
+            Assert.That(text, Does.StartWith("CHUỖI NHIỆM VỤ\n  ✕ 1. Quẹt thẻ mở cổng cảng — cần: Thẻ cảng"));
+            Assert.That(text, Does.Contain("  ✕ 7. "));
         }
 
         private ObjectiveProgress Progress(out QuestInventory inventory, params ObjectiveStepDefinition[] steps)
