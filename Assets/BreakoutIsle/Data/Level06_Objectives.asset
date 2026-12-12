@@ -16,6 +16,7 @@ MonoBehaviour:
   steps:
   - id: electric_fence_disabled
     description: "Ng\u1EAFt c\u1EA7u dao h\xE0ng r\xE0o \u0111i\u1EC7n trong nh\xE0 m\xE1y"
+    requires: []
     prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
@@ -29,7 +30,9 @@ MonoBehaviour:
     completedMessage: 
   - id: station_gate_key_found
     description: "L\u1EA5y ch\xECa kh\xF3a c\u1ED5ng trong v\u0103n ph\xF2ng tr\u1EA1m"
-    prerequisiteId: electric_fence_disabled
+    requires:
+    - electric_fence_disabled
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
     optional: 0
@@ -42,7 +45,9 @@ MonoBehaviour:
     completedMessage: 
   - id: station_gate_opened
     description: "M\u1EDF c\u1ED5ng tr\u1EA1m ki\u1EC3m l\xE2m"
-    prerequisiteId: station_gate_key_found
+    requires:
+    - station_gate_key_found
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
     optional: 0
@@ -55,7 +60,9 @@ MonoBehaviour:
     completedMessage: 
   - id: truck_escape_started
     description: "Tr\u1ED1n v\xE0o th\xF9ng xe t\u1EA3i ch\u1EDF h\xE0ng"
-    prerequisiteId: station_gate_opened
+    requires:
+    - station_gate_opened
+    prerequisiteId: 
     requiredCompletedObjectiveIds: []
     canCompleteOutOfOrder: 0
     optional: 0
