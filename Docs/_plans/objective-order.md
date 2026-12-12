@@ -57,7 +57,7 @@ Các quyết định bạn đã chọn:
   - [x] Checkpoint 0: đang ở đúng nhánh `plan/objective-order`, working tree sạch ngoài các file có sẵn không thuộc
     phiên này.
 
-- [ ] Phase 1: Lõi logic (viết test trước)
+- [x] Phase 1: Lõi logic (viết test trước)
   - [x] Task 1.1: Thêm `requires`, `ObjectiveStatus`, `Status`, `MissingFor`, `IsFree`, `IsLevelComplete` (phụ thuộc
     thực tế gộp cả trường cũ). Test mới trong `Tests/EditMode/ObjectiveOrderTests.cs`:
     - nhiệm vụ Tự do có trạng thái `Available` ngay,
@@ -79,7 +79,7 @@ Các quyết định bạn đã chọn:
 
     File: `LevelSession.cs`, `CampaignTransitionService.cs`, `QuestItemNames.cs` (mới), `GameHudController.cs`,
     `ObjectiveOrderTests.cs`.
-  - [ ] Checkpoint 1: EditMode pass hết. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
+  - [x] Checkpoint 1: EditMode pass hết. `LevelAcceptanceTests` và `CampaignContinuityTests` pass.
 
 - [ ] Phase 2: Dữ liệu
   - [ ] Task 2.1: Dời 11 asset và builder Màn 1 sang `requires` (`requires = prerequisiteId ∪
