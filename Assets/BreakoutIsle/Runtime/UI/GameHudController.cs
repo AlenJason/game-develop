@@ -446,27 +446,7 @@ namespace BreakoutIsle.UI
         private void RefreshObjectives()
         {
             if (session == null || session.Objectives == null || objectivesText == null) return;
-            var builder = new StringBuilder("NHIỆM VỤ\n");
-            var steps = session.Objectives.steps;
-            if (steps == null) return;
-            foreach (var step in steps)
-            {
-                var complete = session.Progress != null && session.Progress.IsCompleted(step.id);
-                builder.Append(complete ? "✓  " : "□  ").Append(VietnameseObjective(step)).Append('\n');
-            }
-            objectivesText.text = builder.ToString().TrimEnd();
-        }
-
-        private static string VietnameseObjective(ObjectiveStepDefinition step)
-        {
-            switch (step.id)
-            {
-                case "find-spoon": return "Tìm chiếc thìa dưới gối";
-                case "open-vent": return "Mở lỗ thông gió";
-                case "find-keycard": return "Lấy thẻ từ bàn bảo vệ";
-                case "escape": return "Dùng thẻ mở lối thoát";
-                default: return string.IsNullOrWhiteSpace(step.description) ? step.id : step.description;
-            }
+            objectivesText.text = ObjectiveChecklistText.Build(session.Progress, session.Objectives);
         }
 
         private void RefreshInventory()
@@ -494,9 +474,9 @@ namespace BreakoutIsle.UI
             if (inventoryText != null)
             {
                 var text = new StringBuilder("VẬT PHẨM\n");
-                foreach (var item in session.Inventory.QuestItems) text.Append("•  ").Append(VietnameseItem(item)).Append('\n');
+                foreach (var item in session.Inventory.QuestItems) text.Append("•  ").Append(QuestText.Item(item)).Append('\n');
                 for (var i = 0; i < supports.Count; i++)
-                    if (!string.IsNullOrEmpty(supports[i])) text.Append((i + 1)).Append("  ").Append(VietnameseItem(supports[i])).Append('\n');
+                    if (!string.IsNullOrEmpty(supports[i])) text.Append((i + 1)).Append("  ").Append(QuestText.Item(supports[i])).Append('\n');
                 inventoryText.text = text.ToString().TrimEnd();
             }
         }
@@ -507,41 +487,6 @@ namespace BreakoutIsle.UI
             foreach (var icon in supportIcons)
                 if (icon != null && icon.name.Equals(itemId.Replace('-', '_'), System.StringComparison.OrdinalIgnoreCase)) return icon;
             return null;
-        }
-
-        private static string VietnameseItem(string item)
-        {
-            switch (item)
-            {
-                case "spoon": return "Thìa";
-                case "keycard": return "Thẻ từ";
-                case "brass_key": return "Chìa đồng";
-                case "wire_cutters": return "Kìm cắt";
-                case "shovel": return "Xẻng";
-                case "pickaxe": return "Cuốc chim";
-                case "map_fragment": return "Mảnh bản đồ";
-                case "cipher_note": return "Mật thư";
-                case "civilian_clothes": return "Quần áo thường";
-                case "stone": return "Đá";
-                case "tin_can": return "Lon thiếc";
-                case "glass_bottle": return "Chai thủy tinh";
-                case "firecracker": return "Pháo";
-                case "meat": return "Thịt";
-                case "energy_drink": return "Nước tăng lực";
-                case "boat_key": return "Chìa khóa thuyền";
-                case "port_pass": return "Thẻ cảng";
-                case "pier_gate_key": return "Chìa khóa cổng cầu tàu";
-                case "laundry_chest_key": return "Chìa khóa hòm giặt";
-                case "yard_gate_key": return "Chìa khóa cổng sân tù";
-                case "map_fragment_a": return "Mảnh bản đồ A";
-                case "map_fragment_b": return "Mảnh bản đồ B";
-                case "map_fragment_c": return "Mảnh bản đồ C";
-                case "bridge_key": return "Chìa khóa cầu treo";
-                case "swamp_chest_key": return "Chìa khóa hòm đầm lầy";
-                case "skiff_key": return "Chìa khóa xuồng";
-                case "station_gate_key": return "Chìa khóa cổng trạm";
-                default: return item.Replace('_', ' ');
-            }
         }
 
         private void SelectSlot(int value)

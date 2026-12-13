@@ -48,7 +48,7 @@ namespace BreakoutIsle.Tests
             var pier = Object.FindObjectsByType<GuardBrain>(FindObjectsInactive.Include).Single(g => g.name == "Pier Patrol");
             Assert.That(pier.gameObject.activeInHierarchy, Is.True, "The pier patrol turns out with the alarm.");
             var gateGuard = Object.FindObjectsByType<GuardBrain>().Single(g => g.name == "Gate Post Guard");
-            Assert.That(gateGuard.VisionRange, Is.GreaterThan(6.5f), "Every guard looks harder during the finale.");
+            Assert.That(gateGuard.VisionRange, Is.GreaterThan(5f), "Every guard looks harder during the finale.");
             var lamp = GameObject.Find("Pier Alarm West").GetComponent<SpriteRenderer>();
             var seen = new HashSet<string>();
             for (var t = 0f; t < 1.2f; t += Time.deltaTime) { seen.Add(lamp.sprite.name); yield return null; }

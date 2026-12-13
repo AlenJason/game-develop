@@ -207,7 +207,7 @@ namespace BreakoutIsle.Editor
             };
             var layout = Map.MapLayout("BÌA RỪNG · MÀN 04/10", tints, new[]
             {
-                new LevelMapMarker("Bridge marker", new Vector2(22.5f, 33f), new Color(1f, 0.48f, 0.27f), "CẦU", 10f),
+                new LevelMapMarker("Bridge marker", new Vector2(22.5f, 33f), new Color(1f, 0.48f, 0.27f), "RA", 10f),
                 new LevelMapMarker("Tent marker", new Vector2(43.5f, 23f), new Color(1f, 0.85f, 0.3f), "LỀU", 8f)
             });
             kit.Finish(layout, "room-and-corridor forest edge: three map fragments, burial reveal, shovel inside the command tent, dig and chest, bear traps, five flashlight patrols, rope bridge exit.");

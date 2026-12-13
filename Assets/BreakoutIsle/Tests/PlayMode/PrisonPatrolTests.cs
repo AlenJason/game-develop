@@ -14,6 +14,8 @@ namespace BreakoutIsle.Tests
     {
         private static readonly FieldInfo PatrolPoints = typeof(GuardBrain)
             .GetField("patrolPoints", BindingFlags.Instance | BindingFlags.NonPublic);
+        private static readonly FieldInfo WaypointPause = typeof(GuardBrain)
+            .GetField("waypointPauseSeconds", BindingFlags.Instance | BindingFlags.NonPublic);
 
         [UnityTest]
         public IEnumerator Level01Patrols() => CheckPatrols("Level01_Prison", 2);
@@ -22,7 +24,7 @@ namespace BreakoutIsle.Tests
         public IEnumerator Level02Patrols() => CheckPatrols("Level02_DiningLaundry", 3);
 
         [UnityTest]
-        public IEnumerator Level03Patrols() => CheckPatrols("Level03_PrisonYard", 5);
+        public IEnumerator Level03Patrols() => CheckPatrols("Level03_PrisonYard", 4);
 
         private static IEnumerator CheckPatrols(string scene, int guardCount)
         {
@@ -70,7 +72,8 @@ namespace BreakoutIsle.Tests
                 var failures = new List<string>();
                 for (var i = 0; i < guards.Length; i++)
                 {
-                    if (visited[i] < 2 * routes[i].Length || longestPause[i] >= 0.35f)
+                    var allowedPause = 0.35f + (float)WaypointPause.GetValue(guards[i]);
+                    if (visited[i] < 2 * routes[i].Length || longestPause[i] >= allowedPause)
                         failures.Add($"{guards[i].name}: visited {visited[i]}/{2 * routes[i].Length} required waypoints, " +
                             $"longest pause {longestPause[i]:F2}s, final position {previousPositions[i]:F2}.");
                 }

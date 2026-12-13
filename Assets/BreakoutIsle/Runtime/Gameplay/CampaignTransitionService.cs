@@ -14,7 +14,7 @@ namespace BreakoutIsle.Gameplay
         private bool _exitReady;
         private bool _transitionRequested;
 
-        public bool ExitReady => _exitReady || (session != null && session.Progress != null && session.Progress.Current == null);
+        public bool ExitReady => _exitReady || (session != null && session.Progress != null && session.Progress.IsLevelComplete);
         public event Action<bool> ExitReadyChanged;
         public event Action<string> TransitionFailed;
         public event Action<string> LevelAdvanced;

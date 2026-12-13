@@ -1,0 +1,89 @@
+{
+  "scene": "Level06_RangerStation",
+  "props": [
+    {
+      "name": "New Prop - Hand Pump 1",
+      "prop": "hand_pump",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/hand_pump.png",
+      "position": [
+        28.5,
+        18.7
+      ],
+      "solid": true,
+      "footprint": [
+        1.15,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Chopping Block 1",
+      "prop": "chopping_block",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/chopping_block.png",
+      "position": [
+        52.3,
+        29.3
+      ],
+      "solid": true,
+      "footprint": [
+        1.25,
+        0.48
+      ]
+    },
+    {
+      "name": "New Prop - Jerry Cans 1",
+      "prop": "jerry_cans",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/jerry_cans.png",
+      "position": [
+        63.5,
+        13.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.23,
+        0.39
+      ]
+    },
+    {
+      "name": "New Prop - Picnic Table 1",
+      "prop": "picnic_table",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/picnic_table.png",
+      "position": [
+        25.2,
+        16.0
+      ],
+      "solid": true,
+      "footprint": [
+        1.95,
+        0.58
+      ]
+    },
+    {
+      "name": "New Prop - Jerry Cans 2",
+      "prop": "jerry_cans",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/jerry_cans.png",
+      "position": [
+        39.6,
+        36.5
+      ],
+      "solid": true,
+      "footprint": [
+        1.23,
+        0.39
+      ]
+    },
+    {
+      "name": "New Prop - Picnic Table 2",
+      "prop": "picnic_table",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Forest/Props/Added/picnic_table.png",
+      "position": [
+        6.5,
+        35.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.95,
+        0.58
+      ]
+    }
+  ]
+}

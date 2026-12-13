@@ -25,6 +25,7 @@ namespace BreakoutIsle.QA
         private readonly List<Step> _steps = new List<Step>();
         private int _index;
         private PlayerInputReader _input;
+        private float _trapMashTimer;
         private PlayerInteractor _interactor;
         private PlayerStealthState _stealth;
         private SupportItemController _support;
@@ -218,6 +219,13 @@ namespace BreakoutIsle.QA
                     if (guard.State != GuardState.Patrol)
                         who.Append(guard.name).Append('@').Append(((Vector2)guard.transform.position).ToString("F1")).Append(':').Append(guard.State).Append(' ');
                 Fail("Captured during step '" + CurrentLabel + "' at " + Position.ToString("F1") + " by " + who);
+                return;
+            }
+            if (BearTrapEscape.Holds(this))
+            {
+                // Caught in a bear trap: mash E at a human pace until free; the step clock waits.
+                _trapMashTimer -= Time.deltaTime;
+                if (_trapMashTimer <= 0f) { _input.PressScriptedInteract(); _trapMashTimer = 0.1f; }
                 return;
             }
             var step = _steps[_index];

@@ -8,9 +8,8 @@ namespace BreakoutIsle.Gameplay
     {
         public string id;
         [TextArea] public string description;
-        public string prerequisiteId;
-        public string[] requiredCompletedObjectiveIds;
-        public bool canCompleteOutOfOrder;
+        [Tooltip("Objectives that must be completed first. Empty + no item + no sequence = free (doable any time).")]
+        public string[] requires;
         [Tooltip("Optional objectives do not block the main objective chain or campaign completion.")]
         public bool optional;
         public string sequenceGroupId;

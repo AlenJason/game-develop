@@ -13,12 +13,11 @@ MonoBehaviour:
   m_Name: Level01_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: prison-01
+  mainQuestTitle: "Tho\u00e1t kh\u1ecfi khu giam qua l\u1ed7 th\u00f4ng gi\u00f3"
   steps:
   - id: find-spoon
     description: Find the hidden spoon
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -29,9 +28,8 @@ MonoBehaviour:
     completedMessage: 
   - id: open-vent
     description: Pry open the vent
-    prerequisiteId: find-spoon
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - find-spoon
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -42,9 +40,8 @@ MonoBehaviour:
     completedMessage: 
   - id: find-keycard
     description: Take the guard's keycard
-    prerequisiteId: open-vent
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - open-vent
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -55,9 +52,8 @@ MonoBehaviour:
     completedMessage: 
   - id: escape
     description: Use the keycard at the exit
-    prerequisiteId: find-keycard
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - find-keycard
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

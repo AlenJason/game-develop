@@ -13,12 +13,11 @@ MonoBehaviour:
   m_Name: Level04_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: forest-04
+  mainQuestTitle: "Qua c\u1ea7u treo b\u1eb1ng ch\u00eca trong h\u00f2m ch\u00f4n"
   steps:
   - id: map_piece_a_found
     description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 A"
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -29,9 +28,7 @@ MonoBehaviour:
     completedMessage: 
   - id: map_piece_b_found
     description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 B"
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -42,9 +39,7 @@ MonoBehaviour:
     completedMessage: 
   - id: map_piece_c_found
     description: "Nh\u1EB7t m\u1EA3nh b\u1EA3n \u0111\u1ED3 C"
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 1
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -55,12 +50,10 @@ MonoBehaviour:
     completedMessage: 
   - id: burial_site_revealed
     description: "Gh\xE9p b\u1EA3n \u0111\u1ED3 t\xECm v\u1ECB tr\xED h\xF2m ch\xF4n"
-    prerequisiteId: 
-    requiredCompletedObjectiveIds:
+    requires:
     - map_piece_a_found
     - map_piece_b_found
     - map_piece_c_found
-    canCompleteOutOfOrder: 0
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -71,9 +64,8 @@ MonoBehaviour:
     completedMessage: 
   - id: shovel_found
     description: "L\u1EA5y x\u1EBBng trong l\u1EC1u ch\u1EC9 huy"
-    prerequisiteId: burial_site_revealed
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - burial_site_revealed
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -84,9 +76,8 @@ MonoBehaviour:
     completedMessage: 
   - id: buried_chest_dug
     description: "\u0110\xE0o h\xF2m b\u1ECB ch\xF4n"
-    prerequisiteId: shovel_found
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - shovel_found
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -97,9 +88,8 @@ MonoBehaviour:
     completedMessage: 
   - id: bridge_key_found
     description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa kh\xF3a c\u1EA7u treo"
-    prerequisiteId: buried_chest_dug
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - buried_chest_dug
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -110,9 +100,8 @@ MonoBehaviour:
     completedMessage: 
   - id: bridge_exit_opened
     description: "M\u1EDF c\u1ED5ng c\u1EA7u treo"
-    prerequisiteId: bridge_key_found
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - bridge_key_found
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

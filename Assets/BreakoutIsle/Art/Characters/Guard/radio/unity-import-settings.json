@@ -1,0 +1,41 @@
+{
+  "action": "radio",
+  "sheet": "radio.png",
+  "directionOrder": [
+    "S"
+  ],
+  "frameCount": 4,
+  "fps": 6,
+  "loop": true,
+  "cellSizePx": 64,
+  "pixelsPerUnit": 32,
+  "pivot": {
+    "x": 0.5,
+    "y": 0.0625
+  },
+  "spriteImport": {
+    "textureType": "Sprite (2D and UI)",
+    "spriteMode": "Multiple",
+    "filterMode": "Point",
+    "mipmaps": false,
+    "compression": "None",
+    "meshType": "Full Rect",
+    "slice": {
+      "widthPx": 64,
+      "heightPx": 64,
+      "rowOrder": "top-to-bottom",
+      "columnOrder": "left-to-right"
+    }
+  },
+  "frames": {
+    "S": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "source": {
+    "generator": "Tools/draw_radio_guard.py"
+  }
+}

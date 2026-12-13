@@ -371,7 +371,7 @@ namespace BreakoutIsle.Editor
             kit.SupportPickup("Stalls Firecracker", "firecracker", new Vector2(12.5f, 19.5f), "city-09-firecracker-stalls");
             kit.SupportPickup("Stalls Can", "tin_can", new Vector2(2.8f, 19.5f), "city-09-can-stalls");
 
-            // R2 Central square — a paved plaza: four lamps, bollards; crowd B circles the centre.
+            // R2 Central square — a paved plaza: four lamps, bollards; strollers wander it.
             Lamp(kit, "Square Lamp NW", new Vector2(19.8f, 24.6f));
             Lamp(kit, "Square Lamp NE", new Vector2(33.2f, 24.6f));
             Lamp(kit, "Square Lamp SW", new Vector2(19.8f, 14.4f));
@@ -399,7 +399,7 @@ namespace BreakoutIsle.Editor
             LevelKit.Set(meat, "requiresSneak", true);                            // stolen from under the butcher's nose: sneak (Ctrl) to take it
             LevelKit.Set(meat, "prompt", "Lén lấy miếng thịt (đi nhẹ)");
             ShowOnTop(meat, "Meat on stall", 0.7f);
-            kit.Civilian("Butcher", new Vector2(19.6f, 6.5f), "Civilian02", new[] { Vector2.down, Vector2.left, Vector2.right });
+            kit.Civilian("Butcher", new Vector2(19.6f, 6.5f), "City04", new[] { Vector2.down, Vector2.left, Vector2.right });
             Lamp(kit, "Alley Lamp", new Vector2(26.8f, 3.6f));          // east end, outside the shadow
 
             // R4 Station yard — crates and drums by the back door, a dumpster.
@@ -475,7 +475,7 @@ namespace BreakoutIsle.Editor
         {
             // R1: slow beat at the west head of the stall aisle, looking down it.
             kit.Guard("Stalls Watch", new Vector2(3f, 20f), new[] { new Vector2(3f, 20f), new Vector2(3f, 18.5f) }, patrolSpeed: 1.2f);
-            // R2: circles the centre of the square around crowd B.
+            // R2: circles the centre of the square among the strollers.
             kit.Guard("Square Patrol", new Vector2(22.5f, 17f), new[]
             {
                 new Vector2(22.5f, 17f), new Vector2(30.5f, 17f), new Vector2(30.5f, 21f), new Vector2(22.5f, 21f)
@@ -483,7 +483,8 @@ namespace BreakoutIsle.Editor
             // R4: flashlight patrol across the station yard, under the back door.
             kit.Guard("Yard Patrol", new Vector2(36f, 6.5f), new[] { new Vector2(36f, 6.5f), new Vector2(41.5f, 6.5f) }, flashlight: true);
             // R5: the desk officer turns between the desk and the wall; the patrol walks the west side, clear of the door.
-            kit.Guard("Desk Officer", In(41.5f, 24f), new[] { In(41.5f, 24f), In(41.5f, 24.5f) }, patrolSpeed: 0.5f);
+            var desk = kit.Guard("Desk Officer", In(41.5f, 24f), new[] { In(41.5f, 24f), In(41.5f, 24.5f) }, patrolSpeed: 0.5f);
+            LevelKit.Set(desk, "waypointPauseSeconds", 2.5f);   // stands and turns instead of jiggling on the half-metre beat
             kit.Guard("Station Patrol", In(39.5f, 17.5f), new[] { In(39.5f, 17.5f), In(39.5f, 23f) });
             // R5 / R6 reserves: unless a firecracker goes off outside, two more police hold the station — one paces behind
             // the counter, one crosses the records room before the pass desk (Docs/_specs/level09-houses.md, Lính dự bị).
@@ -505,20 +506,28 @@ namespace BreakoutIsle.Editor
             kit.Dog("Alley Dog", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(39f, 5f) });
         }
 
-        /// <summary>Five standing bystanders and two crowds: stall vendors and a shopper in R1, two in R2.</summary>
+        /// <summary>Five standing bystanders, a standing crowd in R1 and strollers wandering R2.</summary>
         private static void PlaceCivilians(LevelKit kit)
         {
-            kit.Civilian("Vendor South Row", new Vector2(10.5f, 15.6f), "Civilian02", new[] { Vector2.up, Vector2.left });
-            kit.Civilian("Vendor North Row", new Vector2(4.5f, 24.2f), "Civilian01", new[] { Vector2.down, Vector2.right });
-            kit.Civilian("Stall Shopper", new Vector2(8f, 19.5f), "Civilian03", new[] { Vector2.left, Vector2.right });
-            kit.Civilian("Square Onlooker West", new Vector2(20.5f, 21.8f), "Civilian04", new[] { Vector2.down, Vector2.right });
-            kit.Civilian("Square Onlooker East", new Vector2(32.5f, 21.8f), "Civilian05", new[] { Vector2.down, Vector2.left });
-            // Crowd A stands between the stall rows; crowd B strolls a loop round the centre of the square.
-            kit.Crowd("Crowd A", new Vector2(7.5f, 20f), new[] { "Civilian01", "Civilian04", "Civilian05", "Civilian02" });
-            kit.Crowd("Crowd B", new Vector2(24.5f, 19f), new[] { "Civilian03", "Civilian05", "Civilian01", "Civilian04" }, new[]
+            kit.Civilian("Vendor South Row", new Vector2(10.5f, 15.6f), "City04", new[] { Vector2.up, Vector2.left });
+            kit.Civilian("Vendor North Row", new Vector2(4.5f, 24.2f), "City03", new[] { Vector2.down, Vector2.right });
+            kit.Civilian("Stall Shopper", new Vector2(8f, 19.5f), "City03", new[] { Vector2.left, Vector2.right });
+            kit.Civilian("Square Onlooker West", new Vector2(20.5f, 21.8f), "City02", new[] { Vector2.down, Vector2.right });
+            kit.Civilian("Square Onlooker East", new Vector2(32.5f, 21.8f), "City01", new[] { Vector2.down, Vector2.left });
+            // Crowd A stands between the stall rows. Strollers wander the square each on their own (alone or as a couple):
+            // a random spot, stroll there, linger, move on — seeded, so retries replay the same walk. Trigger crowds.
+            kit.Crowd("Crowd A", new Vector2(7.5f, 20f), new[] { "City01", "City02", "City03", "City04" });
+            var plaza = Rect.MinMaxRect(20.5f, 16.5f, 32.5f, 23.5f);
+            var looks = new[] { "City03", "City01", "City04", "City02", "City01", "City03", "City02", "City04", "City01", "City02", "City03" };
+            const int strollers = 10;
+            for (var i = 0; i < strollers; i++)
             {
-                new Vector2(24.5f, 19f), new Vector2(28.5f, 19f), new Vector2(28.5f, 22f), new Vector2(24.5f, 22f)
-            });
+                var pair = i == 2 || i == 5;
+                var group = pair ? new[] { looks[i], looks[i + 1] } : new[] { looks[i] };
+                var start = new Vector2(plaza.xMin + (i + 0.5f) * plaza.width / strollers, plaza.yMin + (i * 3 % 5) * plaza.height / 4f);
+                kit.Crowd("Square Stroller " + (i + 1), start, group, radius: pair ? 0.8f : 0.6f, walkSpeed: 0.5f + (i * 3 % 5) * 0.1f,
+                    wanderArea: plaza, seed: 901 + i);
+            }
         }
 
         /// <summary>Moves a pickup's look onto the top of the furniture behind it (the meat on the stall, the pass on the desk):
@@ -571,13 +580,16 @@ namespace BreakoutIsle.Editor
             foreach (var room in Level09Layout.Rooms.Where(r => !Level09Layout.IsInterior(r.Id)))     // the inside is off the map
                 regions.Add(new LevelMapRegion(room.Name, room.Area.WorldRect, tints[room.Id], room.MapLabel));
             regions.Add(new LevelMapRegion("Police station", Rect.MinMaxRect(38.4f, 21f, 47f, 27.2f), tints["R5"], "ĐỒN"));
+            foreach (var k in Level09Layout.Corridors)
+                foreach (var p in k.Parts)
+                    regions.Add(new LevelMapRegion(k.Id, p.WorldRect, new Color(0.4f, 0.42f, 0.45f), null));
             var b = Level09Layout.Bounds;
             return LevelKit.Layout("CHỢ ĐÊM · MÀN 09/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
                 {
                     new LevelMapMarker("Breaker marker", new Vector2(26.5f, 8.5f), new Color(1f, 0.85f, 0.3f), "CẦU DAO", 8f),
                     new LevelMapMarker("Pass marker", new Vector2(42.5f, 24.5f), new Color(1f, 0.7f, 0.3f), "THẺ", 8f),
-                    new LevelMapMarker("Gate marker", new Vector2(44.5f, GateFoot + 0.5f), new Color(1f, 0.48f, 0.27f), "CỔNG", 10f)
+                    new LevelMapMarker("Gate marker", new Vector2(44.5f, GateFoot + 0.5f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
                 });
         }
     }

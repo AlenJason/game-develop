@@ -18,6 +18,7 @@ namespace BreakoutIsle.Tests
             Assert.That(PlayerOutfitAnimator.IsPrisonOnlyAction("pry"), Is.True);
             Assert.That(PlayerOutfitAnimator.IsPrisonOnlyAction("crawl"), Is.True);
             Assert.That(PlayerOutfitAnimator.IsPrisonOnlyAction("climb"), Is.True);
+            Assert.That(PlayerOutfitAnimator.IsPrisonOnlyAction("trapped"), Is.True);
             Assert.That(PlayerOutfitAnimator.IsPrisonOnlyAction("interact"), Is.False);
             Assert.That(PlayerOutfitAnimator.IsPrisonOnlyAction("throw"), Is.False);
         }

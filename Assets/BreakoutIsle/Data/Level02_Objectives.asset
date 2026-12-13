@@ -13,12 +13,11 @@ MonoBehaviour:
   m_Name: Level02_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: prison-02
+  mainQuestTitle: "M\u1edf c\u1ed5ng ra s\u00e2n t\u00f9 b\u1eb1ng ch\u00eca trong h\u00f2m"
   steps:
   - id: power_cut
     description: "T\u1EAFt \u0111i\u1EC7n \u1EDF ph\xF2ng k\u1EF9 thu\u1EADt"
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -29,22 +28,20 @@ MonoBehaviour:
     completedMessage: "Kh\xF3a h\xF2m \u1EDF nh\xE0 \u0103n \u0111\xE3 nh\u1EA3. T\xECm ch\xECa h\xF2m trong ph\xF2ng gi\u1EB7t."
   - id: laundry_chest_key_found
     description: "T\xECm ch\xECa kh\xF3a h\xF2m trong ph\xF2ng gi\u1EB7t"
-    prerequisiteId: power_cut
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
     requiredQuestItemId: 
     consumeRequiredItem: 0
     rewardQuestItemId: laundry_chest_key
-    blockedMessage: "H\xE3y t\u1EAFt c\u1EA7u dao ch\xEDnh \u1EDF ph\xF2ng k\u1EF9 thu\u1EADt tr\u01B0\u1EDBc."
+    blockedMessage: 
     completedMessage: 
   - id: yard_gate_key_found
     description: "M\u1EDF h\xF2m l\u1EA5y ch\xECa kh\xF3a c\u1ED5ng s\xE2n"
-    prerequisiteId: laundry_chest_key_found
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - power_cut
+    - laundry_chest_key_found
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -55,9 +52,8 @@ MonoBehaviour:
     completedMessage: "\u0110\xE3 l\u1EA5y ch\xECa c\u1ED5ng s\xE2n. Qua ph\xF2ng gi\u1EB7t, men t\u01B0\u1EDDng ph\u1EA3i t\u1EDBi c\u1ED5ng."
   - id: yard_gate_opened
     description: "Qua ph\xF2ng gi\u1EB7t, m\u1EDF c\u1ED5ng s\xE2n"
-    prerequisiteId: yard_gate_key_found
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - yard_gate_key_found
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

@@ -704,29 +704,52 @@ namespace BreakoutIsle.Editor
         /// <summary>Four police patrols; every waypoint sits on a walkable room cell.</summary>
         private static void PlaceCivilians(LevelKit kit)
         {
-            // Bystanders (palette-swapped Guard sheets, see Tools/recolor_civilians.py). They stand still inside rooms only.
+            // Bystanders: the eight slum looks from Tools/draw_civilians.py, dealt from a seeded shuffled deck so neighbours
+            // never share a look (and a rebuild deals the same market).
+            var rng = new System.Random(707);
+            var deck = new List<string>();
+            string last = null;
+            string NextLook()
+            {
+                if (deck.Count == 0)
+                {
+                    deck.AddRange(SlumLooks.OrderBy(_ => rng.Next()));
+                    if (deck[0] == last) { deck.Add(deck[0]); deck.RemoveAt(0); }
+                }
+                last = deck[0];
+                deck.RemoveAt(0);
+                return last;
+            }
+
             // R1: washer by the west wall, glancing west/north — away from the C1 → clothes line path.
-            kit.Civilian("Laundry Washer", new Vector2(3.2f, 19.5f), "Civilian01", new[] { Vector2.left, Vector2.up });
-            // R3: a vendor behind every counter, all watching the road between the two curbs.
-            var looks = new[] { "Civilian01", "Civilian02", "Civilian03", "Civilian04", "Civilian05" };
+            kit.Civilian("Laundry Washer", new Vector2(3.2f, 19.5f), "Slum03", new[] { Vector2.left, Vector2.up });
+            // R3: a vendor behind every counter watching the road, and one or two buyers in front of it facing the counter.
+            // South-row vendors stand tight behind their stall: the tin fence covers the first floor row below it.
+            // Buyers are triggers so they never wall off the road.
             for (var i = 0; i < MarketStalls.Length; i++)
             {
                 var (stall, at, sprite) = MarketStalls[i];
                 var south = sprite.StartsWith("market_stall_back");
                 var name = stall == "Market Stall N1" ? "Stall Vendor West" : stall == "Market Stall N6" ? "Stall Vendor East" : stall.Replace("Market Stall", "Stall Vendor");
-                kit.Civilian(name, at + new Vector2(0f, south ? -0.6f : 0.7f), looks[i % looks.Length],
+                kit.Civilian(name, at + new Vector2(0f, south ? -0.15f : 0.7f), NextLook(),
                     new[] { south ? Vector2.up : Vector2.down, i % 2 == 0 ? Vector2.left : Vector2.right });
+                var toCounter = south ? Vector2.down : Vector2.up;
+                var front = at.y + (south ? 1.85f : -0.55f);   // south buyers stand back far enough to show over the awning
+                var offsets = i % 2 == 0 ? new[] { -0.6f, 0.6f } : new[] { i % 4 < 2 ? -0.4f : 0.4f };
+                for (var b = 0; b < offsets.Length; b++)
+                {
+                    var buyer = kit.Civilian(stall.Replace("Market Stall", "Stall Buyer") + " " + (char)('a' + b),
+                        new Vector2(at.x + offsets[b], front), NextLook(), new[] { toCounter });
+                    buyer.GetComponent<CapsuleCollider2D>().isTrigger = true;
+                }
             }
-            // Shoppers: two groups browsing in front of the stalls, and festival-goers (alone or in pairs) wandering the road
-            // at random — each picks a random spot, strolls there, lingers, moves on (seeded: retries replay the same walk).
-            // Trigger crowds: they never block, and Rook can blend in.
-            kit.Crowd("Shoppers Browsing", new Vector2(30.6f, 21.4f), new[] { "Civilian03", "Civilian05" }, radius: 0.8f);
-            kit.Crowd("Shoppers Browsing West", new Vector2(18.2f, 19.6f), new[] { "Civilian02", "Civilian04" }, radius: 0.8f);
+            // Festival-goers (alone or in pairs) wander the road at random — each picks a random spot, strolls there,
+            // lingers, moves on (seeded: retries replay the same walk). Trigger crowds: they never block, Rook can blend in.
             var road = Rect.MinMaxRect(15f, 19.2f, 37f, 21.9f);
             for (var i = 0; i < 12; i++)
             {
                 var pair = i % 6 == 0;   // two of them stroll as a couple
-                var group = pair ? new[] { looks[i % looks.Length], looks[(i + 2) % looks.Length] } : new[] { looks[i % looks.Length] };
+                var group = pair ? new[] { NextLook(), NextLook() } : new[] { NextLook() };
                 var start = new Vector2(road.xMin + (i + 0.5f) * road.width / 12f, road.yMin + (i * 7 % 5) * road.height / 4f);
                 kit.Crowd("Festival Goer " + (i + 1), start, group, radius: pair ? 0.8f : 0.6f, walkSpeed: 0.5f + (i * 3 % 5) * 0.1f,
                     wanderArea: road, seed: 701 + i);
@@ -748,6 +771,8 @@ namespace BreakoutIsle.Editor
 
         /// <summary>R3 market street: south curb (foot y 17.9, back view) and north curb (foot y 22.4), face to face.
         /// Two stalls west of the C4/C9 gap (x 20.9..25.1), four east of it.</summary>
+        private static readonly string[] SlumLooks = { "Slum01", "Slum02", "Slum03", "Slum04", "Slum05", "Slum06", "Slum07", "Slum08" };
+
         private static readonly (string name, Vector2 at, string sprite)[] MarketStalls = BuildMarketStalls();
 
         private static (string, Vector2, string)[] BuildMarketStalls()
@@ -810,13 +835,16 @@ namespace BreakoutIsle.Editor
             foreach (var room in Level07Layout.Rooms.Where(r => !Level07Layout.IsInterior(r.Id)))     // the interior is off the map
                 for (var i = 0; i < room.Parts.Length; i++)
                     regions.Add(new LevelMapRegion(room.Name, room.Parts[i].WorldRect, tints[room.Id], i == 0 ? room.MapLabel : ""));
+            foreach (var k in Level07Layout.Corridors)
+                foreach (var p in k.Parts)
+                    regions.Add(new LevelMapRegion(k.Id, p.WorldRect, new Color(0.4f, 0.42f, 0.45f), null));
             var b = Level07Layout.Bounds;
             return LevelKit.Layout("KHU Ổ CHUỘT · MÀN 07/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
                 {
                     new LevelMapMarker("Clothes marker", Level07Layout.RoomById("R1").Area.Center, new Color(1f, 0.85f, 0.3f), "ĐỒ", 8f),
                     new LevelMapMarker("Safe marker", new Vector2(41.5f, 23.5f), new Color(1f, 0.7f, 0.3f), "KÉT", 8f),
-                    new LevelMapMarker("Manhole marker", Level07Layout.RoomById("R7").Area.Center, new Color(1f, 0.48f, 0.27f), "CỐNG", 10f)
+                    new LevelMapMarker("Manhole marker", Level07Layout.RoomById("R7").Area.Center, new Color(1f, 0.48f, 0.27f), "RA", 10f)
                 });
         }
     }

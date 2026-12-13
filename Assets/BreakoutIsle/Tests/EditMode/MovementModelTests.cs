@@ -65,19 +65,35 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void StaminaRecoveryWaitsOneSecondThenRecoversAtFifteenPerSecond()
+        public void StaminaRecoversAtTwelvePerSecondAsSoonAsShiftIsReleased()
         {
             var stamina = new StaminaMeter();
             stamina.Tick(true, 1f);
 
-            stamina.Tick(false, 0.75f);
-            Assert.That(stamina.Current, Is.EqualTo(80f).Within(0.001f));
+            stamina.Tick(false, 0.25f);
+            Assert.That(stamina.Current, Is.EqualTo(83f).Within(0.001f));
 
             stamina.Tick(false, 0.5f);
-            Assert.That(stamina.Current, Is.EqualTo(83.75f).Within(0.001f));
+            Assert.That(stamina.Current, Is.EqualTo(89f).Within(0.001f));
+        }
 
-            stamina.Tick(false, 0.25f);
-            Assert.That(stamina.Current, Is.EqualTo(87.5f).Within(0.001f));
+        [Test]
+        public void ReleasingInTheRedZoneWaitsBeforeRecovering()
+        {
+            var stamina = new StaminaMeter();
+            stamina.Tick(true, 4.2f);   // 16 left: below 22 %, red
+            Assert.That(stamina.IsLow, Is.True);
+
+            stamina.Tick(false, 1f);
+            Assert.That(stamina.Current, Is.EqualTo(16f).Within(0.001f), "no recovery during the pause");
+            stamina.Tick(false, 0.5f);
+            Assert.That(stamina.Current, Is.EqualTo(19f).Within(0.001f), "recovers after 1.25 s");
+
+            var green = new StaminaMeter();
+            green.Tick(true, 1f);
+            Assert.That(green.IsLow, Is.False);
+            green.Tick(false, 0.5f);
+            Assert.That(green.Current, Is.EqualTo(86f).Within(0.001f), "green zone recovers at once");
         }
 
         [Test]
@@ -88,7 +104,7 @@ namespace BreakoutIsle.Tests
             Assert.That(stamina.Tick(true, 5f), Is.True);
             Assert.That(stamina.Current, Is.EqualTo(0f));
             Assert.That(stamina.Tick(true, 1.1f), Is.False);
-            Assert.That(stamina.Current, Is.EqualTo(1.5f).Within(0.001f));
+            Assert.That(stamina.Current, Is.EqualTo(0f).Within(0.001f), "an empty bar is red: the pause applies");
             Assert.That(stamina.Tick(true, 0.1f), Is.False);
 
             stamina.Tick(false, 0.1f);

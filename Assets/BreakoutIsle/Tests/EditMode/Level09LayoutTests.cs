@@ -284,21 +284,23 @@ namespace BreakoutIsle.Tests
         }
 
         [Test]
-        public void BuiltScene_HasStandingCrowdInR1_WalkingCrowdInR2_WithNoBlockingColliders()
+        public void BuiltScene_HasStandingCrowdInR1_WanderingStrollersInR2_WithNoBlockingColliders()
         {
             WithScene(scene =>
             {
                 var crowds = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.CrowdCluster>(true)).ToList();
-                Assert.That(crowds.Select(c => Level09Layout.AreaAt(Vector2Int.FloorToInt(c.transform.position))).OrderBy(id => id),
-                    Is.EqualTo(new[] { "R1", "R2" }));
+                var areas = crowds.Select(c => Level09Layout.AreaAt(Vector2Int.FloorToInt(c.transform.position))).ToList();
+                Assert.That(areas.Count(a => a == "R1"), Is.EqualTo(1), "one standing crowd in R1");
+                Assert.That(areas.Count(a => a == "R2"), Is.GreaterThanOrEqualTo(5), "strollers wander R2");
                 foreach (var crowd in crowds)
                 {
                     Assert.That(crowd.GetComponent<Gameplay.DarkZone>(), Is.Not.Null, crowd.name + " does not hide the player");
-                    Assert.That(crowd.GetComponentsInChildren<Gameplay.CivilianWitness>().Length, Is.GreaterThanOrEqualTo(3));
+                    var standing = crowd.name == "Crowd A";
+                    Assert.That(crowd.GetComponentsInChildren<Gameplay.CivilianWitness>().Length, Is.GreaterThanOrEqualTo(standing ? 3 : 1));
                     foreach (var c in crowd.GetComponentsInChildren<Collider2D>(true))
                         Assert.That(c.isTrigger, Is.True, $"{c.name} in {crowd.name} blocks movement");
-                    var route = new UnityEditor.SerializedObject(crowd).FindProperty("route").arraySize;
-                    Assert.That(route > 0, Is.EqualTo(crowd.name == "Crowd B"), crowd.name + " route");
+                    var wander = new UnityEditor.SerializedObject(crowd).FindProperty("wanderArea").rectValue;
+                    Assert.That(wander.width > 0f, Is.EqualTo(!standing), crowd.name + " wanders on its own");
                 }
             });
         }

@@ -346,7 +346,9 @@ namespace BreakoutIsle.Editor
         private static void PlaceGuards(LevelKit kit)
         {
             // R1: the gate post guard turns at his desk in the east booth.
-            kit.Guard("Gate Post Guard", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(27f, 5.5f) }, patrolSpeed: 0.5f);
+            // Posted guards stand and turn: a 2.5 s stop at each end of the half-metre beat, so they don't jiggle up and down.
+            var gatePost = kit.Guard("Gate Post Guard", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(27f, 5.5f) }, patrolSpeed: 0.5f);
+            LevelKit.Set(gatePost, "waypointPauseSeconds", 2.5f);
             // R2: two flashlight patrols — the west column and the north band.
             // The west patrol keeps to the north half of the column: the courier office mouth (C3) stays in his sight from
             // above, but a sneak along the shadows can time his back instead of facing him every four seconds.
@@ -359,7 +361,8 @@ namespace BreakoutIsle.Editor
             kit.Guard("Warehouse Patrol", new Vector2(19f, 34.5f), new[] { new Vector2(19f, 34.5f), new Vector2(19f, 36.5f) }, patrolSpeed: 1.2f);
             // Posted just north of the door to the pier, watching the warehouse: three tiles off the doorway, so a sneak along
             // the dark south wall gets past him.
-            kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 36.5f), new[] { new Vector2(29.5f, 36.5f), new Vector2(29.5f, 37f) }, patrolSpeed: 0.5f);
+            var doorGuard = kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 36.5f), new[] { new Vector2(29.5f, 36.5f), new Vector2(29.5f, 37f) }, patrolSpeed: 0.5f);
+            LevelKit.Set(doorGuard, "waypointPauseSeconds", 2.5f);
             // R8: paces the west side of the police post, past the desk.
             kit.Guard("Police Post Guard", new Vector2(3.5f, 32f), new[] { new Vector2(3.5f, 32f), new Vector2(3.5f, 35.5f) }, patrolSpeed: 1.2f);
             // R7: the pier patrol appears with the alarm (objective 5).
@@ -440,6 +443,9 @@ namespace BreakoutIsle.Editor
             var regions = new List<LevelMapRegion>();
             foreach (var room in Level10Layout.Rooms)
                 regions.Add(new LevelMapRegion(room.Name, room.Area.WorldRect, tints[room.Id], room.MapLabel));
+            foreach (var k in Level10Layout.Corridors)
+                foreach (var p in k.Parts)
+                    regions.Add(new LevelMapRegion(k.Id, p.WorldRect, new Color(0.4f, 0.42f, 0.45f), null));
             var b = Level10Layout.Bounds;
             return LevelKit.Layout("BẾN CẢNG · MÀN 10/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
@@ -450,7 +456,7 @@ namespace BreakoutIsle.Editor
                     new LevelMapMarker("Dig marker", new Vector2(48.5f, 22f), new Color(1f, 0.7f, 0.3f), "ĐẤT NỨT", 8f),
                     new LevelMapMarker("Key marker", new Vector2(6.9f, 35.6f), new Color(1f, 0.7f, 0.3f), "CHÌA", 8f),
                     new LevelMapMarker("Pier gate marker", new Vector2(36.5f, 34f), new Color(1f, 0.48f, 0.27f), "CỔNG", 8f),
-                    new LevelMapMarker("Boat marker", new Vector2(59f, 36.5f), new Color(0.4f, 0.9f, 1f), "CA NÔ", 10f)
+                    new LevelMapMarker("Boat marker", new Vector2(59f, 36.5f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
                 });
         }
     }

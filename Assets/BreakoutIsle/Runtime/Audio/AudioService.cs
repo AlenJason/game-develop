@@ -135,7 +135,7 @@ namespace BreakoutIsle.Audio
             ApplyVolume();
         }
 
-        private float EffectiveVolume => _muted ? 0f : _masterVolume;
+        public float EffectiveVolume => _muted ? 0f : _masterVolume;
 
         private IEnumerator FadeMusic(AudioSource from, AudioSource to)
         {

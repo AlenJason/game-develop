@@ -16,6 +16,7 @@ namespace BreakoutIsle.Gameplay
         private InputAction _sneak;
         private InputAction _interact;
         private InputAction _throw;
+        private InputAction _cancelThrow;
         private InputAction _pause;
         private InputAction _objectives;
         private InputAction[] _slots;
@@ -61,6 +62,7 @@ namespace BreakoutIsle.Gameplay
         public event Action InteractPressed;
         public event Action ThrowPressed;
         public event Action ThrowReleased;
+        public event Action ThrowCancelPressed;
         public event Action PausePressed;
         public event Action ObjectivesPressed;
         public event Action<int> SlotSelected;
@@ -82,6 +84,7 @@ namespace BreakoutIsle.Gameplay
             _sneak = _map.FindAction("Sneak", throwIfNotFound: true);
             _interact = _map.FindAction("Interact", throwIfNotFound: true);
             _throw = _map.FindAction("Throw", throwIfNotFound: true);
+            _cancelThrow = _map.FindAction("CancelThrow", throwIfNotFound: true);
             _pause = _map.FindAction("Pause", throwIfNotFound: true);
             _objectives = _map.FindAction("Objectives", throwIfNotFound: true);
             _slots = new[]
@@ -110,6 +113,7 @@ namespace BreakoutIsle.Gameplay
             _sprint.started += OnSprintStarted;
             _throw.started += OnThrowStarted;
             _throw.canceled += OnThrowCanceled;
+            _cancelThrow.performed += OnCancelThrow;
             _pause.performed += OnPause;
             _objectives.performed += OnObjectives;
             for (var i = 0; i < _slots.Length; i++)
@@ -133,6 +137,7 @@ namespace BreakoutIsle.Gameplay
             _sprint.started -= OnSprintStarted;
             _throw.started -= OnThrowStarted;
             _throw.canceled -= OnThrowCanceled;
+            _cancelThrow.performed -= OnCancelThrow;
             _pause.performed -= OnPause;
             _objectives.performed -= OnObjectives;
             for (var i = 0; i < _slots.Length; i++)
@@ -164,6 +169,7 @@ namespace BreakoutIsle.Gameplay
         public static bool NextSneak(bool sneaking, bool sneakPressed, bool sprintPressed) =>
             !sprintPressed && (sneakPressed ? !sneaking : sneaking);
         private void OnPause(InputAction.CallbackContext _) => PausePressed?.Invoke();
+        private void OnCancelThrow(InputAction.CallbackContext _) => ThrowCancelPressed?.Invoke();
         private void OnObjectives(InputAction.CallbackContext _) => ObjectivesPressed?.Invoke();
 
         private void OnThrowStarted(InputAction.CallbackContext _)

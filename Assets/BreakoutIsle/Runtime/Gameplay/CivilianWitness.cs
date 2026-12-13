@@ -9,16 +9,23 @@ namespace BreakoutIsle.Gameplay
         public const float ThrowMemorySeconds = 1.5f;
         public const string DisguiseOutfit = "civilian";
 
-        public static bool IsSuspicious(string outfitId, bool sprinting, bool threwRecently) =>
-            outfitId != DisguiseOutfit || sprinting || threwRecently;
+        /// <summary>Running past bystanders is not suspicious on its own; prison clothes or a throw are.</summary>
+        public static bool IsSuspicious(string outfitId, bool threwRecently) =>
+            outfitId != DisguiseOutfit || threwRecently;
+
+        /// <summary>An escaped convict is recognised on sight; anything else needs a second look.</summary>
+        public static bool IsRecognised(string outfitId) => outfitId != DisguiseOutfit;
 
         /// <summary>Continuous-sight timer: grows while suspicion is seen, drops to zero the moment it is not.</summary>
         public static float Tick(float timer, bool seesSuspicion, float deltaTime) => seesSuspicion ? timer + deltaTime : 0f;
 
-        public static bool ShouldAlarm(float timer) => timer >= AlarmSeconds;
+        /// <summary>Prison clothes: the first frame in sight. Sprinting / throwing in disguise: 2 s straight.</summary>
+        public static bool ShouldAlarm(float timer, bool recognised = false) =>
+            recognised ? timer > 0f : timer >= AlarmSeconds;
     }
 
-    /// <summary>A bystander who shouts for the police after watching Rook act suspiciously for 2 s straight.</summary>
+    /// <summary>A bystander who shouts for the police: on sight of Rook in prison clothes (guards run to him), or after
+    /// watching him sprint / throw in disguise for 2 s straight (guards come to look).</summary>
     public sealed class CivilianWitness : MonoBehaviour
     {
         [SerializeField] private PlayerStealthState player;
@@ -34,10 +41,12 @@ namespace BreakoutIsle.Gameplay
         [SerializeField] private string shoutMessage = "Có người hô hoán gọi cảnh sát!";
 
         private LevelSession _session;
-        private PlayerMotor _motor;
         private SupportItemController _support;
+        private const float ShoutIconSeconds = 2f;   // the "!" stays up after the shout so the player sees who called
+
         private float _timer;
         private float _cooldown;
+        private float _shoutIconTimer;
         private float _lastThrowTime = float.NegativeInfinity;
         private float _lookTimer;
         private int _lookIndex;
@@ -53,7 +62,6 @@ namespace BreakoutIsle.Gameplay
             if (player == null) player = FindAnyObjectByType<PlayerStealthState>();
             if (player != null)
             {
-                _motor = player.GetComponent<PlayerMotor>();
                 _support = player.GetComponent<SupportItemController>();
                 _session = player.GetComponent<PlayerInteractor>()?.Session;
             }
@@ -77,13 +85,17 @@ namespace BreakoutIsle.Gameplay
             }
 
             _cooldown = Mathf.Max(0f, _cooldown - dt);
-            var suspicious = WitnessMath.IsSuspicious(_session != null ? _session.OutfitId : null,
-                _motor != null && _motor.IsSprinting, Time.time - _lastThrowTime < WitnessMath.ThrowMemorySeconds);
+            _shoutIconTimer = Mathf.Max(0f, _shoutIconTimer - dt);
+            var outfit = _session != null ? _session.OutfitId : null;
+            var suspicious = WitnessMath.IsSuspicious(outfit, Time.time - _lastThrowTime < WitnessMath.ThrowMemorySeconds);
             _timer = WitnessMath.Tick(_timer, _cooldown <= 0f && suspicious && CanSeePlayer(), dt);
-            if (alertIcon != null) alertIcon.SetActive(_timer > 0f);
-            if (!WitnessMath.ShouldAlarm(_timer)) return;
+            if (alertIcon != null) alertIcon.SetActive(_timer > 0f || _shoutIconTimer > 0f);
+            var recognised = WitnessMath.IsRecognised(outfit);
+            if (!WitnessMath.ShouldAlarm(_timer, recognised)) return;
 
-            GuardBrain.TriggerAlarm(player.transform.position, alarmRadius);
+            if (recognised) GuardBrain.ChaseFrom(player.transform.position, alarmRadius);
+            else GuardBrain.TriggerAlarm(player.transform.position, alarmRadius);
+            _shoutIconTimer = ShoutIconSeconds;
             _session?.ShowMessage(shoutMessage);
             AlarmCount++;
             _timer = 0f;

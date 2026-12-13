@@ -1,0 +1,103 @@
+{
+  "scene": "Level08_Sewer",
+  "props": [
+    {
+      "name": "New Prop - Work Lamp 1",
+      "prop": "work_lamp",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/work_lamp.png",
+      "position": [
+        21.5,
+        36
+      ],
+      "solid": true,
+      "footprint": [
+        0.95,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Work Lamp 2",
+      "prop": "work_lamp",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/work_lamp.png",
+      "position": [
+        22.5,
+        22
+      ],
+      "solid": true,
+      "footprint": [
+        0.95,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Sandbag Pile 1",
+      "prop": "sandbag_pile",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/sandbag_pile.png",
+      "position": [
+        44.5,
+        28.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.33,
+        0.34
+      ]
+    },
+    {
+      "name": "New Prop - Hazard Barrier 1",
+      "prop": "hazard_barrier",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/hazard_barrier.png",
+      "position": [
+        27.1,
+        21.0
+      ],
+      "solid": true,
+      "footprint": [
+        1.35,
+        0.55
+      ]
+    },
+    {
+      "name": "New Prop - Cable Drum 1",
+      "prop": "cable_drum",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/cable_drum.png",
+      "position": [
+        5.0,
+        24.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.1,
+        0.46
+      ]
+    },
+    {
+      "name": "New Prop - Sandbag Pile 2",
+      "prop": "sandbag_pile",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/sandbag_pile.png",
+      "position": [
+        38.0,
+        8.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.33,
+        0.34
+      ]
+    },
+    {
+      "name": "New Prop - Hazard Barrier 2",
+      "prop": "hazard_barrier",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/Added/hazard_barrier.png",
+      "position": [
+        4.0,
+        7.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.35,
+        0.55
+      ]
+    }
+  ]
+}

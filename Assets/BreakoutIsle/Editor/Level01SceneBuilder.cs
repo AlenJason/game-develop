@@ -312,9 +312,9 @@ namespace BreakoutIsle.Editor
             set.steps = new[]
             {
                 new ObjectiveStepDefinition { id = "find-spoon", description = "Find the hidden spoon", rewardQuestItemId = "spoon" },
-                new ObjectiveStepDefinition { id = "open-vent", description = "Pry open the vent", prerequisiteId = "find-spoon", requiredQuestItemId = "spoon", consumeRequiredItem = true },
-                new ObjectiveStepDefinition { id = "find-keycard", description = "Take the guard's keycard", prerequisiteId = "open-vent", rewardQuestItemId = "keycard" },
-                new ObjectiveStepDefinition { id = "escape", description = "Use the keycard at the exit", prerequisiteId = "find-keycard", requiredQuestItemId = "keycard", consumeRequiredItem = true }
+                new ObjectiveStepDefinition { id = "open-vent", description = "Pry open the vent", requires = new[] { "find-spoon" }, requiredQuestItemId = "spoon", consumeRequiredItem = true },
+                new ObjectiveStepDefinition { id = "find-keycard", description = "Take the guard's keycard", requires = new[] { "open-vent" }, rewardQuestItemId = "keycard" },
+                new ObjectiveStepDefinition { id = "escape", description = "Use the keycard at the exit", requires = new[] { "find-keycard" }, requiredQuestItemId = "keycard", consumeRequiredItem = true }
             };
             EditorUtility.SetDirty(set);
             return set;

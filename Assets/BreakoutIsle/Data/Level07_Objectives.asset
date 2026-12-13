@@ -13,12 +13,11 @@ MonoBehaviour:
   m_Name: Level07_Objectives
   m_EditorClassIdentifier: BreakoutIsle.Runtime::BreakoutIsle.Gameplay.LevelObjectiveSet
   levelId: city-07
+  mainQuestTitle: "Xu\u1ED1ng c\u1ED1ng b\u1EB1ng t\u1EDD m\u1EADt m\xE3"
   steps:
   - id: civilian_clothes_found
     description: "L\u1EA5y b\u1ED9 qu\u1EA7n \xE1o th\u01B0\u1EDDng tr\xEAn d\xE2y ph\u01A1i"
-    prerequisiteId: 
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires: []
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -29,9 +28,8 @@ MonoBehaviour:
     completedMessage: 
   - id: pawnshop_owner_distracted
     description: "\u0110\xE1nh l\u1EA1c h\u01B0\u1EDBng ch\u1EE7 ti\u1EC7m c\u1EA7m \u0111\u1ED3"
-    prerequisiteId: civilian_clothes_found
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - civilian_clothes_found
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -42,9 +40,8 @@ MonoBehaviour:
     completedMessage: 
   - id: pawnshop_safe_key_found
     description: "L\u1EA5y ch\xECa kh\xF3a k\xE9t sau qu\u1EA7y"
-    prerequisiteId: pawnshop_owner_distracted
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - pawnshop_owner_distracted
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -55,9 +52,8 @@ MonoBehaviour:
     completedMessage: 
   - id: cipher_note_found
     description: "M\u1EDF k\xE9t l\u1EA5y t\u1EDD ghi ch\xFA m\u1EADt m\xE3"
-    prerequisiteId: pawnshop_safe_key_found
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - pawnshop_safe_key_found
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0
@@ -68,9 +64,8 @@ MonoBehaviour:
     completedMessage: 
   - id: city_transition_opened
     description: "Mang t\u1EDD m\u1EADt m\xE3 xu\u1ED1ng n\u1EAFp c\u1ED1ng"
-    prerequisiteId: cipher_note_found
-    requiredCompletedObjectiveIds: []
-    canCompleteOutOfOrder: 0
+    requires:
+    - cipher_note_found
     optional: 0
     sequenceGroupId: 
     sequenceIndex: 0

@@ -57,15 +57,23 @@ namespace BreakoutIsle.Gameplay
         private const float PathRefreshInterval = 0.2f;
         private const float BlockedMoveTimeout = 0.6f;
 
+        /// <summary>Debug cheat (Breakout Isle ▸ Cheats menu): guards keep patrolling but never see or hear Rook,
+        /// noises and alarms included.</summary>
+        public static bool SensesDisabled;
+
         [SerializeField] private PlayerStealthState player;
         [SerializeField] private Transform[] patrolPoints;
         [SerializeField] private LayerMask lineOfSightObstacles;
         [Tooltip("Extra layers that block walking but not sight, e.g. deep water.")]
         [SerializeField] private LayerMask movementObstacles;
-        [SerializeField] private float visionRange = 6f;
+        [SerializeField] private float visionRange = 4.5f;
         [SerializeField] private float visionAngle = 90f;
         [SerializeField] private float patrolSpeed = 2.5f;
+        [Tooltip("Seconds a patrolling guard stands still at each waypoint before walking on.")]
+        [SerializeField, Min(0f)] private float waypointPauseSeconds;
         [SerializeField] private float chaseSpeed = 5.5f;
+        /// <summary>Every guard checks out a disturbance and searches at the same brisk walk, however slowly it patrols.</summary>
+        public const float InvestigateSpeed = 2.5f;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Animator animator;
         [SerializeField] private GuardVisionIndicator visionIndicator;
@@ -74,6 +82,7 @@ namespace BreakoutIsle.Gameplay
         private CapsuleCollider2D _capsule;
         private Vector2 _baselinePosition;
         private int _patrolIndex;
+        private float _waypointPause;
         private Vector2 _forward = Vector2.down;
         private Vector2 _lastKnownPosition;
         private Vector2 _investigatePosition;
@@ -176,7 +185,7 @@ namespace BreakoutIsle.Gameplay
                     UpdateAwareness(seesPlayer, distance);
                     if (State == GuardState.Suspicious)
                     {
-                        MoveToward(_investigatePosition, patrolSpeed);
+                        MoveToward(_investigatePosition, InvestigateSpeed);
                         if (!seesPlayer && (_pathIndex >= _path.Count || _blockedTime >= BlockedMoveTimeout))
                             SetState(GuardState.Patrol);
                     }
@@ -303,7 +312,7 @@ namespace BreakoutIsle.Gameplay
                     _searchSpot = _witnessedSpot != null ? _witnessedSpot : HidingSpot.FindNearest(_lastKnownPosition, 2f);
                 if (_searchSpot != null)
                 {
-                    MoveToward(_searchSpot.InspectionPosition, patrolSpeed);
+                    MoveToward(_searchSpot.InspectionPosition, InvestigateSpeed);
                     if (CanInspect(_searchSpot))
                     {
                         _searchedOneSpot = true;
@@ -314,7 +323,7 @@ namespace BreakoutIsle.Gameplay
                 }
                 else
                 {
-                    MoveToward(_lastKnownPosition, patrolSpeed);
+                    MoveToward(_lastKnownPosition, InvestigateSpeed);
                     if (Vector2.Distance(transform.position, _lastKnownPosition) < 0.45f)
                         _searchedOneSpot = true;
                 }
@@ -335,6 +344,12 @@ namespace BreakoutIsle.Gameplay
             }
             if (!_hasMoveGoal && _pathRefreshTimer > 0f)
                 return;
+            if (_waypointPause > 0f)
+            {
+                _waypointPause -= Time.deltaTime;
+                StopMoving();
+                return;
+            }
 
             for (var i = 0; i < patrolPoints.Length; i++)
             {
@@ -348,6 +363,12 @@ namespace BreakoutIsle.Gameplay
                 }
                 _blockedTime = 0f;
                 _patrolIndex = (_patrolIndex + 1) % patrolPoints.Length;
+                if (waypointPauseSeconds > 0f)
+                {
+                    _waypointPause = waypointPauseSeconds;
+                    StopMoving();
+                    return;
+                }
             }
             StopMoving();
             _pathRefreshTimer = PathRefreshInterval;
@@ -382,7 +403,7 @@ namespace BreakoutIsle.Gameplay
         private bool CanSeePlayer(out float distance)
         {
             distance = float.PositiveInfinity;
-            if (player == null || player.IsCaptured || player.IsHidden)
+            if (SensesDisabled || player == null || player.IsCaptured || player.IsHidden)
                 return false;
 
             var offset = (Vector2)player.transform.position - _body.position;
@@ -434,7 +455,7 @@ namespace BreakoutIsle.Gameplay
 
         private void OnNoise(Vector2 position, float radius)
         {
-            if (Vector2.Distance(transform.position, position) <= radius && State != GuardState.Chase)
+            if (!SensesDisabled && Vector2.Distance(transform.position, position) <= radius && State != GuardState.Chase)
                 Investigate(position);
         }
 
@@ -452,6 +473,7 @@ namespace BreakoutIsle.Gameplay
 
         public static bool InvestigateNearestNoise(Vector2 position, float radius)
         {
+            if (SensesDisabled) return false;
             GuardBrain nearest = null;
             var nearestDistance = radius;
             foreach (var guard in Active)
@@ -469,6 +491,7 @@ namespace BreakoutIsle.Gameplay
 
         private bool CanObservePosition(Vector2 position)
         {
+            if (SensesDisabled) return false;
             var offset = position - (Vector2)transform.position;
             var distance = offset.magnitude;
             return distance > 0.001f && distance <= VisionRange && Vector2.Angle(_forward, offset) <= visionAngle * 0.5f &&
@@ -504,6 +527,7 @@ namespace BreakoutIsle.Gameplay
             _body.angularVelocity = 0f;
             transform.position = _baselinePosition;
             _patrolIndex = 0;
+            _waypointPause = 0f;
             _forward = Vector2.down;
             _lastKnownPosition = _baselinePosition;
             _investigatePosition = _baselinePosition;
@@ -577,6 +601,7 @@ namespace BreakoutIsle.Gameplay
         public static int ChaseFrom(Vector2 position, float radius)
         {
             var count = 0;
+            if (SensesDisabled) return count;
             foreach (var guard in Active)
             {
                 if (guard == null || Vector2.Distance(guard.transform.position, position) > radius) continue;
@@ -596,6 +621,7 @@ namespace BreakoutIsle.Gameplay
 
         public static void TriggerAlarm(Vector2 position, float radius)
         {
+            if (SensesDisabled) return;
             foreach (var guard in Active)
                 if (guard != null && Vector2.Distance(guard.transform.position, position) <= radius)
                     guard.ReportAlarm(position);

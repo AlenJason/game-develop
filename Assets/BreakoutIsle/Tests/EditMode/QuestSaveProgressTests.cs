@@ -36,13 +36,13 @@ namespace BreakoutIsle.Tests
         public void IndependentMapFragmentsAndSwitchesCanBeCompletedInAnyOrder()
         {
             var definition = CreateSet(
-                Step("fragment-a", outOfOrder: true),
-                Step("fragment-b", outOfOrder: true),
-                Step("fragment-c", outOfOrder: true),
-                Step("switch-a", outOfOrder: true),
-                Step("switch-b", outOfOrder: true),
-                new ObjectiveStepDefinition { id = "read-map", requiredCompletedObjectiveIds = new[] { "fragment-a", "fragment-b", "fragment-c" } },
-                new ObjectiveStepDefinition { id = "leave-yard", prerequisiteId = "read-map", requiredCompletedObjectiveIds = new[] { "switch-a", "switch-b" } });
+                Step("fragment-a"),
+                Step("fragment-b"),
+                Step("fragment-c"),
+                Step("switch-a"),
+                Step("switch-b"),
+                new ObjectiveStepDefinition { id = "read-map", requires = new[] { "fragment-a", "fragment-b", "fragment-c" } },
+                new ObjectiveStepDefinition { id = "leave-yard", requires = new[] { "read-map", "switch-a", "switch-b" } });
             var inventory = new QuestInventory();
             var progress = new ObjectiveProgress(definition, inventory);
 
@@ -60,9 +60,9 @@ namespace BreakoutIsle.Tests
         {
             var definition = CreateSet(
                 new ObjectiveStepDefinition { id = "main-a" },
-                new ObjectiveStepDefinition { id = "main-b", prerequisiteId = "main-a" },
-                new ObjectiveStepDefinition { id = "tower-a", canCompleteOutOfOrder = true, optional = true },
-                new ObjectiveStepDefinition { id = "tower-b", canCompleteOutOfOrder = true, optional = true });
+                new ObjectiveStepDefinition { id = "main-b", requires = new[] { "main-a" } },
+                new ObjectiveStepDefinition { id = "tower-a", optional = true },
+                new ObjectiveStepDefinition { id = "tower-b", optional = true });
             var sessionObject = new GameObject("optional-objective-session");
             sessionObject.SetActive(false);
             _objects.Add(sessionObject);
@@ -141,7 +141,7 @@ namespace BreakoutIsle.Tests
         {
             var definition = CreateSet(
                 new ObjectiveStepDefinition { id = "step-1", requiredQuestItemId = "key", consumeRequiredItem = true },
-                new ObjectiveStepDefinition { id = "step-2", prerequisiteId = "step-1" });
+                new ObjectiveStepDefinition { id = "step-2", requires = new[] { "step-1" } });
             var inventory = new QuestInventory();
             Assert.That(inventory.AddQuestItem("key"), Is.True);
             var progress = new ObjectiveProgress(definition, inventory);
@@ -250,7 +250,7 @@ namespace BreakoutIsle.Tests
         [Test]
         public void ObjectiveSaveRequestCapturesPickupAfterWorldCommitAtEndOfFrame()
         {
-            var definition = CreateSet(new ObjectiveStepDefinition { id = "collect-fragment", canCompleteOutOfOrder = true });
+            var definition = CreateSet(new ObjectiveStepDefinition { id = "collect-fragment" });
             definition.levelId = "test-level";
             var sessionObject = new GameObject("session-test");
             sessionObject.SetActive(false);
@@ -482,7 +482,7 @@ namespace BreakoutIsle.Tests
         [TestCase(false, "prison")]
         public void QuestPickupWithOutfitChangesOutfitOnlyWhenObjectiveCompletes(bool prerequisiteMet, string expectedOutfit)
         {
-            var definition = CreateSet(Step("ready", true), new ObjectiveStepDefinition { id = "clothes", prerequisiteId = "ready" });
+            var definition = CreateSet(Step("ready"), new ObjectiveStepDefinition { id = "clothes", requires = new[] { "ready" } });
             definition.levelId = "test-level";
             var sessionObject = new GameObject("outfit-pickup-session");
             sessionObject.SetActive(false);
@@ -564,7 +564,7 @@ namespace BreakoutIsle.Tests
             return definition;
         }
 
-        private static ObjectiveStepDefinition Step(string id, bool outOfOrder) => new ObjectiveStepDefinition { id = id, canCompleteOutOfOrder = outOfOrder };
+        private static ObjectiveStepDefinition Step(string id) => new ObjectiveStepDefinition { id = id };
 
         private static void SetReference(UnityEngine.Object target, string propertyName, UnityEngine.Object value)
         {

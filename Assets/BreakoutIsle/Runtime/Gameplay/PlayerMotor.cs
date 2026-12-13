@@ -28,6 +28,7 @@ namespace BreakoutIsle.Gameplay
         private float _freeSprintTime;
 
         public float Stamina => _stamina.Current;
+        public bool StaminaLow => _stamina.IsLow;
         public Vector2 FacingDirection => _facing;
         public bool IsSprinting { get; private set; }
         public bool IsSneaking => _input != null && _input.SneakHeld;

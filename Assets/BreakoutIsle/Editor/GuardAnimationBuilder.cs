@@ -172,7 +172,8 @@ namespace BreakoutIsle.Editor
     public static class CivilianAnimationBuilder
     {
         // Civilians / pawnshop owner reuse GuardMode (0 idle, 1 walk) so CivilianWitness/PawnshopOwner stay agnostic.
-        // Sheets come from Tools/recolor_civilians.py. Built once; delete the controller to rebuild.
+        // Sheets come from Tools/draw_civilians.py (Slum/City) and Tools/recolor_civilians.py (PawnOwner). Built once;
+        // delete the controller to rebuild.
         public static AnimatorController Get(string look)
         {
             var existing = AssetDatabase.LoadAssetAtPath<AnimatorController>($"Assets/BreakoutIsle/Animations/{look}/{look}.controller");
