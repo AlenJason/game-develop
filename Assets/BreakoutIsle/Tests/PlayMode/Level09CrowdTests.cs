@@ -60,7 +60,7 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest, Timeout(120000)]
-        public IEnumerator SprintingInCrowd_StillRaisesTheAlarm()
+        public IEnumerator SprintingInCrowd_InDisguise_StaysUnnoticed()
         {
             yield return Load();
             var crowd = GameObject.Find("Crowd A");
@@ -75,7 +75,8 @@ namespace BreakoutIsle.Tests
                 yield return null;
             }
             input.ClearScriptedInput();
-            Assert.That(witnesses.Any(w => w.AlarmCount > 0), Is.True, "Bystanders must shout at a sprinting player.");
+            Assert.That(witnesses.All(w => w.AlarmCount == 0 && w.SuspicionTimer == 0f), Is.True,
+                "Running in civilian clothes no longer draws a \"!\" from bystanders.");
         }
 
         [UnityTest, Timeout(120000)]

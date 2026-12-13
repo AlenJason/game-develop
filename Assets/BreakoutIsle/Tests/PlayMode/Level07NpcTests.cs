@@ -9,13 +9,13 @@ using UnityEngine.TestTools;
 
 namespace BreakoutIsle.Tests
 {
-    /// <summary>Level 7 bystanders in the real scene: 2 s witness alarm, disguise, and the pawnshop owner's walk.</summary>
+    /// <summary>Level 7 bystanders in the real scene: on-sight alarm in prison clothes, disguise, and the pawnshop owner's walk.</summary>
     public sealed class Level07NpcTests
     {
         private const string Scene = "Level07_ShantyTown";
 
         [UnityTest, Timeout(120000)]
-        public IEnumerator Civilians_ShoutAfterTwoSecondsInPrisonClothes_ButNotInDisguise()
+        public IEnumerator Civilians_ShoutOnSightOfPrisonClothes_AndPoliceRunOver_ButNotInDisguise()
         {
             yield return Load();
             var session = Object.FindAnyObjectByType<LevelSession>();
@@ -23,13 +23,20 @@ namespace BreakoutIsle.Tests
             var witnesses = Object.FindObjectsByType<CivilianWitness>(FindObjectsSortMode.None);
             var west = witnesses.Single(w => w.name == "Stall Vendor West");
             var east = witnesses.Single(w => w.name == "Stall Vendor East");
+            // Ghost mode switched every guard off; bring back the square patrol to answer the shout.
+            var patrol = Object.FindObjectsByType<GuardBrain>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+                .Single(g => g.name == "Square Patrol");
+            patrol.gameObject.SetActive(true);
+            patrol.enabled = true;
+            yield return null;
 
             session.SetOutfit("prison");
             yield return StandInFrontOf(west, motor);
-            yield return Seconds(1.7f);
-            Assert.That(west.AlarmCount, Is.Zero, "No shout before 2 s of continuous sight.");
-            yield return Seconds(0.6f);
-            Assert.That(west.AlarmCount, Is.EqualTo(1), "Prison clothes in view for 2 s must raise the alarm.");
+            yield return Seconds(0.2f);
+            Assert.That(west.AlarmCount, Is.EqualTo(1), "Prison clothes in view raise the alarm at once.");
+            Assert.That(patrol.State, Is.EqualTo(GuardState.Chase), "The nearby patrol runs to the shout.");
+            Assert.That(west.transform.Find("Alert").gameObject.activeSelf, Is.True, "The witness shows a \"!\".");
+            patrol.gameObject.SetActive(false);
 
             session.SetOutfit("civilian");
             yield return StandInFrontOf(east, motor);

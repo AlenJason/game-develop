@@ -5,13 +5,23 @@ namespace BreakoutIsle.Tests
 {
     public sealed class CivilianWitnessTests
     {
-        [TestCase("prison", false, false, true)]
-        [TestCase("civilian", false, false, false)]
-        [TestCase("civilian", true, false, true)]
-        [TestCase("civilian", false, true, true)]
-        public void Disguise_OnlyCancelsOutfitSuspicion(string outfit, bool sprinting, bool threw, bool expected)
+        [TestCase("prison", false, true)]
+        [TestCase("civilian", false, false)]
+        [TestCase("civilian", true, true)]
+        public void Disguise_OnlyCancelsOutfitSuspicion(string outfit, bool threw, bool expected)
         {
-            Assert.That(WitnessMath.IsSuspicious(outfit, sprinting, threw), Is.EqualTo(expected));
+            Assert.That(WitnessMath.IsSuspicious(outfit, threw), Is.EqualTo(expected));
+        }
+
+        [TestCase("prison", true)]
+        [TestCase("civilian", false)]
+        public void PrisonClothes_AreRecognisedOnSight(string outfit, bool recognised)
+        {
+            Assert.That(WitnessMath.IsRecognised(outfit), Is.EqualTo(recognised));
+            var firstFrame = WitnessMath.Tick(0f, true, 1f / 30f);
+            Assert.That(WitnessMath.ShouldAlarm(firstFrame, WitnessMath.IsRecognised(outfit)), Is.EqualTo(recognised),
+                "Prison clothes alarm on the first frame in sight; a disguise needs 2 s of suspicious acting.");
+            Assert.That(WitnessMath.ShouldAlarm(0f, true), Is.False, "Not in sight: no alarm.");
         }
 
         [Test]
