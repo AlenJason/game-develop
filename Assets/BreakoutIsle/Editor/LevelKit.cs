@@ -315,7 +315,10 @@ namespace BreakoutIsle.Editor
             var go = new GameObject(name);
             go.transform.position = position;
             var renderer = go.AddComponent<SpriteRenderer>();
-            renderer.sprite = FindSprite(Root + "/Art/Characters/" + look + "/idle/idle.png", "idle_S_00");
+            // the first look direction already in the scene, so they face the right way before the animator runs
+            var facing = lookDirections != null && lookDirections.Length > 0 ? lookDirections[0] : Vector2.down;
+            renderer.sprite = FindSprite(Root + "/Art/Characters/" + look + "/idle/idle.png",
+                "idle_" + PlayerActionAnimator.DirectionName(facing) + "_00");
             renderer.sortingLayerName = "Actors";
             renderer.sortingOrder = YSortRenderer.SortingOrderForY(position.y, 100);   // correct before the first LateUpdate too
             go.AddComponent<YSortRenderer>();
@@ -979,18 +982,20 @@ namespace BreakoutIsle.Editor
 
         public static LevelMapLayout Layout(string title, Rect bounds, LevelMapRegion[] regions, LevelMapMarker[] markers)
         {
+            // Every level shares one map style and fits its floorplan into the same boxes, centred.
             var aspect = bounds.width / bounds.height;
-            var mini = new Vector2(Mathf.Min(98.5f, 61f * aspect), Mathf.Min(61f, 98.5f / aspect));
-            var full = new Vector2(Mathf.Min(154f, 95.3f * aspect), Mathf.Min(95.3f, 154f / aspect));
+            var mini = new Vector2(Mathf.Min(121f, 61f * aspect), Mathf.Min(61f, 121f / aspect));
+            var full = new Vector2(Mathf.Min(154f, 130f * aspect), Mathf.Min(130f, 154f / aspect));
             return new LevelMapLayout
             {
+                useReadableFloorplan = true,
                 levelTitle = title,
                 miniMapTitle = "SƠ ĐỒ KHU VỰC",
                 mapTitle = "SƠ ĐỒ " + title,
                 worldBounds = bounds,
-                miniMapContentPosition = new Vector2(19.25f, 14f),
+                miniMapContentPosition = new Vector2(8f, 14f) + (new Vector2(121f, 61f) - mini) * 0.5f,
                 miniMapContentSize = mini,
-                fullMapContentPosition = new Vector2(10f, 31.5f),
+                fullMapContentPosition = new Vector2(10f, 13f) + (new Vector2(154f, 130f) - full) * 0.5f,
                 fullMapContentSize = full,
                 regions = regions,
                 markers = markers

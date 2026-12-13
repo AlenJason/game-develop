@@ -209,7 +209,7 @@ namespace BreakoutIsle.Editor
             };
             var layout = Map.MapLayout("ĐẦM LẦY · MÀN 05/10", tints, new[]
             {
-                new LevelMapMarker("Skiff marker", new Vector2(51.6f, 9.4f), new Color(1f, 0.48f, 0.27f), "XUỒNG", 10f),
+                new LevelMapMarker("Skiff marker", new Vector2(51.6f, 9.4f), new Color(1f, 0.48f, 0.27f), "RA", 10f),
                 new LevelMapMarker("Valve marker", new Vector2(15.3f, 33.2f), new Color(1f, 0.85f, 0.3f), "VAN", 8f)
             });
             kit.Finish(layout, "room-and-corridor swamp: dam valve drains the bed, key inside the stilted watchtower, sunken chest, skiff at the pier, two dogs, four patrols, mud and scent-washing stream.");

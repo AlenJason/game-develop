@@ -80,18 +80,7 @@ namespace BreakoutIsle.Editor
         public static LevelMapLayout CreateLevel02MapLayout(Vector2 exitPosition)
         {
             var corridor = new Color(0.52f, 0.61f, 0.69f);
-            return new LevelMapLayout
-            {
-                useReadableFloorplan = true,
-                levelTitle = "NHÀ TÙ · MÀN 02/10",
-                miniMapTitle = "SƠ ĐỒ KHU VỰC",
-                mapTitle = "SƠ ĐỒ NHÀ TÙ · MÀN 02/10",
-                worldBounds = new Rect(2f, 2f, 42f, 26f),
-                miniMapContentPosition = new Vector2(22.5f, 10f),
-                miniMapContentSize = new Vector2(92f, 57f),
-                fullMapContentPosition = new Vector2(10f, 31.5f),
-                fullMapContentSize = new Vector2(154f, 95.3f),
-                regions = new[]
+            return LevelKit.Layout("NHÀ TÙ · MÀN 02/10", new Rect(2f, 2f, 42f, 26f), new[]
                 {
                     new LevelMapRegion("Engineering hall", new Rect(8f, 14f, 5f, 2f), corridor),
                     new LevelMapRegion("Laundry passage", new Rect(19f, 6f, 3f, 4f), corridor),
@@ -100,14 +89,12 @@ namespace BreakoutIsle.Editor
                     new LevelMapRegion("Laundry", new Rect(22f, 2f, 15f, 12f), new Color(0.46f, 0.64f, 0.69f), "GIẶT"),
                     new LevelMapRegion("Engineering", new Rect(2f, 16f, 11f, 12f), new Color(0.54f, 0.63f, 0.48f), "KỸ THUẬT"),
                     new LevelMapRegion("Yard approach", new Rect(38f, 12f, 6f, 3f), new Color(0.78f, 0.70f, 0.45f))
-                },
-                markers = new[]
+                }, new[]
                 {
                     new LevelMapMarker("Exit marker", exitPosition, new Color(1f, 0.48f, 0.27f), "RA", 8f),
                     new LevelMapMarker("Main power marker", new Vector2(5f, 21f), new Color(0.89f, 0.97f, 1f), "", 5f),
                     new LevelMapMarker("Chest marker", new Vector2(10.5f, 5.5f), new Color(0.89f, 0.97f, 1f), "", 5f)
-                }
-            };
+                });
         }
 
         [MenuItem("Breakout Isle/Audio/Build Audio Catalog")]
@@ -385,14 +372,7 @@ namespace BreakoutIsle.Editor
 
         public static LevelMapLayout CreateLevel01MapLayout(Vector2? exitPosition = null)
         {
-            var layout = new LevelMapLayout
-            {
-                useReadableFloorplan = true,
-                levelTitle = "NHÀ TÙ · MÀN 01/10",
-                miniMapTitle = "SƠ ĐỒ KHU VỰC",
-                mapTitle = "SƠ ĐỒ NHÀ TÙ",
-                worldBounds = Rect.MinMaxRect(2f, 2f, Level01SceneBuilder.ExitTunnelEndX, 22f),
-                regions = new[]
+            var layout = LevelKit.Layout("NHÀ TÙ · MÀN 01/10", Rect.MinMaxRect(2f, 2f, Level01SceneBuilder.ExitTunnelEndX, 22f), new[]
                 {
                     new LevelMapRegion("Cell block", new Rect(2, 2, 7, 8), new Color(0.95f, 0.63f, 0.25f), "BUỒNG"),
                     new LevelMapRegion("Vent entry", new Rect(7, 10, 2, 1), new Color(0.62f, 0.78f, 0.83f)),
@@ -404,14 +384,12 @@ namespace BreakoutIsle.Editor
                     new LevelMapRegion("Guard office", new Rect(23, 10, 12, 8), new Color(0.48f, 0.58f, 0.63f), "VĂN PHÒNG"),
                     new LevelMapRegion("Exit wing", Rect.MinMaxRect(35, 12, Level01SceneBuilder.ExitTunnelEndX, 15),
                         new Color(0.84f, 0.68f, 0.37f))
-                },
-                markers = new[]
+                }, new[]
                 {
                     new LevelMapMarker("Exit marker", exitPosition ?? Level01SceneBuilder.ExitTriggerPosition, new Color(1f, 0.48f, 0.27f), "RA", 8f),
                     new LevelMapMarker("Vent entry marker", new Vector2(8f, 10.5f), new Color(0.89f, 0.97f, 1f), "", 4f),
                     new LevelMapMarker("Vent outlet marker", new Vector2(19f, 10.5f), new Color(0.89f, 0.97f, 1f), "", 4f)
-                }
-            };
+                });
             return layout;
         }
 
@@ -525,7 +503,7 @@ namespace BreakoutIsle.Editor
             var markerSize = markerDefinition.size * (minimap ? 0.8f : 1f);
             marker.sizeDelta = new Vector2(markerSize, markerSize);
             if (readable) AddMapOutline(marker.gameObject);
-            if (minimap || string.IsNullOrWhiteSpace(markerDefinition.label)) return;
+            if (minimap || string.IsNullOrWhiteSpace(markerDefinition.label) || readable && markerDefinition.label != "RA") return;
             var showLeft = readable && normalized.x > 0.8f;
             var label = CreateText(marker, markerDefinition.name + " Label", markerDefinition.label, readable ? 7 : 8,
                 new Vector2(readable && !showLeft ? 1f : 0f, 0.5f),

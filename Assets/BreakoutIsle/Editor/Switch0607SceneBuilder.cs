@@ -129,7 +129,7 @@ namespace BreakoutIsle.Editor
                 new LevelMapRegion("Cliff", new Rect(0, CliffBottom, 32, 3), new Color(0.45f, 0.5f, 0.52f), "VÁCH ĐÁ"),
             }, new[]
             {
-                new LevelMapMarker("Tunnel marker", new Vector2(12.7f, 29f), new Color(1f, 0.48f, 0.27f), "HẦM", 10f),
+                new LevelMapMarker("Tunnel marker", new Vector2(12.7f, 29f), new Color(1f, 0.48f, 0.27f), "RA", 10f),
             });
             kit.Finish(layout, "stone road through the forest with a T-junction, four turns, arrow signs and a river bridge, ending at a collapsed tunnel in the cliff.");
         }

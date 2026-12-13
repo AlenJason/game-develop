@@ -352,6 +352,9 @@ namespace BreakoutIsle.Editor
             var regions = new List<LevelMapRegion>();
             foreach (var room in Level08Layout.Rooms)
                 regions.Add(new LevelMapRegion(room.Name, room.Area.WorldRect, tints[room.Id], room.MapLabel));
+            foreach (var k in Level08Layout.Corridors)
+                foreach (var p in k.Parts)
+                    regions.Add(new LevelMapRegion(k.Id, p.WorldRect, new Color(0.3f, 0.42f, 0.44f), null));
             var b = Level08Layout.Bounds;
             return LevelKit.Layout("CỐNG NGẦM · MÀN 08/10", new Rect(b.Left + 1, b.Bottom + 1, b.Right - 1, b.Top - 1), regions.ToArray(),
                 new[]
@@ -361,7 +364,7 @@ namespace BreakoutIsle.Editor
                     new LevelMapMarker("Valve square marker", new Vector2(25.5f, 7.5f), new Color(1f, 0.85f, 0.3f), "■", 8f),
                     new LevelMapMarker("Pipe door marker", new Vector2(25f, 24.5f), new Color(0.8f, 0.8f, 0.85f), "CỬA ỐNG", 8f),
                     new LevelMapMarker("Dig marker", new Vector2(24.5f, 33f), new Color(1f, 0.7f, 0.3f), "ĐẤT NỨT", 8f),
-                    new LevelMapMarker("Outfall marker", new Vector2(41.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "ỐNG XẢ", 10f)
+                    new LevelMapMarker("Outfall marker", new Vector2(41.5f, 33.5f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
                 });
         }
     }

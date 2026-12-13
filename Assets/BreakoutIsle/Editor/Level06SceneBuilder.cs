@@ -220,7 +220,7 @@ namespace BreakoutIsle.Editor
             {
                 new LevelMapMarker("Breaker marker", new Vector2(8.5f, 31f), new Color(1f, 0.85f, 0.3f), "ĐIỆN", 8f),
                 new LevelMapMarker("Office marker", new Vector2(32.5f, 20f), new Color(1f, 0.85f, 0.3f), "VĂN PHÒNG", 8f),
-                new LevelMapMarker("Truck marker", new Vector2(32f, 33f), new Color(1f, 0.48f, 0.27f), "XE", 10f)
+                new LevelMapMarker("Truck marker", new Vector2(32f, 33f), new Color(1f, 0.48f, 0.27f), "RA", 10f)
             });
             kit.Finish(layout, "room-and-corridor ranger station: breaker inside the generator shed, gate key inside the log office, electric fence gap, station gate, cargo-truck escape, tripwires, dog and five patrols.");
         }
