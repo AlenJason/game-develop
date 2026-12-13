@@ -157,7 +157,7 @@ namespace BreakoutIsle.Tests
                 var rooms = scene.GetRootGameObjects().SelectMany(r => r.GetComponentsInChildren<Gameplay.CivilianWitness>(true))
                     .Where(c => c.GetComponent<Gameplay.PawnshopOwner>() == null)
                     .Select(c => Level07Layout.AreaAt(Vector2Int.FloorToInt(c.transform.position))).OrderBy(id => id).ToList();
-                Assert.That(rooms, Is.EqualTo(new[] { "R1" }.Concat(Enumerable.Repeat("R3", 30))));   // 12 vendors + 18 shoppers
+                Assert.That(rooms, Is.EqualTo(new[] { "R1" }.Concat(Enumerable.Repeat("R3", 44))));   // 12 vendors + 18 buyers + 14 festival-goers
             }
             finally
             {
