@@ -1,7 +1,7 @@
 """Kitbash slum / city civilian sheets from the RookCivilian idle+walk sheets (art-style: "vẽ bằng code").
 
 Each frame is split into regions by colour (hair, skin, shirt, trousers, shoes, outline). Regions are re-toned to
-the variant's ramp keeping their shading, the head is re-cut (buzz, slicked, grey) or covered (beanie, headscarf,
+the variant's ramp keeping their shading, the head is re-cut (buzz, slicked) or covered (beanie, headscarf,
 cap), and props (sack, apron, tie, tote, towel, patches, reflective stripes) are drawn from per-frame region boxes so
 they follow the walk bob in all 8 directions. Frame layout, pivot and foot line stay identical to Rook's.
 
@@ -10,6 +10,7 @@ Usage: python3 Tools/draw_civilians.py [--preview out.png]
 import argparse
 import colorsys
 import json
+import math
 import shutil
 from pathlib import Path
 
@@ -102,7 +103,6 @@ class Frame:
     def __init__(self, img, d):
         self.im = img
         self.px = img.load()
-        self.d = d
         self.view, self.face = VIEW[d], FACE[d]
         self.reg = {}
         for y in range(CELL):
@@ -138,9 +138,6 @@ class Frame:
         spans = sorted((max(xs) - min(xs), (min(xs) + max(xs)) / 2) for xs in rows.values())
         w, c = spans[len(spans) * 2 // 3]  # a typical full-width row, ignoring the spike rows
         self.hair_box = (int(c - w / 2), hb[1], int(c + w / 2), hb[3])
-        self.head_box = self.box([k for k, r in self.reg.items()
-                                  if r in ('hair', 'skin', 'outline') and k[1] <= self.shirt_top])
-        self.orig_alpha = {k: self.px[k][3] for k in self.reg}
 
     @staticmethod
     def box(pts):
@@ -193,7 +190,7 @@ def head_mask(f, cut, grow=0.5, top_trim=0):
     return keep
 
 
-def cover(f, keep, color, ramp=None, rib=False, band=None, band_rows=2):
+def cover(f, keep, color, rib=False, band=None, band_rows=2):
     """Replace the head above the mask's bottom by `keep`, shaded from the old hair values (keeps the painterly
     light) and rimmed with outline; spikes outside the mask are erased and re-outlined."""
     cut = max(y for _, y in keep)
@@ -429,7 +426,6 @@ def props(f, v):
 
 def lumpy(cx, cy, rx, ry, seed):
     """Ellipse with a wobbly rim (a stuffed sack, not a disc)."""
-    import math
     pts = []
     for y in range(int(cy - ry) - 2, int(cy + ry) + 3):
         for x in range(int(cx - rx) - 2, int(cx + rx) + 3):
@@ -525,12 +521,11 @@ def reshape(cell, width, height):
             if x in picks and width > 0:
                 cols.append(x)
         shift = (len(cols) - CELL) // 2
-        src = cell
         im = Image.new('RGBA', cell.size, (0, 0, 0, 0))
         for i, x in enumerate(cols):
             nx = i - shift
             if 0 <= nx < CELL:
-                im.paste(src.crop((x, 0, x + 1, CELL)), (nx, 0))
+                im.paste(cell.crop((x, 0, x + 1, CELL)), (nx, 0))
     if height:
         bottom = im.getbbox()[3] - 1
         k = bottom - 9  # a shin row: plain trouser cloth in every direction and walk pose
@@ -666,8 +661,7 @@ def draw_frame(cell, d, v):
     f.retone('shirt', v['shirt'])
     f.retone('pants', v['pants'])
     f.retone('shoes', v['shoes'])
-    if 'skin' in v:
-        f.retone('skin', v['skin'])
+    f.retone('skin', v['skin'])
     head(f, v)
     despeckle(f)
     face(f, v)
@@ -697,11 +691,22 @@ def despeckle(f):
                     f.erase(x, y)
 
 
+SOURCES = {}
+
+
+def source(action):
+    if action not in SOURCES:
+        src_dir = ROOT / BASE / action
+        SOURCES[action] = (Image.open(src_dir / f'{action}.png').convert('RGBA'),
+                           json.loads((src_dir / 'action.json').read_text(encoding='utf-8')))
+    return SOURCES[action]
+
+
 def build(name, v):
     out = {}
     for action in ACTIONS:
         src_dir = ROOT / BASE / action
-        sheet = Image.open(src_dir / f'{action}.png').convert('RGBA')
+        sheet, manifest = source(action)
         dst = Image.new('RGBA', sheet.size, (0, 0, 0, 0))
         cols = sheet.width // CELL
         for r, d in enumerate(DIRS):
@@ -711,8 +716,7 @@ def build(name, v):
         dst_dir = ROOT / name / action
         dst_dir.mkdir(parents=True, exist_ok=True)
         dst.save(dst_dir / f'{action}.png')
-        manifest = json.loads((src_dir / 'action.json').read_text(encoding='utf-8'))
-        manifest['source'] = {'generator': 'Tools/draw_civilians.py', 'base': f'{BASE}/{action}'}
+        manifest = dict(manifest, source={'generator': 'Tools/draw_civilians.py', 'base': f'{BASE}/{action}'})
         (dst_dir / 'action.json').write_text(json.dumps(manifest, indent=2), encoding='utf-8')
         shutil.copyfile(src_dir / 'unity-import-settings.json', dst_dir / 'unity-import-settings.json')
         out[action] = dst
@@ -720,7 +724,7 @@ def build(name, v):
 
 
 def preview(sheets, path):
-    """Idle frame 0 of every direction per character, plus a walk strip, on a night-ground swatch, 4x."""
+    """Idle frame 0 of every direction per character, plus a walk strip, on a night-ground swatch, 3x."""
     names = list(sheets)
     w, h = CELL * 8, CELL * 2
     img = Image.new('RGBA', (w, h * len(names)), (46, 52, 64, 255))

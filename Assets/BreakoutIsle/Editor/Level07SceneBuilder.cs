@@ -743,17 +743,9 @@ namespace BreakoutIsle.Editor
                     buyer.GetComponent<CapsuleCollider2D>().isTrigger = true;
                 }
             }
-            // Festival-goers (alone or in pairs) wander the road at random — each picks a random spot, strolls there,
-            // lingers, moves on (seeded: retries replay the same walk). Trigger crowds: they never block, Rook can blend in.
-            var road = Rect.MinMaxRect(15f, 19.2f, 37f, 21.9f);
-            for (var i = 0; i < 12; i++)
-            {
-                var pair = i % 6 == 0;   // two of them stroll as a couple
-                var group = pair ? new[] { NextLook(), NextLook() } : new[] { NextLook() };
-                var start = new Vector2(road.xMin + (i + 0.5f) * road.width / 12f, road.yMin + (i * 7 % 5) * road.height / 4f);
-                kit.Crowd("Festival Goer " + (i + 1), start, group, radius: pair ? 0.8f : 0.6f, walkSpeed: 0.5f + (i * 3 % 5) * 0.1f,
-                    wanderArea: road, seed: 701 + i);
-            }
+            // Festival-goers wander the road at random, two of them as a couple; Rook can blend in.
+            kit.Wanderers("Festival Goer", Rect.MinMaxRect(15f, 19.2f, 37f, 21.9f), 12, 701,
+                i => i % 6 == 0 ? new[] { NextLook(), NextLook() } : new[] { NextLook() });
         }
 
         private static void PlaceGuards(LevelKit kit)

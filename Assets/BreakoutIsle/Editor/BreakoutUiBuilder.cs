@@ -60,7 +60,6 @@ namespace BreakoutIsle.Editor
         public Vector2 miniMapContentSize = new Vector2(121f, 61f);
         public Vector2 fullMapContentPosition = new Vector2(10f, 13f);
         public Vector2 fullMapContentSize = new Vector2(154f, 130f);
-        public bool useReadableFloorplan;
         public bool showDiscoveredHidingSpots = true;
         public float miniHidingMarkerSize = 4f;
         public float fullHidingMarkerSize = 6f;
@@ -182,7 +181,7 @@ namespace BreakoutIsle.Editor
             CreateText(mini.transform, "Minimap Heading", mapLayout.miniMapTitle, 11, new Vector2(0.5f, 1), new Vector2(0, -7), new Vector2(128, 16)).alignment = TextAnchor.MiddleCenter;
             var miniContent = BuildMapContent(mini.transform, player.transform, mapLayout, true);
             var miniMarker = CreateMapMarker(miniContent, "Rook marker", new Color(1f, 0.82f, 0.25f));
-            if (mapLayout.useReadableFloorplan) AddMapOutline(miniMarker.gameObject);
+            AddMapOutline(miniMarker.gameObject);
             var miniTracker = canvasRoot.AddComponent<MinimapPlayerMarker>();
             miniTracker.Bind(miniContent, miniMarker, player.transform, mapLayout.worldBounds);
             EditorUtility.SetDirty(miniTracker);
@@ -204,7 +203,7 @@ namespace BreakoutIsle.Editor
             var mapArea = CreateImage(objectivePanel.transform, "Map Area", panelSprite, new Vector2(1, 0.5f), new Vector2(1, 0.5f), new Vector2(-18, -3), new Vector2(174, 158), Image.Type.Sliced);
             var fullMapContent = BuildMapContent(mapArea.transform, player.transform, mapLayout, false);
             var fullMapMarker = CreateMapMarker(fullMapContent, "Rook map marker", new Color(1f, 0.82f, 0.25f));
-            if (mapLayout.useReadableFloorplan) AddMapOutline(fullMapMarker.gameObject);
+            AddMapOutline(fullMapMarker.gameObject);
             var fullMapTracker = canvasRoot.AddComponent<MinimapPlayerMarker>();
             fullMapTracker.Bind(fullMapContent, fullMapMarker, player.transform, mapLayout.worldBounds);
             EditorUtility.SetDirty(fullMapTracker);
@@ -431,13 +430,12 @@ namespace BreakoutIsle.Editor
             foreach (var region in layout.regions)
             {
                 if (region == null) continue;
-                AddMapRegion(content, region, layout.worldBounds, minimap ? string.Empty : region.label,
-                    layout.useReadableFloorplan);
+                AddMapRegion(content, region, layout.worldBounds, minimap ? string.Empty : region.label);
             }
             foreach (var marker in layout.markers)
             {
                 if (marker == null) continue;
-                AddMapMarker(content, marker, layout.worldBounds, minimap, layout.useReadableFloorplan);
+                AddMapMarker(content, marker, layout.worldBounds, minimap);
             }
             if (layout.showDiscoveredHidingSpots)
                 AddDiscoveredHidingPoints(content, player, layout.worldBounds,
@@ -456,7 +454,7 @@ namespace BreakoutIsle.Editor
             return rect;
         }
 
-        private static void AddMapRegion(RectTransform parent, LevelMapRegion region, Rect bounds, string label, bool readable)
+        private static void AddMapRegion(RectTransform parent, LevelMapRegion region, Rect bounds, string label)
         {
             var clippedMin = new Vector2(
                 Mathf.Clamp(region.worldRect.xMin, bounds.xMin, bounds.xMax),
@@ -469,32 +467,25 @@ namespace BreakoutIsle.Editor
             var height = parent.sizeDelta.y;
             var min = new Vector2((clippedMin.x - bounds.xMin) / bounds.width, (clippedMin.y - bounds.yMin) / bounds.height);
             var size = new Vector2((clippedMax.x - clippedMin.x) / bounds.width * width, (clippedMax.y - clippedMin.y) / bounds.height * height);
-            var sprite = readable ? null : LoadSprite(SkinPath + "button.png");
-            var regionImage = CreateImage(parent, region.name, sprite, min, Vector2.zero,
+            var regionImage = CreateImage(parent, region.name, null, min, Vector2.zero,
                 Vector2.zero, size, Image.Type.Simple);
-            regionImage.color = readable
-                ? Color.Lerp(region.color, new Color(0.08f, 0.12f, 0.19f), 0.36f)
-                : region.color;
+            regionImage.color = Color.Lerp(region.color, new Color(0.08f, 0.12f, 0.19f), 0.36f);
             regionImage.raycastTarget = false;
             if (!string.IsNullOrEmpty(label))
             {
-                var labelSize = size - new Vector2(2f, 2f);
-                if (readable) labelSize.x = Mathf.Max(22f, labelSize.x);
+                var labelSize = new Vector2(Mathf.Max(22f, size.x - 2f), size.y - 2f);
                 var text = CreateText(regionImage.transform, region.name + " Label", label, 7,
                     new Vector2(0.5f, 0.5f), Vector2.zero, labelSize);
                 text.alignment = TextAnchor.MiddleCenter;
-                if (readable)
-                {
-                    text.horizontalOverflow = HorizontalWrapMode.Wrap;
-                    text.resizeTextForBestFit = true;
-                    text.resizeTextMinSize = 5;
-                    text.resizeTextMaxSize = 7;
-                    AddMapOutline(text.gameObject);
-                }
+                text.horizontalOverflow = HorizontalWrapMode.Wrap;
+                text.resizeTextForBestFit = true;
+                text.resizeTextMinSize = 5;
+                text.resizeTextMaxSize = 7;
+                AddMapOutline(text.gameObject);
             }
         }
 
-        private static void AddMapMarker(RectTransform parent, LevelMapMarker markerDefinition, Rect bounds, bool minimap, bool readable)
+        private static void AddMapMarker(RectTransform parent, LevelMapMarker markerDefinition, Rect bounds, bool minimap)
         {
             if (!bounds.Contains(markerDefinition.worldPosition)) return;
             var normalized = NormalizeMapPosition(bounds, markerDefinition.worldPosition);
@@ -502,17 +493,16 @@ namespace BreakoutIsle.Editor
             marker.anchorMin = marker.anchorMax = normalized;
             var markerSize = markerDefinition.size * (minimap ? 0.8f : 1f);
             marker.sizeDelta = new Vector2(markerSize, markerSize);
-            if (readable) AddMapOutline(marker.gameObject);
-            if (minimap || string.IsNullOrWhiteSpace(markerDefinition.label) || readable && markerDefinition.label != "RA") return;
-            var showLeft = readable && normalized.x > 0.8f;
-            var label = CreateText(marker, markerDefinition.name + " Label", markerDefinition.label, readable ? 7 : 8,
-                new Vector2(readable && !showLeft ? 1f : 0f, 0.5f),
-                new Vector2(readable ? (showLeft ? -2f : 2f) : markerDefinition.size * 0.5f + 2f, 0f),
-                new Vector2(23, 12));
+            AddMapOutline(marker.gameObject);
+            // Only the exit is labelled on the Tab map; every other marker reads by its colour.
+            if (minimap || markerDefinition.label != "RA") return;
+            var showLeft = normalized.x > 0.8f;
+            var label = CreateText(marker, markerDefinition.name + " Label", markerDefinition.label, 7,
+                new Vector2(showLeft ? 0f : 1f, 0.5f), new Vector2(showLeft ? -2f : 2f, 0f), new Vector2(23, 12));
             if (showLeft) label.rectTransform.pivot = new Vector2(1f, 0.5f);
             label.alignment = showLeft ? TextAnchor.MiddleRight : TextAnchor.MiddleLeft;
-            label.color = readable ? markerDefinition.color : new Color(1f, 0.82f, 0.55f);
-            if (readable) AddMapOutline(label.gameObject);
+            label.color = markerDefinition.color;
+            AddMapOutline(label.gameObject);
         }
 
         private static void AddMapOutline(GameObject target)

@@ -346,9 +346,7 @@ namespace BreakoutIsle.Editor
         private static void PlaceGuards(LevelKit kit)
         {
             // R1: the gate post guard turns at his desk in the east booth.
-            // Posted guards stand and turn: a 2.5 s stop at each end of the half-metre beat, so they don't jiggle up and down.
-            var gatePost = kit.Guard("Gate Post Guard", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(27f, 5.5f) }, patrolSpeed: 0.5f);
-            LevelKit.Set(gatePost, "waypointPauseSeconds", 2.5f);
+            kit.Guard("Gate Post Guard", new Vector2(27f, 5f), new[] { new Vector2(27f, 5f), new Vector2(27f, 5.5f) }, patrolSpeed: 0.5f, waypointPause: 2.5f);
             // R2: two flashlight patrols — the west column and the north band.
             // The west patrol keeps to the north half of the column: the courier office mouth (C3) stays in his sight from
             // above, but a sneak along the shadows can time his back instead of facing him every four seconds.
@@ -361,8 +359,7 @@ namespace BreakoutIsle.Editor
             kit.Guard("Warehouse Patrol", new Vector2(19f, 34.5f), new[] { new Vector2(19f, 34.5f), new Vector2(19f, 36.5f) }, patrolSpeed: 1.2f);
             // Posted just north of the door to the pier, watching the warehouse: three tiles off the doorway, so a sneak along
             // the dark south wall gets past him.
-            var doorGuard = kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 36.5f), new[] { new Vector2(29.5f, 36.5f), new Vector2(29.5f, 37f) }, patrolSpeed: 0.5f);
-            LevelKit.Set(doorGuard, "waypointPauseSeconds", 2.5f);
+            kit.Guard("Warehouse Door Guard", new Vector2(29.5f, 36.5f), new[] { new Vector2(29.5f, 36.5f), new Vector2(29.5f, 37f) }, patrolSpeed: 0.5f, waypointPause: 2.5f);
             // R8: paces the west side of the police post, past the desk.
             kit.Guard("Police Post Guard", new Vector2(3.5f, 32f), new[] { new Vector2(3.5f, 32f), new Vector2(3.5f, 35.5f) }, patrolSpeed: 1.2f);
             // R7: the pier patrol appears with the alarm (objective 5).

@@ -13,7 +13,6 @@ namespace BreakoutIsle.Tests
 
             Assert.That(layout.levelTitle, Is.EqualTo("NHÀ TÙ · MÀN 01/10"));
             Assert.That(layout.worldBounds, Is.EqualTo(new Rect(2f, 2f, 42f, 20f)));
-            Assert.That(layout.useReadableFloorplan, Is.True);
             Assert.That(layout.regions, Has.Length.EqualTo(9));
             Assert.That(layout.markers, Has.Some.Matches<LevelMapMarker>(m =>
                 m.name == "Vent entry marker" && m.worldPosition == new Vector2(8f, 10.5f)));
@@ -53,7 +52,6 @@ namespace BreakoutIsle.Tests
                 region => region.name == "Laundry passage" && region.worldRect.Contains(new Vector2(20f, 8f))));
             Assert.That(layout.regions, Has.Some.Matches<LevelMapRegion>(
                 region => region.name == "Yard gate passage" && region.worldRect.Contains(new Vector2(37.5f, 13.5f))));
-            Assert.That(layout.useReadableFloorplan, Is.True);
             Assert.That(layout.markers, Has.Length.EqualTo(3));
             Assert.That(layout.markers, Has.Some.Matches<LevelMapMarker>(m =>
                 m.name == "Main power marker" && m.worldPosition == new Vector2(5f, 21f)));

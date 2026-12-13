@@ -9,23 +9,22 @@ namespace BreakoutIsle.Gameplay
         public const float ThrowMemorySeconds = 1.5f;
         public const string DisguiseOutfit = "civilian";
 
-        /// <summary>Running past bystanders is not suspicious on its own; prison clothes or a throw are.</summary>
-        public static bool IsSuspicious(string outfitId, bool threwRecently) =>
-            outfitId != DisguiseOutfit || threwRecently;
-
         /// <summary>An escaped convict is recognised on sight; anything else needs a second look.</summary>
         public static bool IsRecognised(string outfitId) => outfitId != DisguiseOutfit;
+
+        /// <summary>Running past bystanders is not suspicious on its own; prison clothes or a throw are.</summary>
+        public static bool IsSuspicious(string outfitId, bool threwRecently) => IsRecognised(outfitId) || threwRecently;
 
         /// <summary>Continuous-sight timer: grows while suspicion is seen, drops to zero the moment it is not.</summary>
         public static float Tick(float timer, bool seesSuspicion, float deltaTime) => seesSuspicion ? timer + deltaTime : 0f;
 
-        /// <summary>Prison clothes: the first frame in sight. Sprinting / throwing in disguise: 2 s straight.</summary>
+        /// <summary>Prison clothes: the first frame in sight. A throw in disguise: 2 s straight.</summary>
         public static bool ShouldAlarm(float timer, bool recognised = false) =>
             recognised ? timer > 0f : timer >= AlarmSeconds;
     }
 
     /// <summary>A bystander who shouts for the police: on sight of Rook in prison clothes (guards run to him), or after
-    /// watching him sprint / throw in disguise for 2 s straight (guards come to look).</summary>
+    /// watching him throw in disguise for 2 s straight (guards come to look).</summary>
     public sealed class CivilianWitness : MonoBehaviour
     {
         [SerializeField] private PlayerStealthState player;
@@ -87,10 +86,10 @@ namespace BreakoutIsle.Gameplay
             _cooldown = Mathf.Max(0f, _cooldown - dt);
             _shoutIconTimer = Mathf.Max(0f, _shoutIconTimer - dt);
             var outfit = _session != null ? _session.OutfitId : null;
-            var suspicious = WitnessMath.IsSuspicious(outfit, Time.time - _lastThrowTime < WitnessMath.ThrowMemorySeconds);
+            var recognised = WitnessMath.IsRecognised(outfit);
+            var suspicious = recognised || Time.time - _lastThrowTime < WitnessMath.ThrowMemorySeconds;
             _timer = WitnessMath.Tick(_timer, _cooldown <= 0f && suspicious && CanSeePlayer(), dt);
             if (alertIcon != null) alertIcon.SetActive(_timer > 0f || _shoutIconTimer > 0f);
-            var recognised = WitnessMath.IsRecognised(outfit);
             if (!WitnessMath.ShouldAlarm(_timer, recognised)) return;
 
             if (recognised) GuardBrain.ChaseFrom(player.transform.position, alarmRadius);
