@@ -72,6 +72,8 @@ namespace BreakoutIsle.Gameplay
         [Tooltip("Seconds a patrolling guard stands still at each waypoint before walking on.")]
         [SerializeField, Min(0f)] private float waypointPauseSeconds;
         [SerializeField] private float chaseSpeed = 5.5f;
+        /// <summary>Every guard checks out a disturbance and searches at the same brisk walk, however slowly it patrols.</summary>
+        public const float InvestigateSpeed = 2.5f;
         [SerializeField] private SpriteRenderer spriteRenderer;
         [SerializeField] private Animator animator;
         [SerializeField] private GuardVisionIndicator visionIndicator;
@@ -183,7 +185,7 @@ namespace BreakoutIsle.Gameplay
                     UpdateAwareness(seesPlayer, distance);
                     if (State == GuardState.Suspicious)
                     {
-                        MoveToward(_investigatePosition, patrolSpeed);
+                        MoveToward(_investigatePosition, InvestigateSpeed);
                         if (!seesPlayer && (_pathIndex >= _path.Count || _blockedTime >= BlockedMoveTimeout))
                             SetState(GuardState.Patrol);
                     }
@@ -310,7 +312,7 @@ namespace BreakoutIsle.Gameplay
                     _searchSpot = _witnessedSpot != null ? _witnessedSpot : HidingSpot.FindNearest(_lastKnownPosition, 2f);
                 if (_searchSpot != null)
                 {
-                    MoveToward(_searchSpot.InspectionPosition, patrolSpeed);
+                    MoveToward(_searchSpot.InspectionPosition, InvestigateSpeed);
                     if (CanInspect(_searchSpot))
                     {
                         _searchedOneSpot = true;
@@ -321,7 +323,7 @@ namespace BreakoutIsle.Gameplay
                 }
                 else
                 {
-                    MoveToward(_lastKnownPosition, patrolSpeed);
+                    MoveToward(_lastKnownPosition, InvestigateSpeed);
                     if (Vector2.Distance(transform.position, _lastKnownPosition) < 0.45f)
                         _searchedOneSpot = true;
                 }

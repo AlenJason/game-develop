@@ -616,7 +616,7 @@ namespace BreakoutIsle.QA
         }
 
         /// <summary>Level 9 front door: breaker in the power alley (clear of the dog), a firecracker from the stalls pulls the
-        /// square patrol and crowd B to the far corner, in through the station house door (E) to the records room, then the
+        /// square patrol and the strollers to the far corner, in through the station house door (E) to the records room, then the
         /// long way out past the car park to the harbor gate.</summary>
         public static List<Step> Level09() => new List<Step>
         {

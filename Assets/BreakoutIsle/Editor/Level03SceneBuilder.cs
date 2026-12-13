@@ -143,7 +143,8 @@ namespace BreakoutIsle.Editor
             // Guards patrol in pairs across the yard and one along the fence; the generator shed is unguarded.
             kit.Guard("Yard Pair A1", new Vector2(24f, 6.5f), new[] { new Vector2(17f, 6.5f), new Vector2(29f, 6.5f) });
             kit.Guard("Yard Pair A2", new Vector2(24f, 8f), new[] { new Vector2(17f, 8f), new Vector2(29f, 8f) });
-            kit.Guard("Yard Pair B1", new Vector2(33f, 10f), new[] { new Vector2(33f, 10f), new Vector2(33f, 3.5f), new Vector2(38f, 3.5f) });
+            // The south leg runs at y 3.3: the gym benches and dumbbell racks above it (y 4.0+) would block a body at 3.5.
+            kit.Guard("Yard Pair B1", new Vector2(33f, 10f), new[] { new Vector2(33f, 10f), new Vector2(33f, 3.3f), new Vector2(38f, 3.3f) });
             kit.Guard("Fence Walker", new Vector2(20f, 16.5f), new[] { new Vector2(10f, 16.5f), new Vector2(41f, 16.5f) }, flashlight: true);
 
             kit.Checkpoint("after-tower-a", new Vector2(41f, 11f), "tower_power_a_off");
@@ -178,7 +179,6 @@ namespace BreakoutIsle.Editor
                 new LevelMapMarker("Fence marker", new Vector2(30.5f, 14.5f), new Color(0.89f, 0.97f, 1f), "RÀO", 5f),
                 new LevelMapMarker("Exit marker", new Vector2(38f, 20.06f), new Color(1f, 0.48f, 0.27f), "RA", 8f)
             });
-            layout.useReadableFloorplan = true;
             return layout;
         }
 
