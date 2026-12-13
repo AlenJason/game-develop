@@ -1,0 +1,187 @@
+{
+  "scene": "Level01_Prison",
+  "props": [
+    {
+      "name": "New Prop - Linen Shelf 1",
+      "prop": "linen_shelf",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Level02/linen_shelf.png",
+      "position": [
+        12.4,
+        2.1
+      ],
+      "solid": true,
+      "footprint": [
+        1.15,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Mop Bucket 1",
+      "prop": "mop_bucket",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/mop_bucket.png",
+      "position": [
+        14.75,
+        2.0
+      ],
+      "solid": true,
+      "footprint": [
+        0.9,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Detergent Cabinet 1",
+      "prop": "detergent_cabinet",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Level02/detergent_cabinet.png",
+      "position": [
+        16.6,
+        2.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.28,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Utility Boiler 1",
+      "prop": "utility_boiler",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Level02/utility_boiler.png",
+      "position": [
+        18.4,
+        2.05
+      ],
+      "solid": true,
+      "footprint": [
+        1.12,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Records Cabinet 1",
+      "prop": "records_cabinet",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Level01/records_cabinet.png",
+      "position": [
+        27.2,
+        16.45
+      ],
+      "solid": true,
+      "footprint": [
+        0.68,
+        0.53
+      ]
+    },
+    {
+      "name": "New Prop - Water Cooler 1",
+      "prop": "water_cooler",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/water_cooler.png",
+      "position": [
+        34.2,
+        16.4
+      ],
+      "solid": true,
+      "footprint": [
+        0.98,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Potted Plant 1",
+      "prop": "potted_plant",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/potted_plant.png",
+      "position": [
+        34.3,
+        10.15
+      ],
+      "solid": true,
+      "footprint": [
+        0.88,
+        0.6
+      ]
+    },
+    {
+      "name": "New Prop - Wall Clock 1",
+      "prop": "wall_clock",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/wall_clock.png",
+      "position": [
+        29.0,
+        16.95
+      ],
+      "solid": false,
+      "footprint": [
+        0.53,
+        0.3
+      ]
+    },
+    {
+      "name": "New Prop - Waste Bin 1",
+      "prop": "waste_bin",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/City/Props/waste_bin.png",
+      "position": [
+        31.75,
+        14.85
+      ],
+      "solid": false,
+      "footprint": [
+        0.6,
+        0.3
+      ]
+    },
+    {
+      "name": "New Prop - Mess Tray 1",
+      "prop": "mess_tray",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Dressing/mess_tray.png",
+      "position": [
+        3.75,
+        8.55
+      ],
+      "solid": false,
+      "footprint": [
+        0.68,
+        0.3
+      ]
+    },
+    {
+      "name": "New Prop - Reception Counter 1",
+      "prop": "reception_counter",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/reception_counter.png",
+      "position": [
+        29.6,
+        10.1
+      ],
+      "solid": true,
+      "footprint": [
+        2.05,
+        0.41
+      ]
+    },
+    {
+      "name": "New Prop - Steel Chair 1",
+      "prop": "steel_chair",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/steel_chair.png",
+      "position": [
+        28.2,
+        15.15
+      ],
+      "solid": true,
+      "footprint": [
+        0.65,
+        0.54
+      ]
+    },
+    {
+      "name": "New Prop - Guard Coat Rack 1",
+      "prop": "guard_coat_rack",
+      "sprite": "Assets/BreakoutIsle/Art/Environment/Prison/Props/Added/guard_coat_rack.png",
+      "position": [
+        23.7,
+        10.4
+      ],
+      "solid": true,
+      "footprint": [
+        0.73,
+        0.6
+      ]
+    }
+  ]
+}
