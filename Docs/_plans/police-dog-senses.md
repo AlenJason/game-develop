@@ -63,7 +63,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
 
 ## Task list
 
-- [ ] Phase 0: Chuẩn bị
+- [x] Phase 0: Chuẩn bị
   - [x] Task 0.1: Tạo nhánh `plan/police-dog-senses`, chép plan vào `Docs/_plans/police-dog-senses.md`, commit spec +
     plan + `PlayLevel04`.
 
