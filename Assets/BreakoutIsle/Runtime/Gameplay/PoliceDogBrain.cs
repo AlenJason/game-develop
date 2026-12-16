@@ -19,6 +19,14 @@ namespace BreakoutIsle.Gameplay
         [Tooltip("Optional handler patrol walked while no scent or food is detected.")]
         [SerializeField] private Transform[] patrolPoints = System.Array.Empty<Transform>();
         [SerializeField, Min(0.1f)] private float patrolSpeed = 2.4f;
+        [Header("Eyes")]
+        [SerializeField] private PlayerStealthState player;
+        [Tooltip("Blocks the dog's sight (walls). Water is left out: the dog sees across it.")]
+        [SerializeField] private LayerMask sightObstacles;
+        [SerializeField, Min(0.1f)] private float visionRange = 4f;
+        [SerializeField, Range(1f, 360f)] private float visionAngle = 100f;
+        [Tooltip("Seconds without seeing Rook before the dog gives up the chase and goes back to its nose.")]
+        [SerializeField, Min(0f)] private float loseSightSeconds = 3f;
 
         private Rigidbody2D _body;
         private Vector2 _baselinePosition;
@@ -37,8 +45,13 @@ namespace BreakoutIsle.Gameplay
         private float _sniffUntil;
         private int _patrolIndex;
         private float _currentSpeed;
+        private DogState _state;
+        private Vector2 _lastSeenPosition;
+        private float _lastSeenAt = float.NegativeInfinity;
+        private HidingSpot _watchedHidingSpot;
 
         public float SmellRadius => smellRadius;
+        public DogState State => _state;
         public bool IsEating => _foodSource != null && _foodSource.IsEating(this, Time.time);
         public Vector2 Facing => _facing;
 
@@ -49,6 +62,9 @@ namespace BreakoutIsle.Gameplay
             _body.gravityScale = 0f;
             _body.freezeRotation = true;
             if (animator == null) animator = GetComponent<Animator>();
+            if (player == null) player = FindAnyObjectByType<PlayerStealthState>();
+            // Scenes built before the dog had eyes: fall back to the walking mask so walls still block sight.
+            if (sightObstacles.value == 0) sightObstacles = obstacleMask;
         }
 
         private void OnEnable()
@@ -76,6 +92,8 @@ namespace BreakoutIsle.Gameplay
                 return;
             }
 
+            UpdateEyes();
+
             if (Time.time < _barkUntil)
             {
                 StopMoving();
@@ -94,6 +112,7 @@ namespace BreakoutIsle.Gameplay
             {
                 _foodSource = foodSource;
                 _hasScentTarget = false;
+                LeaveChase();
                 StopMoving();
             }
             if (_foodSource != null)
@@ -115,6 +134,12 @@ namespace BreakoutIsle.Gameplay
                     SetMode(2f);
                     return;
                 }
+            }
+
+            if (_state == DogState.Chase)
+            {
+                ChaseRook();
+                return;
             }
 
             if (_hasScentTarget && Time.time - _scentTarget.createdAt > ScentTrailSystem.LifetimeSeconds)
@@ -140,7 +165,7 @@ namespace BreakoutIsle.Gameplay
                 _scentTarget = nextBreadcrumb;
                 _pendingScentId = nextBreadcrumb.id;
                 _hasScentTarget = true;
-                BarkAndAlertGuards();
+                BarkAndAlertGuards(_body.position);
                 _sniffUntil = Time.time + 0.7f;
                 SetMode(3f);
                 return;
@@ -198,13 +223,105 @@ namespace BreakoutIsle.Gameplay
             if (_body != null) _body.linearVelocity = Vector2.zero;
         }
 
-        private void BarkAndAlertGuards()
+        /// <summary>Eyes run every frame the dog is not busy with food; they decide whether it chases Rook.</summary>
+        private void UpdateEyes()
+        {
+            if (_foodSource != null) return; // a claimed snack beats everything, as before
+            var sees = CanSeeRook();
+            if (sees)
+            {
+                _lastSeenPosition = player.transform.position;
+                _lastSeenAt = Time.time;
+            }
+            var lostFor = sees ? 0f : Time.time - _lastSeenAt;
+            var next = PoliceDogSenses.NextState(_state, sees, lostFor, loseSightSeconds, canBite: false, biteOver: true);
+            if (next == _state) return;
+            if (next == DogState.Roam)
+            {
+                LeaveChase();
+                return;
+            }
+            if (next == DogState.Chase && _state == DogState.Roam)
+            {
+                _state = DogState.Chase;
+                _sniffUntil = 0f;
+                _hasScentTarget = false;
+                _watchedHidingSpot = null;
+                if (Time.time - _lastBarkAt >= 3f) Bark();
+                GuardBrain.TriggerAlarm(_lastSeenPosition, guardAlertRadius);
+            }
+        }
+
+        private bool CanSeeRook()
+        {
+            if (GuardBrain.SensesDisabled || player == null || player.IsCaptured) return false;
+            var rook = (Vector2)player.transform.position;
+            var offset = rook - _body.position;
+            var distance = offset.magnitude;
+            if (distance > visionRange) return false;
+            var inDark = player.TryGetComponent<PlayerStealthZone>(out var zone) && zone.IsInDarkZone;
+            var blocked = distance > 0.001f && Physics2D.Raycast(_body.position, offset / distance, distance, sightObstacles);
+            return PoliceDogSenses.CanSee(_body.position, _facing, rook, visionRange, visionAngle, player.IsHidden, inDark, blocked);
+        }
+
+        private void ChaseRook()
+        {
+            // Rook ducked into a hiding spot in front of the dog: run there, point the guards at it, then sniff around.
+            if (_watchedHidingSpot == null && player != null && player.IsHidden && player.CurrentHidingSpot != null &&
+                Time.time - _lastSeenAt < 0.25f)
+            {
+                _watchedHidingSpot = player.CurrentHidingSpot;
+                GuardBrain.TriggerAlarm(_watchedHidingSpot.InspectionPosition, guardAlertRadius);
+            }
+            if (_watchedHidingSpot != null)
+            {
+                var spot = _watchedHidingSpot.InspectionPosition;
+                if (Vector2.Distance(_body.position, spot) <= 0.7f)
+                {
+                    if (Time.time - _lastBarkAt >= 3f) Bark();
+                    LeaveChase();
+                    return;
+                }
+                MoveToward(spot);
+                SetMode(2f);
+                return;
+            }
+
+            if (Vector2.Distance(_body.position, _lastSeenPosition) <= arrivalDistance)
+            {
+                StopMoving(); // at the last spot Rook was seen; wait for the lost-sight timer
+                SetMode(0f);
+                return;
+            }
+            MoveToward(_lastSeenPosition);
+            SetMode(2f);
+        }
+
+        /// <summary>Back to the nose: resume from the newest breadcrumb nearby rather than the start of the trail.</summary>
+        private void LeaveChase()
+        {
+            if (_state == DogState.Roam) return;
+            _state = DogState.Roam;
+            _watchedHidingSpot = null;
+            _hasScentTarget = false;
+            StopMoving();
+            if (ScentTrailSystem.TryGetNewest(_body.position, smellRadius, Time.time, out var newest))
+                _lastReachedScentId = newest.id - 1;
+        }
+
+        /// <summary>Throttled bark while tracking: guards hear the dog and are sent to <paramref name="alertAt"/>.</summary>
+        private void BarkAndAlertGuards(Vector2 alertAt)
         {
             if (Time.time - _lastBarkAt < 3f) return;
+            Bark();
+            GuardBrain.TriggerAlarm(alertAt, guardAlertRadius);
+        }
+
+        private void Bark()
+        {
             _lastBarkAt = Time.time;
             _barkUntil = Time.time + 0.4f;
             NoiseSystem.Emit(_body.position, barkNoiseRadius);
-            GuardBrain.TriggerAlarm(_body.position, guardAlertRadius);
             if (AudioService.Instance != null) AudioService.Instance.PlayAt("animal.dog.bark", _body.position);
             SetMode(4f);
         }

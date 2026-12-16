@@ -1,0 +1,100 @@
+using System.Collections;
+using BreakoutIsle.Gameplay;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace BreakoutIsle.Tests
+{
+    /// <summary>A bare scene with no walls: the dog at the origin facing south, one guard 8 m east, Rook placed per test.</summary>
+    public sealed class PoliceDogSensesPlayTests
+    {
+        private Scene _scene;
+        private PlayerStealthState _rook;
+        private Rigidbody2D _rookBody;
+        private PoliceDogBrain _dog;
+        private GuardBrain _guard;
+        private bool _sensesWereDisabled;
+
+        [UnitySetUp]
+        public IEnumerator SetUp()
+        {
+            _sensesWereDisabled = GuardBrain.SensesDisabled;
+            GuardBrain.SensesDisabled = false;
+            ScentTrailSystem.Reset();
+            _scene = SceneManager.CreateScene("PoliceDogSenses_" + System.Guid.NewGuid().ToString("N"));
+            SceneManager.SetActiveScene(_scene);
+
+            var rook = new GameObject("Rook");
+            rook.transform.position = new Vector2(30f, 30f); // out of sight until a test places him
+            _rookBody = rook.AddComponent<Rigidbody2D>();
+            _rookBody.bodyType = RigidbodyType2D.Kinematic;
+            rook.AddComponent<CapsuleCollider2D>().size = new Vector2(0.48f, 0.62f);
+            rook.AddComponent<PlayerMovementModifiers>();
+            _rook = rook.AddComponent<PlayerStealthState>();
+
+            var guard = new GameObject("Guard");
+            guard.transform.position = new Vector2(8f, 0f);
+            guard.AddComponent<Rigidbody2D>();
+            guard.AddComponent<CapsuleCollider2D>().size = new Vector2(0.48f, 0.62f);
+            _guard = guard.AddComponent<GuardBrain>();
+
+            var dog = new GameObject("Dog");
+            var dogBody = dog.AddComponent<Rigidbody2D>();
+            dogBody.gravityScale = 0f;
+            var capsule = dog.AddComponent<CapsuleCollider2D>();
+            capsule.direction = CapsuleDirection2D.Horizontal;
+            capsule.size = new Vector2(0.6f, 0.4f);
+            _dog = dog.AddComponent<PoliceDogBrain>();
+            yield return null;
+        }
+
+        [UnityTearDown]
+        public IEnumerator TearDown()
+        {
+            GuardBrain.SensesDisabled = _sensesWereDisabled;
+            ScentTrailSystem.Reset();
+            yield return SceneManager.UnloadSceneAsync(_scene);
+        }
+
+        private IEnumerator PlaceRook(Vector2 position)
+        {
+            _rookBody.position = position;
+            _rook.transform.position = position;
+            yield return new WaitForFixedUpdate();
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator RookInFrontOfTheDog_StartsAChase_AndSendsGuards()
+        {
+            yield return PlaceRook(new Vector2(0f, -2.5f));
+            Assert.That(_dog.State, Is.EqualTo(DogState.Chase));
+            Assert.That(_guard.State, Is.EqualTo(GuardState.Suspicious), "the guard 8 m away is sent to look");
+        }
+
+        [UnityTest]
+        public IEnumerator RookBehindTheDog_OrWithSensesOff_IsNotSeen()
+        {
+            yield return PlaceRook(new Vector2(0f, 2.5f));
+            Assert.That(_dog.State, Is.EqualTo(DogState.Roam), "behind the dog");
+
+            GuardBrain.SensesDisabled = true;
+            yield return PlaceRook(new Vector2(0f, -2.5f));
+            Assert.That(_dog.State, Is.EqualTo(DogState.Roam), "cheat turns the dog's eyes off too");
+        }
+
+        [UnityTest]
+        public IEnumerator LosingSightForThreeSeconds_EndsTheChase()
+        {
+            yield return PlaceRook(new Vector2(0f, -2.5f));
+            Assert.That(_dog.State, Is.EqualTo(DogState.Chase));
+            yield return PlaceRook(new Vector2(40f, 40f));
+            yield return new WaitForSeconds(2.5f);
+            Assert.That(_dog.State, Is.EqualTo(DogState.Chase), "still running to where Rook was last seen");
+            yield return new WaitForSeconds(1f);
+            Assert.That(_dog.State, Is.EqualTo(DogState.Roam));
+        }
+    }
+}

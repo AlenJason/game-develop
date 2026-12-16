@@ -79,7 +79,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
   - [x] Checkpoint 1: EditMode pass hết, kể cả `ForestGameplayTests`.
 
 - [ ] Phase 2: Gắn vào `PoliceDogBrain`
-  - [ ] Task 2.1: Thêm field (`player`, `sightObstacles`, `visionRange`, `visionAngle`, `loseSightSeconds`) + nhánh mắt
+  - [x] Task 2.1: Thêm field (`player`, `sightObstacles`, `visionRange`, `visionAngle`, `loseSightSeconds`) + nhánh mắt
     và Chase.
     - Vào Chase thì sủa + `TriggerAlarm(rookPos)`.
     - Mất dấu 3s thì về Track bằng `TryGetNewest`, đặt `_lastReachedScentId` = id dấu đó − 1.
