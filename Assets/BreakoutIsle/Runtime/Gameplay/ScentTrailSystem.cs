@@ -65,6 +65,21 @@ namespace BreakoutIsle.Gameplay
             return false;
         }
 
+        /// <summary>Returns the newest still-valid breadcrumb within smell range (where Rook most recently passed).</summary>
+        public static bool TryGetNewest(Vector2 currentPosition, float smellRadius, float now, out Breadcrumb breadcrumb)
+        {
+            Expire(now);
+            var radiusSquared = Mathf.Max(0f, smellRadius) * Mathf.Max(0f, smellRadius);
+            for (var i = Trail.Count - 1; i >= 0; i--)
+            {
+                if ((Trail[i].position - currentPosition).sqrMagnitude > radiusSquared) continue;
+                breadcrumb = Trail[i];
+                return true;
+            }
+            breadcrumb = default;
+            return false;
+        }
+
         public static void ClearBounds(Bounds area)
         {
             for (var i = Trail.Count - 1; i >= 0; i--)
