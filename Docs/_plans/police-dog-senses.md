@@ -76,7 +76,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
   - [x] Task 1.3: `DogState` + `PoliceDogSenses.NextState` + test.
     - Nhận: Track + thấy → Chase. Chase mất dấu ≥ 3s → Track. Chase + đủ gần + hết hồi chiêu → Bite. Bite hết 3s →
       Chase (còn thấy) hoặc Track.
-  - [ ] Checkpoint 1: EditMode pass hết, kể cả `ForestGameplayTests`.
+  - [x] Checkpoint 1: EditMode pass hết, kể cả `ForestGameplayTests`.
 
 - [ ] Phase 2: Gắn vào `PoliceDogBrain`
   - [ ] Task 2.1: Thêm field (`player`, `sightObstacles`, `visionRange`, `visionAngle`, `loseSightSeconds`) + nhánh mắt
