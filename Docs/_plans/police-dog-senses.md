@@ -85,7 +85,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
     - Mất dấu 3s thì về Track bằng `TryGetNewest`, đặt `_lastReachedScentId` = id dấu đó − 1.
     - Rook trốn trong lúc đang thấy thì chạy tới nơi trốn, sủa, `TriggerAlarm(spotPos)`, rồi về Track.
     - Tôn trọng `GuardBrain.SensesDisabled`. Thịt vẫn ưu tiên hơn.
-  - [ ] Task 2.2: Bite (C2).
+  - [x] Task 2.2: Bite (C2).
     - Field `biteRange`, `biteRootSeconds`, `biteRecoverSeconds`, `biteCooldownSeconds`.
     - Khi cắn: `ApplyRoot`, `ChaseFrom(rookPos, guardAlertRadius)`, âm thanh, `DogMode` = 4.
     - Không bao giờ gọi `Capture()`.

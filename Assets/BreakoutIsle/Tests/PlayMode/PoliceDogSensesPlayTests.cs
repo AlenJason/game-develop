@@ -86,6 +86,32 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
+        public IEnumerator ReachingRook_BitesToHoldHim_AndGuardsGiveChase_ButTheDogNeverCatchesHim()
+        {
+            var modifiers = _rook.GetComponent<PlayerMovementModifiers>();
+            var rookAt = new Vector2(0f, -0.5f);
+            yield return PlaceRook(rookAt);
+            yield return null;
+            Assert.That(_dog.State, Is.EqualTo(DogState.Bite));
+            Assert.That(modifiers.SpeedMultiplier, Is.Zero, "the bite holds Rook in place");
+            Assert.That(_guard.State, Is.EqualTo(GuardState.Chase), "guards in range give chase at once");
+            Assert.That(Vector2.Distance(_guard.LastKnownPosition, rookAt), Is.LessThan(0.01f), "guards are sent to Rook, not the dog");
+            Assert.That(_rook.IsCaptured, Is.False, "the dog never catches Rook itself");
+            _guard.gameObject.SetActive(false); // keep the guard from catching Rook during the rest of the test
+
+            yield return new WaitForSeconds(1.6f);
+            Assert.That(modifiers.SpeedMultiplier, Is.GreaterThan(0f), "the hold lasts 1.5 s");
+            Assert.That(_dog.State, Is.EqualTo(DogState.Bite), "the dog stands over Rook for 3 s");
+
+            yield return new WaitForSeconds(1.6f);
+            Assert.That(_dog.State, Is.EqualTo(DogState.Chase), "then it is back on Rook's heels");
+            Assert.That(modifiers.SpeedMultiplier, Is.GreaterThan(0f), "no second bite inside the 5 s cooldown");
+
+            yield return new WaitForSeconds(2f);
+            Assert.That(_dog.State, Is.EqualTo(DogState.Bite), "after the cooldown it bites again");
+        }
+
+        [UnityTest]
         public IEnumerator LosingSightForThreeSeconds_EndsTheChase()
         {
             yield return PlaceRook(new Vector2(0f, -2.5f));

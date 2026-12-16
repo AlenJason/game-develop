@@ -27,6 +27,12 @@ namespace BreakoutIsle.Gameplay
         [SerializeField, Range(1f, 360f)] private float visionAngle = 100f;
         [Tooltip("Seconds without seeing Rook before the dog gives up the chase and goes back to its nose.")]
         [SerializeField, Min(0f)] private float loseSightSeconds = 3f;
+        [Header("Bite (holds Rook for the guards, never catches him itself)")]
+        [SerializeField, Min(0.1f)] private float biteRange = 0.6f;
+        [SerializeField, Min(0f)] private float biteRootSeconds = 1.5f;
+        [Tooltip("Seconds the dog stands over Rook after a bite before chasing again.")]
+        [SerializeField, Min(0f)] private float biteRecoverSeconds = 3f;
+        [SerializeField, Min(0f)] private float biteCooldownSeconds = 5f;
 
         private Rigidbody2D _body;
         private Vector2 _baselinePosition;
@@ -49,6 +55,8 @@ namespace BreakoutIsle.Gameplay
         private Vector2 _lastSeenPosition;
         private float _lastSeenAt = float.NegativeInfinity;
         private HidingSpot _watchedHidingSpot;
+        private float _biteEndsAt;
+        private float _nextBiteAt;
 
         public float SmellRadius => smellRadius;
         public DogState State => _state;
@@ -93,6 +101,12 @@ namespace BreakoutIsle.Gameplay
             }
 
             UpdateEyes();
+            if (_state == DogState.Bite)
+            {
+                StopMoving();
+                SetMode(4f); // stands over Rook, barking
+                return;
+            }
 
             if (Time.time < _barkUntil)
             {
@@ -234,22 +248,46 @@ namespace BreakoutIsle.Gameplay
                 _lastSeenAt = Time.time;
             }
             var lostFor = sees ? 0f : Time.time - _lastSeenAt;
-            var next = PoliceDogSenses.NextState(_state, sees, lostFor, loseSightSeconds, canBite: false, biteOver: true);
+            var canBite = _state == DogState.Chase && player != null && PoliceDogSenses.ShouldBite(
+                Vector2.Distance(_body.position, player.transform.position), biteRange, player.IsHidden, player.IsCaptured,
+                Time.time, _nextBiteAt);
+            var next = PoliceDogSenses.NextState(_state, sees, lostFor, loseSightSeconds, canBite, Time.time >= _biteEndsAt);
             if (next == _state) return;
             if (next == DogState.Roam)
             {
                 LeaveChase();
                 return;
             }
-            if (next == DogState.Chase && _state == DogState.Roam)
+            if (next == DogState.Bite)
             {
-                _state = DogState.Chase;
-                _sniffUntil = 0f;
-                _hasScentTarget = false;
-                _watchedHidingSpot = null;
-                if (Time.time - _lastBarkAt >= 3f) Bark();
-                GuardBrain.TriggerAlarm(_lastSeenPosition, guardAlertRadius);
+                Bite();
+                return;
             }
+            var wasRoaming = _state == DogState.Roam;
+            _state = DogState.Chase;
+            if (!wasRoaming) return; // back on Rook's heels after a bite
+            _sniffUntil = 0f;
+            _hasScentTarget = false;
+            _watchedHidingSpot = null;
+            if (Time.time - _lastBarkAt >= 3f) Bark();
+            GuardBrain.TriggerAlarm(_lastSeenPosition, guardAlertRadius);
+        }
+
+        /// <summary>C2: the bite pins Rook briefly and brings every guard in range running. Only guards ever catch him.</summary>
+        private void Bite()
+        {
+            _state = DogState.Bite;
+            _biteEndsAt = Time.time + biteRecoverSeconds;
+            _nextBiteAt = Time.time + biteCooldownSeconds;
+            _watchedHidingSpot = null;
+            StopMoving();
+            var rook = (Vector2)player.transform.position;
+            _lastSeenPosition = rook;
+            if (player.TryGetComponent<PlayerMovementModifiers>(out var modifiers)) modifiers.ApplyRoot(biteRootSeconds);
+            GuardBrain.ChaseFrom(rook, guardAlertRadius);
+            _lastBarkAt = Time.time;
+            if (AudioService.Instance != null) AudioService.Instance.PlayAt("animal.dog.bark", rook);
+            SetMode(4f);
         }
 
         private bool CanSeeRook()
