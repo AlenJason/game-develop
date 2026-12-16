@@ -630,6 +630,10 @@ namespace BreakoutIsle.QA
             CarriedOutfit("civilian"),
             new Go(V(10.5f, 4.9f), label: "ra hẻm sang hẻm điện"),
             new Go(V(16.2f, 4.9f)),
+            new Go(V(17.4f, 5.5f), sneak: true, label: "tới sạp thịt"),
+            // Sạp thịt chỉ cho lấy khi đi lén: giữ lén trong lúc bấm E (Interact thường thả hết phím).
+            new Do(p => { p.Steer(Vector2.zero, true); p.PressInteract(); }, "lén lấy thịt"),
+            new Go(V(17.4f, 5.3f), sneak: true),
             new Go(V(21.0f, 5.6f)),
             // Chó hẻm điện tuần tra 27↔39 ngay trước cửa trạm và giờ nhìn thấy Rook: chỉ ra vào cửa khi chó đã đi xa về phía đông.
             new WaitFor(() => DogHeadingEastPast("Alley Dog", 31f), "chờ chó hẻm điện đi xa về phía đông", 40f),
@@ -642,6 +646,8 @@ namespace BreakoutIsle.QA
             new Go(V(93.5f, 3.5f), label: "tới cửa trạm điện"),
             new WaitFor(() => DogHeadingEastPast("Alley Dog", 31f), "chờ chó hẻm điện đi xa rồi mới ra", 40f),
             new Interact(label: "ra hẻm (E)"),
+            // Chó bám mùi từ cửa trạm: ném thịt ra xa hơn 5 m khỏi vệt mùi; chó ăn 8 s, quay lại thì mùi ở cửa đã hết (12 s).
+            ThrowItem("meat", V(32.2f, 5.3f), "ném thịt dụ chó hẻm điện"),
             new Go(V(21.0f, 5.6f)),
             new Go(V(16.2f, 4.9f), label: "quay về lối lên"),
             new Go(V(5.5f, 4.9f)),
