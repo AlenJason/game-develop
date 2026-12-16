@@ -19,6 +19,12 @@ namespace BreakoutIsle.Editor
 
         public static void BuildLevel03() => Run(Level03SceneBuilder.Build);
         public static void BuildLevel04() => Run(Level04SceneBuilder.Build);
+        [MenuItem("Breakout Isle/Play Level 04")]
+        public static void PlayLevel04()
+        {
+            UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/BreakoutIsle/Scenes/Level04_ForestEdge.unity");
+            EditorApplication.update += EnterPlayWhenIdle;
+        }
         public static void BuildLevel05() => Run(Level05SceneBuilder.Build);
         public static void BuildLevel06() => Run(Level06SceneBuilder.Build);
         public static void BuildSwitch0607() => Run(() => { Switch0607SceneBuilder.Build(); ConfigureCampaign(); });
