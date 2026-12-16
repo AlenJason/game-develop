@@ -78,7 +78,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
       Chase (còn thấy) hoặc Track.
   - [x] Checkpoint 1: EditMode pass hết, kể cả `ForestGameplayTests`.
 
-- [ ] Phase 2: Gắn vào `PoliceDogBrain`
+- [x] Phase 2: Gắn vào `PoliceDogBrain`
   - [x] Task 2.1: Thêm field (`player`, `sightObstacles`, `visionRange`, `visionAngle`, `loseSightSeconds`) + nhánh mắt
     và Chase.
     - Vào Chase thì sủa + `TriggerAlarm(rookPos)`.
