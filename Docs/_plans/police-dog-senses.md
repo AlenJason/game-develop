@@ -90,7 +90,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
     - Khi cắn: `ApplyRoot`, `ChaseFrom(rookPos, guardAlertRadius)`, âm thanh, `DogMode` = 4.
     - Không bao giờ gọi `Capture()`.
   - [x] Task 2.3: Báo đúng chỗ khi Track (`BarkAndAlertGuards(newestCrumbPos)`) + `ResetTransientState` xoá trạng thái mới.
-  - [ ] Task 2.4: PlayMode test `Tests/PlayMode/PoliceDogSensesTests.cs`, dựng cảnh nhỏ 1 chó + 1 guard + Rook:
+  - [x] Task 2.4: PlayMode test `Tests/PlayMode/PoliceDogSensesPlayTests.cs`, dựng cảnh nhỏ 1 chó + 1 guard + Rook:
     - Thấy Rook → Chase, và guard được gọi tới vị trí Rook.
     - Chạm Rook → Rook bị root, guard vào Chase, `IsCaptured == false`.
     - Rook trốn → chó không cắn.

@@ -250,6 +250,13 @@ namespace BreakoutIsle.Gameplay
                 _lastSeenAt = Time.time;
             }
             var lostFor = sees ? 0f : Time.time - _lastSeenAt;
+            // Rook ducked into a hiding spot in front of the chasing dog: it runs there and points the guards at it.
+            if (_state == DogState.Chase && _watchedHidingSpot == null && player != null && player.IsHidden &&
+                player.CurrentHidingSpot != null && lostFor < 0.25f)
+            {
+                _watchedHidingSpot = player.CurrentHidingSpot;
+                GuardBrain.TriggerAlarm(_watchedHidingSpot.InspectionPosition, guardAlertRadius);
+            }
             var canBite = _state == DogState.Chase && player != null && PoliceDogSenses.ShouldBite(
                 Vector2.Distance(_body.position, player.transform.position), biteRange, player.IsHidden, player.IsCaptured,
                 Time.time, _nextBiteAt);
@@ -306,13 +313,6 @@ namespace BreakoutIsle.Gameplay
 
         private void ChaseRook()
         {
-            // Rook ducked into a hiding spot in front of the dog: run there, point the guards at it, then sniff around.
-            if (_watchedHidingSpot == null && player != null && player.IsHidden && player.CurrentHidingSpot != null &&
-                Time.time - _lastSeenAt < 0.25f)
-            {
-                _watchedHidingSpot = player.CurrentHidingSpot;
-                GuardBrain.TriggerAlarm(_watchedHidingSpot.InspectionPosition, guardAlertRadius);
-            }
             if (_watchedHidingSpot != null)
             {
                 var spot = _watchedHidingSpot.InspectionPosition;

@@ -127,6 +127,40 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
+        public IEnumerator RookHidingInView_IsNotBitten_TheDogChecksTheSpotThenSniffsAround()
+        {
+            var spot = new GameObject("Barrel").AddComponent<HidingSpot>();
+            spot.transform.position = new Vector2(0f, -1.5f);
+            var modifiers = _rook.GetComponent<PlayerMovementModifiers>();
+            yield return PlaceRook(new Vector2(0f, -2.5f));
+            Assert.That(_dog.State, Is.EqualTo(DogState.Chase));
+
+            _rook.EnterHidingSpot(spot, witnessed: false);
+            yield return new WaitForSeconds(1.5f);
+            Assert.That(_dog.State, Is.EqualTo(DogState.Roam), "the dog reached the spot and went back to its nose");
+            Assert.That(modifiers.SpeedMultiplier, Is.GreaterThan(0f), "a hidden Rook is never bitten");
+            Assert.That(_rook.IsCaptured, Is.False);
+            Assert.That(_guard.State, Is.Not.EqualTo(GuardState.Patrol), "the guard was sent to look");
+        }
+
+        [UnityTest]
+        public IEnumerator MeatThrownMidChase_PullsTheDogAway()
+        {
+            yield return PlaceRook(new Vector2(0f, -3.5f));
+            Assert.That(_dog.State, Is.EqualTo(DogState.Chase));
+
+            var texture = new Texture2D(4, 4);
+            var meatObject = new GameObject("Meat");
+            meatObject.AddComponent<SpriteRenderer>();
+            meatObject.AddComponent<MeatDistractionSource>()
+                .Land(new Vector2(0.5f, -1f), Sprite.Create(texture, new Rect(0f, 0f, 4f, 4f), Vector2.one * 0.5f), Time.time);
+            yield return new WaitForSeconds(1.5f);
+            Assert.That(_dog.IsEating, Is.True, "meat beats the chase");
+            Assert.That(_dog.State, Is.EqualTo(DogState.Roam));
+            MeatDistractionSource.ResetAllTransientSources();
+        }
+
+        [UnityTest]
         public IEnumerator Retry_PutsTheDogBackToRoaming()
         {
             yield return PlaceRook(new Vector2(0f, -2.5f));
