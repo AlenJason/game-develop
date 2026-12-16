@@ -179,7 +179,9 @@ namespace BreakoutIsle.Gameplay
                 _scentTarget = nextBreadcrumb;
                 _pendingScentId = nextBreadcrumb.id;
                 _hasScentTarget = true;
-                BarkAndAlertGuards(_body.position);
+                // Point guards at where Rook most recently passed, not at the dog trailing behind him.
+                BarkAndAlertGuards(ScentTrailSystem.TryGetNewest(_body.position, smellRadius, Time.time, out var newest)
+                    ? newest.position : nextBreadcrumb.position);
                 _sniffUntil = Time.time + 0.7f;
                 SetMode(3f);
                 return;
@@ -393,6 +395,12 @@ namespace BreakoutIsle.Gameplay
             _sniffUntil = 0f;
             _patrolIndex = 0;
             _currentSpeed = 0f;
+            _state = DogState.Roam;
+            _lastSeenPosition = default;
+            _lastSeenAt = float.NegativeInfinity;
+            _watchedHidingSpot = null;
+            _biteEndsAt = 0f;
+            _nextBiteAt = 0f;
             if (animator != null)
             {
                 _facing = Vector2.down;

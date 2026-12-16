@@ -112,6 +112,31 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
+        public IEnumerator TrackingBark_SendsGuardsToTheNewestScent_NotToTheDog()
+        {
+            ScentTrailSystem.RecordMovement(new Vector2(0f, -1f), Time.time);
+            ScentTrailSystem.RecordMovement(new Vector2(0f, -2f), Time.time);
+            ScentTrailSystem.RecordMovement(new Vector2(0f, -3f), Time.time);
+            yield return null;
+            yield return null;
+            Assert.That(_guard.State, Is.EqualTo(GuardState.Suspicious));
+            var investigate = (Vector2)typeof(GuardBrain)
+                .GetField("_investigatePosition", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .GetValue(_guard);
+            Assert.That(Vector2.Distance(investigate, new Vector2(0f, -3f)), Is.LessThan(0.01f));
+        }
+
+        [UnityTest]
+        public IEnumerator Retry_PutsTheDogBackToRoaming()
+        {
+            yield return PlaceRook(new Vector2(0f, -2.5f));
+            Assert.That(_dog.State, Is.EqualTo(DogState.Chase));
+            yield return PlaceRook(new Vector2(40f, 40f));
+            PoliceDogBrain.ResetAllTransientState();
+            Assert.That(_dog.State, Is.EqualTo(DogState.Roam));
+        }
+
+        [UnityTest]
         public IEnumerator LosingSightForThreeSeconds_EndsTheChase()
         {
             yield return PlaceRook(new Vector2(0f, -2.5f));
