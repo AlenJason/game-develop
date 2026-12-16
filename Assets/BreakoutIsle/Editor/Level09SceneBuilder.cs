@@ -483,8 +483,7 @@ namespace BreakoutIsle.Editor
             // R4: flashlight patrol across the station yard, under the back door.
             kit.Guard("Yard Patrol", new Vector2(36f, 6.5f), new[] { new Vector2(36f, 6.5f), new Vector2(41.5f, 6.5f) }, flashlight: true);
             // R5: the desk officer turns between the desk and the wall; the patrol walks the west side, clear of the door.
-            var desk = kit.Guard("Desk Officer", In(41.5f, 24f), new[] { In(41.5f, 24f), In(41.5f, 24.5f) }, patrolSpeed: 0.5f);
-            LevelKit.Set(desk, "waypointPauseSeconds", 2.5f);   // stands and turns instead of jiggling on the half-metre beat
+            kit.Guard("Desk Officer", In(41.5f, 24f), new[] { In(41.5f, 24f), In(41.5f, 24.5f) }, patrolSpeed: 0.5f, waypointPause: 2.5f);
             kit.Guard("Station Patrol", In(39.5f, 17.5f), new[] { In(39.5f, 17.5f), In(39.5f, 23f) });
             // R5 / R6 reserves: unless a firecracker goes off outside, two more police hold the station — one paces behind
             // the counter, one crosses the records room before the pass desk (Docs/_specs/level09-houses.md, Lính dự bị).
@@ -514,20 +513,11 @@ namespace BreakoutIsle.Editor
             kit.Civilian("Stall Shopper", new Vector2(8f, 19.5f), "City03", new[] { Vector2.left, Vector2.right });
             kit.Civilian("Square Onlooker West", new Vector2(20.5f, 21.8f), "City02", new[] { Vector2.down, Vector2.right });
             kit.Civilian("Square Onlooker East", new Vector2(32.5f, 21.8f), "City01", new[] { Vector2.down, Vector2.left });
-            // Crowd A stands between the stall rows. Strollers wander the square each on their own (alone or as a couple):
-            // a random spot, stroll there, linger, move on — seeded, so retries replay the same walk. Trigger crowds.
+            // Crowd A stands between the stall rows; strollers wander the square, two of them as couples.
             kit.Crowd("Crowd A", new Vector2(7.5f, 20f), new[] { "City01", "City02", "City03", "City04" });
-            var plaza = Rect.MinMaxRect(20.5f, 16.5f, 32.5f, 23.5f);
-            var looks = new[] { "City03", "City01", "City04", "City02", "City01", "City03", "City02", "City04", "City01", "City02", "City03" };
-            const int strollers = 10;
-            for (var i = 0; i < strollers; i++)
-            {
-                var pair = i == 2 || i == 5;
-                var group = pair ? new[] { looks[i], looks[i + 1] } : new[] { looks[i] };
-                var start = new Vector2(plaza.xMin + (i + 0.5f) * plaza.width / strollers, plaza.yMin + (i * 3 % 5) * plaza.height / 4f);
-                kit.Crowd("Square Stroller " + (i + 1), start, group, radius: pair ? 0.8f : 0.6f, walkSpeed: 0.5f + (i * 3 % 5) * 0.1f,
-                    wanderArea: plaza, seed: 901 + i);
-            }
+            var looks = new[] { "City03", "City01", "City04", "City02", "City01", "City03", "City02", "City04", "City01", "City02" };
+            kit.Wanderers("Square Stroller", Rect.MinMaxRect(20.5f, 16.5f, 32.5f, 23.5f), 10, 901,
+                i => i == 2 || i == 5 ? new[] { looks[i], looks[i + 1] } : new[] { looks[i] });
         }
 
         /// <summary>Moves a pickup's look onto the top of the furniture behind it (the meat on the stall, the pass on the desk):

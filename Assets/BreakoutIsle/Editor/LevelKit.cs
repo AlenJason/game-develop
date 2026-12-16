@@ -252,7 +252,8 @@ namespace BreakoutIsle.Editor
             Set(component, "musicEventId", music);
         }
 
-        public GuardBrain Guard(string name, Vector2 position, Vector2[] route, bool flashlight = false, float visionRange = 4.5f, float patrolSpeed = 2.5f)
+        public GuardBrain Guard(string name, Vector2 position, Vector2[] route, bool flashlight = false, float visionRange = 4.5f, float patrolSpeed = 2.5f,
+            float waypointPause = 0f)
         {
             var go = new GameObject(name);
             go.transform.position = position;
@@ -290,6 +291,7 @@ namespace BreakoutIsle.Editor
             Set(brain, "visionIndicator", indicator);
             Set(brain, "visionRange", visionRange);
             Set(brain, "patrolSpeed", patrolSpeed);
+            Set(brain, "waypointPauseSeconds", waypointPause);   // posted guards stand and turn instead of jiggling
             if (flashlight)
             {
                 var torch = new GameObject("Flashlight", typeof(Light2D));
@@ -373,6 +375,20 @@ namespace BreakoutIsle.Editor
             return crowd;
         }
 
+        /// <summary>Bystanders — alone, or a couple when <paramref name="groupAt"/> returns two looks — strolling to random
+        /// spots inside <paramref name="area"/>. Spread along it at the start, each with its own pace and seed so no two
+        /// walk in step; seeded, so a checkpoint retry replays the same walk. Trigger crowds: they never block.</summary>
+        public void Wanderers(string name, Rect area, int count, int seed, Func<int, string[]> groupAt)
+        {
+            for (var i = 0; i < count; i++)
+            {
+                var group = groupAt(i);
+                var start = new Vector2(area.xMin + (i + 0.5f) * area.width / count, area.yMin + (i * 3 % 5) * area.height / 4f);
+                Crowd(name + " " + (i + 1), start, group, radius: group.Length > 1 ? 0.8f : 0.6f, walkSpeed: 0.5f + (i * 3 % 5) * 0.1f,
+                    wanderArea: area, seed: seed + i);
+            }
+        }
+
         public PoliceDogBrain Dog(string name, Vector2 position, Vector2[] route)
         {
             var go = new GameObject(name);
@@ -391,8 +407,15 @@ namespace BreakoutIsle.Editor
             capsule.direction = CapsuleDirection2D.Horizontal;
             capsule.size = new Vector2(0.6f, 0.4f);
             capsule.offset = new Vector2(0f, 0.2f);
+            var vision = new GameObject("Vision indicator", typeof(MeshFilter), typeof(MeshRenderer));
+            vision.transform.SetParent(go.transform, false);
+            vision.layer = LayerMask.NameToLayer("Ignore Raycast");
+            var indicator = vision.AddComponent<GuardVisionIndicator>();
+            indicator.SetObstacleMask(VisionMask);
             var dog = go.AddComponent<PoliceDogBrain>();
             Set(dog, "obstacleMask", VisionMask | WaterMask);
+            Set(dog, "sightObstacles", VisionMask);   // the dog sees across water it cannot walk through
+            Set(dog, "visionIndicator", indicator);
             Set(dog, "animator", animator);
             var points = new Transform[route.Length];
             for (var i = 0; i < route.Length; i++)
@@ -988,7 +1011,6 @@ namespace BreakoutIsle.Editor
             var full = new Vector2(Mathf.Min(154f, 130f * aspect), Mathf.Min(130f, 154f / aspect));
             return new LevelMapLayout
             {
-                useReadableFloorplan = true,
                 levelTitle = title,
                 miniMapTitle = "SƠ ĐỒ KHU VỰC",
                 mapTitle = "SƠ ĐỒ " + title,
