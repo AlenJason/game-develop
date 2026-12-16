@@ -169,6 +169,19 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
+        public IEnumerator MeatLandingOffTheGrid_IsStillReachedAndEaten()
+        {
+            var texture = new Texture2D(4, 4);
+            var meatObject = new GameObject("Meat");
+            meatObject.AddComponent<SpriteRenderer>();
+            meatObject.AddComponent<MeatDistractionSource>()
+                .Land(new Vector2(1.37f, -2.13f), Sprite.Create(texture, new Rect(0f, 0f, 4f, 4f), Vector2.one * 0.5f), Time.time);
+            yield return new WaitForSeconds(1.5f);
+            Assert.That(_dog.IsEating, Is.True, "the dog walks onto meat lying between path cells instead of freezing beside it");
+            MeatDistractionSource.ResetAllTransientSources();
+        }
+
+        [UnityTest]
         public IEnumerator SightCone_IsShown_AndTurnsRedOnChase()
         {
             var vision = new GameObject("Vision", typeof(MeshFilter), typeof(MeshRenderer));

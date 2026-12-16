@@ -36,6 +36,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField, Min(0f)] private float biteCooldownSeconds = 5f;
 
         private Rigidbody2D _body;
+        private CapsuleCollider2D _capsule;
         private Vector2 _baselinePosition;
         private readonly List<Vector2> _path = new List<Vector2>();
         private int _pathIndex;
@@ -67,6 +68,7 @@ namespace BreakoutIsle.Gameplay
         private void Awake()
         {
             _body = GetComponent<Rigidbody2D>();
+            _capsule = GetComponent<CapsuleCollider2D>();
             _baselinePosition = _body.position;
             _body.gravityScale = 0f;
             _body.freezeRotation = true;
@@ -142,7 +144,7 @@ namespace BreakoutIsle.Gameplay
             }
             if (_foodSource != null)
             {
-                if (Vector2.Distance(_body.position, _foodSource.Position) <= arrivalDistance)
+                if (Arrived(_foodSource.Position))
                 {
                     StopMoving();
                     if (_foodSource.TryStartEating(this, Time.time))
@@ -171,7 +173,7 @@ namespace BreakoutIsle.Gameplay
                 _hasScentTarget = false;
             if (_hasScentTarget)
             {
-                if (Vector2.Distance(_body.position, _scentTarget.position) <= arrivalDistance)
+                if (Arrived(_scentTarget.position))
                 {
                     _lastReachedScentId = _pendingScentId;
                     _hasScentTarget = false;
@@ -243,7 +245,15 @@ namespace BreakoutIsle.Gameplay
             _plannedGoal = destination;
             _pathRefreshTimer = 0.2f;
             _pathIndex = 0;
-            GuardPathfinding.FindPath(_body.position, destination, obstacleMask, _path);
+            // Capsule search ends on the exact destination (the plain grid search stops at a cell centre up to 0.55 m off).
+            GuardPathfinding.FindPath(_body.position, destination, obstacleMask, _capsule, _path);
+        }
+
+        /// <summary>At the target, or as close as the path gets when it lies against a wall (path walked, within 0.6 m).</summary>
+        private bool Arrived(Vector2 target)
+        {
+            var distance = Vector2.Distance(_body.position, target);
+            return distance <= arrivalDistance || (distance <= 0.6f && _pathIndex >= _path.Count);
         }
 
         private void StopMoving()
@@ -342,7 +352,7 @@ namespace BreakoutIsle.Gameplay
                 return;
             }
 
-            if (Vector2.Distance(_body.position, _lastSeenPosition) <= arrivalDistance)
+            if (Arrived(_lastSeenPosition))
             {
                 StopMoving(); // at the last spot Rook was seen; wait for the lost-sight timer
                 SetMode(0f);
