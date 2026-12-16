@@ -102,7 +102,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
   - [x] Task 3.1: Chó gọi `visionIndicator.SetView(...)` mỗi frame. Ánh xạ trạng thái: Patrol/Track → `Patrol`,
     Chase → `Chase`, Bite → `Alert`.
     - `LevelKit.Dog(...)` gán `sightObstacles = VisionMask` và thêm `GuardVisionIndicator`.
-  - [ ] Task 3.2: Build lại Màn 5, 6, 9 (`BatchCommands.BuildLevel05/06/09`). Sau đó hoàn tác phần churn của
+  - [x] Task 3.2: Build lại Màn 5, 6, 9 (`BatchCommands.BuildLevel05/06/09`). Sau đó hoàn tác phần churn của
     `Guard.controller` / `PoliceDog.controller` nếu builder làm đổi chúng.
   - [ ] Checkpoint 3: `LevelAcceptanceTests` + `CampaignContinuityTests` pass.
     - Nếu bot ở Màn 5/6/9 bị chó cắn làm hỏng route (`Runtime/QA/QaRoutes.cs`): **dừng lại hỏi bạn** trước khi sửa route.
