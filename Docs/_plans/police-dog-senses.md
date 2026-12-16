@@ -70,7 +70,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
 - [ ] Phase 1: Logic thuần (EditMode, chưa đổi hành vi game)
   - [x] Task 1.1: `ScentTrailSystem.TryGetNewest` + test trong `Tests/EditMode/PoliceDogSensesTests.cs`.
     - Nhận: trả về dấu mới nhất trong bán kính; bỏ dấu hết hạn hoặc ngoài bán kính; trả `false` khi rỗng.
-  - [ ] Task 1.2: `PoliceDogSenses.CanSee` + `ShouldBite` + test.
+  - [x] Task 1.2: `PoliceDogSenses.CanSee` + `ShouldBite` + test.
     - Nhận: các ca trong spec phần Testing (tầm, góc, bị chặn, trốn, vùng tối ≤ 1.5m, hồi chiêu, đã bị bắt).
   - [ ] Task 1.3: `DogState` + `PoliceDogSenses.NextState` + test.
     - Nhận: Track + thấy → Chase. Chase mất dấu ≥ 3s → Track. Chase + đủ gần + hết hồi chiêu → Bite. Bite hết 3s →
