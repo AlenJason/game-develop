@@ -96,7 +96,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
     - Rook trốn → chó không cắn.
     - Ném thịt khi chó đang Chase → chó đi ăn.
     - Retry → chó về Patrol.
-  - [ ] Checkpoint 2: EditMode + test PlayMode mới pass.
+  - [x] Checkpoint 2: EditMode + test PlayMode mới pass.
 
 - [ ] Phase 3: Hiển thị + scene
   - [ ] Task 3.1: Chó gọi `visionIndicator.SetView(...)` mỗi frame. Ánh xạ trạng thái: Patrol/Track → `Patrol`,
