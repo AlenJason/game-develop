@@ -68,7 +68,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
   - [x] Task 0.1: Tạo nhánh `plan/police-dog-senses`, chép plan vào `Docs/_plans/police-dog-senses.md`, commit spec +
     plan + `PlayLevel04`.
 
-- [ ] Phase 1: Logic thuần (EditMode, chưa đổi hành vi game)
+- [x] Phase 1: Logic thuần (EditMode, chưa đổi hành vi game)
   - [x] Task 1.1: `ScentTrailSystem.TryGetNewest` + test trong `Tests/EditMode/PoliceDogSensesTests.cs`.
     - Nhận: trả về dấu mới nhất trong bán kính; bỏ dấu hết hạn hoặc ngoài bán kính; trả `false` khi rỗng.
   - [x] Task 1.2: `PoliceDogSenses.CanSee` + `ShouldBite` + test.
