@@ -127,6 +127,14 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
+        public IEnumerator FollowingATrail_SniffsOnceThenRunsWithoutStopping()
+        {
+            for (var y = 1; y <= 12; y++) ScentTrailSystem.RecordMovement(new Vector2(0f, -0.5f * y), Time.time);
+            yield return new WaitForSeconds(2f);
+            Assert.That(_dog.transform.position.y, Is.LessThan(-5f), "one sniff to pick up the trail, then no stop at every crumb");
+        }
+
+        [UnityTest]
         public IEnumerator RookHidingInView_IsNotBitten_TheDogChecksTheSpotThenSniffsAround()
         {
             var spot = new GameObject("Barrel").AddComponent<HidingSpot>();

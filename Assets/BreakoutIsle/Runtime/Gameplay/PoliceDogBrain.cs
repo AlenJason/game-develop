@@ -187,12 +187,16 @@ namespace BreakoutIsle.Gameplay
             if (ScentTrailSystem.TryGetNext(_lastReachedScentId, _body.position, smellRadius, Time.time,
                     out var nextBreadcrumb))
             {
+                // Sniff only when picking a trail up; the next crumb of a trail already followed is run to at once
+                // (crumbs are 0.4 m apart, so a sniff at each one froze the dog every few centimetres).
+                var pickingUp = nextBreadcrumb.id != _lastReachedScentId + 1;
                 _scentTarget = nextBreadcrumb;
                 _pendingScentId = nextBreadcrumb.id;
                 _hasScentTarget = true;
                 // Point guards at where Rook most recently passed, not at the dog trailing behind him.
                 BarkAndAlertGuards(ScentTrailSystem.TryGetNewest(_body.position, smellRadius, Time.time, out var newest)
                     ? newest.position : nextBreadcrumb.position);
+                if (!pickingUp) return;
                 _sniffUntil = Time.time + 0.7f;
                 SetMode(3f);
                 return;
