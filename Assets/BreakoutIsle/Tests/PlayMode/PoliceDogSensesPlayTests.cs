@@ -161,6 +161,24 @@ namespace BreakoutIsle.Tests
         }
 
         [UnityTest]
+        public IEnumerator SightCone_IsShown_AndTurnsRedOnChase()
+        {
+            var vision = new GameObject("Vision", typeof(MeshFilter), typeof(MeshRenderer));
+            vision.transform.SetParent(_dog.transform, false);
+            var indicator = vision.AddComponent<GuardVisionIndicator>();
+            typeof(PoliceDogBrain).GetField("visionIndicator", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)
+                .SetValue(_dog, indicator);
+            var shown = typeof(GuardVisionIndicator).GetField("_state", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            var range = typeof(GuardVisionIndicator).GetField("_range", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic);
+            yield return null;
+            Assert.That(shown.GetValue(indicator), Is.EqualTo(GuardState.Patrol));
+            Assert.That(range.GetValue(indicator), Is.EqualTo(4f), "the cone matches the dog's 4 m sight");
+
+            yield return PlaceRook(new Vector2(0f, -2.5f));
+            Assert.That(shown.GetValue(indicator), Is.EqualTo(GuardState.Chase));
+        }
+
+        [UnityTest]
         public IEnumerator Retry_PutsTheDogBackToRoaming()
         {
             yield return PlaceRook(new Vector2(0f, -2.5f));

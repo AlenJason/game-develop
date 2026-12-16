@@ -27,6 +27,7 @@ namespace BreakoutIsle.Gameplay
         [SerializeField, Range(1f, 360f)] private float visionAngle = 100f;
         [Tooltip("Seconds without seeing Rook before the dog gives up the chase and goes back to its nose.")]
         [SerializeField, Min(0f)] private float loseSightSeconds = 3f;
+        [SerializeField] private GuardVisionIndicator visionIndicator;
         [Header("Bite (holds Rook for the guards, never catches him itself)")]
         [SerializeField, Min(0.1f)] private float biteRange = 0.6f;
         [SerializeField, Min(0f)] private float biteRootSeconds = 1.5f;
@@ -73,6 +74,16 @@ namespace BreakoutIsle.Gameplay
             if (player == null) player = FindAnyObjectByType<PlayerStealthState>();
             // Scenes built before the dog had eyes: fall back to the walking mask so walls still block sight.
             if (sightObstacles.value == 0) sightObstacles = obstacleMask;
+            if (visionIndicator == null) visionIndicator = GetComponentInChildren<GuardVisionIndicator>();
+            if (visionIndicator != null) visionIndicator.SetObstacleMask(sightObstacles);
+        }
+
+        /// <summary>Shows the dog's sight cone with the guard indicator: calm while roaming, red while chasing or biting.</summary>
+        private void LateUpdate()
+        {
+            if (visionIndicator == null) return;
+            var shownAs = _state == DogState.Chase ? GuardState.Chase : _state == DogState.Bite ? GuardState.Alert : GuardState.Patrol;
+            visionIndicator.SetView(_facing, visionRange, visionAngle, shownAs, _state == DogState.Roam ? 0f : 1f);
         }
 
         private void OnEnable()

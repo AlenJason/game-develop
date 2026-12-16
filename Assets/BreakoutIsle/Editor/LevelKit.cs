@@ -407,8 +407,15 @@ namespace BreakoutIsle.Editor
             capsule.direction = CapsuleDirection2D.Horizontal;
             capsule.size = new Vector2(0.6f, 0.4f);
             capsule.offset = new Vector2(0f, 0.2f);
+            var vision = new GameObject("Vision indicator", typeof(MeshFilter), typeof(MeshRenderer));
+            vision.transform.SetParent(go.transform, false);
+            vision.layer = LayerMask.NameToLayer("Ignore Raycast");
+            var indicator = vision.AddComponent<GuardVisionIndicator>();
+            indicator.SetObstacleMask(VisionMask);
             var dog = go.AddComponent<PoliceDogBrain>();
             Set(dog, "obstacleMask", VisionMask | WaterMask);
+            Set(dog, "sightObstacles", VisionMask);   // the dog sees across water it cannot walk through
+            Set(dog, "visionIndicator", indicator);
             Set(dog, "animator", animator);
             var points = new Transform[route.Length];
             for (var i = 0; i < route.Length; i++)

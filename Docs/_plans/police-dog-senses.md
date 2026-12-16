@@ -99,7 +99,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
   - [x] Checkpoint 2: EditMode + test PlayMode mới pass.
 
 - [ ] Phase 3: Hiển thị + scene
-  - [ ] Task 3.1: Chó gọi `visionIndicator.SetView(...)` mỗi frame. Ánh xạ trạng thái: Patrol/Track → `Patrol`,
+  - [x] Task 3.1: Chó gọi `visionIndicator.SetView(...)` mỗi frame. Ánh xạ trạng thái: Patrol/Track → `Patrol`,
     Chase → `Chase`, Bite → `Alert`.
     - `LevelKit.Dog(...)` gán `sightObstacles = VisionMask` và thêm `GuardVisionIndicator`.
   - [ ] Task 3.2: Build lại Màn 5, 6, 9 (`BatchCommands.BuildLevel05/06/09`). Sau đó hoàn tác phần churn của
