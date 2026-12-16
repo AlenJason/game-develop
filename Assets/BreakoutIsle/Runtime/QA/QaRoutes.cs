@@ -44,6 +44,13 @@ namespace BreakoutIsle.QA
             return go != null ? go.GetComponent<Gameplay.PoliceDogBrain>() : null;
         }
 
+        /// <summary>The dog is roaming east of <paramref name="minX"/> and facing away (east), so it cannot see the way back west.</summary>
+        private static bool DogHeadingEastPast(string name, float minX)
+        {
+            var dog = FindDog(name);
+            return dog == null || (dog.State == Gameplay.DogState.Roam && dog.transform.position.x > minX && dog.Facing.x > 0.5f);
+        }
+
         /// <summary>Throws whichever slot currently holds <paramref name="itemId"/> (slots shift with carried items).</summary>
         private static Step ThrowItem(string itemId, Vector2 target, string label) => new Do(p =>
         {
@@ -624,6 +631,8 @@ namespace BreakoutIsle.QA
             new Go(V(10.5f, 4.9f), label: "ra hẻm sang hẻm điện"),
             new Go(V(16.2f, 4.9f)),
             new Go(V(21.0f, 5.6f)),
+            // Chó hẻm điện tuần tra 27↔39 ngay trước cửa trạm và giờ nhìn thấy Rook: chỉ ra vào cửa khi chó đã đi xa về phía đông.
+            new WaitFor(() => DogHeadingEastPast("Alley Dog", 31f), "chờ chó hẻm điện đi xa về phía đông", 40f),
             new Go(V(26.5f, 5.6f), label: "tới cửa trạm điện"),
             new Go(V(26.5f, 6.3f)),
             new Interact(label: "vào trạm điện (E)"),
@@ -631,6 +640,7 @@ namespace BreakoutIsle.QA
             new Interact("market_cameras_disabled", "ngắt cầu dao camera"),
             new Go(V(93.5f, 4.2f)),
             new Go(V(93.5f, 3.5f), label: "tới cửa trạm điện"),
+            new WaitFor(() => DogHeadingEastPast("Alley Dog", 31f), "chờ chó hẻm điện đi xa rồi mới ra", 40f),
             new Interact(label: "ra hẻm (E)"),
             new Go(V(21.0f, 5.6f)),
             new Go(V(16.2f, 4.9f), label: "quay về lối lên"),
