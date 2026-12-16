@@ -37,7 +37,8 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
   không cần scene:
   - `CanSee(dog, facing, rook, range, angle, rookHidden, rookInDark, lineBlocked)`
   - `ShouldBite(distance, biteRange, rookHidden, rookCaptured, now, nextBiteAt)`
-  - enum `DogState { Patrol, Track, Chase, Bite }`
+  - enum `DogState { Roam, Chase, Bite }`. `Roam` gộp Patrol và Track vì hai hành vi đó vẫn do code mũi có sẵn tự
+    chọn (có dấu mùi thì Track, không thì Patrol).
   - `NextState(...)` gom luật chuyển trạng thái. Eat vẫn do nhánh thịt có sẵn xử lý và được ưu tiên trước.
 - **`ScentTrailSystem.TryGetNewest(position, radius, now, out Breadcrumb)`**: duyệt `Trail` từ cuối về đầu, gọi `Expire`
   trước. Dùng khi chó quay lại Track sau khi mất dấu, và khi xác định vị trí báo động lúc Track.
@@ -72,7 +73,7 @@ Tất cả đều là `[SerializeField]` nên chỉnh lại được sau trong I
     - Nhận: trả về dấu mới nhất trong bán kính; bỏ dấu hết hạn hoặc ngoài bán kính; trả `false` khi rỗng.
   - [x] Task 1.2: `PoliceDogSenses.CanSee` + `ShouldBite` + test.
     - Nhận: các ca trong spec phần Testing (tầm, góc, bị chặn, trốn, vùng tối ≤ 1.5m, hồi chiêu, đã bị bắt).
-  - [ ] Task 1.3: `DogState` + `PoliceDogSenses.NextState` + test.
+  - [x] Task 1.3: `DogState` + `PoliceDogSenses.NextState` + test.
     - Nhận: Track + thấy → Chase. Chase mất dấu ≥ 3s → Track. Chase + đủ gần + hết hồi chiêu → Bite. Bite hết 3s →
       Chase (còn thấy) hoặc Track.
   - [ ] Checkpoint 1: EditMode pass hết, kể cả `ForestGameplayTests`.
